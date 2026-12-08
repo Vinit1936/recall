@@ -86,3 +86,18 @@ docs/infra-diagnostic-report.md
 
 # Feature Implementation Planning
 csv-implementation/
+
+# Community Outreach Drafts & Logs
+drafts/
+scripts/send-community-email.mjs
+scripts/sent-community-outreach-log.json
+scripts/send-github-star-email.mjs
+scripts/sent-github-star-log.json
+
+# Local Motion Assets & Root Scratch SVGs
+motion/
+/codechef.svg
+/codeforces.svg
+/gfg.svg
+/hackerrank.svg
+/leetcode-dark.svg
