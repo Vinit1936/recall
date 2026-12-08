@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ArrowUpDown, Check, X } from 'lucide-react';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
+import { PlatformLogo } from '@/lib/platforms/logos';
 
 export type SortOrder = 'asc' | 'desc';
 
@@ -13,6 +14,8 @@ type ToolbarProps = {
   onDifficultyChange: (v: string[]) => void;
   statusFilter: string[];
   onStatusChange: (v: string[]) => void;
+  platformFilter: string[];
+  onPlatformChange: (v: string[]) => void;
   sort: string;
   onSortChange: (v: string) => void;
   sortOrder: SortOrder;
@@ -21,6 +24,13 @@ type ToolbarProps = {
 
 const DIFFICULTIES = ['EASY', 'MEDIUM', 'HARD'];
 const STATUSES = ['ACTIVE', 'MASTERED', 'RETIRED'];
+const PLATFORMS = [
+  { value: 'LEETCODE', label: 'LeetCode' },
+  { value: 'CODEFORCES', label: 'Codeforces' },
+  { value: 'CODECHEF', label: 'CodeChef' },
+  { value: 'GFG', label: 'GeeksForGeeks' },
+  { value: 'HACKERRANK', label: 'HackerRank' },
+];
 const SORT_OPTIONS = [
   { value: 'dateAdded', label: 'Date Added' },
   { value: 'nextRevision', label: 'Next Revision' },
@@ -97,7 +107,7 @@ function DropdownMenu({ label, children }: { label: string; children: React.Reac
             borderRadius: 8,
             padding: '6px',
             zIndex: 50,
-            minWidth: 168,
+            minWidth: 185,
             boxShadow: 'var(--shadow-popover)',
             animation: 'popoverIn 0.14s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
@@ -109,7 +119,17 @@ function DropdownMenu({ label, children }: { label: string; children: React.Reac
   );
 }
 
-function CheckItem({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
+function CheckItem({
+  label,
+  checked,
+  onChange,
+  icon,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: () => void;
+  icon?: React.ReactNode;
+}) {
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -132,7 +152,8 @@ function CheckItem({ label, checked, onChange }: { label: string; checked: boole
       }}
     >
       <CustomCheckbox checked={checked} onChange={onChange} size={15} />
-      <span>{label.charAt(0) + label.slice(1).toLowerCase()}</span>
+      {icon && <span style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>{icon}</span>}
+      <span>{label}</span>
     </div>
   );
 }
@@ -141,6 +162,7 @@ export function Toolbar({
   search, onSearchChange,
   difficultyFilter, onDifficultyChange,
   statusFilter, onStatusChange,
+  platformFilter, onPlatformChange,
   sort, onSortChange,
   sortOrder, onSortOrderToggle,
 }: ToolbarProps) {
@@ -153,6 +175,11 @@ export function Toolbar({
     onStatusChange(statusFilter.includes(s)
       ? statusFilter.filter((x) => x !== s)
       : [...statusFilter, s]);
+  };
+  const togglePlatform = (p: string) => {
+    onPlatformChange(platformFilter.includes(p)
+      ? platformFilter.filter((x) => x !== p)
+      : [...platformFilter, p]);
   };
 
   const [searchVal, setSearchVal] = useState(search);
@@ -190,7 +217,13 @@ export function Toolbar({
   const activeFilters = [
     ...difficultyFilter.map((d) => ({ label: d.charAt(0) + d.slice(1).toLowerCase(), remove: () => toggleDifficulty(d) })),
     ...statusFilter.map((s) => ({ label: s.charAt(0) + s.slice(1).toLowerCase(), remove: () => toggleStatus(s) })),
+    ...platformFilter.map((p) => ({
+      label: PLATFORMS.find((item) => item.value === p)?.label ?? p,
+      remove: () => togglePlatform(p),
+    })),
   ];
+
+  const totalFilterCount = difficultyFilter.length + statusFilter.length + platformFilter.length;
 
   const currentSortLabel = SORT_OPTIONS.find((o) => o.value === sort)?.label ?? 'Sort';
 
@@ -299,15 +332,26 @@ export function Toolbar({
         {/* Filter & Sort consolidated row container */}
         <div data-filter-sort-row style={{ display: 'contents' }}>
           {/* Filter dropdown */}
-          <DropdownMenu label={difficultyFilter.length + statusFilter.length > 0 ? `Filters (${difficultyFilter.length + statusFilter.length})` : 'Filter'}>
+          <DropdownMenu label={totalFilterCount > 0 ? `Filters (${totalFilterCount})` : 'Filter'}>
             <div style={{ padding: '2px 4px 6px', fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Difficulty</div>
             {DIFFICULTIES.map((d) => (
-              <CheckItem key={d} label={d} checked={difficultyFilter.includes(d)} onChange={() => toggleDifficulty(d)} />
+              <CheckItem key={d} label={d.charAt(0) + d.slice(1).toLowerCase()} checked={difficultyFilter.includes(d)} onChange={() => toggleDifficulty(d)} />
             ))}
             <div style={{ borderTop: '1px solid var(--input-border)', margin: '6px 0' }} />
             <div style={{ padding: '2px 4px 6px', fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Status</div>
             {STATUSES.map((s) => (
-              <CheckItem key={s} label={s} checked={statusFilter.includes(s)} onChange={() => toggleStatus(s)} />
+              <CheckItem key={s} label={s.charAt(0) + s.slice(1).toLowerCase()} checked={statusFilter.includes(s)} onChange={() => toggleStatus(s)} />
+            ))}
+            <div style={{ borderTop: '1px solid var(--input-border)', margin: '6px 0' }} />
+            <div style={{ padding: '2px 4px 6px', fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Platform</div>
+            {PLATFORMS.map((p) => (
+              <CheckItem
+                key={p.value}
+                label={p.label}
+                icon={<PlatformLogo platform={p.value} size={14} padding={0} />}
+                checked={platformFilter.includes(p.value)}
+                onChange={() => togglePlatform(p.value)}
+              />
             ))}
           </DropdownMenu>
 
@@ -416,7 +460,7 @@ export function Toolbar({
             </span>
           ))}
           <button
-            onClick={() => { onDifficultyChange([]); onStatusChange([]); }}
+            onClick={() => { onDifficultyChange([]); onStatusChange([]); onPlatformChange([]); }}
             style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-subtle)', fontSize: 12, padding: 0 }}
           >
             Clear all

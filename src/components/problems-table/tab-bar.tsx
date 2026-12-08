@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef, useState, useLayoutEffect, useEffect } from 'react';
-import { PlatformLogo } from '@/lib/platforms/logos';
 import { Bookmark } from 'lucide-react';
 
 export type TabKey =
@@ -9,28 +8,18 @@ export type TabKey =
   | 'bookmarked'
   | 'due'
   | 'status'
-  | 'topic'
-  | 'LEETCODE'
-  | 'CODEFORCES'
-  | 'CODECHEF'
-  | 'GFG'
-  | 'HACKERRANK';
+  | 'topic';
 
 type TabBarProps = {
   activeTab: TabKey;
   onChange: (tab: TabKey) => void;
 };
 
-const TABS: { key: TabKey; label: string; isSmallIcon?: boolean; platform?: string; size?: number; padding?: number }[] = [
+const TABS: { key: TabKey; label: string; isSmallIcon?: boolean }[] = [
   { key: 'all', label: 'All Problems' },
   { key: 'due', label: 'Due Today' },
   { key: 'status', label: 'By Status' },
   { key: 'topic', label: 'By Topic' },
-  { key: 'LEETCODE', label: 'LeetCode', platform: 'LEETCODE', size: 18, padding: 0 },
-  { key: 'CODEFORCES', label: 'Codeforces', platform: 'CODEFORCES', size: 18, padding: 0 },
-  { key: 'CODECHEF', label: 'CodeChef', platform: 'CODECHEF', size: 18, padding: 0 },
-  { key: 'GFG', label: 'GeeksForGeeks', platform: 'GFG', size: 18, padding: 0 },
-  { key: 'HACKERRANK', label: 'HackerRank', platform: 'HACKERRANK', size: 18, padding: 0 },
   { key: 'bookmarked', label: 'Bookmarked', isSmallIcon: true },
 ];
 
@@ -84,9 +73,7 @@ export function TabBar({ activeTab, onChange }: TabBarProps) {
       >
       {TABS.map((tab) => {
         const isActive = tab.key === activeTab;
-        const isPlatformTab = !!tab.platform;
         const isSmallIcon = !!tab.isSmallIcon;
-        const defaultOpacity = isPlatformTab && !isActive ? 0.72 : 1;
 
         if (isSmallIcon) {
           return (
@@ -132,7 +119,6 @@ export function TabBar({ activeTab, onChange }: TabBarProps) {
             ref={(el) => { tabRefs.current[tab.key] = el; }}
             data-tab-item
             data-active={isActive ? 'true' : 'false'}
-            {...(isPlatformTab ? { 'data-platform-filter-icons': 'true' } : {})}
             onClick={() => onChange(tab.key)}
             title={tab.label}
             style={{
@@ -143,7 +129,7 @@ export function TabBar({ activeTab, onChange }: TabBarProps) {
               cursor: 'pointer',
               fontSize: 13,
               fontWeight: isActive ? 500 : 400,
-              padding: isPlatformTab ? '8px 12px' : '8px 16px',
+              padding: '8px 16px',
               marginLeft: 2,
               marginRight: 2,
               display: 'flex',
@@ -151,25 +137,16 @@ export function TabBar({ activeTab, onChange }: TabBarProps) {
               justifyContent: 'center',
               gap: 6,
               whiteSpace: 'nowrap',
-              transition: 'color 0.15s ease, opacity 0.15s ease, transform 0.15s ease',
-              opacity: defaultOpacity,
+              transition: 'color 0.15s ease',
             }}
             onMouseEnter={(e) => {
-              if (isPlatformTab && !isActive) e.currentTarget.style.opacity = '1';
               if (!isActive) e.currentTarget.style.color = 'var(--foreground)';
-              if (isPlatformTab) e.currentTarget.style.transform = 'translateY(-1px)';
             }}
             onMouseLeave={(e) => {
-              if (isPlatformTab && !isActive) e.currentTarget.style.opacity = '0.72';
               if (!isActive) e.currentTarget.style.color = 'var(--text-subtle)';
-              if (isPlatformTab) e.currentTarget.style.transform = 'translateY(0)';
             }}
           >
-            {isPlatformTab ? (
-              <PlatformLogo platform={tab.platform!} size={tab.size ?? 18} padding={tab.padding} />
-            ) : (
-              <span>{tab.label}</span>
-            )}
+            <span>{tab.label}</span>
           </button>
         );
       })}

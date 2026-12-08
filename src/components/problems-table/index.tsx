@@ -350,6 +350,7 @@ export function ProblemsTable() {
   const [search, setSearch] = useState('');
   const [difficultyFilter, setDifficultyFilter] = useState<string[]>([]);
   const [statusFilter, setStatusFilter] = useState<string[]>([]);
+  const [platformFilter, setPlatformFilter] = useState<string[]>([]);
   const [sort, setSort] = useState('dateAdded');
   const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
   const [showNewRow, setShowNewRow] = useState(false);
@@ -422,6 +423,8 @@ export function ProblemsTable() {
     const q = search.toLowerCase();
     if (q && !p.title.toLowerCase().includes(q) && !String(p.problemNumber).includes(q)) return false;
     if (difficultyFilter.length && !difficultyFilter.includes(p.difficulty)) return false;
+    if (statusFilter.length && !statusFilter.includes(p.status)) return false;
+    if (platformFilter.length && !platformFilter.includes(p.platform)) return false;
     if (activeTab === 'bookmarked') {
       if (!p.isFavorite) return false;
     }
@@ -432,9 +435,6 @@ export function ProblemsTable() {
       const now = new Date();
       const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
       if (revDate > endOfToday) return false;
-    }
-    if (['LEETCODE', 'CODEFORCES', 'CODECHEF', 'GFG', 'HACKERRANK'].includes(activeTab)) {
-      if (p.platform !== activeTab) return false;
     }
     return true;
   });
@@ -1155,6 +1155,7 @@ export function ProblemsTable() {
           search={search} onSearchChange={setSearch}
           difficultyFilter={difficultyFilter} onDifficultyChange={setDifficultyFilter}
           statusFilter={statusFilter} onStatusChange={setStatusFilter}
+          platformFilter={platformFilter} onPlatformChange={setPlatformFilter}
           sort={sort} onSortChange={handleSortChange}
           sortOrder={sortOrder} onSortOrderToggle={handleSortOrderToggle}
         />
