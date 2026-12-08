@@ -540,7 +540,7 @@ html {
   --secondary: #1c1c1c;
   --secondary-foreground: #ffffff;
   --muted: #1c1c1e;
-  --muted-foreground: #666666;
+  --muted-foreground: #8a8a93;
   --accent: #1a1a1a;
   --accent-foreground: #ffffff;
   --destructive: #f87171;
@@ -627,23 +627,23 @@ html {
   --sidebar-border: transparent;
   --sidebar-ring: oklch(0.556 0 0);
 
-  /* Precise Granular Typography Tokens - EXACT 55f8a0c values */
-  --text-strong: #e5e5e5;
-  --text-normal: #a1a1aa;
-  --text-dim: #888888;
-  --text-muted: #666666;
-  --text-subtle: #555555;
-  --text-faint: #444444;
+  /* Precise Granular Typography Tokens */
+  --text-strong: #f4f4f5;
+  --text-normal: #b4b4bc;
+  --text-dim: #96969f;
+  --text-muted: #7c7c85;
+  --text-subtle: #71717a;
+  --text-faint: #52525b;
 
-  /* Table Specific Tokens - EXACT 55f8a0c values */
-  --table-border: #1c1c1c;
-  --table-row-hover: #0f0f0f;
-  --table-row-selected: #1c1c1c;
+  /* Table Specific Tokens */
+  --table-border: #1e1e21;
+  --table-row-hover: #141416;
+  --table-row-selected: #1c1c1e;
   --table-group-bg: #141414;
-  --table-inline-edit-hover: #1a1a1a;
-  --star-icon-color: #3f3f46;
-  --star-icon-hover: #a1a1aa;
-  --star-btn-hover-bg: rgba(255, 255, 255, 0.05);
+  --table-inline-edit-hover: #1a1a1c;
+  --star-icon-color: #5a5a64;
+  --star-icon-hover: #d4d4d8;
+  --star-btn-hover-bg: rgba(255, 255, 255, 0.06);
 
   /* Daily Revision Specific Tokens - EXACT 55f8a0c values */
   --daily-card-bg: #111112;
@@ -659,22 +659,22 @@ html {
   --sidebar-item-hover-color: #ffffff;
   --sidebar-user-border: transparent;
   --sidebar-signout-bg: transparent;
-  --sidebar-signout-border: #222222;
-  --sidebar-signout-color: #555555;
+  --sidebar-signout-border: #27272a;
+  --sidebar-signout-color: #71717a;
 
-  /* Action Buttons & Bottom Bars - EXACT 55f8a0c values */
-  --new-problem-btn-bg: transparent;
-  --new-problem-btn-border: #2a2a2a;
-  --new-problem-btn-color: #ffffff;
+  /* Action Buttons & Bottom Bars */
+  --new-problem-btn-bg: #f4f4f5;
+  --new-problem-btn-border: #f4f4f5;
+  --new-problem-btn-color: #09090b;
   --icon-btn-bg: #161618;
   --icon-btn-border: #27272a;
-  --icon-btn-color: #888888;
-  --icon-btn-hover-border: #444444;
+  --icon-btn-color: #9a9aa3;
+  --icon-btn-hover-border: #44444a;
   --icon-btn-hover-color: #ffffff;
-  --bottom-bar-bg: #0d0d0d;
-  --bottom-bar-color: #555555;
-  --bottom-bar-hover-bg: #141414;
-  --bottom-bar-hover-color: #aaaaaa;
+  --bottom-bar-bg: #0d0d0e;
+  --bottom-bar-color: #71717a;
+  --bottom-bar-hover-bg: #141416;
+  --bottom-bar-hover-color: #d4d4d8;
 
   /* New Row & Platform Selector - EXACT 55f8a0c values */
   --new-row-bg: #141414;
@@ -689,9 +689,9 @@ html {
   --platform-btn-border: #333338;
 
   /* Toolbar & Popovers - EXACT 55f8a0c values */
-  --kbd-bg: #242424;
-  --kbd-border: #333333;
-  --kbd-color: #666666;
+  --kbd-bg: #242426;
+  --kbd-border: #333338;
+  --kbd-color: #8a8a93;
   --dropdown-item-hover-bg: #252525;
   --popover-border: #2a2a2e;
   --filter-chip-bg: #1a1a1a;

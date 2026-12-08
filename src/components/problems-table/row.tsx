@@ -14,7 +14,7 @@ export function StatusCell({ problem }: { problem: any }) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <div data-status-dot style={{ width: 8, height: 8, borderRadius: '50%', background: '#a78bfa', flexShrink: 0 }} />
-        <span data-status-label style={{ fontSize: 13, color: '#a78bfa', fontFamily: 'var(--font-geist-mono), monospace' }}>Mastered</span>
+        <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: '#a78bfa' }}>Mastered</span>
       </div>
     );
   }
@@ -22,7 +22,7 @@ export function StatusCell({ problem }: { problem: any }) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <div data-status-dot style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--muted-foreground)', flexShrink: 0 }} />
-        <span data-status-label style={{ fontSize: 13, color: 'var(--muted-foreground)', fontFamily: 'var(--font-geist-mono), monospace' }}>Retired</span>
+        <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: 'var(--muted-foreground)' }}>Retired</span>
       </div>
     );
   }
@@ -32,8 +32,8 @@ export function StatusCell({ problem }: { problem: any }) {
   if (!latestConfidence || problem.revisionCount === 0) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <div data-status-dot style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--text-muted)', flexShrink: 0 }} />
-        <span data-status-label style={{ fontSize: 13, color: 'var(--text-muted)', fontFamily: 'var(--font-geist-mono), monospace' }}>Not started</span>
+        <div data-status-dot style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--text-dim)', flexShrink: 0 }} />
+        <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-dim)' }}>Not started</span>
       </div>
     );
   }
@@ -42,7 +42,7 @@ export function StatusCell({ problem }: { problem: any }) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <div data-status-dot style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ade80', flexShrink: 0 }} />
-        <span data-status-label style={{ fontSize: 13, color: '#4ade80', fontFamily: 'var(--font-geist-mono), monospace' }}>Clean</span>
+        <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: '#4ade80' }}>Clean</span>
       </div>
     );
   }
@@ -50,14 +50,14 @@ export function StatusCell({ problem }: { problem: any }) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <div data-status-dot style={{ width: 8, height: 8, borderRadius: '50%', background: '#fb923c', flexShrink: 0 }} />
-        <span data-status-label style={{ fontSize: 13, color: '#fb923c', fontFamily: 'var(--font-geist-mono), monospace' }}>Shaky</span>
+        <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: '#fb923c' }}>Shaky</span>
       </div>
     );
   }
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
       <div data-status-dot style={{ width: 8, height: 8, borderRadius: '50%', background: '#f87171', flexShrink: 0 }} />
-      <span data-status-label style={{ fontSize: 13, color: '#f87171', fontFamily: 'var(--font-geist-mono), monospace' }}>Struggled</span>
+      <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: '#f87171' }}>Struggled</span>
     </div>
   );
 }
@@ -85,7 +85,7 @@ function NextRevisionCell({ problem }: { problem: any }) {
     color = '#a1a1aa';
   } else {
     text = `in ${diffDays}d`;
-    color = 'var(--text-muted)';
+    color = 'var(--text-dim)';
   }
 
   return <span style={{ fontSize: 13, color, fontFamily: 'var(--font-geist-mono), monospace', fontVariantNumeric: 'tabular-nums' }}>{text}</span>;

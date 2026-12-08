@@ -1130,12 +1130,10 @@ export function ProblemsTable() {
               transition: 'border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease, transform 0.1s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.opacity = '0.9';
-              e.currentTarget.style.borderColor = 'var(--muted-foreground)';
+              e.currentTarget.style.opacity = '0.88';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.opacity = '1';
-              e.currentTarget.style.borderColor = 'var(--new-problem-btn-border)';
               e.currentTarget.style.transform = 'scale(1)';
             }}
             onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.98)'; }}
