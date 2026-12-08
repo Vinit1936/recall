@@ -358,6 +358,72 @@ html, body {
   animation: rowHighlight 2s ease-in-out forwards;
 }
 
+@keyframes newRowFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes emptyStateFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-new-row="true"] {
+  animation: newRowFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-table-container] {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+[data-table-container]:hover {
+  scrollbar-color: rgba(128, 128, 128, 0.35) transparent;
+}
+[data-table-container]::-webkit-scrollbar {
+  height: 5px;
+}
+[data-table-container]::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-table-container]::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+[data-table-container]:hover::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-new-row="true"],
+  [data-empty-state="true"],
+  [data-portal="true"],
+  [data-dropdown-popover="true"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { getTopicColor } from '@/lib/topic-colors';
 import { Pill } from '@/components/ui/pill';
@@ -30,7 +30,7 @@ export function TopLevelPortal({
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const updatePosition = () => {
       if (!anchorRef.current) return;
       const rect = anchorRef.current.getBoundingClientRect();
@@ -93,6 +93,7 @@ export function TopLevelPortal({
         padding: 6,
         boxShadow: 'var(--shadow-modal)',
         visibility: pos ? 'visible' : 'hidden',
+        animation: pos ? 'popoverIn 0.14s cubic-bezier(0.16, 1, 0.3, 1)' : 'none',
       }}
     >
       {children}

@@ -476,7 +476,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
     <>
       <tr data-new-row="true" style={{
         background: 'var(--new-row-bg)',
-        borderBottom: '1px solid var(--table-border)',
+        borderBottom: 'none',
         borderLeft: '1px solid var(--new-row-border-left)',
         height: 44,
         outline: 'none',
@@ -526,6 +526,15 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
                     fontSize: 14,
                     lineHeight: 1,
                     padding: 0,
+                    transition: 'border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.1s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--muted-foreground)';
+                    e.currentTarget.style.color = 'var(--foreground)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--platform-btn-border)';
+                    e.currentTarget.style.color = 'var(--text-dim)';
                   }}
                   title="Select platform"
                 >
@@ -551,9 +560,16 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
                             color: 'var(--text-normal)',
                             fontSize: 13,
                             textAlign: 'left',
+                            transition: 'background 0.12s ease, color 0.12s ease',
                           }}
-                          onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--dropdown-item-hover-bg)')}
-                          onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.background = 'var(--dropdown-item-hover-bg)';
+                            e.currentTarget.style.color = 'var(--text-strong)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.background = 'transparent';
+                            e.currentTarget.style.color = 'var(--text-normal)';
+                          }}
                         >
                           <PlatformLogo platform={p.value} size={20} />
                           {p.label}

@@ -269,53 +269,70 @@ function AddColumnPopover({ onSave, columns }: { onSave: (name: string) => void;
 
 function EmptyState({ onImportClick }: { onImportClick?: () => void }) {
   return (
-    <tr>
-      <td colSpan={100}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '64px 0', gap: 12 }}>
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style={{ color: 'var(--border)' }}>
-            <rect x="4" y="4" width="40" height="40" rx="4" stroke="currentColor" strokeWidth="2"/>
-            <line x1="4" y1="16" x2="44" y2="16" stroke="currentColor" strokeWidth="2"/>
-            <line x1="4" y1="28" x2="44" y2="28" stroke="currentColor" strokeWidth="2"/>
-            <line x1="16" y1="4" x2="16" y2="44" stroke="currentColor" strokeWidth="2"/>
-          </svg>
-          <div style={{ fontSize: 16, color: 'var(--foreground)', fontWeight: 500 }}>No problems yet</div>
-          <div style={{ fontSize: 13, color: 'var(--muted-foreground)', lineHeight: 1.6, textAlign: 'center', maxWidth: 320 }}>
-            Add your first problem using the + New Problem button above,<br />
-            or click + New row at the top of the table.
-          </div>
-          {onImportClick && (
-            <button
-              onClick={onImportClick}
-              style={{
-                marginTop: 6,
-                background: 'var(--card)',
-                border: '1px solid var(--border)',
-                borderRadius: 6,
-                color: 'var(--muted-foreground)',
-                fontSize: 12.5,
-                padding: '7px 16px',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                transition: 'color 0.15s, border-color 0.15s',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'var(--foreground)';
-                e.currentTarget.style.borderColor = 'var(--muted-foreground)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--muted-foreground)';
-                e.currentTarget.style.borderColor = 'var(--border)';
-              }}
-            >
-              <Upload size={13} />
-              Import from CSV / Excel
-            </button>
-          )}
-        </div>
-      </td>
-    </tr>
+    <div
+      data-empty-state="true"
+      style={{
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '64px 16px',
+        gap: 12,
+        animation: 'emptyStateFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+      }}
+    >
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style={{ color: 'var(--border)' }}>
+        <rect x="4" y="4" width="40" height="40" rx="4" stroke="currentColor" strokeWidth="2"/>
+        <line x1="4" y1="16" x2="44" y2="16" stroke="currentColor" strokeWidth="2"/>
+        <line x1="4" y1="28" x2="44" y2="28" stroke="currentColor" strokeWidth="2"/>
+        <line x1="16" y1="4" x2="16" y2="44" stroke="currentColor" strokeWidth="2"/>
+      </svg>
+      <div style={{ fontSize: 16, color: 'var(--foreground)', fontWeight: 500, letterSpacing: '-0.01em' }}>No problems yet</div>
+      <div style={{ fontSize: 13, color: 'var(--muted-foreground)', lineHeight: 1.6, textAlign: 'center', maxWidth: 330 }}>
+        Add your first problem using the <span style={{ color: 'var(--text-normal)', fontWeight: 500 }}>+ New Problem</span> button above,<br />
+        or click <span style={{ color: 'var(--text-normal)', fontWeight: 500 }}>+ New row</span> at the top of the table.
+      </div>
+      {onImportClick && (
+        <button
+          onClick={onImportClick}
+          style={{
+            marginTop: 6,
+            background: 'var(--card)',
+            border: '1px solid var(--border)',
+            borderRadius: 6,
+            color: 'var(--muted-foreground)',
+            fontSize: 12.5,
+            padding: '7px 16px',
+            cursor: 'pointer',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            transition: 'color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.1s ease',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.color = 'var(--foreground)';
+            e.currentTarget.style.borderColor = 'var(--muted-foreground)';
+            e.currentTarget.style.background = 'var(--secondary)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.color = 'var(--muted-foreground)';
+            e.currentTarget.style.borderColor = 'var(--border)';
+            e.currentTarget.style.background = 'var(--card)';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
+          onMouseDown={(e) => {
+            e.currentTarget.style.transform = 'scale(0.98)';
+          }}
+          onMouseUp={(e) => {
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
+        >
+          <Upload size={13} />
+          Import from CSV / Excel
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -336,11 +353,20 @@ export function ProblemsTable() {
   const [sort, setSort] = useState('dateAdded');
   const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
   const [showNewRow, setShowNewRow] = useState(false);
+  const [newRowHovered, setNewRowHovered] = useState(false);
   const [toast, setToast] = useState('');
   const [tableHovered, setTableHovered] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const tableContainerRef = useRef<HTMLDivElement>(null);
+
+  const openNewRow = useCallback(() => {
+    if (tableContainerRef.current && tableContainerRef.current.scrollLeft > 0) {
+      tableContainerRef.current.scrollLeft = 0;
+    }
+    setShowNewRow(true);
+  }, []);
 
   // Set mounted on client to prevent SSR hydration mismatch with SWR client cache
   useEffect(() => {
@@ -368,18 +394,6 @@ export function ProblemsTable() {
       }
     }
   }, []);
-
-  // Smooth scroll to bottom when new row is opened
-  useEffect(() => {
-    if (showNewRow) {
-      setTimeout(() => {
-        window.scrollTo({
-          top: document.body.scrollHeight,
-          behavior: 'smooth',
-        });
-      }, 50);
-    }
-  }, [showNewRow]);
 
   const saveSortPreference = (newSort: string, newOrder: SortOrder) => {
     try {
@@ -425,6 +439,18 @@ export function ProblemsTable() {
     return true;
   });
   const sorted = sortProblems(filtered, sort, sortOrder);
+
+  // Smooth scroll to bottom when new row is opened on a populated table
+  useEffect(() => {
+    if (showNewRow && sorted.length > 0) {
+      setTimeout(() => {
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: 'smooth',
+        });
+      }, 50);
+    }
+  }, [showNewRow, sorted.length]);
 
   const isAllSelected = sorted.length > 0 && sorted.every((p) => selectedIds.includes(p.id));
 
@@ -1029,11 +1055,22 @@ export function ProblemsTable() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              transition: 'color 0.15s, border-color 0.15s',
+              transition: 'color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.1s ease',
               padding: 0,
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--icon-btn-hover-border)'; e.currentTarget.style.color = 'var(--icon-btn-hover-color)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--icon-btn-border)'; e.currentTarget.style.color = 'var(--icon-btn-color)'; }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--icon-btn-hover-border)';
+              e.currentTarget.style.color = 'var(--icon-btn-hover-color)';
+              e.currentTarget.style.background = 'var(--secondary)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--icon-btn-border)';
+              e.currentTarget.style.color = 'var(--icon-btn-color)';
+              e.currentTarget.style.background = 'var(--icon-btn-bg)';
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+            onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.95)'; }}
+            onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
           >
             <Upload size={14} />
           </button>
@@ -1054,11 +1091,22 @@ export function ProblemsTable() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              transition: 'color 0.15s, border-color 0.15s',
+              transition: 'color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.1s ease',
               padding: 0,
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--icon-btn-hover-border)'; e.currentTarget.style.color = 'var(--icon-btn-hover-color)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--icon-btn-border)'; e.currentTarget.style.color = 'var(--icon-btn-color)'; }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--icon-btn-hover-border)';
+              e.currentTarget.style.color = 'var(--icon-btn-hover-color)';
+              e.currentTarget.style.background = 'var(--secondary)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--icon-btn-border)';
+              e.currentTarget.style.color = 'var(--icon-btn-color)';
+              e.currentTarget.style.background = 'var(--icon-btn-bg)';
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+            onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.95)'; }}
+            onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
           >
             <Download size={14} />
           </button>
@@ -1066,7 +1114,7 @@ export function ProblemsTable() {
           <button
             data-new-problem-button
             id="new-problem-btn"
-            onClick={() => setShowNewRow(true)}
+            onClick={openNewRow}
             style={{
               background: 'var(--new-problem-btn-bg)',
               border: '1px solid var(--new-problem-btn-border)',
@@ -1079,7 +1127,19 @@ export function ProblemsTable() {
               alignItems: 'center',
               gap: 6,
               fontWeight: 500,
+              transition: 'border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease, transform 0.1s ease',
             }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.opacity = '0.9';
+              e.currentTarget.style.borderColor = 'var(--muted-foreground)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.opacity = '1';
+              e.currentTarget.style.borderColor = 'var(--new-problem-btn-border)';
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+            onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.98)'; }}
+            onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
           >
             <span style={{ fontSize: 16, lineHeight: 1 }}>+</span> New Problem
           </button>
@@ -1102,6 +1162,7 @@ export function ProblemsTable() {
 
       {/* Table — Notion-style horizontal scroll container */}
       <div
+        ref={tableContainerRef}
         data-table-container
         data-table-scroll-container
         style={{
@@ -1121,9 +1182,7 @@ export function ProblemsTable() {
               Array.from({ length: 5 }).map((_, i) => (
                 <SkeletonRow key={i} columns={COLUMN_COUNT} />
               ))
-            ) : sorted.length === 0 && !showNewRow ? (
-              <EmptyState onImportClick={() => setShowImportModal(true)} />
-            ) : activeTab === 'status' ? (
+            ) : sorted.length === 0 && !showNewRow ? null : activeTab === 'status' ? (
               renderByStatus()
             ) : activeTab === 'topic' ? (
               renderByTopic()
@@ -1140,36 +1199,53 @@ export function ProblemsTable() {
           </tbody>
         </table>
 
-        {/* Bottom hover bar — Notion style + New row */}
+        {/* Notion style + New row bar — right below header when empty, or below last row */}
         {!showNewRow && (
           <div
-            onClick={() => setShowNewRow(true)}
+            onClick={openNewRow}
+            onMouseEnter={() => setNewRowHovered(true)}
+            onMouseLeave={() => setNewRowHovered(false)}
             style={{
-              padding: '8px 12px',
-              borderTop: '1px solid var(--table-border)',
+              position: 'sticky',
+              left: 0,
+              height: 44,
+              padding: '0 12px',
+              borderTop: !showSkeleton && sorted.length === 0 ? 'none' : '1px solid var(--table-border)',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: 8,
               fontSize: 13,
-              color: 'var(--bottom-bar-color)',
-              transition: 'background 0.15s, color 0.15s',
-              background: 'var(--bottom-bar-bg)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'var(--bottom-bar-hover-bg)';
-              e.currentTarget.style.color = 'var(--bottom-bar-hover-color)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'var(--bottom-bar-bg)';
-              e.currentTarget.style.color = 'var(--bottom-bar-color)';
+              color: newRowHovered ? 'var(--bottom-bar-hover-color)' : 'var(--bottom-bar-color)',
+              transition: 'background 0.15s ease, color 0.15s ease',
+              background: newRowHovered ? 'var(--bottom-bar-hover-bg)' : 'var(--bottom-bar-bg)',
+              userSelect: 'none',
             }}
           >
-            <span style={{ fontSize: 16, lineHeight: 1 }}>+</span>
+            <span
+              style={{
+                fontSize: 16,
+                lineHeight: 1,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: 16,
+                transition: 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease',
+                transform: newRowHovered ? 'scale(1.12)' : 'scale(1)',
+                color: newRowHovered ? 'var(--foreground)' : 'inherit',
+              }}
+            >
+              +
+            </span>
             <span>New row</span>
           </div>
         )}
       </div>
+
+      {/* Empty state outside the table container so it has no table border and centers cleanly */}
+      {!showSkeleton && sorted.length === 0 && !showNewRow && (
+        <EmptyState onImportClick={() => setShowImportModal(true)} />
+      )}
 
       {/* CSV / Excel Import modal */}
       {showImportModal && (

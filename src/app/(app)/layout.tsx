@@ -13,6 +13,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           style={{
             marginLeft: 240,
             flex: 1,
+            minWidth: 0,
             minHeight: '100vh',
             background: 'var(--background)',
             color: 'var(--foreground)',

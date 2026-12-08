@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { ArrowUpDown } from 'lucide-react';
+import { ArrowUpDown, Check, X } from 'lucide-react';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
 
 export type SortOrder = 'asc' | 'desc';
@@ -32,49 +32,61 @@ const SORT_OPTIONS = [
 
 function DropdownMenu({ label, children }: { label: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handler(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
+    function keyHandler(e: KeyboardEvent) {
+      if (e.key === 'Escape') setOpen(false);
+    }
     document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    document.addEventListener('keydown', keyHandler);
+    return () => {
+      document.removeEventListener('mousedown', handler);
+      document.removeEventListener('keydown', keyHandler);
+    };
   }, []);
 
   return (
     <div ref={ref} style={{ position: 'relative' }}>
       <button
         onClick={() => setOpen((o) => !o)}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
         style={{
-          background: 'var(--input-bg)',
-          border: '1px solid var(--input-border)',
+          background: open ? 'var(--dropdown-item-hover-bg)' : 'var(--input-bg)',
+          border: `1px solid ${open || hovered ? 'var(--input-focus-border)' : 'var(--input-border)'}`,
           borderRadius: 6,
-          color: 'var(--text-normal)',
+          color: open || hovered ? 'var(--text-strong)' : 'var(--text-normal)',
           cursor: 'pointer',
           fontSize: 13,
           padding: '6px 12px',
           display: 'flex',
           alignItems: 'center',
           gap: 6,
-          transition: 'border-color 0.15s, color 0.15s',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = 'var(--input-focus-border)';
-          e.currentTarget.style.color = 'var(--text-strong)';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = 'var(--input-border)';
-          e.currentTarget.style.color = 'var(--text-normal)';
+          transition: 'background 0.15s ease, border-color 0.15s ease, color 0.15s ease',
         }}
       >
         {label}
-        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+        <svg
+          width="10"
+          height="10"
+          viewBox="0 0 10 10"
+          fill="none"
+          style={{
+            transition: 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)',
+            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+          }}
+        >
           <path d="M2 3.5l3 3 3-3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </button>
       {open && (
         <div
+          data-dropdown-popover="true"
           style={{
             position: 'absolute',
             top: '100%',
@@ -85,8 +97,9 @@ function DropdownMenu({ label, children }: { label: string; children: React.Reac
             borderRadius: 8,
             padding: '6px',
             zIndex: 50,
-            minWidth: 160,
+            minWidth: 168,
             boxShadow: 'var(--shadow-popover)',
+            animation: 'popoverIn 0.14s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
           {children}
@@ -143,12 +156,20 @@ export function Toolbar({
   };
 
   const [searchVal, setSearchVal] = useState(search);
+  const [searchFocused, setSearchFocused] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleSearch = (v: string) => {
     setSearchVal(v);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => onSearchChange(v), 150);
+  };
+
+  const clearSearch = () => {
+    setSearchVal('');
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    onSearchChange('');
+    searchInputRef.current?.focus();
   };
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -178,7 +199,21 @@ export function Toolbar({
       <div data-table-toolbar style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         {/* Search */}
         <div data-search-container style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-subtle)', pointerEvents: 'none' }}>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            style={{
+              position: 'absolute',
+              left: 10,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              color: searchFocused ? 'var(--text-normal)' : 'var(--text-subtle)',
+              pointerEvents: 'none',
+              transition: 'color 0.15s ease',
+            }}
+          >
             <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.3"/>
             <path d="M10 10l2.5 2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
           </svg>
@@ -187,19 +222,58 @@ export function Toolbar({
             ref={searchInputRef}
             value={searchVal}
             onChange={(e) => handleSearch(e.target.value)}
+            onFocus={() => setSearchFocused(true)}
+            onBlur={() => setSearchFocused(false)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                if (searchVal) {
+                  clearSearch();
+                } else {
+                  searchInputRef.current?.blur();
+                }
+              }
+            }}
             placeholder="Search problems..."
             style={{
               background: 'var(--input-bg)',
-              border: '1px solid var(--input-border)',
+              border: `1px solid ${searchFocused ? 'var(--input-focus-border)' : 'var(--input-border)'}`,
               borderRadius: 6,
               color: 'var(--foreground)',
               fontSize: 13,
               padding: '6px 28px 6px 32px',
               outline: 'none',
               width: 220,
+              transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
+              boxShadow: searchFocused ? '0 0 0 2px rgba(255, 255, 255, 0.04)' : 'none',
             }}
           />
-          {!searchVal && (
+          {searchVal ? (
+            <button
+              type="button"
+              onClick={clearSearch}
+              title="Clear search"
+              style={{
+                position: 'absolute',
+                right: 7,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                background: 'none',
+                border: 'none',
+                color: 'var(--text-subtle)',
+                cursor: 'pointer',
+                padding: 2,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 4,
+                transition: 'color 0.15s ease',
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--foreground)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-subtle)')}
+            >
+              <X size={13} />
+            </button>
+          ) : (
             <kbd data-search-shortcut-hint style={{
               position: 'absolute',
               right: 8,
@@ -214,6 +288,8 @@ export function Toolbar({
               fontFamily: 'var(--font-geist-mono), monospace',
               pointerEvents: 'none',
               lineHeight: 1.2,
+              opacity: searchFocused ? 0.45 : 1,
+              transition: 'opacity 0.15s ease',
             }}>
               /
             </kbd>
@@ -237,26 +313,42 @@ export function Toolbar({
 
           {/* Sort dropdown */}
           <DropdownMenu label={`Sort: ${currentSortLabel}`}>
-            {SORT_OPTIONS.map((opt) => (
-              <button
-                key={opt.value}
-                onClick={() => onSortChange(opt.value)}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  background: sort === opt.value ? 'var(--dropdown-item-hover-bg)' : 'none',
-                  border: 'none',
-                  borderRadius: 4,
-                  color: sort === opt.value ? 'var(--text-strong)' : 'var(--text-normal)',
-                  cursor: 'pointer',
-                  fontSize: 13,
-                  padding: '5px 8px',
-                  textAlign: 'left',
-                }}
-              >
-                {opt.label}
-              </button>
-            ))}
+            {SORT_OPTIONS.map((opt) => {
+              const isSelected = sort === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  onClick={() => onSortChange(opt.value)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 8,
+                    width: '100%',
+                    background: isSelected ? 'var(--dropdown-item-hover-bg)' : 'none',
+                    border: 'none',
+                    borderRadius: 5,
+                    color: isSelected ? 'var(--text-strong)' : 'var(--text-normal)',
+                    cursor: 'pointer',
+                    fontSize: 13,
+                    padding: '6px 8px',
+                    textAlign: 'left',
+                    transition: 'background 0.15s ease, color 0.15s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isSelected) e.currentTarget.style.background = 'var(--dropdown-item-hover-bg)';
+                    e.currentTarget.style.color = 'var(--text-strong)';
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isSelected) e.currentTarget.style.background = 'transparent';
+                    if (!isSelected) e.currentTarget.style.color = 'var(--text-normal)';
+                  }}
+                >
+                  <span>{opt.label}</span>
+                  {isSelected && <Check size={13} style={{ color: 'var(--foreground)', flexShrink: 0 }} />}
+                </button>
+              );
+            })}
           </DropdownMenu>
         </div>
 
@@ -287,6 +379,13 @@ export function Toolbar({
           onMouseLeave={(e) => {
             e.currentTarget.style.borderColor = 'var(--input-border)';
             e.currentTarget.style.color = 'var(--text-normal)';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
+          onMouseDown={(e) => {
+            e.currentTarget.style.transform = 'scale(0.95)';
+          }}
+          onMouseUp={(e) => {
+            e.currentTarget.style.transform = 'scale(1)';
           }}
         >
           <ArrowUpDown
