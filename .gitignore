@@ -101,3 +101,6 @@ motion/
 /gfg.svg
 /hackerrank.svg
 /leetcode-dark.svg
+
+# Database Backups (contains user data)
+backups/

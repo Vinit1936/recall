@@ -1,13 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { signOut, useSession } from 'next-auth/react';
 import { PlatformLogo } from '@/lib/platforms/logos';
-import { Upload, Pause, Play, Loader2 } from 'lucide-react';
+import { Upload, Pause, Play, Loader2, Shield } from 'lucide-react';
 import { format } from 'date-fns';
 import { ImportModal } from '@/components/import-modal';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { useRevisionHold } from '@/hooks/use-revision-hold';
+import { isAdminEmail } from '@/lib/admin';
 
 const PLATFORMS = [
   { id: 'LEETCODE', label: 'LeetCode' },
@@ -141,6 +143,7 @@ export default function SettingsPage() {
   const [importToast, setImportToast] = useState<string | null>(null);
   const { activeHold, pausedDays, mutating: holdMutating, startHold, resumeHold } = useRevisionHold();
   const [holdNotice, setHoldNotice] = useState<string | null>(null);
+  const [serverIsAdmin, setServerIsAdmin] = useState(false);
 
   useEffect(() => {
     // Load local storage preferences
@@ -157,6 +160,7 @@ export default function SettingsPage() {
           setName(data.user.name || '');
           setEmail(data.user.email || '');
         }
+        setServerIsAdmin(Boolean(data.isAdmin));
       })
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
@@ -221,16 +225,47 @@ export default function SettingsPage() {
   const selectedPlatformObj = PLATFORMS.find((p) => p.id === defaultPlatform) || PLATFORMS[0];
   const initial = name ? name.charAt(0).toUpperCase() : email ? email.charAt(0).toUpperCase() : 'U';
 
+  const isAdmin = serverIsAdmin || isAdminEmail(email) || isAdminEmail(session?.user?.email);
+
   return (
     <div data-settings-container style={{ maxWidth: 720, margin: '0 auto', padding: '48px 24px' }}>
       {/* Header */}
-      <div data-settings-header style={{ marginBottom: 36 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 700, color: 'var(--text-strong)', letterSpacing: '-0.02em', marginBottom: 6 }}>
-          Settings
-        </h1>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>
-          Manage your account profile, system preferences, and data backups.
-        </p>
+      <div data-settings-header style={{ marginBottom: 36, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+        <div>
+          <h1 style={{ fontSize: 24, fontWeight: 700, color: 'var(--text-strong)', letterSpacing: '-0.02em', marginBottom: 6 }}>
+            Settings
+          </h1>
+          <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+            Manage your account profile, system preferences, and data backups.
+          </p>
+        </div>
+
+        {isAdmin && (
+          <Link
+            href="/admin"
+            data-admin-nav-btn
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '5px 11px',
+              borderRadius: 6,
+              background: 'var(--icon-btn-bg)',
+              border: '1px solid var(--icon-btn-border)',
+              color: 'var(--text-normal)',
+              fontSize: 12,
+              fontWeight: 500,
+              fontFamily: 'var(--font-geist-mono), monospace',
+              textDecoration: 'none',
+              flexShrink: 0,
+              marginTop: 4,
+              transition: 'border-color 0.15s ease, color 0.15s ease',
+            }}
+          >
+            <Shield size={12} />
+            Admin →
+          </Link>
+        )}
       </div>
 
       {loading ? (

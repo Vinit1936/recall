@@ -4,6 +4,7 @@
 import type { NextRequest } from 'next/server';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
+import { isAdminEmail } from '@/lib/admin';
 
 export async function GET(_request: NextRequest) {
   try {
@@ -26,6 +27,7 @@ export async function GET(_request: NextRequest) {
 
     return Response.json({
       user,
+      isAdmin: isAdminEmail(user.email),
       preferences: {
         defaultPlatform: 'LEETCODE',
         dailyTarget: 5,
