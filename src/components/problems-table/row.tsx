@@ -3,6 +3,7 @@
 import { formatDistanceToNow, startOfDay } from 'date-fns';
 import { DifficultyPickerCell, TopicPickerCell } from './columns';
 import { PlatformLogo } from '@/lib/platforms/logos';
+import { shiftDateByDays, isArchiveSentinelDate } from '@/lib/hold';
 
 import { useState, useRef, useEffect } from 'react';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
@@ -63,11 +64,24 @@ export function StatusCell({ problem }: { problem: any }) {
 }
 
 // Next revision formatted date string helper
-function NextRevisionCell({ problem }: { problem: any }) {
+function NextRevisionCell({
+  problem,
+  isOnHold = false,
+  pausedDays = 0,
+}: {
+  problem: any;
+  isOnHold?: boolean;
+  pausedDays?: number;
+}) {
   if (problem.status !== 'ACTIVE') {
     return <span style={{ fontSize: 13, color: 'var(--text-faint)', fontFamily: 'var(--font-geist-mono), monospace' }}>—</span>;
   }
-  const date = new Date(problem.nextRevisionAt);
+  const rawDate = new Date(problem.nextRevisionAt);
+  if (isArchiveSentinelDate(rawDate)) {
+    return <span style={{ fontSize: 13, color: 'var(--text-faint)', fontFamily: 'var(--font-geist-mono), monospace' }}>—</span>;
+  }
+
+  const date = isOnHold && pausedDays > 0 ? shiftDateByDays(rawDate, pausedDays) : rawDate;
   const today = startOfDay(new Date());
   const revDay = startOfDay(date);
   const diffDays = Math.round((revDay.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
@@ -86,6 +100,26 @@ function NextRevisionCell({ problem }: { problem: any }) {
   } else {
     text = `in ${diffDays}d`;
     color = 'var(--text-dim)';
+  }
+
+  if (isOnHold) {
+    return (
+      <span
+        title={`Frozen on hold (${text})`}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+          fontSize: 13,
+          color: 'var(--text-muted)',
+          fontFamily: 'var(--font-geist-mono), monospace',
+          fontVariantNumeric: 'tabular-nums',
+        }}
+      >
+        <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#fb923c', opacity: 0.75, flexShrink: 0 }} />
+        <span>{text}</span>
+      </span>
+    );
   }
 
   return <span style={{ fontSize: 13, color, fontFamily: 'var(--font-geist-mono), monospace', fontVariantNumeric: 'tabular-nums' }}>{text}</span>;
@@ -334,6 +368,8 @@ type ProblemRowProps = {
   columns: any[];
   isSelected: boolean;
   isHighlighted?: boolean;
+  isOnHold?: boolean;
+  pausedDays?: number;
   onToggleSelect: (id: string) => void;
   onStarToggle: (id: string, current: boolean) => void;
   onDifficultySave: (id: string, difficulty: string) => Promise<void> | void;
@@ -342,7 +378,7 @@ type ProblemRowProps = {
   onCustomFieldSave: (id: string, columnName: string, value: string) => Promise<void> | void;
 };
 
-export function ProblemRow({ problem, columns, isSelected, isHighlighted, onToggleSelect, onStarToggle, onDifficultySave, onTopicSave, onNotesSave, onCustomFieldSave }: ProblemRowProps) {
+export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHold = false, pausedDays = 0, onToggleSelect, onStarToggle, onDifficultySave, onTopicSave, onNotesSave, onCustomFieldSave }: ProblemRowProps) {
   const [hovered, setHovered] = useState(false);
   return (
     <tr
@@ -441,7 +477,7 @@ export function ProblemRow({ problem, columns, isSelected, isHighlighted, onTogg
 
       {/* Next Revision */}
       <td data-cell="next-revision" data-col="next-revision" style={{ width: 140, padding: '0 12px' }}>
-        <NextRevisionCell problem={problem} />
+        <NextRevisionCell problem={problem} isOnHold={isOnHold} pausedDays={pausedDays} />
       </td>
 
       {/* Notes — Notion-style in-place editable */}

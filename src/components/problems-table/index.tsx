@@ -8,11 +8,13 @@ import { Toolbar, type SortOrder } from './toolbar';
 import { ProblemRow } from './row';
 import { NewRow } from './new-row';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
-import { Star, MoreVertical, Trash2, Download, Bookmark, Upload } from 'lucide-react';
+import { Star, MoreVertical, Trash2, Download, Bookmark, Upload, Pause, Play, Loader2 } from 'lucide-react';
 import { ImportModal } from '@/components/import-modal';
 import { getTopicColor, type TopicColor } from '@/lib/topic-colors';
 import { Pill } from '@/components/ui/pill';
 import { useMediaQuery } from '@/hooks/use-media-query';
+import { useRevisionHold } from '@/hooks/use-revision-hold';
+import { shiftDateByDays } from '@/lib/hold';
 
 import { fetcher } from '@/lib/fetcher';
 
@@ -361,6 +363,7 @@ export function ProblemsTable() {
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const tableContainerRef = useRef<HTMLDivElement>(null);
+  const { activeHold, isOnHold, pausedDays, mutating: holdMutating, resumeHold } = useRevisionHold();
 
   const openNewRow = useCallback(() => {
     if (tableContainerRef.current && tableContainerRef.current.scrollLeft > 0) {
@@ -431,7 +434,8 @@ export function ProblemsTable() {
     if (activeTab === 'due') {
       if (!p.nextRevisionAt) return false;
       if (p.status !== 'ACTIVE') return false;
-      const revDate = new Date(p.nextRevisionAt);
+      const rawRevDate = new Date(p.nextRevisionAt);
+      const revDate = isOnHold && pausedDays > 0 ? shiftDateByDays(rawRevDate, pausedDays) : rawRevDate;
       const now = new Date();
       const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
       if (revDate > endOfToday) return false;
@@ -790,6 +794,8 @@ export function ProblemsTable() {
         columns={columns}
         isSelected={selectedIds.includes(p.id)}
         isHighlighted={highlightId === p.id}
+        isOnHold={isOnHold}
+        pausedDays={pausedDays}
         onToggleSelect={handleToggleSelect}
         onStarToggle={handleStarToggle}
         onDifficultySave={handleDifficultySave}
@@ -1158,6 +1164,88 @@ export function ProblemsTable() {
           sortOrder={sortOrder} onSortOrderToggle={handleSortOrderToggle}
         />
       </div>
+
+      {/* Active Revision Hold Banner */}
+      {mounted && activeHold && (
+        <div
+          data-hold-banner
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            flexWrap: 'wrap',
+            padding: '10px 14px',
+            marginBottom: 14,
+            borderRadius: 8,
+            background: 'var(--daily-card-bg)',
+            border: '1px solid rgba(251, 146, 60, 0.28)',
+            animation: 'emptyStateFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            <span
+              style={{
+                width: 24,
+                height: 24,
+                borderRadius: 6,
+                background: 'rgba(251, 146, 60, 0.12)',
+                color: '#fb923c',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Pause size={12} />
+            </span>
+            <div style={{ fontSize: 13, color: 'var(--text-normal)', lineHeight: 1.4 }}>
+              <span style={{ color: 'var(--foreground)', fontWeight: 500 }}>Revisions on hold</span>
+              <span style={{ color: 'var(--text-muted)' }}>
+                {' · '}
+                {pausedDays === 0 ? 'Started today' : `${pausedDays}d paused`}
+                {' — due dates & streak are frozen'}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={holdMutating}
+            onClick={async () => {
+              try {
+                const res = await resumeHold();
+                showToast(
+                  res.daysShifted > 0
+                    ? `Resumed — shifted ${res.problemsUpdated} ${res.problemsUpdated === 1 ? 'problem' : 'problems'} by ${res.daysShifted}d`
+                    : 'Revisions resumed'
+                );
+              } catch (e: any) {
+                showToast(e.message ?? 'Failed to resume revisions');
+              }
+            }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              background: 'var(--new-problem-btn-bg)',
+              border: '1px solid var(--new-problem-btn-border)',
+              borderRadius: 6,
+              color: 'var(--new-problem-btn-color)',
+              fontSize: 12.5,
+              fontWeight: 500,
+              padding: '5px 12px',
+              cursor: holdMutating ? 'not-allowed' : 'pointer',
+              opacity: holdMutating ? 0.7 : 1,
+              flexShrink: 0,
+              transition: 'opacity 0.15s ease',
+            }}
+          >
+            {holdMutating ? <Loader2 size={12} className="animate-spin" /> : <Play size={11} fill="currentColor" />}
+            {holdMutating ? 'Resuming...' : 'Resume'}
+          </button>
+        </div>
+      )}
 
       {/* Table — Notion-style horizontal scroll container */}
       <div

@@ -26,12 +26,18 @@ export async function GET(_request: NextRequest) {
       orderBy: { date: 'desc' },
     });
 
+    const revisionHolds = await prisma.revisionHold.findMany({
+      where: { userId },
+      orderBy: { startedAt: 'desc' },
+    });
+
     const exportPayload = {
       exportedAt: new Date().toISOString(),
       user,
       totalProblems: problems.length,
       problems,
       streakLogs,
+      revisionHolds,
     };
 
     const jsonString = JSON.stringify(exportPayload, null, 2);

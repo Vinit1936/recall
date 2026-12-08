@@ -3,9 +3,11 @@
 import { useEffect, useState } from 'react';
 import { signOut, useSession } from 'next-auth/react';
 import { PlatformLogo } from '@/lib/platforms/logos';
-import { Upload } from 'lucide-react';
+import { Upload, Pause, Play, Loader2 } from 'lucide-react';
+import { format } from 'date-fns';
 import { ImportModal } from '@/components/import-modal';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { useRevisionHold } from '@/hooks/use-revision-hold';
 
 const PLATFORMS = [
   { id: 'LEETCODE', label: 'LeetCode' },
@@ -137,6 +139,8 @@ export default function SettingsPage() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
   const [importToast, setImportToast] = useState<string | null>(null);
+  const { activeHold, pausedDays, mutating: holdMutating, startHold, resumeHold } = useRevisionHold();
+  const [holdNotice, setHoldNotice] = useState<string | null>(null);
 
   useEffect(() => {
     // Load local storage preferences
@@ -192,6 +196,26 @@ export default function SettingsPage() {
 
   const handleExportData = () => {
     window.location.href = '/api/export';
+  };
+
+  const handleToggleHold = async () => {
+    setHoldNotice(null);
+    try {
+      if (activeHold) {
+        const res = await resumeHold();
+        setHoldNotice(
+          res.daysShifted > 0
+            ? `Resumed — shifted ${res.problemsUpdated} ${res.problemsUpdated === 1 ? 'problem' : 'problems'} by ${res.daysShifted}d`
+            : 'Revisions resumed'
+        );
+      } else {
+        await startHold();
+        setHoldNotice('Revisions put on hold — due dates and streak are frozen');
+      }
+      setTimeout(() => setHoldNotice(null), 4000);
+    } catch (e: any) {
+      setHoldNotice(e.message ?? 'Failed to update revision hold');
+    }
   };
 
   const selectedPlatformObj = PLATFORMS.find((p) => p.id === defaultPlatform) || PLATFORMS[0];
@@ -521,6 +545,84 @@ export default function SettingsPage() {
                 <span style={{ fontSize: 11, color: 'var(--text-subtle)', marginTop: 6, display: 'block' }}>
                   Switch between light and dark mode across Recall.
                 </span>
+              </div>
+
+              {/* Revision Hold */}
+              <div>
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'var(--text-dim)', marginBottom: 6 }}>
+                  Revision Hold
+                </label>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                    padding: '12px 14px',
+                    borderRadius: 8,
+                    background: 'var(--input-bg)',
+                    border: activeHold
+                      ? '1px solid rgba(251, 146, 60, 0.35)'
+                      : '1px solid var(--input-border)',
+                  }}
+                >
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-strong)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                      {activeHold && (
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#fb923c', display: 'inline-block', flexShrink: 0 }} />
+                      )}
+                      {activeHold ? 'Revisions on hold' : 'Schedule active'}
+                    </div>
+                    <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.4 }}>
+                      {activeHold
+                        ? `Paused since ${format(new Date(activeHold.startedAt), 'MMM d')} (${pausedDays === 0 ? 'today' : `${pausedDays}d`}). Resuming shifts upcoming due dates by ${pausedDays}d.`
+                        : 'Freeze due dates and protect your streak while away or preparing for interviews.'}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-settings-hold-btn
+                    onClick={handleToggleHold}
+                    disabled={holdMutating}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      padding: '7px 13px',
+                      borderRadius: 6,
+                      fontSize: 12.5,
+                      fontWeight: 500,
+                      cursor: holdMutating ? 'not-allowed' : 'pointer',
+                      flexShrink: 0,
+                      background: activeHold ? 'var(--new-problem-btn-bg)' : 'var(--settings-action-btn-bg)',
+                      border: activeHold ? '1px solid var(--new-problem-btn-border)' : '1px solid var(--settings-action-btn-border)',
+                      color: activeHold ? 'var(--new-problem-btn-color)' : 'var(--settings-action-btn-color)',
+                      opacity: holdMutating ? 0.7 : 1,
+                      transition: 'opacity 0.15s ease',
+                    }}
+                  >
+                    {holdMutating ? (
+                      <Loader2 size={12} className="animate-spin" />
+                    ) : activeHold ? (
+                      <Play size={11} fill="currentColor" />
+                    ) : (
+                      <Pause size={12} />
+                    )}
+                    {holdMutating
+                      ? activeHold
+                        ? 'Resuming...'
+                        : 'Pausing...'
+                      : activeHold
+                        ? 'Resume'
+                        : 'Put on hold'}
+                  </button>
+                </div>
+                {holdNotice && (
+                  <div style={{ fontSize: 12, color: 'var(--success)', marginTop: 6 }}>
+                    ✓ {holdNotice}
+                  </div>
+                )}
               </div>
             </div>
           </div>

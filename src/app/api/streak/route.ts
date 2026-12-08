@@ -3,13 +3,7 @@
 import type { NextRequest } from 'next/server';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
-
-function toDateKey(d: Date): string {
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
+import { calculateStreakWithHolds, toLocalDateKey } from '@/lib/hold';
 
 export async function GET(_request: NextRequest) {
   try {
@@ -18,12 +12,6 @@ export async function GET(_request: NextRequest) {
     const userId = session.user.id;
 
     const today = new Date();
-    const todayKey = toDateKey(today);
-
-    // Get yesterday's key
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-    const yesterdayKey = toDateKey(yesterday);
 
     // Fetch streak logs
     const logs = await prisma.streakLog.findMany({
@@ -37,44 +25,36 @@ export async function GET(_request: NextRequest) {
     });
     const problemIds = problems.map((p) => p.id);
 
-    const revisions = problemIds.length > 0 ? await prisma.revision.findMany({
-      where: { problemId: { in: problemIds } },
-      select: { revisedAt: true },
-    }) : [];
+    const [revisions, holds] = await Promise.all([
+      problemIds.length > 0
+        ? prisma.revision.findMany({
+            where: { problemId: { in: problemIds } },
+            select: { revisedAt: true },
+          })
+        : Promise.resolve([]),
+      prisma.revisionHold.findMany({
+        where: { userId },
+        select: { startedAt: true, endedAt: true },
+      }),
+    ]);
 
     const activeDates = new Set<string>();
     for (const log of logs) {
-      activeDates.add(toDateKey(log.date));
+      activeDates.add(toLocalDateKey(log.date));
     }
     for (const rev of revisions) {
-      activeDates.add(toDateKey(rev.revisedAt));
+      activeDates.add(toLocalDateKey(rev.revisedAt));
     }
 
-    const todayCompleted = activeDates.has(todayKey);
-    const yesterdayCompleted = activeDates.has(yesterdayKey);
+    const { currentStreak, todayCompleted } = calculateStreakWithHolds({
+      activeDates,
+      holds,
+      today,
+    });
 
-    let streak = 0;
-    const cursor = new Date(today);
+    const isOnHold = holds.some((h) => h.endedAt === null);
 
-    if (todayCompleted) {
-      // Today is done — count backwards starting from today
-      while (activeDates.has(toDateKey(cursor))) {
-        streak++;
-        cursor.setDate(cursor.getDate() - 1);
-      }
-    } else if (yesterdayCompleted) {
-      // Today is pending, but streak is active through yesterday
-      cursor.setDate(cursor.getDate() - 1);
-      while (activeDates.has(toDateKey(cursor))) {
-        streak++;
-        cursor.setDate(cursor.getDate() - 1);
-      }
-    } else {
-      // Streak broken
-      streak = 0;
-    }
-
-    return Response.json({ currentStreak: streak, todayCompleted });
+    return Response.json({ currentStreak, todayCompleted, isOnHold });
   } catch (e) {
     console.error('[GET /api/streak]', e);
     return Response.json({ error: 'Failed to fetch streak' }, { status: 500 });

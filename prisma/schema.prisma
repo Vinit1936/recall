@@ -49,9 +49,22 @@ model User {
   password      String?
   createdAt     DateTime  @default(now())
 
-  problems  Problem[]
-  accounts  Account[]
-  sessions  Session[]
+  problems      Problem[]
+  accounts      Account[]
+  sessions      Session[]
+  revisionHolds RevisionHold[]
+}
+
+model RevisionHold {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startedAt       DateTime  @default(now())
+  endedAt         DateTime?
+  tzOffsetMinutes Int       @default(0)
+  daysShifted     Int?
+
+  @@index([userId, endedAt])
 }
 
 model Problem {

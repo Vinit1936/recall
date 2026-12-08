@@ -4,6 +4,7 @@ import useSWR, { useSWRConfig } from 'swr';
 import { useState, useEffect, useCallback } from 'react';
 import { format } from 'date-fns';
 import { motion, AnimatePresence } from 'motion/react';
+import { Pause } from 'lucide-react';
 import { StatsStrip } from '@/components/daily/stats-strip';
 import { NotionTableHeader } from '@/components/daily/table-header';
 import { ProblemRevisionRow } from '@/components/daily/problem-row';
@@ -12,6 +13,10 @@ import { EmptyState } from '@/components/daily/empty-state';
 import { ContributionHeatmap } from '@/components/heatmap';
 import { CompletedSection } from '@/components/daily/completed-section';
 import { UndoToast, type UndoToastItem } from '@/components/daily/undo-toast';
+import { HoldConfirmModal } from '@/components/daily/hold-modal';
+import { RevisionHoldCard } from '@/components/daily/hold-card';
+import { useRevisionHold } from '@/hooks/use-revision-hold';
+import { shiftDateByDays, isArchiveSentinelDate } from '@/lib/hold';
 
 import { fetcher } from '@/lib/fetcher';
 
@@ -35,16 +40,26 @@ export default function DailyRevisionPage() {
   const { data: allProblems } = useSWR('/api/problems', fetcher);
   const { data: streakData } = useSWR('/api/streak', fetcher);
   const { data: activity } = useSWR('/api/activity', fetcher);
+  const {
+    activeHold,
+    isOnHold,
+    pausedDays,
+    isLoading: holdLoading,
+    mutating: holdMutating,
+    startHold,
+    resumeHold,
+  } = useRevisionHold();
 
   const [revisedIds, setRevisedIds] = useState<Set<string>>(new Set());
   const [undoToast, setUndoToast] = useState<UndoToastItem | null>(null);
-  const [toast, setToast] = useState('');
+  const [toast, setToast] = useState<{ message: string; tone?: 'error' | 'success' } | null>(null);
+  const [showHoldModal, setShowHoldModal] = useState(false);
 
-  const isDailyLoading = !mounted || (dueLoading && !dueProblems);
+  const isDailyLoading = !mounted || holdLoading || (dueLoading && !dueProblems);
 
-  const showToast = (msg: string) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 3000);
+  const showToast = (msg: string, tone: 'error' | 'success' = 'error') => {
+    setToast({ message: msg, tone });
+    setTimeout(() => setToast(null), 3200);
   };
 
   const handleRevised = (problem: any, conf: 'CLEAN' | 'SHAKY' | 'STRUGGLED') => {
@@ -180,6 +195,58 @@ export default function DailyRevisionPage() {
   const dueCount = activeDueList.length;
   const streak = streakData?.currentStreak ?? 0;
 
+  // Schedule counts (using frozen dates when on hold so tomorrow / +2d match resume state)
+  const tomorrowStart = new Date(todayMidnight);
+  tomorrowStart.setDate(tomorrowStart.getDate() + 1);
+  const dayAfterStart = new Date(todayMidnight);
+  dayAfterStart.setDate(dayAfterStart.getDate() + 2);
+  const dayThreeStart = new Date(todayMidnight);
+  dayThreeStart.setDate(dayThreeStart.getDate() + 3);
+
+  const activeProblems = allList.filter((p: any) => p.status === 'ACTIVE' && p.nextRevisionAt);
+  let dueTomorrowCount = 0;
+  let dueDayAfterCount = 0;
+  let upcomingLaterCount = 0;
+
+  for (const p of activeProblems) {
+    const rawDate = new Date(p.nextRevisionAt);
+    if (isArchiveSentinelDate(rawDate)) continue;
+    const effective = isOnHold && pausedDays > 0 ? shiftDateByDays(rawDate, pausedDays) : rawDate;
+    if (effective >= tomorrowStart && effective < dayAfterStart) {
+      dueTomorrowCount++;
+    } else if (effective >= dayAfterStart && effective < dayThreeStart) {
+      dueDayAfterCount++;
+    } else if (effective >= dayThreeStart) {
+      upcomingLaterCount++;
+    }
+  }
+
+  const handleConfirmHold = async () => {
+    try {
+      await startHold();
+      setShowHoldModal(false);
+      showToast('Revisions put on hold — schedule & streak frozen', 'success');
+    } catch (e: any) {
+      showToast(e.message ?? 'Failed to put revisions on hold', 'error');
+    }
+  };
+
+  const handleResumeHold = async () => {
+    try {
+      const res = await resumeHold();
+      if (res.daysShifted > 0) {
+        showToast(
+          `Resumed — shifted ${res.problemsUpdated} ${res.problemsUpdated === 1 ? 'problem' : 'problems'} by ${res.daysShifted}d`,
+          'success'
+        );
+      } else {
+        showToast('Revisions resumed', 'success');
+      }
+    } catch (e: any) {
+      showToast(e.message ?? 'Failed to resume revisions', 'error');
+    }
+  };
+
   const unrevisedDue = activeDueList.filter((p: any) => !revisedIds.has(p.id));
   const hasFinishedAll = (activeDueList.length > 0 && unrevisedDue.length === 0) || (activeDueList.length === 0 && completedList.length > 0);
   const dateLabel = format(today, 'EEEE, MMMM d');
@@ -193,9 +260,9 @@ export default function DailyRevisionPage() {
             bottom: 24,
             right: 24,
             background: 'var(--popover)',
-            border: '1px solid var(--error-border)',
+            border: `1px solid ${toast.tone === 'success' ? 'var(--success-border)' : 'var(--error-border)'}`,
             borderRadius: 6,
-            color: 'var(--error)',
+            color: toast.tone === 'success' ? 'var(--success)' : 'var(--error)',
             fontSize: 13,
             fontWeight: 500,
             padding: '8px 16px',
@@ -203,18 +270,62 @@ export default function DailyRevisionPage() {
             boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
           }}
         >
-          {toast}
+          {toast.message}
         </div>
       )}
 
       {/* Notion-style Page Header */}
-      <div data-daily-header style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 6 }}>
+      <div data-daily-header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6, gap: 12, flexWrap: 'wrap' }}>
         <h1 style={{ fontSize: 24, fontWeight: 600, color: 'var(--foreground)', margin: 0, letterSpacing: '-0.01em' }}>
           Daily Revision
         </h1>
-        <span suppressHydrationWarning style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 13, color: 'var(--text-muted)' }}>
-          {dateLabel}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <span suppressHydrationWarning style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 13, color: 'var(--text-muted)' }}>
+            {dateLabel}
+          </span>
+          {mounted && !isOnHold && (
+            <button
+              type="button"
+              data-hold-revisions-btn
+              onClick={() => setShowHoldModal(true)}
+              title="Freeze due dates and protect your streak while away"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                background: 'var(--icon-btn-bg)',
+                border: '1px solid var(--icon-btn-border)',
+                borderRadius: 6,
+                color: 'var(--text-normal)',
+                fontSize: 12.5,
+                fontWeight: 500,
+                padding: '5px 11px',
+                cursor: 'pointer',
+                transition: 'border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.1s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'var(--icon-btn-hover-border)';
+                e.currentTarget.style.color = 'var(--icon-btn-hover-color)';
+                e.currentTarget.style.background = 'var(--secondary)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'var(--icon-btn-border)';
+                e.currentTarget.style.color = 'var(--text-normal)';
+                e.currentTarget.style.background = 'var(--icon-btn-bg)';
+                e.currentTarget.style.transform = 'scale(1)';
+              }}
+              onMouseDown={(e) => {
+                e.currentTarget.style.transform = 'scale(0.97)';
+              }}
+              onMouseUp={(e) => {
+                e.currentTarget.style.transform = 'scale(1)';
+              }}
+            >
+              <Pause size={12} />
+              Hold revisions
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Minimal Inline Metadata Strip */}
@@ -225,6 +336,7 @@ export default function DailyRevisionPage() {
         dueCount={dueCount}
         overdueCount={overdue.length}
         todayCompleted={streakData?.todayCompleted || completedList.length > 0}
+        isOnHold={isOnHold}
       />
 
       {/* Hero Questions Table Area */}
@@ -238,6 +350,16 @@ export default function DailyRevisionPage() {
               ))}
             </div>
           </div>
+        ) : activeHold ? (
+          <RevisionHoldCard
+            key="hold"
+            hold={activeHold}
+            activeCount={activeProblems.length}
+            dueTomorrowCount={dueTomorrowCount}
+            dueDayAfterCount={dueDayAfterCount}
+            resuming={holdMutating}
+            onResume={handleResumeHold}
+          />
         ) : activeDueList.length === 0 && completedList.length === 0 ? (
           <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <EmptyState />
@@ -338,6 +460,17 @@ export default function DailyRevisionPage() {
       <div style={{ marginTop: 40 }}>
         <ContributionHeatmap activity={Array.isArray(activity) ? activity : []} />
       </div>
+
+      {/* Hold Confirmation Modal */}
+      <HoldConfirmModal
+        open={showHoldModal}
+        loading={holdMutating}
+        dueTodayCount={dueCount}
+        dueTomorrowCount={dueTomorrowCount}
+        upcomingCount={dueDayAfterCount + upcomingLaterCount}
+        onConfirm={handleConfirmHold}
+        onClose={() => setShowHoldModal(false)}
+      />
     </div>
   );
 }
