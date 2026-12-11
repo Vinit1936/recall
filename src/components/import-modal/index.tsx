@@ -80,12 +80,19 @@ export function ImportModal({ open, onClose, onImportComplete }: ImportModalProp
   // Reset state when opening
   useEffect(() => {
     if (open) {
+      let initialPace = 5;
+      try {
+        const savedTarget = parseInt(localStorage.getItem('recall_daily_target') || '', 10);
+        if (!isNaN(savedTarget) && savedTarget > 0) {
+          initialPace = savedTarget;
+        }
+      } catch {}
       setStep(1);
       setParsedFile(null);
       setFilename('');
       setColumnMapping({});
       setStrategy('staggered');
-      setDailyPace(5);
+      setDailyPace(initialPace);
       setValidationResult(null);
       setIsImporting(false);
       setImportResult(null);

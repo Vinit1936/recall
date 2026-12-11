@@ -4,11 +4,12 @@ type PillProps = {
   bg: string;
   text: string;
   border?: string;
+  maxWidth?: number | string;
   children: ReactNode;
 };
 
 /** Shared compact label treatment for difficulty and topic values. */
-export function Pill({ bg, text, border, children }: PillProps) {
+export function Pill({ bg, text, border, maxWidth = 165, children }: PillProps) {
   return (
     <span
       data-pill
@@ -23,7 +24,7 @@ export function Pill({ bg, text, border, children }: PillProps) {
         whiteSpace: 'nowrap',
         overflow: 'hidden',
         textOverflow: 'ellipsis',
-        maxWidth: 165,
+        maxWidth,
         display: 'inline-block',
         verticalAlign: 'middle',
       }}

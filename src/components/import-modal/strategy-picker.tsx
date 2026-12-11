@@ -33,7 +33,7 @@ export function StrategyPickerStep({
           Revision Schedule
         </h3>
         <p style={{ fontSize: 13, color: 'var(--text-dim)', margin: 0 }}>
-          Determine how these {totalProblems.toLocaleString()} problems enter your spaced repetition rotation.
+          Choose how these {totalProblems.toLocaleString()} problems should be scheduled for revision.
         </p>
       </div>
 

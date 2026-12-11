@@ -7,6 +7,7 @@ import {
   getInitialSchedule,
   isDueToday,
   revertRevision,
+  getConfidenceIntervalPreviews,
 } from './scheduling';
 
 // ---------------------------------------------------------------------------
@@ -287,6 +288,28 @@ describe('revertRevision', () => {
     expect(result.restoredStatus).toBe('ACTIVE');
     expect(sameDay(result.restoredNextRevisionAt, expectedOverdueDate)).toBe(true);
     expect(result.restoredNextRevisionAt < TODAY).toBe(true);
+  });
+});
+
+describe('getConfidenceIntervalPreviews', () => {
+  it('returns exact interval labels across ladder steps', () => {
+    expect(getConfidenceIntervalPreviews(0)).toMatchObject({
+      CLEAN: { short: '+7d' },
+      SHAKY: { short: '3d' },
+      STRUGGLED: { short: '+3d' },
+    });
+
+    expect(getConfidenceIntervalPreviews(1)).toMatchObject({
+      CLEAN: { short: '+14d' },
+      SHAKY: { short: '7d' },
+      STRUGGLED: { short: '+3d' },
+    });
+
+    expect(getConfidenceIntervalPreviews(3)).toMatchObject({
+      CLEAN: { short: 'Master' },
+      SHAKY: { short: '30d' },
+      STRUGGLED: { short: '+3d' },
+    });
   });
 });
 

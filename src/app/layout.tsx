@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Analytics } from '@vercel/analytics/next';
 import { ThemeProvider } from '@/components/theme-provider';
+import { RecallToaster } from '@/components/ui/toast';
 import './globals.css';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
@@ -361,6 +362,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <ThemeProvider defaultTheme="dark" disableTransitionOnChange>
           <TooltipProvider>{children}</TooltipProvider>
+          <RecallToaster />
         </ThemeProvider>
         <Analytics />
       </body>

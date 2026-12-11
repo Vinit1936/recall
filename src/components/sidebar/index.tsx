@@ -4,14 +4,16 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
-import { Settings, MessageSquare } from 'lucide-react';
+import { Settings, MessageSquare, HelpCircle } from 'lucide-react';
 import { FeedbackModal } from '@/components/feedback-modal';
+import { HowRecallWorksModal } from '@/components/app/how-recall-works-modal';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { GitHubStarButton } from '@/components/landing/github-star-button';
+import { useDueSummary } from '@/hooks/use-due-summary';
 
 const navItems = [
   {
-    label: 'Lists',
+    label: 'All Problems',
     href: '/dashboard',
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -45,6 +47,8 @@ export function Sidebar() {
   const pathname = usePathname();
   const { data: session } = useSession();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [howItWorksOpen, setHowItWorksOpen] = useState(false);
+  const { dueCount } = useDueSummary();
 
   return (
     <>
@@ -129,10 +133,60 @@ export function Sidebar() {
                 }}
               >
                 <span style={{ color: isActive ? 'var(--sidebar-item-active-color)' : 'var(--text-subtle)' }}>{item.icon}</span>
-                {item.label}
+                <span>{item.label}</span>
+                {item.href === '/daily' && dueCount > 0 && (
+                  <span
+                    data-daily-due-badge
+                    style={{
+                      marginLeft: 'auto',
+                      fontFamily: 'var(--font-geist-mono), monospace',
+                      fontSize: 12,
+                      fontWeight: 480,
+                      fontVariantNumeric: 'tabular-nums',
+                      letterSpacing: '-0.02em',
+                      color: '#F7981E',
+                      lineHeight: 1,
+                    }}
+                  >
+                    {dueCount}
+                  </span>
+                )}
               </Link>
             );
           })}
+
+          {/* How Recall works modal trigger */}
+          <button
+            type="button"
+            onClick={() => setHowItWorksOpen(true)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              padding: '7px 12px',
+              borderRadius: 6,
+              fontSize: 13.5,
+              fontWeight: 400,
+              color: 'var(--text-muted)',
+              background: 'transparent',
+              border: 'none',
+              width: '100%',
+              textAlign: 'left',
+              cursor: 'pointer',
+              transition: 'color 0.15s, background 0.15s',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.color = 'var(--sidebar-item-hover-color)';
+              e.currentTarget.style.background = 'var(--sidebar-item-hover-bg)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.color = 'var(--text-muted)';
+              e.currentTarget.style.background = 'transparent';
+            }}
+          >
+            <HelpCircle size={16} style={{ color: 'var(--text-subtle)' }} />
+            <span>How it works</span>
+          </button>
 
           {/* Minimal Feedback Nav Item */}
           <button
@@ -197,8 +251,9 @@ export function Sidebar() {
         </div>
       </aside>
 
-      {/* Modal */}
+      {/* Modals */}
       <FeedbackModal isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+      <HowRecallWorksModal isOpen={howItWorksOpen} onClose={() => setHowItWorksOpen(false)} />
     </>
   );
 }

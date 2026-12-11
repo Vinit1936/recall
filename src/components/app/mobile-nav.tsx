@@ -6,10 +6,11 @@ import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 import { ListFilter, Calendar, Settings, Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/components/theme-provider';
+import { useDueSummary } from '@/hooks/use-due-summary';
 
 const navItems = [
   {
-    label: 'Lists',
+    label: 'Problems',
     href: '/dashboard',
     icon: ListFilter,
   },
@@ -29,6 +30,7 @@ export function MobileNav() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const { dueCount } = useDueSummary();
 
   useEffect(() => {
     setMounted(true);
@@ -103,6 +105,30 @@ export function MobileNav() {
 
               <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Icon size={18} color="currentColor" />
+                {item.href === '/daily' && dueCount > 0 && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: -5,
+                      right: -9,
+                      minWidth: 15,
+                      height: 15,
+                      padding: '0 4px',
+                      borderRadius: 999,
+                      background: 'var(--foreground)',
+                      color: 'var(--background)',
+                      fontFamily: 'var(--font-geist-mono), monospace',
+                      fontSize: 9,
+                      fontWeight: 600,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      lineHeight: 1,
+                    }}
+                  >
+                    {dueCount > 99 ? '99+' : dueCount}
+                  </span>
+                )}
               </div>
 
               <span

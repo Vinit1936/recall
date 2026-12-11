@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { leetcodeResolver } from './leetcode';
+import { leetcodeResolver, searchLeetCodeProblems } from './leetcode';
 
 describe('LeetCode resolver', () => {
   it('resolves problem 1 (Two Sum)', async () => {
@@ -54,5 +54,25 @@ describe('LeetCode resolver', () => {
     if (result.found) {
       expect(result.data.url).toMatch(/^https:\/\/leetcode\.com\/problems\//);
     }
+  });
+});
+
+describe('searchLeetCodeProblems', () => {
+  it('finds problems by title substring and exact title first', async () => {
+    const results = await searchLeetCodeProblems('Two Sum', 5);
+    expect(results.length).toBeGreaterThan(0);
+    expect(results[0].problemNumber).toBe(1);
+    expect(results[0].title).toBe('Two Sum');
+  });
+
+  it('finds problems by numeric prefix', async () => {
+    const results = await searchLeetCodeProblems('146', 5);
+    expect(results.length).toBeGreaterThan(0);
+    expect(results[0].problemNumber).toBe(146);
+  });
+
+  it('returns empty array for empty query', async () => {
+    const results = await searchLeetCodeProblems('   ');
+    expect(results).toEqual([]);
   });
 });

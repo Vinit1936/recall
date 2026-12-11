@@ -99,7 +99,7 @@ export function CompletedSection({ problems, onUndo, onChangeConfidence }: Compl
             transition={{ duration: 0.15 }}
             style={{ overflow: 'visible' }}
           >
-            <NotionTableHeader />
+            <NotionTableHeader mode="completed" />
             <div>
               {problems.map((p) => (
                 <CompletedRow

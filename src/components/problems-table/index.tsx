@@ -1,6 +1,7 @@
 'use client';
 
 import useSWR, { useSWRConfig } from 'swr';
+import Link from 'next/link';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { TabBar, type TabKey } from './tab-bar';
@@ -8,13 +9,17 @@ import { Toolbar, type SortOrder } from './toolbar';
 import { ProblemRow } from './row';
 import { NewRow } from './new-row';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
-import { Star, MoreVertical, Trash2, Download, Bookmark, Upload, Pause, Play, Loader2 } from 'lucide-react';
+import { Star, MoreVertical, Trash2, Download, Bookmark, Upload, Pause, Play, Loader2, ArrowRight, HelpCircle, X } from 'lucide-react';
 import { ImportModal } from '@/components/import-modal';
+import { HowRecallWorksModal } from '@/components/app/how-recall-works-modal';
 import { getTopicColor, type TopicColor } from '@/lib/topic-colors';
 import { Pill } from '@/components/ui/pill';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { useRevisionHold } from '@/hooks/use-revision-hold';
-import { shiftDateByDays } from '@/lib/hold';
+import { shiftDateByDays, isArchiveSentinelDate } from '@/lib/hold';
+import { type Confidence } from '@/lib/scheduling';
+import { reviseProblemWithToast, reactivateProblemWithToast } from '@/lib/problem-actions';
+import { toast } from '@/components/ui/toast';
 
 import { fetcher } from '@/lib/fetcher';
 
@@ -338,6 +343,9 @@ function EmptyState({ onImportClick }: { onImportClick?: () => void }) {
   );
 }
 
+const DUE_BANNER_DISMISS_STORAGE_KEY = 'recall_due_banner_dismissed_until';
+const DUE_BANNER_DISMISS_MS = 24 * 60 * 60 * 1000;
+
 export function ProblemsTable() {
   const { data: allProblems, isLoading, mutate } = useSWR<any[]>('/api/problems', fetcher);
   const { mutate: globalMutate } = useSWRConfig();
@@ -357,11 +365,14 @@ export function ProblemsTable() {
   const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
   const [showNewRow, setShowNewRow] = useState(false);
   const [newRowHovered, setNewRowHovered] = useState(false);
-  const [toast, setToast] = useState('');
   const [tableHovered, setTableHovered] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [onboardingDismissed, setOnboardingDismissed] = useState(true);
+  const [dueBannerHidden, setDueBannerHidden] = useState(true);
+  const [dueBannerReappearAt, setDueBannerReappearAt] = useState<number | null>(null);
+  const [howItWorksOpen, setHowItWorksOpen] = useState(false);
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const { activeHold, isOnHold, pausedDays, mutating: holdMutating, resumeHold } = useRevisionHold();
 
@@ -375,7 +386,54 @@ export function ProblemsTable() {
   // Set mounted on client to prevent SSR hydration mismatch with SWR client cache
   useEffect(() => {
     setMounted(true);
+    try {
+      setOnboardingDismissed(localStorage.getItem('recall_onboarding_dismissed') === 'true');
+    } catch {
+      setOnboardingDismissed(false);
+    }
+    try {
+      const rawUntil = localStorage.getItem(DUE_BANNER_DISMISS_STORAGE_KEY);
+      const until = rawUntil ? Number(rawUntil) : 0;
+      if (Number.isFinite(until) && until > Date.now()) {
+        setDueBannerHidden(true);
+        setDueBannerReappearAt(until);
+      } else {
+        setDueBannerHidden(false);
+        if (rawUntil) localStorage.removeItem(DUE_BANNER_DISMISS_STORAGE_KEY);
+      }
+    } catch {
+      setDueBannerHidden(false);
+    }
   }, []);
+
+  useEffect(() => {
+    if (!dueBannerReappearAt) return;
+    const delay = Math.max(0, Math.min(dueBannerReappearAt - Date.now(), 2_147_483_647));
+    const timer = setTimeout(() => {
+      setDueBannerHidden(false);
+      setDueBannerReappearAt(null);
+      try {
+        localStorage.removeItem(DUE_BANNER_DISMISS_STORAGE_KEY);
+      } catch {}
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [dueBannerReappearAt]);
+
+  const dismissOnboarding = () => {
+    setOnboardingDismissed(true);
+    try {
+      localStorage.setItem('recall_onboarding_dismissed', 'true');
+    } catch {}
+  };
+
+  const dismissDueBanner = () => {
+    const until = Date.now() + DUE_BANNER_DISMISS_MS;
+    setDueBannerHidden(true);
+    setDueBannerReappearAt(until);
+    try {
+      localStorage.setItem(DUE_BANNER_DISMISS_STORAGE_KEY, String(until));
+    } catch {}
+  };
 
   const showSkeleton = !mounted || (isLoading && !allProblems);
 
@@ -414,11 +472,6 @@ export function ProblemsTable() {
     const nextOrder = sortOrder === 'asc' ? 'desc' : 'asc';
     setSortOrder(nextOrder);
     saveSortPreference(sort, nextOrder);
-  };
-
-  const showToast = (msg: string) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 3000);
   };
 
   // Filter + sort
@@ -493,11 +546,11 @@ export function ProblemsTable() {
         body: JSON.stringify({ ids: idsToDelete }),
       });
       if (!res.ok) throw new Error('Failed to delete problems');
-      showToast(`Deleted ${count} ${count === 1 ? 'problem' : 'problems'}`);
+      toast.info(`Deleted ${count} ${count === 1 ? 'problem' : 'problems'}`, { sound: 'destructive' });
       // No refetch needed — optimistic data is correct
     } catch (e: any) {
       mutate(); // revert by refetching from server
-      showToast(e.message ?? 'Failed to delete problems');
+      toast.error(e.message ?? 'Failed to delete problems');
     }
   }, [selectedIds, mutate]);
 
@@ -561,7 +614,7 @@ export function ProblemsTable() {
       // No refetch — optimistic data is correct
     } catch {
       mutate(); // revert by refetching from server
-      showToast('Failed to update favorite');
+      toast.error('Failed to update favorite');
     }
   }, [mutate]);
 
@@ -585,7 +638,7 @@ export function ProblemsTable() {
       if (!res.ok) throw new Error('Failed to save field');
     } catch (e: any) {
       mutate(); // revert by refetching from server
-      showToast(e.message ?? 'Failed to save field');
+      toast.error(e.message ?? 'Failed to save field');
       throw e;
     }
   }, [mutate]);
@@ -606,7 +659,7 @@ export function ProblemsTable() {
       if (!res.ok) throw new Error('Failed to save notes');
     } catch (e: any) {
       mutate(); // revert by refetching from server
-      showToast(e.message ?? 'Failed to save notes');
+      toast.error(e.message ?? 'Failed to save notes');
       throw e;
     }
   }, [mutate]);
@@ -626,11 +679,12 @@ export function ProblemsTable() {
     if (!res.ok) throw new Error(json.error ?? 'Failed to create problem');
 
     // Optimistically add newly created problem to SWR cache immediately (0ms)
-    mutate(
-      (prev: any[] | undefined) => [json, ...(prev?.filter((p) => p.id !== json.id) ?? [])],
-      { revalidate: false }
-    );
-    setShowNewRow(false);
+      mutate(
+        (prev: any[] | undefined) => [json, ...(prev?.filter((p) => p.id !== json.id) ?? [])],
+        { revalidate: false }
+      );
+      setShowNewRow(false);
+      toast.success(json.title || 'Problem added', { description: 'First revision in 3 days' });
 
     // Auto-scroll to newly created row and flash green highlight
     if (json?.id) {
@@ -669,7 +723,7 @@ export function ProblemsTable() {
       mutateColumns((prev: any[] | undefined) => prev?.map((c) => c.id === tempId ? savedCol : c) ?? [], { revalidate: false });
     } catch {
       mutateColumns(); // revert on error
-      showToast('Failed to create column');
+      toast.error('Failed to create column');
     }
   }, [rawColumnsList.length, mutateColumns]);
 
@@ -682,7 +736,7 @@ export function ProblemsTable() {
       if (!res.ok) throw new Error('Failed to delete column');
     } catch {
       mutateColumns(); // revert on error
-      showToast('Failed to delete column');
+      toast.error('Failed to delete column');
     }
   }, [mutateColumns]);
 
@@ -707,12 +761,12 @@ export function ProblemsTable() {
           { label: 'PROBLEM', width: 340, padding: '0 16px', dataCol: 'problem' },
           { label: 'DIFFICULTY', width: 115, padding: '0 12px', dataCol: 'difficulty' },
           { label: 'TOPIC', width: 185, padding: '0 12px', dataCol: 'topic' },
-          { label: 'STATUS', width: 140, padding: '0 12px', dataCol: 'status' },
+          { label: 'STATUS', width: 140, padding: '0 12px', dataCol: 'status', title: 'Waiting → Clean / Shaky / Struggled → Mastered (after 4 Clean reviews)' },
           { label: 'STAR', icon: <Bookmark size={13} strokeWidth={2} style={{ color: 'var(--muted-foreground)' }} />, width: 44, center: true, padding: '0', dataCol: 'star' },
-          { label: 'NEXT REVISION', width: 140, padding: '0 12px', dataCol: 'next-revision' },
+          { label: 'NEXT REVISION', width: 140, padding: '0 12px', dataCol: 'next-revision', title: 'Click Today or overdue items to log a revision inline' },
           { label: 'NOTES', width: 190, padding: '0 12px', dataCol: 'notes' },
-        ].map(({ label, icon, width, center, padding, dataCol }) => (
-          <th key={label} data-col={dataCol} data-cell={dataCol} style={{
+        ].map(({ label, icon, width, center, padding, dataCol, title }: { label: string; icon?: React.ReactNode; width: number; center?: boolean; padding?: string; dataCol: string; title?: string }) => (
+          <th key={label} data-col={dataCol} data-cell={dataCol} title={title} style={{
             width,
             padding: padding ?? (center ? '0' : '0 8px'),
             textAlign: center ? 'center' : 'left',
@@ -723,6 +777,7 @@ export function ProblemsTable() {
             color: 'var(--muted-foreground)',
             fontWeight: 500,
             whiteSpace: 'nowrap',
+            cursor: title ? 'help' : 'default',
           }}>
             {icon ? (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -761,7 +816,7 @@ export function ProblemsTable() {
       if (!res.ok) throw new Error('Failed to update difficulty');
     } catch (e: any) {
       mutate(); // revert by refetching from server
-      showToast(e.message ?? 'Failed to update difficulty');
+      toast.error(e.message ?? 'Failed to update difficulty');
       throw e;
     }
   }, [mutate]);
@@ -782,9 +837,40 @@ export function ProblemsTable() {
       if (!res.ok) throw new Error('Failed to update topic');
     } catch (e: any) {
       mutate(); // revert by refetching from server
-      showToast(e.message ?? 'Failed to update topic');
+      toast.error(e.message ?? 'Failed to update topic');
     }
   }, [mutate]);
+
+  // Inline quick-revise from Problems table
+  const handleQuickRevise = useCallback(async (id: string, confidence: Confidence) => {
+    const existing = (Array.isArray(allProblems) ? allProblems : []).find((p) => p.id === id);
+    try {
+      await reviseProblemWithToast(
+        { id, title: existing?.title, currentStep: existing?.currentStep ?? 0 },
+        confidence,
+        { fallbackMutate: globalMutate }
+      );
+    } catch {
+      // Error toast handled by reviseProblemWithToast
+    }
+  }, [allProblems, globalMutate]);
+
+  // Pull MASTERED problem back into active rotation
+  const handleReviseAgain = useCallback(async (id: string) => {
+    try {
+      await reactivateProblemWithToast(id, {
+        fallbackMutate: globalMutate,
+        onSuccess: (json) => {
+          mutate(
+            (prev: any[] | undefined) => prev?.map((p) => (p.id === id ? { ...p, ...json } : p)) ?? [],
+            { revalidate: true }
+          );
+        },
+      });
+    } catch {
+      // Error toast handled by reactivateProblemWithToast
+    }
+  }, [mutate, globalMutate]);
 
   const renderRows = (problems: any[]) =>
     problems.map((p) => (
@@ -802,6 +888,8 @@ export function ProblemsTable() {
         onTopicSave={handleTopicSave}
         onNotesSave={handleNotesSave}
         onCustomFieldSave={handleCustomFieldSave}
+        onQuickRevise={handleQuickRevise}
+        onReviseAgain={handleReviseAgain}
       />
     ));
 
@@ -812,7 +900,7 @@ export function ProblemsTable() {
       <>
         <CollapsibleGroup title="Active" count={groups.ACTIVE.length}>{renderRows(groups.ACTIVE)}</CollapsibleGroup>
         <CollapsibleGroup title="Mastered" count={groups.MASTERED.length}>{renderRows(groups.MASTERED)}</CollapsibleGroup>
-        <CollapsibleGroup title="Retired" count={groups.RETIRED.length}>{renderRows(groups.RETIRED)}</CollapsibleGroup>
+        <CollapsibleGroup title="Archived" count={groups.RETIRED.length}>{renderRows(groups.RETIRED)}</CollapsibleGroup>
       </>
     );
   };
@@ -844,7 +932,10 @@ export function ProblemsTable() {
       ) ?? [],
       { revalidate: false }
     );
-    showToast(`Updated ${idsToUpdate.length} problem(s) to ${newStatus.toLowerCase()}`);
+    const statusDisplay = newStatus === 'RETIRED' ? 'archived' : newStatus.toLowerCase();
+    toast.success(`Updated ${idsToUpdate.length} ${idsToUpdate.length === 1 ? 'problem' : 'problems'}`, {
+      description: `Marked as ${statusDisplay}`,
+    });
     setSelectedIds([]);
     try {
       await Promise.all(
@@ -858,7 +949,7 @@ export function ProblemsTable() {
       );
     } catch {
       mutate(); // revert by refetching from server
-      showToast('Failed to update status');
+      toast.error('Failed to update status');
     }
   }, [selectedIds, mutate]);
 
@@ -872,8 +963,11 @@ export function ProblemsTable() {
         result.customColumnsCreated && result.customColumnsCreated.length > 0
           ? ` (+${result.customColumnsCreated.length} custom columns)`
           : '';
-      showToast(
-        `Imported ${result.imported} problems${colMsg}${result.skipped > 0 ? ` (${result.skipped} skipped)` : ''}`
+      toast.success(
+        `Imported ${result.imported} problems`,
+        result.skipped > 0 || colMsg
+          ? { description: `${colMsg.trim()}${result.skipped > 0 ? ` ${result.skipped} skipped` : ''}`.trim() }
+          : undefined
       );
     },
     [mutate, mutateColumns, globalMutate]
@@ -882,7 +976,7 @@ export function ProblemsTable() {
   // CSV Export
   const handleExportCSV = useCallback(() => {
     if (!allProblems || allProblems.length === 0) {
-      showToast('No problems to export');
+      toast.warning('No problems to export');
       return;
     }
     const headers = ['Title', 'Platform', 'Problem Code', 'Difficulty', 'Topic', 'Status', 'URL', 'Notes', 'Date Solved'];
@@ -906,22 +1000,11 @@ export function ProblemsTable() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('Exported recall-problems.csv');
+    toast.success('Exported recall-problems.csv');
   }, [allProblems]);
 
   return (
     <div data-dashboard-container style={{ padding: '24px 32px' }}>
-      {/* Toast notification */}
-      {toast && (
-        <div style={{
-          position: 'fixed', bottom: 24, right: 24, zIndex: 1000,
-          background: 'var(--popover)', border: '1px solid var(--border)', borderRadius: 6,
-          color: 'var(--foreground)', fontSize: 13, padding: '10px 16px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
-        }}>
-          {toast}
-        </div>
-      )}
 
       {/* Floating action bar when rows selected */}
       {selectedIds.length > 0 && (
@@ -983,8 +1066,8 @@ export function ProblemsTable() {
                 fontSize: 12, padding: '4px 8px', fontWeight: 500,
               }}
             >
-              <span className="hidden md:inline">Mark Retired</span>
-              <span className="inline md:hidden">Retired</span>
+              <span className="hidden md:inline">Archive</span>
+              <span className="inline md:hidden">Archive</span>
             </button>
           </div>
 
@@ -1165,6 +1248,206 @@ export function ProblemsTable() {
         />
       </div>
 
+      {/* Day-1 Onboarding Banner (shown until dismissed or >= 3 problems added) */}
+      {mounted && !showSkeleton && !onboardingDismissed && (Array.isArray(allProblems) ? allProblems.length : 0) < 3 && (
+        <div
+          data-onboarding-banner
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: 14,
+            padding: '12px 14px',
+            marginBottom: 14,
+            borderRadius: 8,
+            background: 'var(--daily-card-bg)',
+            border: '1px solid var(--border)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--foreground)' }}>
+              New here?
+            </span>
+            <span style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
+              Log solved problems → review after 3 days → rate recall
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+            <button
+              type="button"
+              onClick={() => setHowItWorksOpen(true)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                background: 'var(--secondary)',
+                border: '1px solid var(--border)',
+                borderRadius: 6,
+                color: 'var(--text-normal)',
+                fontSize: 12,
+                fontWeight: 500,
+                padding: '4px 9px',
+                cursor: 'pointer',
+              }}
+            >
+              <HelpCircle size={12} />
+              <span>How it works</span>
+            </button>
+            <button
+              type="button"
+              onClick={dismissOnboarding}
+              title="Dismiss quick start"
+              aria-label="Dismiss quick start"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: 'var(--text-muted)',
+                cursor: 'pointer',
+                padding: 4,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <X size={14} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Due Today Banner */}
+      {(() => {
+        if (!mounted || isOnHold || dueBannerHidden || !Array.isArray(allProblems)) return null;
+        const now = new Date();
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+        let dueTodayTotal = 0;
+        let overdueTotal = 0;
+        for (const p of allProblems) {
+          if (p.status !== 'ACTIVE' || !p.nextRevisionAt) continue;
+          const d = new Date(p.nextRevisionAt);
+          if (isArchiveSentinelDate(d)) continue;
+          if (d <= endOfToday) {
+            dueTodayTotal++;
+            if (d < todayMidnight) overdueTotal++;
+          }
+        }
+        if (dueTodayTotal === 0) return null;
+        return (
+          <div
+            data-due-banner
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              flexWrap: 'wrap',
+              padding: '9px 14px',
+              marginBottom: 14,
+              borderRadius: 8,
+              background: 'var(--card)',
+              border: '1px solid var(--border)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+              <span
+                style={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: '50%',
+                  background: overdueTotal > 0 ? '#f59e0b' : 'var(--foreground)',
+                  boxShadow:
+                    overdueTotal > 0
+                      ? '0 0 0 3px rgba(245, 158, 11, 0.14)'
+                      : '0 0 0 3px rgba(161, 161, 170, 0.14)',
+                  flexShrink: 0,
+                }}
+              />
+              <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--foreground)', letterSpacing: '-0.01em' }}>
+                {dueTodayTotal} {dueTodayTotal === 1 ? 'problem' : 'problems'} due for revision
+              </span>
+              {overdueTotal > 0 && (
+                <span
+                  style={{
+                    fontFamily: 'var(--font-geist-mono), monospace',
+                    fontSize: 11,
+                    fontVariantNumeric: 'tabular-nums',
+                    color: 'var(--text-muted)',
+                    background: 'var(--secondary)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 5,
+                    padding: '2px 7px',
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {overdueTotal} overdue
+                </span>
+              )}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+              <Link
+                href="/daily"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  background: 'var(--settings-action-btn-bg)',
+                  border: '1px solid var(--settings-action-btn-border)',
+                  borderRadius: 6,
+                  color: 'var(--settings-action-btn-color)',
+                  fontSize: 12.5,
+                  fontWeight: 500,
+                  padding: '5px 11px',
+                  textDecoration: 'none',
+                  flexShrink: 0,
+                  transition: 'background 0.15s ease, border-color 0.15s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'var(--settings-action-btn-hover-bg)';
+                  e.currentTarget.style.borderColor = 'var(--settings-action-btn-hover-border)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'var(--settings-action-btn-bg)';
+                  e.currentTarget.style.borderColor = 'var(--settings-action-btn-border)';
+                }}
+              >
+                <span>Start revision</span>
+                <ArrowRight size={12} />
+              </Link>
+              <button
+                type="button"
+                onClick={dismissDueBanner}
+                title="Hide for 24 hours"
+                aria-label="Dismiss due revision banner for 24 hours"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  borderRadius: 5,
+                  color: 'var(--text-muted)',
+                  cursor: 'pointer',
+                  padding: 4,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  transition: 'color 0.12s ease, background 0.12s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = 'var(--foreground)';
+                  e.currentTarget.style.background = 'var(--secondary)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = 'var(--text-muted)';
+                  e.currentTarget.style.background = 'transparent';
+                }}
+              >
+                <X size={13.5} />
+              </button>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Active Revision Hold Banner */}
       {mounted && activeHold && (
         <div
@@ -1215,13 +1498,13 @@ export function ProblemsTable() {
             onClick={async () => {
               try {
                 const res = await resumeHold();
-                showToast(
+                toast.success(
                   res.daysShifted > 0
                     ? `Resumed — shifted ${res.problemsUpdated} ${res.problemsUpdated === 1 ? 'problem' : 'problems'} by ${res.daysShifted}d`
                     : 'Revisions resumed'
                 );
               } catch (e: any) {
-                showToast(e.message ?? 'Failed to resume revisions');
+                toast.error(e.message ?? 'Failed to resume revisions');
               }
             }}
             style={{
@@ -1342,6 +1625,12 @@ export function ProblemsTable() {
           onImportComplete={handleImportComplete}
         />
       )}
+
+      {/* How Recall works modal */}
+      <HowRecallWorksModal
+        isOpen={howItWorksOpen}
+        onClose={() => setHowItWorksOpen(false)}
+      />
 
       {/* Delete confirmation modal */}
       {showDeleteModal && (

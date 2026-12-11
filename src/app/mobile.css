@@ -760,7 +760,14 @@
   }
 
   [data-daily-table] > div {
-    min-width: 720px !important;
+    min-width: 790px !important;
+  }
+
+  [data-recall-toast-viewport] {
+    top: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: auto !important;
   }
 
   /* Heatmap Card & Grid Fixes on Mobile */

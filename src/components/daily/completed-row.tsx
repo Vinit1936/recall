@@ -145,7 +145,7 @@ export function CompletedRow({ problem, onUndo, onChangeConfidence }: CompletedR
       onMouseLeave={() => setHovered(false)}
       style={{
         display: 'grid',
-        gridTemplateColumns: '70px minmax(180px, 1fr) 95px 125px 220px 32px',
+        gridTemplateColumns: '64px minmax(200px, 1fr) 92px minmax(145px, 175px) 252px 32px',
         alignItems: 'center',
         height: 48,
         padding: '0 16px',
@@ -207,15 +207,15 @@ export function CompletedRow({ problem, onUndo, onChangeConfidence }: CompletedR
       </div>
 
       {/* 3. Difficulty */}
-      <div>
-        <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border}>
+      <div style={{ minWidth: 0, overflow: 'hidden', paddingRight: 8, display: 'flex', alignItems: 'center' }}>
+        <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border} maxWidth="100%">
           {problem.difficulty.charAt(0) + problem.difficulty.slice(1).toLowerCase()}
         </Pill>
       </div>
 
       {/* 4. Topic */}
-      <div>
-        <Pill bg={topicColor.bg} text={topicColor.text} border={topicColor.border}>
+      <div title={problem.topic} style={{ minWidth: 0, overflow: 'hidden', paddingRight: 12, display: 'flex', alignItems: 'center' }}>
+        <Pill bg={topicColor.bg} text={topicColor.text} border={topicColor.border} maxWidth="100%">
           {problem.topic}
         </Pill>
       </div>

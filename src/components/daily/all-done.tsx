@@ -4,9 +4,10 @@ import { motion } from 'motion/react';
 
 type AllDoneProps = {
   streak: number;
+  dueTomorrowCount?: number;
 };
 
-export function AllDone({ streak }: AllDoneProps) {
+export function AllDone({ streak, dueTomorrowCount = 0 }: AllDoneProps) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -32,7 +33,9 @@ export function AllDone({ streak }: AllDoneProps) {
 
       {/* Subtitle */}
       <div style={{ fontSize: 14, color: 'var(--text-dim)' }}>
-        Come back tomorrow to keep your streak alive.
+        {dueTomorrowCount > 0
+          ? `${dueTomorrowCount} ${dueTomorrowCount === 1 ? 'problem' : 'problems'} lined up for tomorrow.`
+          : 'Come back tomorrow to keep your streak alive.'}
       </div>
 
       {/* Streak */}

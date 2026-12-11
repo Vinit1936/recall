@@ -1,11 +1,11 @@
 'use client';
 
-export function NotionTableHeader() {
+export function NotionTableHeader({ mode = 'due' }: { mode?: 'due' | 'completed' }) {
   return (
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: '70px minmax(180px, 1fr) 95px 125px 220px 32px',
+        gridTemplateColumns: '64px minmax(200px, 1fr) 92px minmax(145px, 175px) 252px 32px',
         alignItems: 'center',
         padding: '8px 16px',
         borderBottom: '1px solid var(--daily-card-border)',
@@ -18,10 +18,10 @@ export function NotionTableHeader() {
       }}
     >
       <div>#</div>
-      <div>Problem Title</div>
+      <div>Problem</div>
       <div>Difficulty</div>
       <div>Topic</div>
-      <div>Confidence Rating</div>
+      <div>{mode === 'completed' ? 'Logged' : 'Recall'}</div>
       <div style={{ textAlign: 'right' }}>Link</div>
     </div>
   );
