@@ -1,38 +1,38 @@
 export type TopicColor = { bg: string; text: string; border: string };
 
+// Full pastel spectrum, ordered around the hue wheel. Neighboring swatches are
+// kept far enough apart perceptually so small chips stay easy to tell apart.
 export const TOPIC_ACCENTS = [
-  '#6366F1', // indigo
-  '#38BDF8', // sky
-  '#D946EF', // fuchsia
-  '#14B8A6', // teal
-  '#EAB308', // gold
-  '#8B5CF6', // violet
-  '#06B6D4', // cyan
-  '#EC4899', // pink
-  '#3B82F6', // cobalt blue
-  '#2DD4BF', // turquoise
-  '#A855F7', // purple
-  '#CA8A04', // warm gold
-  '#DB2777', // berry rose
-  '#22D3EE', // aqua cyan
-  '#E879F9', // orchid
-  '#818CF8', // periwinkle
-  '#0EA5E9', // azure
-  '#C084FC', // lilac
-  '#F472B6', // rose pink
-  '#A78BFA', // lavender
-  '#7C3AED', // deep violet
+  '#FCA5A5', // coral
+  '#FDBA74', // peach
+  '#FBBF24', // gold
+  '#FDE047', // lemon
+  '#BEF264', // lime
+  '#86EFAC', // mint
+  '#5EEAD4', // seafoam
+  '#67E8F9', // aqua
+  '#7DD3FC', // sky
+  '#60A5FA', // blue
+  '#818CF8', // indigo
+  '#C4B5FD', // lavender
+  '#C084FC', // purple
+  '#F0ABFC', // fuchsia
+  '#F9A8D4', // pink
 ] as const;
 
 export const MORE_ACCENT = '#94A3B8'; // slate, only for +N
 
-// FNV-1a hash, stable across renders and sessions with even prime-bucket spread
+// Seeded FNV-1a + avalanche mix. Seed 106153 spreads the default DSA topics
+// across all 15 hues without neighbouring chips sharing a colour.
 function hash(str: string): number {
-  let h = 2166136261;
+  let h = (2166136261 ^ 106153) >>> 0;
   for (let i = 0; i < str.length; i++) {
     h ^= str.charCodeAt(i);
     h = Math.imul(h, 16777619) >>> 0;
   }
+  h = (h ^ (h >>> 16)) >>> 0;
+  h = Math.imul(h, 0x85ebca6b) >>> 0;
+  h = (h ^ (h >>> 13)) >>> 0;
   return h;
 }
 
@@ -42,16 +42,98 @@ export function topicAccent(name: string): string {
   return TOPIC_ACCENTS[hash(key) % TOPIC_ACCENTS.length];
 }
 
+export function splitUniqueTopics(value: string): string[] {
+  return Array.from(
+    new Set(
+      (value || '')
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean)
+    )
+  );
+}
+
+const CHIP_BASE_PX = 22; // 10px left+right padding + 2px border
+const CHIP_GAP_PX = 6;
+
+export function estimateChipLabelPx(text: string): number {
+  let width = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === ' ') width += 3.8;
+    else if ('ijlItfr1.,!|'.includes(ch)) width += 4.2;
+    else if ('mwMWGOQD@'.includes(ch)) width += 10.2;
+    else if (ch >= 'A' && ch <= 'Z') width += 8.6;
+    else width += 7.4;
+  }
+  return width;
+}
+
+export function estimateTwoChipRowWidth(first: string, second: string): number {
+  return (
+    estimateChipLabelPx(first) +
+    CHIP_BASE_PX +
+    CHIP_GAP_PX +
+    estimateChipLabelPx(second) +
+    CHIP_BASE_PX
+  );
+}
+
+export function estimateTopicChipsContentWidth(value: string, maxBudgetPx = 256): number {
+  const topics = splitUniqueTopics(value);
+  if (topics.length === 0) return 0;
+  if (topics.length === 1) {
+    return Math.ceil(estimateChipLabelPx(topics[0]) + CHIP_BASE_PX);
+  }
+  if (topics.length >= 3) {
+    return Math.ceil(
+      estimateChipLabelPx(topics[0]) +
+        CHIP_BASE_PX +
+        CHIP_GAP_PX +
+        estimateChipLabelPx(`+${topics.length - 1}`) +
+        CHIP_BASE_PX
+    );
+  }
+  const twoWidth = Math.ceil(estimateTwoChipRowWidth(topics[0], topics[1]));
+  if (twoWidth <= maxBudgetPx) return twoWidth;
+  return Math.ceil(
+    estimateChipLabelPx(topics[0]) +
+      CHIP_BASE_PX +
+      CHIP_GAP_PX +
+      estimateChipLabelPx('+1') +
+      CHIP_BASE_PX
+  );
+}
+
+export function computeTopicColumnWidth(
+  values: string[],
+  options?: { minWidth?: number; maxWidth?: number; cellPaddingPx?: number }
+): number {
+  const minWidth = options?.minWidth ?? 116;
+  const maxWidth = options?.maxWidth ?? 280;
+  const cellPaddingPx = options?.cellPaddingPx ?? 30;
+  const contentBudget = Math.max(120, maxWidth - cellPaddingPx + 6);
+
+  let widest = 0;
+  for (const val of values) {
+    const w = estimateTopicChipsContentWidth(val, contentBudget);
+    if (w > widest) widest = w;
+  }
+
+  if (widest === 0) return minWidth;
+  return Math.min(maxWidth, Math.max(minWidth, widest + cellPaddingPx));
+}
+
 /**
  * Legacy helper for surfaces that pass inline color strings directly to <Pill />.
- * Derives soft-tinted colors deterministically from the multi-hue topic palette.
+ * Derives clean pastel colors deterministically from the topic palette.
  */
 export function getTopicColor(topic: string): TopicColor {
   const firstToken = topic.split(',')[0]?.trim() ?? '';
   const accent = firstToken ? topicAccent(firstToken) : MORE_ACCENT;
   return {
     bg: `color-mix(in srgb, ${accent} 16%, transparent)`,
-    text: `color-mix(in srgb, ${accent} 100%, white 30%)`,
-    border: `color-mix(in srgb, ${accent} 35%, transparent)`,
+    text: `color-mix(in srgb, ${accent} 92%, white 8%)`,
+    border: `color-mix(in srgb, ${accent} 36%, transparent)`,
   };
 }

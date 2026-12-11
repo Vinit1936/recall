@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { CheckCircle2, ChevronDown, ChevronRight } from 'lucide-react';
 import { CompletedRow, type ProblemCompletedItem } from './completed-row';
 import { NotionTableHeader } from './table-header';
+import { computeTopicColumnWidth } from '@/lib/topic-colors';
 
 type Confidence = 'CLEAN' | 'SHAKY' | 'STRUGGLED';
 
@@ -18,6 +19,11 @@ export function CompletedSection({ problems, onUndo, onChangeConfidence }: Compl
   const [collapsed, setCollapsed] = useState(false);
 
   if (!problems || problems.length === 0) return null;
+
+  const topicWidth = computeTopicColumnWidth(
+    problems.map((p) => p.topic ?? ''),
+    { minWidth: 116, maxWidth: 280, cellPaddingPx: 14 }
+  );
 
   return (
     <div
@@ -99,12 +105,13 @@ export function CompletedSection({ problems, onUndo, onChangeConfidence }: Compl
             transition={{ duration: 0.15 }}
             style={{ overflow: 'visible' }}
           >
-            <NotionTableHeader mode="completed" />
+            <NotionTableHeader mode="completed" topicWidth={topicWidth} />
             <div>
               {problems.map((p) => (
                 <CompletedRow
                   key={p.id}
                   problem={p}
+                  topicWidth={topicWidth}
                   onUndo={onUndo}
                   onChangeConfidence={onChangeConfidence}
                 />

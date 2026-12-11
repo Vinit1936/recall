@@ -12,7 +12,7 @@ import { CustomCheckbox } from '@/components/ui/custom-checkbox';
 import { Star, MoreVertical, Trash2, Download, Bookmark, Upload, Pause, Play, Loader2, ArrowRight, HelpCircle, X } from 'lucide-react';
 import { ImportModal } from '@/components/import-modal';
 import { HowRecallWorksModal } from '@/components/app/how-recall-works-modal';
-import { getTopicColor, type TopicColor } from '@/lib/topic-colors';
+import { computeTopicColumnWidth, getTopicColor, type TopicColor } from '@/lib/topic-colors';
 import { TopicChips } from '@/components/ui/pill';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { useRevisionHold } from '@/hooks/use-revision-hold';
@@ -175,14 +175,14 @@ function sortProblems(problems: any[], sort: string, sortOrder: SortOrder = 'asc
   });
 }
 
-function SkeletonRow({ columns }: { columns: number }) {
+function SkeletonRow({ columns, topicWidth = 116 }: { columns: number; topicWidth?: number }) {
   return (
     <tr style={{ borderBottom: '1px solid var(--border)', height: 44 }}>
       <td style={{ width: 36, padding: '0 4px', textAlign: 'center' }}><Skeleton className="h-4 w-4 mx-auto rounded" /></td>
       <td style={{ width: 40, padding: '0 4px', textAlign: 'center' }}><Skeleton className="h-6 w-6 mx-auto rounded" /></td>
       <td style={{ width: 320, padding: '0 12px' }}><Skeleton className="h-4 w-48 rounded" /></td>
       <td style={{ width: 115, padding: '0 8px' }}><Skeleton className="h-5 w-16 rounded" /></td>
-      <td style={{ width: 280, padding: '0 8px' }}><Skeleton className="h-5 w-24 rounded" /></td>
+      <td style={{ width: topicWidth, padding: '0 8px' }}><Skeleton className="h-5 w-20 rounded" /></td>
       <td style={{ width: 120, padding: '0 8px' }}><Skeleton className="h-4 w-20 rounded" /></td>
       <td style={{ width: 44, textAlign: 'center' }}><Skeleton className="h-4 w-4 mx-auto rounded" /></td>
       <td style={{ width: 130, padding: '0 8px' }}><Skeleton className="h-4 w-16 rounded" /></td>
@@ -496,6 +496,12 @@ export function ProblemsTable() {
     return true;
   });
   const sorted = sortProblems(filtered, sort, sortOrder);
+  // SWR restores a localStorage cache synchronously on the client, so only
+  // measure topics after mount; the server and first client render must agree.
+  const topicColWidth = computeTopicColumnWidth(
+    mounted ? sorted.map((p) => p.topic ?? '') : [],
+    { minWidth: 116, maxWidth: 280, cellPaddingPx: 30 }
+  );
 
   // Smooth scroll to bottom when new row is opened on a populated table
   useEffect(() => {
@@ -760,7 +766,7 @@ export function ProblemsTable() {
         {[
           { label: 'PROBLEM', width: 340, padding: '0 16px', dataCol: 'problem' },
           { label: 'DIFFICULTY', width: 115, padding: '0 12px', dataCol: 'difficulty' },
-          { label: 'TOPIC', width: 280, padding: '0 12px', dataCol: 'topic' },
+          { label: 'TOPIC', width: topicColWidth, padding: '0 12px', dataCol: 'topic' },
           { label: 'STATUS', width: 140, padding: '0 12px', dataCol: 'status', title: 'Waiting → Clean / Shaky / Struggled → Mastered (after 4 Clean reviews)' },
           { label: 'STAR', icon: <Bookmark size={13} strokeWidth={2} style={{ color: 'var(--muted-foreground)' }} />, width: 44, center: true, padding: '0', dataCol: 'star' },
           { label: 'NEXT REVISION', width: 140, padding: '0 12px', dataCol: 'next-revision', title: 'Click Today or overdue items to log a revision inline' },
@@ -882,6 +888,7 @@ export function ProblemsTable() {
         isHighlighted={highlightId === p.id}
         isOnHold={isOnHold}
         pausedDays={pausedDays}
+        topicWidth={topicColWidth}
         onToggleSelect={handleToggleSelect}
         onStarToggle={handleStarToggle}
         onDifficultySave={handleDifficultySave}
@@ -1545,12 +1552,12 @@ export function ProblemsTable() {
         onMouseEnter={() => setTableHovered(true)}
         onMouseLeave={() => setTableHovered(false)}
       >
-        <table data-problems-table style={{ width: '100%', minWidth: 1320 + COLUMN_COUNT * 140, borderCollapse: 'collapse', tableLayout: 'fixed' }}>
+        <table data-problems-table style={{ width: '100%', minWidth: 1040 + topicColWidth + COLUMN_COUNT * 140, borderCollapse: 'collapse', tableLayout: 'fixed' }}>
           {renderTableHead()}
           <tbody>
             {showSkeleton ? (
               Array.from({ length: 5 }).map((_, i) => (
-                <SkeletonRow key={i} columns={COLUMN_COUNT} />
+                <SkeletonRow key={i} columns={COLUMN_COUNT} topicWidth={topicColWidth} />
               ))
             ) : sorted.length === 0 && !showNewRow ? null : activeTab === 'status' ? (
               renderByStatus()
@@ -1564,6 +1571,7 @@ export function ProblemsTable() {
                 onSave={handleNewProblemSave}
                 onCancel={() => setShowNewRow(false)}
                 columns={columns}
+                topicWidth={topicColWidth}
               />
             )}
           </tbody>

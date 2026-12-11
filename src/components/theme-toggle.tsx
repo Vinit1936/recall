@@ -4,15 +4,28 @@ import * as React from 'react';
 import { useTheme } from '@/components/theme-provider';
 import { Sun, Moon } from 'lucide-react';
 
-interface ThemeToggleProps {
+interface ThemeToggleProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'style' | 'className'> {
   variant?: 'icon' | 'sidebar' | 'segmented' | 'nav' | 'ghost';
   className?: string;
   style?: React.CSSProperties;
+  hideTitle?: boolean;
+  ref?: React.Ref<HTMLButtonElement>;
 }
 
 const emptySubscribe = () => () => {};
 
-export function ThemeToggle({ variant = 'icon', className = '', style }: ThemeToggleProps) {
+export function ThemeToggle({
+  variant = 'icon',
+  className = '',
+  style,
+  hideTitle = false,
+  onClick,
+  onMouseEnter,
+  onMouseLeave,
+  ref,
+  ...buttonProps
+}: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = React.useSyncExternalStore(emptySubscribe, () => true, () => false);
 
@@ -149,11 +162,17 @@ export function ThemeToggle({ variant = 'icon', className = '', style }: ThemeTo
   if (variant === 'ghost') {
     return (
       <button
+        ref={ref}
         type="button"
         data-theme-ghost
-        onClick={() => setTheme(isDark ? 'light' : 'dark')}
         aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-        title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={hideTitle ? undefined : isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        className={className || undefined}
+        {...buttonProps}
+        onClick={(e) => {
+          setTheme(isDark ? 'light' : 'dark');
+          onClick?.(e);
+        }}
         style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -172,10 +191,12 @@ export function ThemeToggle({ variant = 'icon', className = '', style }: ThemeTo
         onMouseEnter={(e) => {
           e.currentTarget.style.color = 'var(--foreground)';
           e.currentTarget.style.background = 'var(--sidebar-item-hover-bg)';
+          onMouseEnter?.(e);
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.color = 'var(--text-muted)';
           e.currentTarget.style.background = 'transparent';
+          onMouseLeave?.(e);
         }}
       >
         {mounted ? (

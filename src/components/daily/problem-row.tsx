@@ -12,6 +12,7 @@ type Confidence = 'CLEAN' | 'SHAKY' | 'STRUGGLED';
 
 type ProblemRowProps = {
   problem: any;
+  topicWidth?: number;
   onRevised: (problem: any, conf: Confidence) => void;
   onToast: (msg: string) => void;
 };
@@ -58,7 +59,7 @@ const CONF_BUTTONS: Record<
   },
 };
 
-export function ProblemRevisionRow({ problem, onRevised, onToast }: ProblemRowProps) {
+export function ProblemRevisionRow({ problem, topicWidth = 175, onRevised, onToast }: ProblemRowProps) {
   const [done, setDone] = useState(false);
   const [chosenConf, setChosenConf] = useState<Confidence | null>(null);
   const [loadingConf, setLoadingConf] = useState<Confidence | null>(null);
@@ -90,7 +91,7 @@ export function ProblemRevisionRow({ problem, onRevised, onToast }: ProblemRowPr
       onMouseLeave={() => setHovered(false)}
       style={{
         display: 'grid',
-        gridTemplateColumns: '64px minmax(200px, 1fr) 104px minmax(250px, 285px) 252px 32px',
+        gridTemplateColumns: `64px minmax(200px, 1fr) 104px ${topicWidth}px 252px 32px`,
         alignItems: 'center',
         height: 48,
         padding: '0 16px',

@@ -11,7 +11,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <main
           data-main-content
           style={{
-            marginLeft: 240,
+            marginLeft: 'var(--sidebar-width, 240px)',
             flex: 1,
             minWidth: 0,
             minHeight: '100vh',
