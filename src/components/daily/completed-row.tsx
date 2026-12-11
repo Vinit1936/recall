@@ -25,6 +25,7 @@ export type ProblemCompletedItem = {
 
 type CompletedRowProps = {
   problem: ProblemCompletedItem;
+  topicWidth?: number;
   onUndo: (id: string) => Promise<void>;
   onChangeConfidence: (id: string, conf: Confidence) => Promise<void>;
 };
@@ -74,7 +75,7 @@ const CONF_BUTTONS: Record<
   },
 };
 
-export function CompletedRow({ problem, onUndo, onChangeConfidence }: CompletedRowProps) {
+export function CompletedRow({ problem, topicWidth = 175, onUndo, onChangeConfidence }: CompletedRowProps) {
   const [hovered, setHovered] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isUndoing, setIsUndoing] = useState(false);
@@ -141,7 +142,7 @@ export function CompletedRow({ problem, onUndo, onChangeConfidence }: CompletedR
       onMouseLeave={() => setHovered(false)}
       style={{
         display: 'grid',
-        gridTemplateColumns: '64px minmax(200px, 1fr) 104px minmax(250px, 285px) 252px 32px',
+        gridTemplateColumns: `64px minmax(200px, 1fr) 104px ${topicWidth}px 252px 32px`,
         alignItems: 'center',
         height: 48,
         padding: '0 16px',

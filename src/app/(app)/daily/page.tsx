@@ -17,6 +17,7 @@ import { RevisionHoldCard } from '@/components/daily/hold-card';
 import { useRevisionHold } from '@/hooks/use-revision-hold';
 import { shiftDateByDays, isArchiveSentinelDate } from '@/lib/hold';
 import { undoProblemRevision } from '@/lib/problem-actions';
+import { computeTopicColumnWidth } from '@/lib/topic-colors';
 import { toast } from '@/components/ui/toast';
 
 import { fetcher } from '@/lib/fetcher';
@@ -232,6 +233,10 @@ export default function DailyRevisionPage() {
   };
 
   const unrevisedDue = activeDueList.filter((p: any) => !revisedIds.has(p.id));
+  const dueTopicWidth = computeTopicColumnWidth(
+    activeDueList.map((p: any) => p.topic ?? ''),
+    { minWidth: 116, maxWidth: 280, cellPaddingPx: 14 }
+  );
   const hasFinishedAll = (activeDueList.length > 0 && unrevisedDue.length === 0) || (activeDueList.length === 0 && completedList.length > 0);
   const dateLabel = format(today, 'EEEE, MMMM d');
 
@@ -351,7 +356,7 @@ export default function DailyRevisionPage() {
               boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
             }}
           >
-            <NotionTableHeader />
+            <NotionTableHeader topicWidth={dueTopicWidth} />
 
             {/* Overdue Section */}
             {overdue.length > 0 && (
@@ -376,7 +381,7 @@ export default function DailyRevisionPage() {
                 </div>
 
                 {overdue.map((p: any) => (
-                  <ProblemRevisionRow key={p.id} problem={p} onRevised={handleRevised} onToast={showToast} />
+                  <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
                 ))}
               </div>
             )}
@@ -401,7 +406,7 @@ export default function DailyRevisionPage() {
                   </div>
                 )}
                 {dueToday.map((p: any) => (
-                  <ProblemRevisionRow key={p.id} problem={p} onRevised={handleRevised} onToast={showToast} />
+                  <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
                 ))}
               </div>
             )}

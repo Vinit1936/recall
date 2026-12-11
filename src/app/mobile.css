@@ -1189,12 +1189,9 @@
     display: none !important;
   }
 
-  [data-sidebar] {
-    width: 200px !important;
-    min-width: 200px !important;
-  }
-
-  [data-main-content] {
-    margin-left: 200px !important;
+  /* Expanded tablet sidebar width is controlled via --sidebar-expanded-width in globals.css
+     so tablet viewports smoothly support collapsing down to 64px. */
+  :root {
+    --sidebar-expanded-width: 200px;
   }
 }

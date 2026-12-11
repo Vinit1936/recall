@@ -530,6 +530,7 @@ type ProblemRowProps = {
   isHighlighted?: boolean;
   isOnHold?: boolean;
   pausedDays?: number;
+  topicWidth?: number;
   onToggleSelect: (id: string) => void;
   onStarToggle: (id: string, current: boolean) => void;
   onDifficultySave: (id: string, difficulty: string) => Promise<void> | void;
@@ -540,7 +541,7 @@ type ProblemRowProps = {
   onReviseAgain?: (id: string) => Promise<void> | void;
 };
 
-export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHold = false, pausedDays = 0, onToggleSelect, onStarToggle, onDifficultySave, onTopicSave, onNotesSave, onCustomFieldSave, onQuickRevise, onReviseAgain }: ProblemRowProps) {
+export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHold = false, pausedDays = 0, topicWidth = 185, onToggleSelect, onStarToggle, onDifficultySave, onTopicSave, onNotesSave, onCustomFieldSave, onQuickRevise, onReviseAgain }: ProblemRowProps) {
   const [hovered, setHovered] = useState(false);
   return (
     <tr
@@ -620,7 +621,7 @@ export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHo
       </td>
 
       {/* Topic */}
-      <td data-cell="topic" style={{ width: 280, padding: '0 12px', position: 'relative', overflow: 'hidden' }}>
+      <td data-cell="topic" style={{ width: topicWidth, padding: '0 12px', position: 'relative', overflow: 'hidden' }}>
         <TopicPickerCell
           topic={problem.topic}
           onSave={(newTopic) => onTopicSave(problem.id, newTopic)}

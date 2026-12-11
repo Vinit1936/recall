@@ -25,6 +25,11 @@ const themeInitScript = `
       var storedTheme = localStorage.getItem('theme');
       if (storedTheme === 'light' || storedTheme === 'dark') theme = storedTheme;
     } catch (error) {}
+    try {
+      if (localStorage.getItem('recall_sidebar_collapsed') === 'true') {
+        document.documentElement.dataset.sidebarCollapsed = 'true';
+      }
+    } catch (error) {}
     var isDark = theme === 'dark';
     var themeColor = isDark ? '#080808' : '#ffffff';
     document.documentElement.classList.toggle('dark', isDark);

@@ -1,11 +1,17 @@
 'use client';
 
-export function NotionTableHeader({ mode = 'due' }: { mode?: 'due' | 'completed' }) {
+export function NotionTableHeader({
+  mode = 'due',
+  topicWidth = 175,
+}: {
+  mode?: 'due' | 'completed';
+  topicWidth?: number;
+}) {
   return (
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: '64px minmax(200px, 1fr) 104px minmax(250px, 285px) 252px 32px',
+        gridTemplateColumns: `64px minmax(200px, 1fr) 104px ${topicWidth}px 252px 32px`,
         alignItems: 'center',
         padding: '8px 16px',
         borderBottom: '1px solid var(--daily-card-border)',

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { MORE_ACCENT, topicAccent } from '@/lib/topic-colors';
+import { MORE_ACCENT, estimateTwoChipRowWidth, splitUniqueTopics, topicAccent } from '@/lib/topic-colors';
 
 type PillProps = {
   bg: string;
@@ -63,20 +63,7 @@ export function DifficultyChip({
   );
 }
 
-const CHIP_AVG_CHAR_PX = 8.0;
-const CHIP_BASE_PX = 22;
-const CHIP_GAP_PX = 6;
-const DEFAULT_CELL_BUDGET_PX = 290;
-
-function estimateTwoChipWidth(first: string, second: string): number {
-  return (
-    first.length * CHIP_AVG_CHAR_PX +
-    CHIP_BASE_PX +
-    CHIP_GAP_PX +
-    second.length * CHIP_AVG_CHAR_PX +
-    CHIP_BASE_PX
-  );
-}
+const DEFAULT_CELL_BUDGET_PX = 256;
 
 function getConstrainingWidth(el: HTMLElement): number {
   const cell = el.closest('td, [data-topic-cell]') as HTMLElement | null;
@@ -96,20 +83,13 @@ export function TopicChips({
   fallbackLabel?: string;
   allowOverflowFallback?: boolean;
 }) {
-  const topics = Array.from(
-    new Set(
-      (value || '')
-        .split(',')
-        .map((t) => t.trim())
-        .filter(Boolean)
-    )
-  );
+  const topics = splitUniqueTopics(value);
 
   const initialCount =
     topics.length <= 1
       ? topics.length
       : topics.length === 2
-        ? allowOverflowFallback || estimateTwoChipWidth(topics[0], topics[1]) <= DEFAULT_CELL_BUDGET_PX
+        ? allowOverflowFallback || estimateTwoChipRowWidth(topics[0], topics[1]) <= DEFAULT_CELL_BUDGET_PX
           ? 2
           : 1
         : 1; // 3+ topics -> show 1 topic + "+N" so max 2 pills render per row

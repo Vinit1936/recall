@@ -21,6 +21,7 @@ type NewRowProps = {
   }) => Promise<void>;
   onCancel: () => void;
   columns: any[];
+  topicWidth?: number;
 };
 
 type AutoFillData = {
@@ -176,7 +177,7 @@ function NewRowFloatingCell({
 // ---------------------------------------------------------------------------
 // Main NewRow component
 // ---------------------------------------------------------------------------
-export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
+export function NewRow({ onSave, onCancel, columns, topicWidth = 185 }: NewRowProps) {
   const [platform, setPlatform] = useState<string | null>(() => getSavedDefaultPlatform());
   const [platformOpen, setPlatformOpen] = useState<boolean>(() => !getSavedDefaultPlatform());
 
@@ -855,7 +856,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
         </td>
 
         {/* Topic */}
-        <td data-cell="topic" style={{ width: 280, padding: '0 12px', transition: 'background 0.4s', background: cellBg, position: 'relative', overflow: 'hidden' }}>
+        <td data-cell="topic" style={{ width: topicWidth, padding: '0 12px', transition: 'background 0.4s', background: cellBg, position: 'relative', overflow: 'hidden' }}>
           {(autoFill || otherReady) && (
             <TopicPickerCell
               topic={topic || (autoFill?.topic === 'General' ? '' : (autoFill?.topic ?? ''))}
