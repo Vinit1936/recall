@@ -505,30 +505,30 @@
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    height: 20px !important;
-    min-height: 20px !important;
-    max-height: 20px !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
     padding: 0 !important;
     background: transparent !important;
     border: none !important;
   }
 
-  [data-problems-table] [data-difficulty-pill] [data-pill],
-  [data-problems-table] [data-topic-pill] [data-pill],
+  [data-problems-table] [data-difficulty-pill] .chip,
+  [data-problems-table] [data-topic-pill] .chip,
+  [data-problems-table] .chip,
   [data-problems-table] [data-pill] {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     width: fit-content !important;
-    max-width: fit-content !important;
-    height: 20px !important;
-    min-height: 20px !important;
-    max-height: 20px !important;
-    font-size: 10px !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+    font-size: 11px !important;
     font-weight: 600 !important;
-    padding: 0 6px !important;
+    padding: 0 8px !important;
     line-height: 1 !important;
-    border-radius: 4px !important;
+    border-radius: 6px !important;
     white-space: nowrap !important;
     box-sizing: border-box !important;
   }
@@ -760,7 +760,7 @@
   }
 
   [data-daily-table] > div {
-    min-width: 790px !important;
+    min-width: 860px !important;
   }
 
   [data-recall-toast-viewport] {

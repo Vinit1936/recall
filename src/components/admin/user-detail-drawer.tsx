@@ -6,9 +6,7 @@ import { format, formatDistanceToNowStrict } from 'date-fns';
 import { X, ExternalLink, Loader2 } from 'lucide-react';
 import { fetcher } from '@/lib/fetcher';
 import { PlatformLogo } from '@/lib/platforms/logos';
-import { getDifficultyStyle } from '@/components/problems-table/columns';
-import { getTopicColor } from '@/lib/topic-colors';
-import { Pill } from '@/components/ui/pill';
+import { DifficultyChip, TopicChips } from '@/components/ui/pill';
 import type { AdminUserRow } from '@/lib/admin-metrics';
 import type { AdminTimelineEvent } from '@/app/api/admin/users/[id]/route';
 
@@ -689,8 +687,6 @@ export function UserDetailDrawer({
                 </div>
               ) : (
                 filteredProblems.map((p) => {
-                  const diffStyle = getDifficultyStyle(p.difficulty);
-                  const topicStyle = getTopicColor(p.topic);
                   const isOverdue =
                     p.status === 'ACTIVE' && new Date(p.nextRevisionAt).getTime() < referenceDate.getTime();
                   return (
@@ -742,14 +738,8 @@ export function UserDetailDrawer({
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 4, flexWrap: 'wrap' }}>
-                          <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border}>
-                            {p.difficulty.charAt(0) + p.difficulty.slice(1).toLowerCase()}
-                          </Pill>
-                          {p.topic && (
-                            <Pill bg={topicStyle.bg} text={topicStyle.text} border={topicStyle.border}>
-                              {p.topic}
-                            </Pill>
-                          )}
+                          <DifficultyChip difficulty={p.difficulty} />
+                          {p.topic && <TopicChips value={p.topic} allowOverflowFallback />}
                           <span
                             style={{
                               fontSize: 11,

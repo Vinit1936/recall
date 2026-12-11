@@ -5,7 +5,7 @@ export function NotionTableHeader({ mode = 'due' }: { mode?: 'due' | 'completed'
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: '64px minmax(200px, 1fr) 92px minmax(145px, 175px) 252px 32px',
+        gridTemplateColumns: '64px minmax(200px, 1fr) 104px minmax(250px, 285px) 252px 32px',
         alignItems: 'center',
         padding: '8px 16px',
         borderBottom: '1px solid var(--daily-card-border)',

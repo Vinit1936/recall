@@ -1,9 +1,7 @@
 'use client';
 
 import { PlatformLogo } from '@/lib/platforms/logos';
-import { getDifficultyStyle } from './columns';
-import { getTopicColor } from '@/lib/topic-colors';
-import { Pill } from '@/components/ui/pill';
+import { DifficultyChip, TopicChips } from '@/components/ui/pill';
 import { StatusCell } from './row';
 import { Star } from 'lucide-react';
 
@@ -14,9 +12,6 @@ type MobileRowProps = {
 };
 
 export function MobileRow({ problem, isSelected, onStarToggle }: MobileRowProps) {
-  const diffStyle = getDifficultyStyle(problem.difficulty);
-  const topicColor = getTopicColor(problem.topic || '');
-
   const handleClick = () => {
     if (problem.url) {
       window.open(problem.url, '_blank', 'noopener,noreferrer');
@@ -104,20 +99,11 @@ export function MobileRow({ problem, isSelected, onStarToggle }: MobileRowProps)
           display: 'flex',
           alignItems: 'center',
           gap: 6,
+          flexWrap: 'wrap',
         }}
       >
-        <span style={{ fontSize: 10 }}>
-          <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border}>
-            {problem.difficulty ? problem.difficulty.charAt(0) + problem.difficulty.slice(1).toLowerCase() : '—'}
-          </Pill>
-        </span>
-        {problem.topic && (
-          <span style={{ fontSize: 10 }}>
-            <Pill bg={topicColor.bg} text={topicColor.text} border={topicColor.border}>
-              {problem.topic}
-            </Pill>
-          </span>
-        )}
+        <DifficultyChip difficulty={problem.difficulty || ''} />
+        {problem.topic && <TopicChips value={problem.topic} />}
         <div style={{ marginLeft: 'auto' }}>
           <StatusCell problem={problem} />
         </div>

@@ -3,9 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ExternalLink, Check, ChevronRight, Sparkles, Layers, BookOpen } from 'lucide-react';
-import { getDifficultyStyle } from '@/components/problems-table/columns';
-import { getTopicColor } from '@/lib/topic-colors';
-import { Pill } from '@/components/ui/pill';
+import { DifficultyChip, TopicChips } from '@/components/ui/pill';
 import { PlatformLogo } from '@/lib/platforms/logos';
 
 type Confidence = 'CLEAN' | 'SHAKY' | 'STRUGGLED';
@@ -72,9 +70,6 @@ export function FocusDeck({ problems, revisedIds, onRevised, onToast, onExitFocu
   const totalCards = problems.length;
   const completedCards = problems.length - activeList.length;
   const progressPct = Math.round((completedCards / totalCards) * 100);
-
-  const diffStyle = getDifficultyStyle(currentProblem.difficulty);
-  const topicColor = getTopicColor(currentProblem.topic);
 
   return (
     <div style={{ maxWidth: 680, margin: '0 auto', padding: '12px 0' }}>
@@ -144,12 +139,8 @@ export function FocusDeck({ problems, revisedIds, onRevised, onToast, onExitFocu
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border}>
-                {currentProblem.difficulty}
-              </Pill>
-              <Pill bg={topicColor.bg} text={topicColor.text} border={topicColor.border}>
-                {currentProblem.topic}
-              </Pill>
+              <DifficultyChip difficulty={currentProblem.difficulty} />
+              <TopicChips value={currentProblem.topic} allowOverflowFallback />
             </div>
           </div>
 

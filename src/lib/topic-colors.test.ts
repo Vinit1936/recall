@@ -1,25 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { getTopicColor } from './topic-colors';
+import { getTopicColor, MORE_ACCENT, TOPIC_ACCENTS, topicAccent } from './topic-colors';
 
-describe('getTopicColor', () => {
-  it('returns theme variables for an empty topic', () => {
+describe('topicAccent & getTopicColor', () => {
+  it('returns MORE_ACCENT for an empty topic', () => {
+    expect(topicAccent('')).toBe(MORE_ACCENT);
     expect(getTopicColor('')).toEqual({
-      bg: 'var(--muted)',
-      text: 'var(--muted-foreground)',
-      border: 'var(--border)',
+      bg: `color-mix(in srgb, ${MORE_ACCENT} 16%, transparent)`,
+      text: `color-mix(in srgb, ${MORE_ACCENT} 100%, white 30%)`,
+      border: `color-mix(in srgb, ${MORE_ACCENT} 35%, transparent)`,
     });
   });
 
-  it('assigns a deterministic theme slot', () => {
-    const color = getTopicColor('Binary Search');
-
-    expect(color).toEqual(getTopicColor('Binary Search'));
-    expect(color.bg).toMatch(/^var\(--topic-(?:[1-9]|1[0-2])-bg\)$/);
-    expect(color.text).toMatch(/^var\(--topic-(?:[1-9]|1[0-2])-text\)$/);
-    expect(color.border).toMatch(/^var\(--topic-(?:[1-9]|1[0-2])-border\)$/);
+  it('assigns a deterministic accent across a rich multi-color palette', () => {
+    const accent = topicAccent('Binary Search');
+    expect(TOPIC_ACCENTS.length).toBeGreaterThanOrEqual(20);
+    expect(TOPIC_ACCENTS).toContain(accent);
+    expect(accent).toBe(topicAccent('Binary Search'));
   });
 
   it('normalizes topic casing and surrounding whitespace', () => {
-    expect(getTopicColor('  Two Pointers ')).toEqual(getTopicColor('two pointers'));
+    expect(topicAccent('  Two Pointers ')).toBe(topicAccent('two pointers'));
+  });
+
+  it('uses the first topic token for comma-separated values in getTopicColor', () => {
+    expect(getTopicColor('Dynamic Programming, Recursion')).toEqual(
+      getTopicColor('Dynamic Programming')
+    );
   });
 });
