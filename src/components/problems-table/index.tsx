@@ -13,7 +13,7 @@ import { Star, MoreVertical, Trash2, Download, Bookmark, Upload, Pause, Play, Lo
 import { ImportModal } from '@/components/import-modal';
 import { HowRecallWorksModal } from '@/components/app/how-recall-works-modal';
 import { getTopicColor, type TopicColor } from '@/lib/topic-colors';
-import { Pill } from '@/components/ui/pill';
+import { TopicChips } from '@/components/ui/pill';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { useRevisionHold } from '@/hooks/use-revision-hold';
 import { shiftDateByDays, isArchiveSentinelDate } from '@/lib/hold';
@@ -181,8 +181,8 @@ function SkeletonRow({ columns }: { columns: number }) {
       <td style={{ width: 36, padding: '0 4px', textAlign: 'center' }}><Skeleton className="h-4 w-4 mx-auto rounded" /></td>
       <td style={{ width: 40, padding: '0 4px', textAlign: 'center' }}><Skeleton className="h-6 w-6 mx-auto rounded" /></td>
       <td style={{ width: 320, padding: '0 12px' }}><Skeleton className="h-4 w-48 rounded" /></td>
-      <td style={{ width: 100, padding: '0 8px' }}><Skeleton className="h-5 w-16 rounded" /></td>
-      <td style={{ width: 130, padding: '0 8px' }}><Skeleton className="h-5 w-20 rounded" /></td>
+      <td style={{ width: 115, padding: '0 8px' }}><Skeleton className="h-5 w-16 rounded" /></td>
+      <td style={{ width: 280, padding: '0 8px' }}><Skeleton className="h-5 w-24 rounded" /></td>
       <td style={{ width: 120, padding: '0 8px' }}><Skeleton className="h-4 w-20 rounded" /></td>
       <td style={{ width: 44, textAlign: 'center' }}><Skeleton className="h-4 w-4 mx-auto rounded" /></td>
       <td style={{ width: 130, padding: '0 8px' }}><Skeleton className="h-4 w-16 rounded" /></td>
@@ -218,7 +218,7 @@ function CollapsibleGroup({ title, count, topicColor, children }: {
               transform: open ? 'rotate(90deg)' : 'rotate(0deg)',
             }}>▶</span>
             {topicColor ? (
-              <Pill bg={topicColor.bg} text={topicColor.text} border={topicColor.border}>{title}</Pill>
+              <TopicChips value={title} allowOverflowFallback />
             ) : (
               <span style={{ fontSize: 12, color: 'var(--text-dim)', fontWeight: 500, textTransform: 'uppercase', fontFamily: 'var(--font-geist-mono), monospace', letterSpacing: '0.06em' }}>{title}</span>
             )}
@@ -760,7 +760,7 @@ export function ProblemsTable() {
         {[
           { label: 'PROBLEM', width: 340, padding: '0 16px', dataCol: 'problem' },
           { label: 'DIFFICULTY', width: 115, padding: '0 12px', dataCol: 'difficulty' },
-          { label: 'TOPIC', width: 185, padding: '0 12px', dataCol: 'topic' },
+          { label: 'TOPIC', width: 280, padding: '0 12px', dataCol: 'topic' },
           { label: 'STATUS', width: 140, padding: '0 12px', dataCol: 'status', title: 'Waiting → Clean / Shaky / Struggled → Mastered (after 4 Clean reviews)' },
           { label: 'STAR', icon: <Bookmark size={13} strokeWidth={2} style={{ color: 'var(--muted-foreground)' }} />, width: 44, center: true, padding: '0', dataCol: 'star' },
           { label: 'NEXT REVISION', width: 140, padding: '0 12px', dataCol: 'next-revision', title: 'Click Today or overdue items to log a revision inline' },
@@ -1545,7 +1545,7 @@ export function ProblemsTable() {
         onMouseEnter={() => setTableHovered(true)}
         onMouseLeave={() => setTableHovered(false)}
       >
-        <table data-problems-table style={{ width: '100%', minWidth: 1230 + COLUMN_COUNT * 140, borderCollapse: 'collapse', tableLayout: 'fixed' }}>
+        <table data-problems-table style={{ width: '100%', minWidth: 1320 + COLUMN_COUNT * 140, borderCollapse: 'collapse', tableLayout: 'fixed' }}>
           {renderTableHead()}
           <tbody>
             {showSkeleton ? (

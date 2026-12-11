@@ -3,9 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ExternalLink, Check, RotateCcw, ChevronDown } from 'lucide-react';
-import { getDifficultyStyle } from '@/components/problems-table/columns';
-import { getTopicColor } from '@/lib/topic-colors';
-import { Pill } from '@/components/ui/pill';
+import { DifficultyChip, TopicChips } from '@/components/ui/pill';
 import { PlatformLogo } from '@/lib/platforms/logos';
 
 type Confidence = 'CLEAN' | 'SHAKY' | 'STRUGGLED';
@@ -84,8 +82,6 @@ export function CompletedRow({ problem, onUndo, onChangeConfidence }: CompletedR
   const [optimisticConf, setOptimisticConf] = useState<Confidence | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const diffStyle = getDifficultyStyle(problem.difficulty);
-  const topicColor = getTopicColor(problem.topic);
   const serverConf: Confidence = problem.latestRevision?.confidence ?? 'CLEAN';
 
   // Synchronize optimistic state whenever problem server props update
@@ -145,7 +141,7 @@ export function CompletedRow({ problem, onUndo, onChangeConfidence }: CompletedR
       onMouseLeave={() => setHovered(false)}
       style={{
         display: 'grid',
-        gridTemplateColumns: '64px minmax(200px, 1fr) 92px minmax(145px, 175px) 252px 32px',
+        gridTemplateColumns: '64px minmax(200px, 1fr) 104px minmax(250px, 285px) 252px 32px',
         alignItems: 'center',
         height: 48,
         padding: '0 16px',
@@ -207,17 +203,13 @@ export function CompletedRow({ problem, onUndo, onChangeConfidence }: CompletedR
       </div>
 
       {/* 3. Difficulty */}
-      <div style={{ minWidth: 0, overflow: 'hidden', paddingRight: 8, display: 'flex', alignItems: 'center' }}>
-        <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border} maxWidth="100%">
-          {problem.difficulty.charAt(0) + problem.difficulty.slice(1).toLowerCase()}
-        </Pill>
+      <div style={{ minWidth: 0, paddingRight: 8, display: 'flex', alignItems: 'center' }}>
+        <DifficultyChip difficulty={problem.difficulty} />
       </div>
 
       {/* 4. Topic */}
-      <div title={problem.topic} style={{ minWidth: 0, overflow: 'hidden', paddingRight: 12, display: 'flex', alignItems: 'center' }}>
-        <Pill bg={topicColor.bg} text={topicColor.text} border={topicColor.border} maxWidth="100%">
-          {problem.topic}
-        </Pill>
+      <div data-topic-cell style={{ minWidth: 0, overflow: 'hidden', paddingRight: 12, display: 'flex', alignItems: 'center' }}>
+        <TopicChips value={problem.topic} />
       </div>
 
       {/* 5. Status Badge + Change Status Popover + Undo Button */}

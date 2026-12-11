@@ -620,7 +620,7 @@ export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHo
       </td>
 
       {/* Topic */}
-      <td data-cell="topic" style={{ width: 185, padding: '0 12px', position: 'relative' }}>
+      <td data-cell="topic" style={{ width: 280, padding: '0 12px', position: 'relative', overflow: 'hidden' }}>
         <TopicPickerCell
           topic={problem.topic}
           onSave={(newTopic) => onTopicSave(problem.id, newTopic)}

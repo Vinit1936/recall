@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useRef, useEffect, KeyboardEvent } from 'react';
-import { TopLevelPortal, DifficultyPickerCell, TopicPickerCell, getDifficultyStyle } from './columns';
+import { TopLevelPortal, DifficultyPickerCell, TopicPickerCell } from './columns';
 import { PlatformLogo } from '@/lib/platforms/logos';
-import { Pill } from '@/components/ui/pill';
+import { DifficultyChip } from '@/components/ui/pill';
 import { Pencil, Search, X, Loader2 } from 'lucide-react';
 
 type NewRowProps = {
@@ -706,7 +706,6 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
                     >
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                         {lcSuggestions.map((item, idx) => {
-                          const diffStyle = getDifficultyStyle(item.difficulty);
                           const isActive = idx === lcActiveIdx;
                           return (
                             <button
@@ -738,10 +737,8 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
                                   {item.title}
                                 </span>
                               </span>
-                              <span style={{ flexShrink: 0, fontSize: 10 }}>
-                                <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border}>
-                                  {item.difficulty.charAt(0) + item.difficulty.slice(1).toLowerCase()}
-                                </Pill>
+                              <span style={{ flexShrink: 0 }}>
+                                <DifficultyChip difficulty={item.difficulty} />
                               </span>
                             </button>
                           );
@@ -858,7 +855,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
         </td>
 
         {/* Topic */}
-        <td data-cell="topic" style={{ width: 185, padding: '0 12px', transition: 'background 0.4s', background: cellBg, position: 'relative' }}>
+        <td data-cell="topic" style={{ width: 280, padding: '0 12px', transition: 'background 0.4s', background: cellBg, position: 'relative', overflow: 'hidden' }}>
           {(autoFill || otherReady) && (
             <TopicPickerCell
               topic={topic || (autoFill?.topic === 'General' ? '' : (autoFill?.topic ?? ''))}

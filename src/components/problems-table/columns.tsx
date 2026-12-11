@@ -1,10 +1,9 @@
 import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { getTopicColor } from '@/lib/topic-colors';
-import { Pill } from '@/components/ui/pill';
+import { DifficultyChip, TopicChips } from '@/components/ui/pill';
 
 export function getDifficultyStyle(difficulty: string): { bg: string; text: string; border: string } {
-  switch (difficulty) {
+  switch (difficulty.trim().toUpperCase()) {
     case 'EASY':   return { bg: 'var(--easy-bg, #1c3a1c)', text: 'var(--easy-text, #4ade80)', border: 'var(--easy-border, #2d5a2d)' };
     case 'MEDIUM': return { bg: 'var(--medium-bg, #3a2a0d)', text: 'var(--medium-text, #fb923c)', border: 'var(--medium-border, #5a3d10)' };
     case 'HARD':   return { bg: 'var(--hard-bg, #3a0f0f)', text: 'var(--hard-text, #f87171)', border: 'var(--hard-border, #5a1a1a)' };
@@ -129,8 +128,6 @@ export function DifficultyPickerCell({
     }
   };
 
-  const diffStyle = getDifficultyStyle(difficulty);
-
   return (
     <div style={{ display: 'inline-block' }}>
       <button
@@ -152,16 +149,13 @@ export function DifficultyPickerCell({
           display: 'inline-flex',
         }}
       >
-        <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border}>
-          {difficulty ? difficulty.charAt(0) + difficulty.slice(1).toLowerCase() : 'Select'}
-        </Pill>
+        <DifficultyChip difficulty={difficulty} fallbackLabel="Select" />
       </button>
 
       {open && (
-        <TopLevelPortal anchorRef={buttonRef} onClose={() => setOpen(false)} width={120}>
+        <TopLevelPortal anchorRef={buttonRef} onClose={() => setOpen(false)} width={132}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             {DIFFICULTIES.map((d) => {
-              const st = getDifficultyStyle(d);
               const isSelected = d === difficulty;
               const isHovered = hoveredOpt === d;
               return (
@@ -188,9 +182,7 @@ export function DifficultyPickerCell({
                     transition: 'background 0.15s ease',
                   }}
                 >
-                  <Pill bg={st.bg} text={st.text} border={st.border}>
-                    {d.charAt(0) + d.slice(1).toLowerCase()}
-                  </Pill>
+                  <DifficultyChip difficulty={d} />
                   {isSelected && <span style={{ color: 'var(--foreground)', fontSize: 12, marginLeft: 8 }}>✓</span>}
                 </button>
               );
@@ -263,8 +255,6 @@ export function TopicPickerCell({
     }
   };
 
-  const topicColor = getTopicColor(topic || '');
-
   // Filter topics
   const query = search.trim().toLowerCase();
   const filtered = DEFAULT_TOPICS.filter((t) => t.toLowerCase().includes(query));
@@ -272,7 +262,7 @@ export function TopicPickerCell({
   const showCreateOption = query.length > 0 && !hasExactMatch;
 
   return (
-    <div style={{ display: 'inline-block' }}>
+    <div style={{ display: 'inline-flex', maxWidth: '100%', minWidth: 0 }}>
       <button
         data-topic-pill
         ref={buttonRef}
@@ -290,16 +280,16 @@ export function TopicPickerCell({
           opacity: saving ? 0.6 : 1,
           transition: 'opacity 0.15s ease',
           display: 'inline-flex',
+          maxWidth: '100%',
+          minWidth: 0,
         }}
       >
-        <Pill bg={topicColor.bg} text={topicColor.text} border={topicColor.border}>
-          {topic || '—'}
-        </Pill>
+        <TopicChips value={topic || ''} fallbackLabel="—" />
       </button>
 
       {open && (
-        <TopLevelPortal anchorRef={buttonRef} onClose={() => setOpen(false)} width={220} minHeight={200}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: 208 }}>
+        <TopLevelPortal anchorRef={buttonRef} onClose={() => setOpen(false)} width={260} minHeight={200}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: 244 }}>
             {/* Search / Create Input */}
             <input
               ref={inputRef}
@@ -355,7 +345,6 @@ export function TopicPickerCell({
               )}
 
               {filtered.map((t) => {
-                const tc = getTopicColor(t);
                 const isSelected = t === topic;
                 const isHovered = hoveredOpt === t;
                 return (
@@ -381,9 +370,7 @@ export function TopicPickerCell({
                       outline: 'none',
                     }}
                   >
-                    <Pill bg={tc.bg} text={tc.text} border={tc.border}>
-                      {t}
-                    </Pill>
+                    <TopicChips value={t} allowOverflowFallback />
                     {isSelected && <span style={{ color: 'var(--foreground)', fontSize: 12 }}>✓</span>}
                   </button>
                 );
