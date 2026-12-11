@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   computeTopicColumnWidth,
   getTopicColor,
+  MAX_TOPIC_PILLS,
   MORE_ACCENT,
   TOPIC_ACCENTS,
+  toggleTopic,
   topicAccent,
 } from './topic-colors';
 
@@ -40,5 +42,26 @@ describe('topicAccent & getTopicColor', () => {
     const wide = computeTopicColumnWidth(['General', 'Dynamic Programming, Recursion']);
     expect(wide).toBeGreaterThan(240);
     expect(wide).toBeLessThanOrEqual(280);
+  });
+});
+
+describe('toggleTopic', () => {
+  it('adds a second topic instead of replacing the first', () => {
+    expect(toggleTopic('Array', 'String')).toBe('Array, String');
+  });
+
+  it('caps new selections at two pills', () => {
+    expect(MAX_TOPIC_PILLS).toBe(2);
+    expect(toggleTopic('Array, String', 'Graph')).toBe('Array, String');
+  });
+
+  it('removes a checked topic, matching case-insensitively', () => {
+    expect(toggleTopic('Array, String', 'string')).toBe('Array');
+    expect(toggleTopic('Array', 'array')).toBe('');
+  });
+
+  it('trims new topics and keeps removing works for legacy multi-topic rows', () => {
+    expect(toggleTopic('', '  Graph  ')).toBe('Graph');
+    expect(toggleTopic('Array, Graph, String', 'Graph')).toBe('Array, String');
   });
 });

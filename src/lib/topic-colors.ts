@@ -53,6 +53,33 @@ export function splitUniqueTopics(value: string): string[] {
   );
 }
 
+export const MAX_TOPIC_PILLS = 2;
+
+/**
+ * Toggle a topic in the comma-separated value. Existing topics are matched
+ * case-insensitively, so clicking a selected topic removes it. Adding stops at
+ * MAX_TOPIC_PILLS so a row can never grow past its two visible chips.
+ */
+export function toggleTopic(
+  value: string,
+  topic: string,
+  maxTopics = MAX_TOPIC_PILLS
+): string {
+  const nextTopic = topic.trim();
+  const topics = splitUniqueTopics(value);
+  if (!nextTopic) return topics.join(', ');
+
+  const key = nextTopic.toLowerCase();
+  const existingIndex = topics.findIndex((t) => t.toLowerCase() === key);
+
+  if (existingIndex >= 0) {
+    return topics.filter((_, index) => index !== existingIndex).join(', ');
+  }
+
+  if (topics.length >= maxTopics) return topics.join(', ');
+  return [...topics, nextTopic].join(', ');
+}
+
 const CHIP_BASE_PX = 22; // 10px left+right padding + 2px border
 const CHIP_GAP_PX = 6;
 
