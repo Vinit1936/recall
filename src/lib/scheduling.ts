@@ -294,3 +294,35 @@ export function revertRevision(input: RevertRevisionInput): RevertRevisionResult
   };
 }
 
+// -----------------------------------------------------------------------------
+// getConfidenceIntervalPreviews — UI helper returning exact next-interval text
+// for each confidence option based on the problem's current ladder step.
+// -----------------------------------------------------------------------------
+export function getConfidenceIntervalPreviews(currentStep: number): {
+  CLEAN: { short: string; description: string };
+  SHAKY: { short: string; description: string };
+  STRUGGLED: { short: string; description: string };
+} {
+  const clampedStep = Math.min(3, Math.max(0, Math.floor(currentStep || 0))) as LadderStep;
+  const repeatDays = LADDER_DAYS[clampedStep];
+  const cleanLabel = clampedStep === 3 ? 'Master' : `+${LADDER_DAYS[(clampedStep + 1) as LadderStep]}d`;
+
+  return {
+    CLEAN: {
+      short: cleanLabel,
+      description:
+        clampedStep === 3
+          ? 'Solved smoothly — graduates to Mastered'
+          : `Solved smoothly — advances to ${LADDER_DAYS[(clampedStep + 1) as LadderStep]}d`,
+    },
+    SHAKY: {
+      short: `${repeatDays}d`,
+      description: `Needed hints or took a while — repeats ${repeatDays}d`,
+    },
+    STRUGGLED: {
+      short: `+${LADDER_DAYS[0]}d`,
+      description: `Couldn't recall — resets to ${LADDER_DAYS[0]}d`,
+    },
+  };
+}
+

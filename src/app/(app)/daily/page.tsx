@@ -12,11 +12,12 @@ import { AllDone } from '@/components/daily/all-done';
 import { EmptyState } from '@/components/daily/empty-state';
 import { ContributionHeatmap } from '@/components/heatmap';
 import { CompletedSection } from '@/components/daily/completed-section';
-import { UndoToast, type UndoToastItem } from '@/components/daily/undo-toast';
 import { HoldConfirmModal } from '@/components/daily/hold-modal';
 import { RevisionHoldCard } from '@/components/daily/hold-card';
 import { useRevisionHold } from '@/hooks/use-revision-hold';
 import { shiftDateByDays, isArchiveSentinelDate } from '@/lib/hold';
+import { undoProblemRevision } from '@/lib/problem-actions';
+import { toast } from '@/components/ui/toast';
 
 import { fetcher } from '@/lib/fetcher';
 
@@ -51,80 +52,44 @@ export default function DailyRevisionPage() {
   } = useRevisionHold();
 
   const [revisedIds, setRevisedIds] = useState<Set<string>>(new Set());
-  const [undoToast, setUndoToast] = useState<UndoToastItem | null>(null);
-  const [toast, setToast] = useState<{ message: string; tone?: 'error' | 'success' } | null>(null);
   const [showHoldModal, setShowHoldModal] = useState(false);
+  const [dailyTarget, setDailyTarget] = useState(5);
+
+  useEffect(() => {
+    try {
+      const savedTarget = parseInt(localStorage.getItem('recall_daily_target') || '', 10);
+      if (!isNaN(savedTarget) && savedTarget > 0) {
+        setDailyTarget(savedTarget);
+      }
+    } catch {}
+  }, []);
 
   const isDailyLoading = !mounted || holdLoading || (dueLoading && !dueProblems);
 
   const showToast = (msg: string, tone: 'error' | 'success' = 'error') => {
-    setToast({ message: msg, tone });
-    setTimeout(() => setToast(null), 3200);
+    if (tone === 'success') toast.success(msg);
+    else toast.error(msg);
   };
 
-  const handleRevised = (problem: any, conf: 'CLEAN' | 'SHAKY' | 'STRUGGLED') => {
+  const handleRevised = (problem: any, _conf: 'CLEAN' | 'SHAKY' | 'STRUGGLED') => {
     setRevisedIds((prev) => new Set(prev).add(problem.id));
-    setUndoToast({
-      id: `${problem.id}-${Date.now()}`,
-      problemId: problem.id,
-      title: problem.title,
-      confidence: conf,
-    });
-    mutate((key: any) => typeof key === 'string' && key.startsWith('/api/problems/due'));
-    mutate((key: any) => typeof key === 'string' && key.startsWith('/api/problems/revised-today'));
-    mutate('/api/streak');
-    mutate('/api/activity');
-    mutate('/api/problems');
   };
 
-  const handleUndo = async (problemId: string) => {
-    const revisedKeyMatcher = (key: any) => typeof key === 'string' && key.startsWith('/api/problems/revised-today');
-    const dueKeyMatcher = (key: any) => typeof key === 'string' && key.startsWith('/api/problems/due');
-
-    // 1. Optimistically remove from completed list immediately (0ms)
-    mutate(
-      revisedKeyMatcher,
-      (current: any) => {
-        if (!Array.isArray(current)) return current;
-        return current.filter((p: any) => p.id !== problemId);
-      },
-      { revalidate: false }
-    );
-
-    setRevisedIds((prev) => {
-      const next = new Set(prev);
-      next.delete(problemId);
-      return next;
-    });
-
-    if (undoToast?.problemId === problemId) {
-      setUndoToast(null);
-    }
-
-    try {
-      const res = await fetch(`/api/problems/${problemId}/undo-revision`, {
-        method: 'POST',
+  const handleUndo = useCallback(
+    async (problemId: string) => {
+      await undoProblemRevision(problemId, {
+        fallbackMutate: mutate,
+        onSuccess: () => {
+          setRevisedIds((prev) => {
+            const next = new Set(prev);
+            next.delete(problemId);
+            return next;
+          });
+        },
       });
-      if (!res.ok) {
-        const j = await res.json();
-        throw new Error(j.error ?? 'Failed to undo revision');
-      }
-
-      // Revalidate in background to sync state without blocking UI
-      mutate(dueKeyMatcher);
-      mutate(revisedKeyMatcher);
-      mutate('/api/streak');
-      mutate('/api/activity');
-      mutate('/api/problems');
-
-      showToast('Revision undone');
-    } catch (e: any) {
-      // Rollback on error
-      mutate(revisedKeyMatcher);
-      mutate(dueKeyMatcher);
-      showToast(e.message ?? 'Failed to undo revision');
-    }
-  };
+    },
+    [mutate]
+  );
 
   const handleChangeConfidence = async (problemId: string, newConf: 'CLEAN' | 'SHAKY' | 'STRUGGLED') => {
     const revisedKeyMatcher = (key: any) => typeof key === 'string' && key.startsWith('/api/problems/revised-today');
@@ -148,9 +113,9 @@ export default function DailyRevisionPage() {
       { revalidate: false }
     );
 
-    showToast(`Updated status to ${newConf.charAt(0) + newConf.slice(1).toLowerCase()}`);
+    const confLabel = newConf.charAt(0) + newConf.slice(1).toLowerCase();
 
-    try {
+    const updateWork = async () => {
       const res = await fetch(`/api/problems/${problemId}/revise`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -165,17 +130,21 @@ export default function DailyRevisionPage() {
       mutate(revisedKeyMatcher);
       mutate((key: any) => typeof key === 'string' && key.startsWith('/api/problems/due'));
       mutate('/api/problems');
-    } catch (e: any) {
+    };
+
+    try {
+      await toast.promise(updateWork, {
+        id: `confidence-${problemId}`,
+        loading: 'Updating...',
+        success: `Updated to ${confLabel}`,
+        error: (err) => (err instanceof Error ? err.message : 'Failed to update status'),
+      });
+    } catch (e) {
       // Rollback on error
       mutate(revisedKeyMatcher);
-      showToast(e.message ?? 'Failed to update status');
       throw e;
     }
   };
-
-  const handleDismissToast = useCallback(() => {
-    setUndoToast(null);
-  }, []);
 
   const rawDueList = Array.isArray(dueProblems) ? dueProblems : [];
   const completedList = mounted && Array.isArray(revisedProblems) ? revisedProblems : [];
@@ -207,11 +176,21 @@ export default function DailyRevisionPage() {
   let dueTomorrowCount = 0;
   let dueDayAfterCount = 0;
   let upcomingLaterCount = 0;
+  const upcomingCandidates: any[] = [];
 
   for (const p of activeProblems) {
     const rawDate = new Date(p.nextRevisionAt);
     if (isArchiveSentinelDate(rawDate)) continue;
     const effective = isOnHold && pausedDays > 0 ? shiftDateByDays(rawDate, pausedDays) : rawDate;
+    if (effective >= tomorrowStart) {
+      upcomingCandidates.push({
+        id: p.id,
+        title: p.title,
+        platform: p.platform,
+        nextRevisionAt: effective.toISOString(),
+        _ts: effective.getTime(),
+      });
+    }
     if (effective >= tomorrowStart && effective < dayAfterStart) {
       dueTomorrowCount++;
     } else if (effective >= dayAfterStart && effective < dayThreeStart) {
@@ -220,6 +199,11 @@ export default function DailyRevisionPage() {
       upcomingLaterCount++;
     }
   }
+
+  const upcomingPreview = upcomingCandidates
+    .sort((a, b) => a._ts - b._ts)
+    .slice(0, 4)
+    .map(({ id, title, platform, nextRevisionAt }) => ({ id, title, platform, nextRevisionAt }));
 
   const handleConfirmHold = async () => {
     try {
@@ -253,27 +237,6 @@ export default function DailyRevisionPage() {
 
   return (
     <div style={{ maxWidth: 1150, margin: '0 auto', paddingBottom: 48 }}>
-      {toast && (
-        <div
-          style={{
-            position: 'fixed',
-            bottom: 24,
-            right: 24,
-            background: 'var(--popover)',
-            border: `1px solid ${toast.tone === 'success' ? 'var(--success-border)' : 'var(--error-border)'}`,
-            borderRadius: 6,
-            color: toast.tone === 'success' ? 'var(--success)' : 'var(--error)',
-            fontSize: 13,
-            fontWeight: 500,
-            padding: '8px 16px',
-            zIndex: 100,
-            boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
-          }}
-        >
-          {toast.message}
-        </div>
-      )}
-
       {/* Notion-style Page Header */}
       <div data-daily-header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6, gap: 12, flexWrap: 'wrap' }}>
         <h1 style={{ fontSize: 24, fontWeight: 600, color: 'var(--foreground)', margin: 0, letterSpacing: '-0.01em' }}>
@@ -337,6 +300,8 @@ export default function DailyRevisionPage() {
         overdueCount={overdue.length}
         todayCompleted={streakData?.todayCompleted || completedList.length > 0}
         isOnHold={isOnHold}
+        dailyTarget={dailyTarget}
+        completedTodayCount={completedList.length}
       />
 
       {/* Hero Questions Table Area */}
@@ -362,10 +327,16 @@ export default function DailyRevisionPage() {
           />
         ) : activeDueList.length === 0 && completedList.length === 0 ? (
           <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <EmptyState />
+            <EmptyState
+              totalProblems={totalProblems}
+              dueTomorrowCount={dueTomorrowCount}
+              dueDayAfterCount={dueDayAfterCount}
+              upcomingLaterCount={upcomingLaterCount}
+              upcomingPreview={upcomingPreview}
+            />
           </motion.div>
         ) : hasFinishedAll ? (
-          <AllDone key="done" streak={streak} />
+          <AllDone key="done" streak={streak} dueTomorrowCount={dueTomorrowCount} />
         ) : (
           <motion.div
             data-daily-table
@@ -444,15 +415,6 @@ export default function DailyRevisionPage() {
           problems={completedList}
           onUndo={handleUndo}
           onChangeConfidence={handleChangeConfidence}
-        />
-      )}
-
-      {/* Interactive Undo Toast */}
-      {mounted && (
-        <UndoToast
-          toast={undoToast}
-          onUndo={handleUndo}
-          onDismiss={handleDismissToast}
         />
       )}
 

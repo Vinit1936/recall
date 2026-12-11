@@ -172,11 +172,16 @@ export function ContributionHeatmap({ activity }: HeatmapProps) {
           }}
         >
           {/* Left: Total Submissions */}
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, fontSize: 14, color: 'var(--text-normal)' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, fontSize: 14, color: 'var(--text-normal)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: 20, fontWeight: 700, color: 'var(--text-strong)', fontFamily: 'var(--font-geist-mono), monospace' }}>
               {totalSubmissions}
             </span>
             <span>revisions in the past one year</span>
+            {totalSubmissions === 0 && (
+              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                (counts reviews logged in Daily Revision)
+              </span>
+            )}
           </div>
 
           {/* Right: Total Active Days & Max Streak */}

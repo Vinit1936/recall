@@ -5,6 +5,7 @@
 import type { NextRequest } from 'next/server';
 import { auth } from '@/auth';
 import { getResolver } from '@/lib/platforms';
+import { searchLeetCodeProblems } from '@/lib/platforms/leetcode';
 
 export async function GET(
   request: NextRequest,
@@ -27,6 +28,12 @@ export async function GET(
   }
 
   try {
+    const searchQuery = request.nextUrl.searchParams.get('q');
+    if (platform === 'LEETCODE' && searchQuery !== null) {
+      const results = await searchLeetCodeProblems(searchQuery, 6);
+      return Response.json({ results });
+    }
+
     const id = request.nextUrl.searchParams.get('id');
     if (!id) {
       return Response.json({ error: 'id query param required' }, { status: 400 });

@@ -1,8 +1,18 @@
 'use client';
 
+import { useEffect } from 'react';
 import { SessionProvider } from 'next-auth/react';
-import { SWRConfig } from 'swr';
+import { SWRConfig, useSWRConfig } from 'swr';
 import { localStorageProvider } from '@/lib/swr-cache';
+import { registerAppMutate } from '@/lib/problem-actions';
+
+function SwrMutateBridge() {
+  const { mutate } = useSWRConfig();
+  useEffect(() => {
+    registerAppMutate(mutate);
+  }, [mutate]);
+  return null;
+}
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -16,6 +26,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           focusThrottleInterval: 30000,
         }}
       >
+        <SwrMutateBridge />
         {children}
       </SWRConfig>
     </SessionProvider>

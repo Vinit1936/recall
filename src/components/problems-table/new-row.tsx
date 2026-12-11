@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useRef, useEffect, KeyboardEvent } from 'react';
-import { TopLevelPortal, DifficultyPickerCell, TopicPickerCell } from './columns';
+import { TopLevelPortal, DifficultyPickerCell, TopicPickerCell, getDifficultyStyle } from './columns';
 import { PlatformLogo } from '@/lib/platforms/logos';
+import { Pill } from '@/components/ui/pill';
 import { Pencil, Search, X, Loader2 } from 'lucide-react';
 
 type NewRowProps = {
@@ -38,6 +39,17 @@ const PLATFORMS = [
   { value: 'HACKERRANK', label: 'HackerRank' },
   { value: 'CODECHEF',   label: 'CodeChef' },
 ];
+
+function getSavedDefaultPlatform(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const saved = localStorage.getItem('recall_default_platform');
+    if (saved && PLATFORMS.some((p) => p.value === saved)) {
+      return saved;
+    }
+  } catch {}
+  return null;
+}
 
 // ---------------------------------------------------------------------------
 // Floating notes / text cell
@@ -165,8 +177,8 @@ function NewRowFloatingCell({
 // Main NewRow component
 // ---------------------------------------------------------------------------
 export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
-  const [platform, setPlatform] = useState<string | null>(null);
-  const [platformOpen, setPlatformOpen] = useState(true);
+  const [platform, setPlatform] = useState<string | null>(() => getSavedDefaultPlatform());
+  const [platformOpen, setPlatformOpen] = useState<boolean>(() => !getSavedDefaultPlatform());
 
   // Shared autofill / pickers state
   const [autoFill, setAutoFill] = useState<AutoFillData>(null);
@@ -184,12 +196,15 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
   const [loading, setLoading] = useState(false);
   const [notFound, setNotFound] = useState(false);
   const [lcUrl, setLcUrl] = useState('');
+  const [lcSuggestions, setLcSuggestions] = useState<NonNullable<AutoFillData>[]>([]);
+  const [lcActiveIdx, setLcActiveIdx] = useState(0);
 
   // Other platforms: simple URL + Title inputs
   const [otherUrl, setOtherUrl] = useState('');
   const [otherTitle, setOtherTitle] = useState('');
 
   const numRef = useRef<HTMLInputElement>(null);
+  const lcInputWrapRef = useRef<HTMLDivElement>(null);
   const lcUrlRef = useRef<HTMLInputElement>(null);
   const otherUrlRef = useRef<HTMLInputElement>(null);
   const otherTitleRef = useRef<HTMLInputElement>(null);
@@ -245,6 +260,34 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
     };
   }, [onCancel]);
 
+  // Live LeetCode title/# suggestions
+  useEffect(() => {
+    const q = problemNumber.trim();
+    if (!isLeetCode || autoFill || q.length < 2 || q.startsWith('http') || q.includes('leetcode.com')) {
+      setLcSuggestions([]);
+      setLcActiveIdx(0);
+      return;
+    }
+
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/resolve/leetcode?q=${encodeURIComponent(q)}`);
+        if (!res.ok || cancelled) return;
+        const json = await res.json();
+        if (!cancelled && Array.isArray(json.results)) {
+          setLcSuggestions(json.results);
+          setLcActiveIdx(0);
+        }
+      } catch {}
+    }, 140);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [problemNumber, isLeetCode, autoFill]);
+
   const executeAutoSave = async (autoData: AutoFillData, queryCode: string) => {
     if (!autoData || !platform) return;
     setSaving(true);
@@ -268,7 +311,16 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
     }
   };
 
-  // ── Auto-supported platforms: number/code/URL → resolve ────────────────────
+  const selectAndSaveResolved = async (resolved: NonNullable<AutoFillData>, queryCode: string) => {
+    setAutoFill(resolved);
+    setDifficulty(resolved.difficulty);
+    setTopic(resolved.topic === 'General' ? '' : resolved.topic);
+    setNotFound(false);
+    setLcSuggestions([]);
+    await executeAutoSave(resolved, queryCode);
+  };
+
+  // ── Auto-supported platforms: number/code/title/URL → resolve & save ─────
   const triggerResolve = async () => {
     if (loading || saving) return;
     const query = problemNumber.trim();
@@ -279,6 +331,32 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
       setLoading(true); setNotFound(false); setAutoFill(null); setError('');
       try {
         await handleLcUrl(query);
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    // LeetCode title search (non-numeric)
+    if (isLeetCode && !/^\d+$/.test(query)) {
+      if (lcSuggestions.length > 0) {
+        const picked = lcSuggestions[Math.min(lcActiveIdx, lcSuggestions.length - 1)];
+        await selectAndSaveResolved(picked, String(picked.problemNumber || query));
+        return;
+      }
+      setLoading(true); setNotFound(false); setAutoFill(null); setError('');
+      try {
+        const res = await fetch(`/api/resolve/leetcode?q=${encodeURIComponent(query)}`);
+        const json = await res.json();
+        if (Array.isArray(json.results) && json.results.length > 0) {
+          const first = json.results[0];
+          await selectAndSaveResolved(first, String(first.problemNumber || query));
+        } else {
+          setNotFound(true);
+          setTimeout(() => lcUrlRef.current?.focus(), 20);
+        }
+      } catch {
+        setNotFound(true);
       } finally {
         setLoading(false);
       }
@@ -299,10 +377,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
       const res = await fetch(endpoint);
       const json = await res.json();
       if (json.found) {
-        setAutoFill(json.data);
-        setDifficulty(json.data.difficulty);
-        setTopic(json.data.topic === 'General' ? '' : json.data.topic);
-        await executeAutoSave(json.data, query);
+        await selectAndSaveResolved(json.data, query);
       } else {
         // For LeetCode, if not found in indexed dataset, try live lookup before showing URL fallback
         if (isLeetCode && /^\d+$/.test(query)) {
@@ -314,10 +389,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
             });
             const liveJson = await liveRes.json();
             if (!liveJson.error && liveJson.title) {
-              setAutoFill(liveJson);
-              setDifficulty(liveJson.difficulty);
-              setTopic(liveJson.topic === 'General' ? '' : liveJson.topic);
-              await executeAutoSave(liveJson, String(liveJson.problemNumber || query));
+              await selectAndSaveResolved(liveJson, String(liveJson.problemNumber || query));
               return;
             }
           } catch {}
@@ -331,6 +403,18 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
 
   const handleNumberKey = async (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') { onCancel(); return; }
+    if (lcSuggestions.length > 0) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setLcActiveIdx((i) => (i + 1) % lcSuggestions.length);
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setLcActiveIdx((i) => (i - 1 + lcSuggestions.length) % lcSuggestions.length);
+        return;
+      }
+    }
     if (e.key === 'Enter') {
       e.preventDefault();
       await triggerResolve();
@@ -351,11 +435,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
         });
         const json = await res.json();
         if (!json.error) {
-          setAutoFill(json);
-          setDifficulty(json.difficulty);
-          setTopic(json.topic === 'General' ? '' : json.topic);
-          setNotFound(false);
-          await executeAutoSave(json, json.problemNumber ? String(json.problemNumber) : match[1]);
+          await selectAndSaveResolved(json, json.problemNumber ? String(json.problemNumber) : match[1]);
         }
       } catch {}
     } else if (isCodeforces) {
@@ -366,11 +446,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
         const res = await fetch(`/api/resolve/codeforces?id=${encodeURIComponent(cfCode)}`);
         const json = await res.json();
         if (json.found) {
-          setAutoFill(json.data);
-          setDifficulty(json.data.difficulty);
-          setTopic(json.data.topic === 'General' ? '' : json.data.topic);
-          setNotFound(false);
-          await executeAutoSave(json.data, cfCode);
+          await selectAndSaveResolved(json.data, cfCode);
         }
       } catch {}
     } else if (isCodeChef) {
@@ -381,11 +457,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
         const res = await fetch(`/api/resolve/codechef?id=${encodeURIComponent(ccCode)}`);
         const json = await res.json();
         if (json.found) {
-          setAutoFill(json.data);
-          setDifficulty(json.data.difficulty);
-          setTopic(json.data.topic === 'General' ? '' : json.data.topic);
-          setNotFound(false);
-          await executeAutoSave(json.data, ccCode);
+          await selectAndSaveResolved(json.data, ccCode);
         }
       } catch {}
     } else if (isGFG) {
@@ -393,11 +465,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
         const res = await fetch(`/api/resolve/gfg?id=${encodeURIComponent(url)}`);
         const json = await res.json();
         if (json.found) {
-          setAutoFill(json.data);
-          setDifficulty(json.data.difficulty);
-          setTopic(json.data.topic === 'General' ? '' : json.data.topic);
-          setNotFound(false);
-          await executeAutoSave(json.data, url);
+          await selectAndSaveResolved(json.data, url);
         }
       } catch {}
     } else if (isHackerRank) {
@@ -405,11 +473,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
         const res = await fetch(`/api/resolve/hackerrank?id=${encodeURIComponent(url)}`);
         const json = await res.json();
         if (json.found) {
-          setAutoFill(json.data);
-          setDifficulty(json.data.difficulty);
-          setTopic(json.data.topic === 'General' ? '' : json.data.topic);
-          setNotFound(false);
-          await executeAutoSave(json.data, url);
+          await selectAndSaveResolved(json.data, url);
         }
       } catch {}
     }
@@ -466,7 +530,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
   const resetState = () => {
     setPlatform(null); setPlatformOpen(true);
     setAutoFill(null); setNotFound(false);
-    setLcUrl(''); setProblemNumber('');
+    setLcUrl(''); setProblemNumber(''); setLcSuggestions([]);
     setOtherUrl(''); setOtherTitle('');
     setDifficulty(''); setTopic('');
     setError('');
@@ -591,6 +655,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
             !autoFill ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%' }}>
                 <div
+                  ref={lcInputWrapRef}
                   style={{
                     position: 'relative',
                     display: 'flex',
@@ -611,7 +676,7 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
                     onKeyDown={handleNumberKey}
                     placeholder={
                       isLeetCode
-                        ? 'Problem # (e.g. 1)...'
+                        ? 'Problem # or title (e.g. 1, Two Sum)...'
                         : isCodeforces
                           ? 'Problem code (e.g. 4A)...'
                           : isCodeChef
@@ -632,6 +697,58 @@ export function NewRow({ onSave, onCancel, columns }: NewRowProps) {
                       caretColor: 'var(--text-strong)',
                     }}
                   />
+                  {isLeetCode && lcSuggestions.length > 0 && (
+                    <TopLevelPortal
+                      anchorRef={lcInputWrapRef}
+                      onClose={() => setLcSuggestions([])}
+                      width={340}
+                      minHeight={60}
+                    >
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                        {lcSuggestions.map((item, idx) => {
+                          const diffStyle = getDifficultyStyle(item.difficulty);
+                          const isActive = idx === lcActiveIdx;
+                          return (
+                            <button
+                              key={`${item.problemNumber}-${item.title}`}
+                              type="button"
+                              onMouseEnter={() => setLcActiveIdx(idx)}
+                              onClick={() => selectAndSaveResolved(item, String(item.problemNumber || problemNumber))}
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                gap: 8,
+                                width: '100%',
+                                padding: '6px 8px',
+                                borderRadius: 5,
+                                border: 'none',
+                                background: isActive ? 'var(--dropdown-item-hover-bg)' : 'transparent',
+                                color: 'var(--text-strong)',
+                                cursor: 'pointer',
+                                textAlign: 'left',
+                                fontSize: 12.5,
+                              }}
+                            >
+                              <span style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0, flex: 1 }}>
+                                <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 11.5, color: 'var(--text-muted)', flexShrink: 0 }}>
+                                  #{item.problemNumber}
+                                </span>
+                                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                  {item.title}
+                                </span>
+                              </span>
+                              <span style={{ flexShrink: 0, fontSize: 10 }}>
+                                <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border}>
+                                  {item.difficulty.charAt(0) + item.difficulty.slice(1).toLowerCase()}
+                                </Pill>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </TopLevelPortal>
+                  )}
                   {loading ? (
                     <span style={{ color: 'var(--text-dim)', display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}>
                       <Loader2 size={13} className="animate-spin" />

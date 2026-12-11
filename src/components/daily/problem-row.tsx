@@ -7,6 +7,8 @@ import { getDifficultyStyle } from '@/components/problems-table/columns';
 import { getTopicColor } from '@/lib/topic-colors';
 import { Pill } from '@/components/ui/pill';
 import { PlatformLogo } from '@/lib/platforms/logos';
+import { getConfidenceIntervalPreviews } from '@/lib/scheduling';
+import { reviseProblemWithToast } from '@/lib/problem-actions';
 
 type Confidence = 'CLEAN' | 'SHAKY' | 'STRUGGLED';
 
@@ -66,24 +68,21 @@ export function ProblemRevisionRow({ problem, onRevised, onToast }: ProblemRowPr
 
   const diffStyle = getDifficultyStyle(problem.difficulty);
   const topicColor = getTopicColor(problem.topic);
+  const currentStep = Math.min(3, Math.max(0, problem.currentStep ?? 0));
+  const previews = getConfidenceIntervalPreviews(currentStep);
 
   const handleConfidence = async (conf: Confidence) => {
     setLoadingConf(conf);
     try {
-      const res = await fetch(`/api/problems/${problem.id}/revise`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ confidence: conf }),
+      await reviseProblemWithToast(problem, conf, {
+        onSuccess: () => {
+          setChosenConf(conf);
+          setDone(true);
+          onRevised(problem, conf);
+        },
       });
-      if (!res.ok) {
-        const j = await res.json();
-        throw new Error(j.error ?? 'Failed');
-      }
-      setChosenConf(conf);
-      setDone(true);
-      onRevised(problem, conf);
-    } catch (e: any) {
-      onToast(e.message ?? 'Failed to submit revision');
+    } catch {
+      // Error toast handled by reviseProblemWithToast
     } finally {
       setLoadingConf(null);
     }
@@ -95,7 +94,7 @@ export function ProblemRevisionRow({ problem, onRevised, onToast }: ProblemRowPr
       onMouseLeave={() => setHovered(false)}
       style={{
         display: 'grid',
-        gridTemplateColumns: '70px minmax(180px, 1fr) 95px 125px 220px 32px',
+        gridTemplateColumns: '64px minmax(200px, 1fr) 92px minmax(145px, 175px) 252px 32px',
         alignItems: 'center',
         height: 48,
         padding: '0 16px',
@@ -105,7 +104,7 @@ export function ProblemRevisionRow({ problem, onRevised, onToast }: ProblemRowPr
       }}
     >
       {/* 1. ID / Number */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
         <PlatformLogo platform={problem.platform ?? 'LEETCODE'} size={19} padding={1} />
         {(problem.platform === 'LEETCODE' || problem.platform === 'CODEFORCES') && (problem.problemNumber ?? 0) > 0 && (
           <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 12, color: 'var(--text-dim)' }}>
@@ -115,7 +114,7 @@ export function ProblemRevisionRow({ problem, onRevised, onToast }: ProblemRowPr
       </div>
 
       {/* 2. Title */}
-      <div style={{ paddingRight: 12, overflow: 'hidden' }}>
+      <div style={{ paddingRight: 14, minWidth: 0, overflow: 'hidden' }}>
         {problem.url ? (
           <a
             href={problem.url}
@@ -156,15 +155,15 @@ export function ProblemRevisionRow({ problem, onRevised, onToast }: ProblemRowPr
       </div>
 
       {/* 3. Difficulty */}
-      <div>
-        <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border}>
+      <div style={{ minWidth: 0, overflow: 'hidden', paddingRight: 8, display: 'flex', alignItems: 'center' }}>
+        <Pill bg={diffStyle.bg} text={diffStyle.text} border={diffStyle.border} maxWidth="100%">
           {problem.difficulty.charAt(0) + problem.difficulty.slice(1).toLowerCase()}
         </Pill>
       </div>
 
       {/* 4. Topic */}
-      <div>
-        <Pill bg={topicColor.bg} text={topicColor.text} border={topicColor.border}>
+      <div title={problem.topic} style={{ minWidth: 0, overflow: 'hidden', paddingRight: 12, display: 'flex', alignItems: 'center' }}>
+        <Pill bg={topicColor.bg} text={topicColor.text} border={topicColor.border} maxWidth="100%">
           {problem.topic}
         </Pill>
       </div>
@@ -201,25 +200,31 @@ export function ProblemRevisionRow({ problem, onRevised, onToast }: ProblemRowPr
             >
               {(['CLEAN', 'SHAKY', 'STRUGGLED'] as Confidence[]).map((conf) => {
                 const confCfg = CONF_BUTTONS[conf];
+                const preview = previews[conf];
+                const isThisLoading = loadingConf === conf;
+                const isOtherLoading = loadingConf !== null && !isThisLoading;
                 return (
                   <button
                     key={conf}
                     onClick={() => handleConfidence(conf)}
                     disabled={loadingConf !== null}
+                    title={preview.description}
                     style={{
-                      background: 'var(--popover)',
-                      border: '1px solid var(--input-border)',
+                      background: isThisLoading ? confCfg.hoverBg : 'var(--popover)',
+                      border: `1px solid ${isThisLoading ? confCfg.hoverBorder : 'var(--input-border)'}`,
                       borderRadius: 6,
-                      color: loadingConf === conf ? 'var(--text-subtle)' : 'var(--text-normal)',
+                      color: isThisLoading ? confCfg.hoverText : 'var(--text-normal)',
+                      opacity: isOtherLoading ? 0.45 : 1,
                       cursor: loadingConf !== null ? 'not-allowed' : 'pointer',
                       fontSize: 12,
                       fontWeight: 500,
-                      padding: '4px 10px',
+                      padding: '4px 8px',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 4,
                       boxShadow: 'var(--shadow-popover)',
                       transition: 'all 0.12s ease-in-out',
+                      whiteSpace: 'nowrap',
                     }}
                     onMouseEnter={(e) => {
                       if (loadingConf === null) {
@@ -236,7 +241,10 @@ export function ProblemRevisionRow({ problem, onRevised, onToast }: ProblemRowPr
                       }
                     }}
                   >
-                    {loadingConf === conf ? '…' : confCfg.label}
+                    <span>{confCfg.label}</span>
+                    <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 10.5, opacity: 0.65 }}>
+                      {preview.short}
+                    </span>
                   </button>
                 );
               })}

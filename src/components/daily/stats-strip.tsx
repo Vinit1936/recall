@@ -10,6 +10,8 @@ type StatsStripProps = {
   overdueCount?: number;
   todayCompleted?: boolean;
   isOnHold?: boolean;
+  dailyTarget?: number;
+  completedTodayCount?: number;
 };
 
 export function StatsStrip({
@@ -20,6 +22,8 @@ export function StatsStrip({
   overdueCount = 0,
   todayCompleted = false,
   isOnHold = false,
+  dailyTarget = 5,
+  completedTodayCount = 0,
 }: StatsStripProps) {
   const [mounted, setMounted] = useState(false);
 
@@ -37,7 +41,10 @@ export function StatsStrip({
   return (
     <div style={{ marginBottom: 28 }}>
       {/* Minimalist Hero Streak Display */}
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 8, flexWrap: 'wrap' }}>
+      <div
+        title="Finish all due problems today to keep your streak alive. Going away? Use Hold revisions."
+        style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 8, flexWrap: 'wrap', cursor: 'help', width: 'fit-content' }}
+      >
         <span style={{ fontSize: 28, filter: isFlameLit ? 'none' : 'grayscale(1) opacity(0.4)', transition: 'filter 0.2s' }}>
           🔥
         </span>
@@ -101,6 +108,23 @@ export function StatsStrip({
           </span>{' '}
           mastered
         </span>
+        {mounted && dailyTarget > 0 && (
+          <>
+            <span style={{ color: 'var(--text-faint)' }}>·</span>
+            <span title="Configured in Settings → Daily Revision Goal">
+              goal{' '}
+              <span
+                style={{
+                  fontFamily: 'var(--font-geist-mono), monospace',
+                  fontWeight: 600,
+                  color: completedTodayCount >= dailyTarget ? 'var(--success)' : 'var(--text-strong)',
+                }}
+              >
+                {completedTodayCount}/{dailyTarget}
+              </span>
+            </span>
+          </>
+        )}
       </div>
     </div>
   );

@@ -23,7 +23,11 @@ type ToolbarProps = {
 };
 
 const DIFFICULTIES = ['EASY', 'MEDIUM', 'HARD'];
-const STATUSES = ['ACTIVE', 'MASTERED', 'RETIRED'];
+const STATUSES = [
+  { value: 'ACTIVE', label: 'Active' },
+  { value: 'MASTERED', label: 'Mastered' },
+  { value: 'RETIRED', label: 'Archived' },
+];
 const PLATFORMS = [
   { value: 'LEETCODE', label: 'LeetCode' },
   { value: 'CODEFORCES', label: 'Codeforces' },
@@ -216,7 +220,10 @@ export function Toolbar({
 
   const activeFilters = [
     ...difficultyFilter.map((d) => ({ label: d.charAt(0) + d.slice(1).toLowerCase(), remove: () => toggleDifficulty(d) })),
-    ...statusFilter.map((s) => ({ label: s.charAt(0) + s.slice(1).toLowerCase(), remove: () => toggleStatus(s) })),
+    ...statusFilter.map((s) => ({
+      label: STATUSES.find((item) => item.value === s)?.label ?? (s.charAt(0) + s.slice(1).toLowerCase()),
+      remove: () => toggleStatus(s),
+    })),
     ...platformFilter.map((p) => ({
       label: PLATFORMS.find((item) => item.value === p)?.label ?? p,
       remove: () => togglePlatform(p),
@@ -340,7 +347,7 @@ export function Toolbar({
             <div style={{ borderTop: '1px solid var(--input-border)', margin: '6px 0' }} />
             <div style={{ padding: '2px 4px 6px', fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Status</div>
             {STATUSES.map((s) => (
-              <CheckItem key={s} label={s.charAt(0) + s.slice(1).toLowerCase()} checked={statusFilter.includes(s)} onChange={() => toggleStatus(s)} />
+              <CheckItem key={s.value} label={s.label} checked={statusFilter.includes(s.value)} onChange={() => toggleStatus(s.value)} />
             ))}
             <div style={{ borderTop: '1px solid var(--input-border)', margin: '6px 0' }} />
             <div style={{ padding: '2px 4px 6px', fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Platform</div>

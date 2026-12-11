@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { signOut, useSession } from 'next-auth/react';
 import { PlatformLogo } from '@/lib/platforms/logos';
-import { Upload, Pause, Play, Loader2, Shield } from 'lucide-react';
+import { Upload, Pause, Play, Loader2, Shield, Volume2, VolumeX } from 'lucide-react';
 import { format } from 'date-fns';
 import { ImportModal } from '@/components/import-modal';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { useRevisionHold } from '@/hooks/use-revision-hold';
 import { isAdminEmail } from '@/lib/admin';
+import { useSoundMuted, setSoundMuted } from '@/lib/sound';
+import { toast } from '@/components/ui/toast';
 
 const PLATFORMS = [
   { id: 'LEETCODE', label: 'LeetCode' },
@@ -140,10 +142,10 @@ export default function SettingsPage() {
   const [savedMessage, setSavedMessage] = useState<string | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
-  const [importToast, setImportToast] = useState<string | null>(null);
   const { activeHold, pausedDays, mutating: holdMutating, startHold, resumeHold } = useRevisionHold();
   const [holdNotice, setHoldNotice] = useState<string | null>(null);
   const [serverIsAdmin, setServerIsAdmin] = useState(false);
+  const soundMuted = useSoundMuted();
 
   useEffect(() => {
     // Load local storage preferences
@@ -178,6 +180,7 @@ export default function SettingsPage() {
       if (res.ok) {
         await updateSession();
         setSavedMessage('Name updated successfully');
+        toast.success('Profile updated');
         setTimeout(() => setSavedMessage(null), 3000);
       }
     } catch (e) {
@@ -207,18 +210,23 @@ export default function SettingsPage() {
     try {
       if (activeHold) {
         const res = await resumeHold();
-        setHoldNotice(
+        const msg =
           res.daysShifted > 0
             ? `Resumed — shifted ${res.problemsUpdated} ${res.problemsUpdated === 1 ? 'problem' : 'problems'} by ${res.daysShifted}d`
-            : 'Revisions resumed'
-        );
+            : 'Revisions resumed';
+        setHoldNotice(msg);
+        toast.success(msg);
       } else {
         await startHold();
-        setHoldNotice('Revisions put on hold — due dates and streak are frozen');
+        const msg = 'Revisions put on hold — due dates and streak are frozen';
+        setHoldNotice(msg);
+        toast.info('Revisions on hold', { description: 'Due dates and streak are frozen' });
       }
       setTimeout(() => setHoldNotice(null), 4000);
     } catch (e: any) {
-      setHoldNotice(e.message ?? 'Failed to update revision hold');
+      const errMsg = e.message ?? 'Failed to update revision hold';
+      setHoldNotice(errMsg);
+      toast.error(errMsg);
     }
   };
 
@@ -567,7 +575,7 @@ export default function SettingsPage() {
                   })}
                 </div>
                 <span style={{ fontSize: 11, color: 'var(--text-subtle)', marginTop: 6, display: 'block' }}>
-                  Target number of problem revisions per day.
+                  Shown as your daily target on Daily Revision and default import pace.
                 </span>
               </div>
 
@@ -579,6 +587,46 @@ export default function SettingsPage() {
                 <ThemeToggle variant="segmented" />
                 <span style={{ fontSize: 11, color: 'var(--text-subtle)', marginTop: 6, display: 'block' }}>
                   Switch between light and dark mode across Recall.
+                </span>
+              </div>
+
+              {/* Interface Sounds Preference */}
+              <div>
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 500, color: 'var(--text-dim)', marginBottom: 6 }}>
+                  Interface Sounds
+                </label>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSoundMuted(false)}
+                    className={`flex-1 py-2 px-3 rounded-md text-xs font-medium transition-all cursor-pointer border ${
+                      !soundMuted
+                        ? 'bg-primary text-primary-foreground border-primary shadow-sm font-semibold'
+                        : 'bg-secondary text-muted-foreground border-border hover:text-foreground'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5 justify-center">
+                      <Volume2 size={14} />
+                      On
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSoundMuted(true)}
+                    className={`flex-1 py-2 px-3 rounded-md text-xs font-medium transition-all cursor-pointer border ${
+                      soundMuted
+                        ? 'bg-primary text-primary-foreground border-primary shadow-sm font-semibold'
+                        : 'bg-secondary text-muted-foreground border-border hover:text-foreground'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5 justify-center">
+                      <VolumeX size={14} />
+                      Muted
+                    </span>
+                  </button>
+                </div>
+                <span style={{ fontSize: 11, color: 'var(--text-subtle)', marginTop: 6, display: 'block' }}>
+                  Subtle audio cues for notifications and actions.
                 </span>
               </div>
 
@@ -847,33 +895,12 @@ export default function SettingsPage() {
           open={showImportModal}
           onClose={() => setShowImportModal(false)}
           onImportComplete={(res) => {
-            setImportToast(
-              `Successfully imported ${res.imported} problems${res.skipped > 0 ? ` (${res.skipped} skipped)` : ''}`
+            toast.success(
+              `Imported ${res.imported} problems`,
+              res.skipped > 0 ? { description: `${res.skipped} skipped` } : undefined
             );
-            setTimeout(() => setImportToast(null), 4000);
           }}
         />
-      )}
-
-      {/* Toast notification */}
-      {importToast && (
-        <div
-          style={{
-            position: 'fixed',
-            bottom: 24,
-            right: 24,
-            zIndex: 1000,
-            background: 'var(--popover)',
-            border: '1px solid var(--popover-border)',
-            borderRadius: 6,
-            color: 'var(--text-strong)',
-            fontSize: 13,
-            padding: '10px 16px',
-            boxShadow: 'var(--shadow-modal)',
-          }}
-        >
-          {importToast}
-        </div>
       )}
     </div>
   );

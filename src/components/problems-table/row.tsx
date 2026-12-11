@@ -1,13 +1,14 @@
 'use client';
 
 import { formatDistanceToNow, startOfDay } from 'date-fns';
-import { DifficultyPickerCell, TopicPickerCell } from './columns';
+import { DifficultyPickerCell, TopicPickerCell, TopLevelPortal } from './columns';
 import { PlatformLogo } from '@/lib/platforms/logos';
 import { shiftDateByDays, isArchiveSentinelDate } from '@/lib/hold';
+import { getConfidenceIntervalPreviews, type Confidence } from '@/lib/scheduling';
 
 import { useState, useRef, useEffect } from 'react';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
-import { Bookmark, Pencil } from 'lucide-react';
+import { Bookmark, Pencil, RotateCcw } from 'lucide-react';
 
 // Status dot + label — derives from problem.status and revisions[0].confidence
 export function StatusCell({ problem }: { problem: any }) {
@@ -21,9 +22,9 @@ export function StatusCell({ problem }: { problem: any }) {
   }
   if (problem.status === 'RETIRED') {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <div title="Paused from Daily Revision; kept in your table" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <div data-status-dot style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--muted-foreground)', flexShrink: 0 }} />
-        <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: 'var(--muted-foreground)' }}>Retired</span>
+        <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: 'var(--muted-foreground)' }}>Archived</span>
       </div>
     );
   }
@@ -32,9 +33,9 @@ export function StatusCell({ problem }: { problem: any }) {
 
   if (!latestConfidence || problem.revisionCount === 0) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <div title="Active in queue — 1st revision pending" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <div data-status-dot style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--text-dim)', flexShrink: 0 }} />
-        <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-dim)' }}>Not started</span>
+        <span data-status-label style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-dim)' }}>Waiting</span>
       </div>
     );
   }
@@ -63,16 +64,81 @@ export function StatusCell({ problem }: { problem: any }) {
   );
 }
 
-// Next revision formatted date string helper
+const QUICK_REVISE_OPTIONS: {
+  conf: Confidence;
+  label: string;
+  color: string;
+  bg: string;
+  border: string;
+}[] = [
+  { conf: 'CLEAN', label: 'Clean', color: '#34d399', bg: 'rgba(16, 185, 129, 0.12)', border: 'rgba(16, 185, 129, 0.35)' },
+  { conf: 'SHAKY', label: 'Shaky', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.12)', border: 'rgba(245, 158, 11, 0.35)' },
+  { conf: 'STRUGGLED', label: 'Struggled', color: '#f87171', bg: 'rgba(248, 113, 113, 0.12)', border: 'rgba(248, 113, 113, 0.35)' },
+];
+
+// Next revision formatted date string helper + inline quick-revise / revise-again actions
 function NextRevisionCell({
   problem,
   isOnHold = false,
   pausedDays = 0,
+  onQuickRevise,
+  onReviseAgain,
 }: {
   problem: any;
   isOnHold?: boolean;
   pausedDays?: number;
+  onQuickRevise?: (id: string, confidence: Confidence) => Promise<void> | void;
+  onReviseAgain?: (id: string) => Promise<void> | void;
 }) {
+  const [open, setOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [hoveredOpt, setHoveredOpt] = useState<Confidence | null>(null);
+  const [reviseAgainHovered, setReviseAgainHovered] = useState(false);
+  const btnRef = useRef<HTMLButtonElement>(null);
+
+  if (problem.status === 'MASTERED') {
+    if (!onReviseAgain) {
+      return <span style={{ fontSize: 13, color: 'var(--text-faint)', fontFamily: 'var(--font-geist-mono), monospace' }}>—</span>;
+    }
+    return (
+      <button
+        type="button"
+        disabled={submitting}
+        onMouseEnter={() => setReviseAgainHovered(true)}
+        onMouseLeave={() => setReviseAgainHovered(false)}
+        onClick={async (e) => {
+          e.stopPropagation();
+          setSubmitting(true);
+          try {
+            await onReviseAgain(problem.id);
+          } finally {
+            setSubmitting(false);
+          }
+        }}
+        title="Pull back into active revision rotation (due in 3d)"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 5,
+          background: reviseAgainHovered ? 'var(--secondary)' : 'transparent',
+          border: `1px solid ${reviseAgainHovered ? 'var(--border)' : 'transparent'}`,
+          borderRadius: 5,
+          padding: '2px 7px',
+          marginLeft: -7,
+          fontSize: 12,
+          fontFamily: 'var(--font-geist-mono), monospace',
+          color: reviseAgainHovered ? '#a78bfa' : 'var(--text-muted)',
+          cursor: submitting ? 'not-allowed' : 'pointer',
+          opacity: submitting ? 0.6 : 1,
+          transition: 'all 0.15s ease',
+        }}
+      >
+        <RotateCcw size={11} />
+        <span>{submitting ? 'Moving...' : 'Revise again'}</span>
+      </button>
+    );
+  }
+
   if (problem.status !== 'ACTIVE') {
     return <span style={{ fontSize: 13, color: 'var(--text-faint)', fontFamily: 'var(--font-geist-mono), monospace' }}>—</span>;
   }
@@ -122,7 +188,98 @@ function NextRevisionCell({
     );
   }
 
-  return <span style={{ fontSize: 13, color, fontFamily: 'var(--font-geist-mono), monospace', fontVariantNumeric: 'tabular-nums' }}>{text}</span>;
+  const isDueNow = diffDays <= 0;
+  if (!isDueNow || !onQuickRevise) {
+    return <span style={{ fontSize: 13, color, fontFamily: 'var(--font-geist-mono), monospace', fontVariantNumeric: 'tabular-nums' }}>{text}</span>;
+  }
+
+  const previews = getConfidenceIntervalPreviews(problem.currentStep ?? 0);
+
+  return (
+    <div style={{ display: 'inline-block' }}>
+      <button
+        ref={btnRef}
+        type="button"
+        disabled={submitting}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((o) => !o);
+        }}
+        title="Click to log revision directly"
+        style={{
+          background: open ? 'var(--secondary)' : 'transparent',
+          border: 'none',
+          borderBottom: '1px dashed currentColor',
+          borderRadius: 3,
+          padding: '1px 2px',
+          fontSize: 13,
+          color,
+          fontFamily: 'var(--font-geist-mono), monospace',
+          fontVariantNumeric: 'tabular-nums',
+          cursor: submitting ? 'not-allowed' : 'pointer',
+          opacity: submitting ? 0.6 : 1,
+          transition: 'background 0.12s ease, opacity 0.12s ease',
+        }}
+      >
+        {text}
+      </button>
+
+      {open && (
+        <TopLevelPortal anchorRef={btnRef} onClose={() => setOpen(false)} width={215}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <div style={{ padding: '4px 8px 3px', fontSize: 10.5, color: 'var(--text-subtle)', lineHeight: 1.35 }}>
+              Re-solved on site? Log recall:
+            </div>
+            {QUICK_REVISE_OPTIONS.map((opt) => {
+              const isHov = hoveredOpt === opt.conf;
+              const preview = previews[opt.conf];
+              return (
+                <button
+                  key={opt.conf}
+                  type="button"
+                  disabled={submitting}
+                  onMouseEnter={() => setHoveredOpt(opt.conf)}
+                  onMouseLeave={() => setHoveredOpt(null)}
+                  onClick={async (e) => {
+                    e.stopPropagation();
+                    setOpen(false);
+                    setSubmitting(true);
+                    try {
+                      await onQuickRevise(problem.id, opt.conf);
+                    } finally {
+                      setSubmitting(false);
+                    }
+                  }}
+                  title={preview.description}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    width: '100%',
+                    padding: '6px 8px',
+                    borderRadius: 5,
+                    border: `1px solid ${isHov ? opt.border : 'transparent'}`,
+                    background: isHov ? opt.bg : 'transparent',
+                    color: isHov ? opt.color : 'var(--text-normal)',
+                    fontSize: 12.5,
+                    fontWeight: 500,
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                    transition: 'all 0.12s ease',
+                  }}
+                >
+                  <span>{opt.label}</span>
+                  <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 11, color: isHov ? opt.color : 'var(--text-subtle)' }}>
+                    {preview.short}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </TopLevelPortal>
+      )}
+    </div>
+  );
 }
 
 // Star toggle — Lucide Star icon with golden glow & hover effect
@@ -172,10 +329,12 @@ function StarCell({ problem, onToggle }: { problem: any; onToggle: () => void })
 function InlineEditCell({
   initialValue = '',
   maxWidth = 180,
+  placeholder = 'Add note...',
   onSave,
 }: {
   initialValue?: string;
   maxWidth?: number;
+  placeholder?: string;
   onSave: (val: string) => Promise<void> | void;
 }) {
   const [editing, setEditing] = useState(false);
@@ -299,9 +458,10 @@ function InlineEditCell({
             whiteSpace: 'nowrap',
             flex: 1,
             maxWidth: maxWidth - 24,
+            color: truncated ? 'var(--text-muted)' : 'var(--text-faint)',
           }}
         >
-          {truncated}
+          {truncated || (hovered ? placeholder : '')}
         </span>
         {hovered && (
           <Pencil
@@ -376,9 +536,11 @@ type ProblemRowProps = {
   onTopicSave: (id: string, topic: string) => Promise<void> | void;
   onNotesSave: (id: string, notes: string) => Promise<void> | void;
   onCustomFieldSave: (id: string, columnName: string, value: string) => Promise<void> | void;
+  onQuickRevise?: (id: string, confidence: Confidence) => Promise<void> | void;
+  onReviseAgain?: (id: string) => Promise<void> | void;
 };
 
-export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHold = false, pausedDays = 0, onToggleSelect, onStarToggle, onDifficultySave, onTopicSave, onNotesSave, onCustomFieldSave }: ProblemRowProps) {
+export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHold = false, pausedDays = 0, onToggleSelect, onStarToggle, onDifficultySave, onTopicSave, onNotesSave, onCustomFieldSave, onQuickRevise, onReviseAgain }: ProblemRowProps) {
   const [hovered, setHovered] = useState(false);
   return (
     <tr
@@ -477,7 +639,13 @@ export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHo
 
       {/* Next Revision */}
       <td data-cell="next-revision" data-col="next-revision" style={{ width: 140, padding: '0 12px' }}>
-        <NextRevisionCell problem={problem} isOnHold={isOnHold} pausedDays={pausedDays} />
+        <NextRevisionCell
+          problem={problem}
+          isOnHold={isOnHold}
+          pausedDays={pausedDays}
+          onQuickRevise={onQuickRevise}
+          onReviseAgain={onReviseAgain}
+        />
       </td>
 
       {/* Notes — Notion-style in-place editable */}
@@ -485,6 +653,7 @@ export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHo
         <InlineEditCell
           initialValue={problem.notes ?? ''}
           maxWidth={190}
+          placeholder="Add note..."
           onSave={(val) => onNotesSave(problem.id, val)}
         />
       </td>
@@ -497,6 +666,7 @@ export function ProblemRow({ problem, columns, isSelected, isHighlighted, isOnHo
             <InlineEditCell
               initialValue={fields[col.name] ?? ''}
               maxWidth={140}
+              placeholder="Add value..."
               onSave={(val) => onCustomFieldSave(problem.id, col.name, val)}
             />
           </td>
