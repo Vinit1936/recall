@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { DifficultyChip, TopicChips } from '@/components/ui/pill';
+import { MAX_TOPIC_PILLS, splitUniqueTopics, toggleTopic } from '@/lib/topic-colors';
 
 export function getDifficultyStyle(difficulty: string): { bg: string; text: string; border: string } {
   switch (difficulty.trim().toUpperCase()) {
@@ -242,12 +243,25 @@ export function TopicPickerCell({
     }
   }, [open]);
 
-  const handleSelect = async (newTopic: string) => {
-    setOpen(false);
-    if (newTopic === topic) return;
+  const selectedTopics = splitUniqueTopics(topic);
+  const selectedKeys = new Set(selectedTopics.map((t) => t.toLowerCase()));
+  const atLimit = selectedTopics.length >= MAX_TOPIC_PILLS;
+
+  // Keep selected custom topics in the list so they can be removed too.
+  const availableTopics = Array.from(
+    new Map(
+      [...selectedTopics, ...DEFAULT_TOPICS].map((t) => [t.toLowerCase(), t])
+    ).values()
+  );
+
+  const handleToggle = async (newTopic: string) => {
+    const current = splitUniqueTopics(topic).join(', ');
+    const next = toggleTopic(topic, newTopic);
+    if (next === current) return;
+
     setSaving(true);
     try {
-      await onSave(newTopic);
+      await onSave(next);
     } catch {
       // Revert handled by parent/SWR
     } finally {
@@ -257,9 +271,9 @@ export function TopicPickerCell({
 
   // Filter topics
   const query = search.trim().toLowerCase();
-  const filtered = DEFAULT_TOPICS.filter((t) => t.toLowerCase().includes(query));
-  const hasExactMatch = DEFAULT_TOPICS.some((t) => t.toLowerCase() === query) || (topic && topic.toLowerCase() === query);
-  const showCreateOption = query.length > 0 && !hasExactMatch;
+  const filtered = availableTopics.filter((t) => t.toLowerCase().includes(query));
+  const hasExactMatch = availableTopics.some((t) => t.toLowerCase() === query);
+  const showCreateOption = query.length > 0 && !hasExactMatch && !atLimit;
 
   return (
     <div style={{ display: 'inline-flex', maxWidth: '100%', minWidth: 0 }}>
@@ -298,7 +312,7 @@ export function TopicPickerCell({
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && search.trim()) {
                   e.preventDefault();
-                  handleSelect(search.trim());
+                  void handleToggle(search.trim());
                 } else if (e.key === 'Escape') {
                   setOpen(false);
                 }
@@ -317,13 +331,21 @@ export function TopicPickerCell({
               }}
             />
 
+            <div style={{ padding: '0 2px', fontSize: 11, lineHeight: 1.4, color: 'var(--text-muted)' }}>
+              {selectedTopics.length === 0
+                ? `Select up to ${MAX_TOPIC_PILLS} topics`
+                : selectedTopics.length > MAX_TOPIC_PILLS
+                  ? `${selectedTopics.length} selected — remove until ${MAX_TOPIC_PILLS} remain`
+                  : `${selectedTopics.length} of ${MAX_TOPIC_PILLS} selected · click a checked topic to remove`}
+            </div>
+
             {/* List options */}
             <div style={{ maxHeight: 200, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 2 }}>
               {showCreateOption && (
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    handleSelect(search.trim());
+                    void handleToggle(search.trim());
                   }}
                   onMouseEnter={() => setHoveredOpt('__create__')}
                   onMouseLeave={() => setHoveredOpt(null)}
@@ -345,14 +367,26 @@ export function TopicPickerCell({
               )}
 
               {filtered.map((t) => {
-                const isSelected = t === topic;
+                const isSelected = selectedKeys.has(t.toLowerCase());
                 const isHovered = hoveredOpt === t;
+                const blockedByLimit = !isSelected && atLimit;
                 return (
                   <button
                     key={t}
+                    type="button"
+                    aria-pressed={isSelected}
+                    aria-disabled={blockedByLimit || saving}
+                    title={
+                      isSelected
+                        ? `Remove ${t}`
+                        : blockedByLimit
+                          ? `Remove a topic first (max ${MAX_TOPIC_PILLS})`
+                          : `Add ${t}`
+                    }
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleSelect(t);
+                      if (saving || blockedByLimit) return;
+                      void handleToggle(t);
                     }}
                     onMouseEnter={() => setHoveredOpt(t)}
                     onMouseLeave={() => setHoveredOpt(null)}
@@ -361,17 +395,37 @@ export function TopicPickerCell({
                       border: 'none',
                       borderRadius: 4,
                       padding: '5px 8px',
-                      cursor: 'pointer',
+                      cursor: saving || blockedByLimit ? 'not-allowed' : 'pointer',
+                      opacity: blockedByLimit ? 0.45 : saving ? 0.6 : 1,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
+                      gap: 6,
                       width: '100%',
                       textAlign: 'left',
                       outline: 'none',
+                      transition: 'background 0.15s ease, opacity 0.15s ease',
                     }}
                   >
                     <TopicChips value={t} allowOverflowFallback />
-                    {isSelected && <span style={{ color: 'var(--foreground)', fontSize: 12 }}>✓</span>}
+                    {isSelected ? (
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4,
+                          flexShrink: 0,
+                          color: 'var(--text-muted)',
+                          fontSize: 10.5,
+                          fontWeight: 500,
+                        }}
+                      >
+                        <span style={{ color: 'var(--foreground)', fontSize: 12 }}>✓</span>
+                        Remove
+                      </span>
+                    ) : !blockedByLimit ? (
+                      <span style={{ flexShrink: 0, color: 'var(--text-subtle)', fontSize: 14, lineHeight: 1 }}>+</span>
+                    ) : null}
                   </button>
                 );
               })}
