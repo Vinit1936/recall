@@ -9,7 +9,7 @@ import { Toolbar, type SortOrder } from './toolbar';
 import { ProblemRow } from './row';
 import { NewRow } from './new-row';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
-import { Star, MoreVertical, Trash2, Download, Bookmark, Upload, Pause, Play, Loader2, ArrowRight, HelpCircle, X } from 'lucide-react';
+import { Star, MoreVertical, Trash2, Download, Bookmark, Upload, Pause, Play, Loader2, ArrowRight, HelpCircle, X, CalendarClock } from 'lucide-react';
 import { ImportModal } from '@/components/import-modal';
 import { HowRecallWorksModal } from '@/components/app/how-recall-works-modal';
 import { computeTopicColumnWidth, getTopicColor, type TopicColor } from '@/lib/topic-colors';
@@ -1137,6 +1137,7 @@ export function ProblemsTable() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             data-import-button
+            className="tactile-btn"
             onClick={() => setShowImportModal(true)}
             title="Import problems from CSV / Excel"
             style={{
@@ -1173,6 +1174,7 @@ export function ProblemsTable() {
 
           <button
             data-download-button
+            className="tactile-btn"
             onClick={handleExportCSV}
             title="Export problems to CSV"
             style={{
@@ -1209,6 +1211,7 @@ export function ProblemsTable() {
 
           <button
             data-new-problem-button
+            className="tactile-primary-btn"
             id="new-problem-btn"
             onClick={openNewRow}
             style={{
@@ -1357,16 +1360,12 @@ export function ProblemsTable() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-              <span
+              <CalendarClock
+                size={15}
+                strokeWidth={1.65}
+                aria-hidden="true"
                 style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: '50%',
-                  background: overdueTotal > 0 ? '#f59e0b' : 'var(--foreground)',
-                  boxShadow:
-                    overdueTotal > 0
-                      ? '0 0 0 3px rgba(245, 158, 11, 0.14)'
-                      : '0 0 0 3px rgba(161, 161, 170, 0.14)',
+                  color: overdueTotal > 0 ? '#f59e0b' : 'var(--text-dim)',
                   flexShrink: 0,
                 }}
               />
