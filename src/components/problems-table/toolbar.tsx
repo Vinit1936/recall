@@ -67,6 +67,7 @@ function DropdownMenu({ label, children }: { label: string; children: React.Reac
   return (
     <div ref={ref} style={{ position: 'relative' }}>
       <button
+        className="tactile-btn"
         onClick={() => setOpen((o) => !o)}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -259,6 +260,7 @@ export function Toolbar({
           </svg>
           <input
             data-search-input
+            className="tactile-input"
             ref={searchInputRef}
             value={searchVal}
             onChange={(e) => handleSearch(e.target.value)}
@@ -406,6 +408,7 @@ export function Toolbar({
         {/* Arrow Flip Toggle Icon Button */}
         <button
           data-redundant-sort-icon-button
+          className="tactile-btn"
           onClick={onSortOrderToggle}
           title={sortOrder === 'asc' ? 'Ascending Order (click for Descending)' : 'Descending Order (click for Ascending)'}
           style={{

@@ -141,8 +141,14 @@ describe('Sidebar & sidebar-state', () => {
     expect(html).toContain('Settings');
     expect(html).toContain('How it works');
     expect(html).toContain('Feedback');
+    expect(html).toContain('data-creator-card="sidebar"');
+    expect(html).toContain('Vinit Patil');
+    expect(html).toContain('https://twitter.com/vinitpatil193');
+    expect(html).toContain('https://www.linkedin.com/in/vinitpatil19/');
     expect(html).toContain('data-sidebar-github');
+    expect(html).not.toContain('data-creator-card-dismiss');
     expect(html).toContain('Sign out');
+    expect(html.indexOf('data-creator-card="sidebar"')).toBeLessThan(html.indexOf('Sign out'));
   });
 
   it('renders the daily revision red dot indicator when revisions are pending and omits it when none are due', () => {

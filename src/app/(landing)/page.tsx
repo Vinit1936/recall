@@ -10,6 +10,7 @@ import { Capabilities } from '@/components/landing/capabilities';
 import { FAQ } from '@/components/landing/faq';
 import { FinalCTA } from '@/components/landing/final-cta';
 import { Footer } from '@/components/landing/footer';
+import { LandingCreatorPopup } from '@/components/landing/creator-popup';
 import DotBackgroundDemo from '@/components/dot-background-demo';
 
 const TableDemo = dynamic(
@@ -40,6 +41,7 @@ export default function LandingPage() {
         <FinalCTA />
         <Footer />
       </main>
+      <LandingCreatorPopup />
     </DotBackgroundDemo>
   );
 }

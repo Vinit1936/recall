@@ -1,17 +1,9 @@
 'use client';
 
 import type { AnchorHTMLAttributes, CSSProperties, Ref } from 'react';
-import { useState, useEffect } from 'react';
-
-function formatStars(count: number): string {
-  if (count >= 1_000_000) {
-    return `${(count / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
-  }
-  if (count >= 1_000) {
-    return `${(count / 1_000).toFixed(1).replace(/\.0$/, '')}k`;
-  }
-  return count.toString();
-}
+import { useState } from 'react';
+import { formatStars, useGitHubStars } from '@/hooks/use-github-stars';
+import { CREATOR_INFO } from '@/lib/creator';
 
 type GitHubStarButtonProps = Omit<
   AnchorHTMLAttributes<HTMLAnchorElement>,
@@ -36,50 +28,15 @@ export function GitHubStarButton({
   ref,
   ...anchorProps
 }: GitHubStarButtonProps = {}) {
-  // Keep the server and first client render identical. The cache is read after
-  // hydration so a previous API response cannot cause a hydration mismatch.
-  const [stars, setStars] = useState<number>(4);
+  const stars = useGitHubStars();
   const [isHovered, setIsHovered] = useState(false);
-
-  useEffect(() => {
-    let mounted = true;
-    let cachedStars: number | null = null;
-
-    try {
-      const cachedValue = localStorage.getItem('recall_github_stars');
-      const parsedStars = cachedValue === null ? Number.NaN : Number(cachedValue);
-      if (Number.isFinite(parsedStars) && parsedStars >= 0) {
-        cachedStars = parsedStars;
-      }
-    } catch {
-      // The server fallback remains active when storage is unavailable.
-    }
-
-    fetch('/api/github/stars')
-      .then((res) => res.json())
-      .then((data) => {
-        if (mounted && typeof data?.stars === 'number') {
-          setStars(data.stars);
-          try {
-            localStorage.setItem('recall_github_stars', String(data.stars));
-          } catch {}
-        }
-      })
-      .catch(() => {
-        if (mounted && cachedStars !== null) setStars(cachedStars);
-      });
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   if (variant === 'sidebar') {
     return (
       <a
         ref={ref}
         data-sidebar-github
-        href="https://github.com/Vinit1936/Recall"
+        href={CREATOR_INFO.githubRepoUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Star Recall on GitHub (${stars} stars)`}
@@ -136,7 +93,7 @@ export function GitHubStarButton({
   return (
     <a
       data-nav-github
-      href="https://github.com/Vinit1936/Recall"
+      href={CREATOR_INFO.githubRepoUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Star Recall on GitHub (${stars} stars)`}

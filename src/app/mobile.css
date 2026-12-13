@@ -39,9 +39,37 @@
     min-width: 44px;
   }
 
-  p a, span a, td a, th a, [data-inline-link], [data-heatmap-container] *, [data-heatmap-inner] *, [data-new-row="true"] *, .import-modal-container button, .import-modal-container a, [data-nav-theme], [data-hero-cta-btn], [data-hero-producthunt] {
+  p a, span a, td a, th a, [data-inline-link], [data-heatmap-container] *, [data-heatmap-inner] *, [data-new-row="true"] *, .import-modal-container button, .import-modal-container a, [data-nav-theme], [data-hero-cta-btn], [data-hero-producthunt], [data-creator-popup] [data-creator-card-dismiss] {
     min-height: auto !important;
     min-width: auto !important;
+  }
+
+  .creator-landing-popup-shell {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    width: auto !important;
+    max-width: 390px !important;
+    margin: 0 auto !important;
+  }
+
+  [data-creator-popup] [data-creator-card-dismiss] {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+
+  [data-creator-popup] .creator-card-social-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  [data-creator-popup] .creator-card-star-btn {
+    min-height: 44px !important;
+    height: 44px !important;
   }
 
   /* ----------------------------------------------------

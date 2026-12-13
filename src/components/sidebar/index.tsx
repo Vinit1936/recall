@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
 import {
+  LayoutGrid,
+  CalendarDays,
   Settings,
   MessageSquare,
   HelpCircle,
@@ -16,6 +18,7 @@ import { FeedbackModal } from '@/components/feedback-modal';
 import { HowRecallWorksModal } from '@/components/app/how-recall-works-modal';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { GitHubStarButton } from '@/components/landing/github-star-button';
+import { CreatorSupportCard } from '@/components/creator-support-card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useDueSummary } from '@/hooks/use-due-summary';
 import {
@@ -31,31 +34,17 @@ const navItems = [
   {
     label: 'All Problems',
     href: '/dashboard',
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" opacity="0.7" />
-        <rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor" opacity="0.7" />
-        <rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor" opacity="0.7" />
-        <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" opacity="0.7" />
-      </svg>
-    ),
+    icon: <LayoutGrid size={15} strokeWidth={1.65} />,
   },
   {
     label: 'Daily Revision',
     href: '/daily',
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <rect x="1" y="3" width="14" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
-        <path d="M5 1v3M11 1v3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-        <path d="M1 7h14" stroke="currentColor" strokeWidth="1.2" />
-        <circle cx="8" cy="11" r="1.5" fill="currentColor" opacity="0.8" />
-      </svg>
-    ),
+    icon: <CalendarDays size={15} strokeWidth={1.65} />,
   },
   {
     label: 'Settings',
     href: '/settings',
-    icon: <Settings size={16} />,
+    icon: <Settings size={15} strokeWidth={1.65} />,
   },
 ];
 
@@ -211,13 +200,24 @@ export function SidebarView({
                             data-daily-due-badge
                             style={{
                               marginLeft: 'auto',
+                              marginRight: 2,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              minWidth: 16,
+                              height: 16,
+                              padding: dueCount < 10 ? 0 : '0 4px',
+                              borderRadius: 9999,
+                              background: 'rgba(239, 68, 68, 0.14)',
+                              border: '1px solid rgba(239, 68, 68, 0.28)',
+                              color: '#ef4444',
                               fontFamily: 'var(--font-geist-mono), monospace',
-                              fontSize: 12,
-                              fontWeight: 480,
+                              fontSize: 9.5,
+                              fontWeight: 600,
                               fontVariantNumeric: 'tabular-nums',
                               letterSpacing: '-0.02em',
-                              color: '#F7981E',
                               lineHeight: 1,
+                              flexShrink: 0,
                             }}
                           >
                             {dueCount}
@@ -261,7 +261,7 @@ export function SidebarView({
                   className="sidebar-nav-item"
                 >
                   <span className="sidebar-nav-icon">
-                    <HelpCircle size={16} />
+                    <HelpCircle size={15} strokeWidth={1.65} />
                   </span>
                   <span
                     className="sidebar-nav-content"
@@ -289,7 +289,7 @@ export function SidebarView({
                   className="sidebar-nav-item"
                 >
                   <span className="sidebar-nav-icon">
-                    <MessageSquare size={16} />
+                    <MessageSquare size={15} strokeWidth={1.65} />
                   </span>
                   <span
                     className="sidebar-nav-content"
@@ -304,33 +304,21 @@ export function SidebarView({
               Feedback
             </TooltipContent>
           </Tooltip>
-
-          {/* Minimal GitHub Star Nav Item */}
-          <Tooltip disabled={!collapsed}>
-            <TooltipTrigger
-              delay={100}
-              render={
-                <GitHubStarButton
-                  variant="sidebar"
-                  collapsed={collapsed}
-                  hideTitle={collapsed}
-                />
-              }
-            />
-            <TooltipContent side="right" sideOffset={16} className="sidebar-tooltip-popup">
-              Star on GitHub
-            </TooltipContent>
-          </Tooltip>
         </nav>
 
-        {/* User + Sign out (expanded) & Compact Theme/Sign out rail actions (collapsed) */}
+        {/* Creator Support Card + User + Sign out (expanded) & Compact rail actions (collapsed) */}
         <div className={`sidebar-footer ${userLabel ? 'sidebar-footer--has-user' : ''}`}>
           <div
             className="sidebar-footer-expanded"
             aria-hidden={collapsed || undefined}
           >
+            <CreatorSupportCard
+              variant="sidebar"
+              tabIndex={collapsed ? -1 : undefined}
+            />
+
             {userLabel && (
-              <div style={{ marginBottom: 10 }}>
+              <div className="sidebar-footer-user" style={{ marginBottom: 10 }}>
                 <div
                   style={{
                     fontSize: 12,
@@ -359,6 +347,24 @@ export function SidebarView({
             className="sidebar-footer-collapsed"
             aria-hidden={!collapsed || undefined}
           >
+            <Tooltip disabled={!collapsed}>
+              <TooltipTrigger
+                delay={100}
+                render={
+                  <GitHubStarButton
+                    variant="sidebar"
+                    collapsed={collapsed}
+                    hideTitle
+                    tabIndex={!collapsed ? -1 : undefined}
+                    style={{ width: '100%', height: 34 }}
+                  />
+                }
+              />
+              <TooltipContent side="right" sideOffset={16} className="sidebar-tooltip-popup">
+                Star on GitHub
+              </TooltipContent>
+            </Tooltip>
+
             <Tooltip disabled={!collapsed}>
               <TooltipTrigger
                 delay={100}
