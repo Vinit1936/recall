@@ -15,6 +15,9 @@ enum Platform {
   GFG
   HACKERRANK
   CODECHEF
+  TUF
+  CODINGNINJAS
+  OTHER
 }
 
 enum Difficulty {
@@ -53,6 +56,35 @@ model User {
   accounts      Account[]
   sessions      Session[]
   revisionHolds RevisionHold[]
+  sheetProgress SheetItemProgress[]
+  sheetPins     UserSheetPin[]
+}
+
+model SheetItemProgress {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Canonical problem identity across sheets:
+  // e.g. "leetcode:two-sum", "tuf:pattern-1", "gfg:reverse-a-string"
+  canonicalKey String
+  completed    Boolean  @default(true)
+  bookmarked   Boolean  @default(false)
+  completedAt  DateTime @default(now())
+
+  @@unique([userId, canonicalKey])
+  @@index([userId])
+}
+
+model UserSheetPin {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sheetSlug String
+  pinnedAt  DateTime @default(now())
+
+  @@unique([userId, sheetSlug])
+  @@index([userId])
 }
 
 model RevisionHold {

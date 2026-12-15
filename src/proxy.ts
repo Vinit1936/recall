@@ -7,7 +7,10 @@ export default auth((req) => {
 
   const isAuthRoute = nextUrl.pathname.startsWith('/auth');
   const isApiAuth = nextUrl.pathname.startsWith('/api/auth');
-  const isPublicApi = isApiAuth || nextUrl.pathname.startsWith('/api/github');
+  const isPublicApi =
+    isApiAuth ||
+    nextUrl.pathname.startsWith('/api/github') ||
+    (nextUrl.pathname.startsWith('/api/sheets/') && req.method === 'GET');
   const isApiRoute = nextUrl.pathname.startsWith('/api/');
   const isProtectedRoute =
     nextUrl.pathname.startsWith('/dashboard') ||

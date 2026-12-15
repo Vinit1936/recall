@@ -39,7 +39,7 @@
     min-width: 44px;
   }
 
-  p a, span a, td a, th a, [data-inline-link], [data-heatmap-container] *, [data-heatmap-inner] *, [data-new-row="true"] *, .import-modal-container button, .import-modal-container a, [data-nav-theme], [data-hero-cta-btn], [data-hero-producthunt], [data-creator-popup] [data-creator-card-dismiss] {
+  p a, span a, td a, th a, [data-inline-link], [data-sheet-compact], [data-heatmap-container] *, [data-heatmap-inner] *, [data-new-row="true"] *, .import-modal-container button, .import-modal-container a, [data-nav-theme], [data-hero-cta-btn], [data-hero-producthunt], [data-creator-popup] [data-creator-card-dismiss] {
     min-height: auto !important;
     min-width: auto !important;
   }

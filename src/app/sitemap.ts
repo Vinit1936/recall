@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { SHEET_CATALOG } from '@/data/sheets';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://recallx.tech').replace(/\/$/, '');
@@ -11,6 +12,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 1.0,
     },
+    {
+      url: `${baseUrl}/sheets`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    ...SHEET_CATALOG.map((sheet) => ({
+      url: `${baseUrl}/sheets/${sheet.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
     {
       url: `${baseUrl}/dashboard`,
       lastModified: currentDate,

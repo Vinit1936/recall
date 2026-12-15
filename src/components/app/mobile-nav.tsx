@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 import { ListFilter, Calendar, Settings, Sun, Moon } from 'lucide-react';
+import { SheetRoadmapIcon } from '@/components/ui/sheet-roadmap-icon';
 import { useTheme } from '@/components/theme-provider';
 import { useDueSummary } from '@/hooks/use-due-summary';
 
@@ -18,6 +19,11 @@ const navItems = [
     label: 'Daily',
     href: '/daily',
     icon: Calendar,
+  },
+  {
+    label: 'Sheets',
+    href: '/sheets',
+    icon: SheetRoadmapIcon,
   },
   {
     label: 'Settings',
@@ -64,7 +70,9 @@ export function MobileNav() {
       }}
     >
       {navItems.map((item) => {
-        const isActive = pathname === item.href;
+        const isActive =
+          pathname === item.href ||
+          (item.href === '/sheets' && pathname.startsWith('/sheets/'));
         const Icon = item.icon;
 
         return (

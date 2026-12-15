@@ -13,7 +13,15 @@ export type RecallField =
   | 'skip'
   | `custom:${string}`;
 
-export type Platform = 'LEETCODE' | 'CODEFORCES' | 'GFG' | 'HACKERRANK' | 'CODECHEF';
+export type Platform =
+  | 'LEETCODE'
+  | 'CODEFORCES'
+  | 'GFG'
+  | 'HACKERRANK'
+  | 'CODECHEF'
+  | 'TUF'
+  | 'CODINGNINJAS'
+  | 'OTHER';
 
 export type ParsedFile = {
   headers: string[];
@@ -416,6 +424,8 @@ export function detectPlatformFromUrl(url?: string | null): Platform | null {
   if (lower.includes('geeksforgeeks.org') || lower.includes('gfg')) return 'GFG';
   if (lower.includes('hackerrank.com')) return 'HACKERRANK';
   if (lower.includes('codechef.com')) return 'CODECHEF';
+  if (lower.includes('takeuforward.org')) return 'TUF';
+  if (lower.includes('codingninjas.com') || lower.includes('naukri.com/code360')) return 'CODINGNINJAS';
 
   return null;
 }
@@ -429,6 +439,9 @@ export function normalizePlatform(value?: string | null): Platform | null {
   if (v === 'gfg' || v === 'geeksforgeeks') return 'GFG';
   if (v === 'hackerrank' || v === 'hr') return 'HACKERRANK';
   if (v === 'codechef' || v === 'cc') return 'CODECHEF';
+  if (v === 'tuf' || v === 'takeuforward') return 'TUF';
+  if (v === 'codingninjas' || v === 'codestudio' || v === 'code360') return 'CODINGNINJAS';
+  if (v === 'other') return 'OTHER';
 
   return null;
 }

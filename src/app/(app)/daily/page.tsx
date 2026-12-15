@@ -160,6 +160,7 @@ export default function DailyRevisionPage() {
   });
 
   const activeDueList = [...overdue, ...dueToday];
+
   const totalProblems = allList.length;
   const masteredCount = allList.filter((p: any) => p.status === 'MASTERED').length;
   const dueCount = activeDueList.length;

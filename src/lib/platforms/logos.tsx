@@ -1,6 +1,5 @@
 import * as React from 'react';
 
-// @ts-ignore
 import HackerRankImg from '../../../utils/HackerRank.png';
 
 export type PlatformLogoProps = {
@@ -26,8 +25,8 @@ const hackerRankSrc = typeof HackerRankImg === 'string' ? HackerRankImg : Hacker
 
 const LOGO_CONFIG: Record<string, LogoConfigItem> = {
   LEETCODE: {
-    light: 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/leetcode.svg',
-    dark: 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/leetcode-dark.svg',
+    light: '/leetcode.svg',
+    dark: '/leetcode-dark.svg',
     fallbackLight: '/leetcode.svg',
     fallbackDark: '/leetcode-dark.svg',
     hasThemeVariant: true,
@@ -40,8 +39,8 @@ const LOGO_CONFIG: Record<string, LogoConfigItem> = {
     hasThemeVariant: false,
   },
   GFG: {
-    light: 'https://cdn.simpleicons.org/geeksforgeeks/2F8D46',
-    dark: 'https://cdn.simpleicons.org/geeksforgeeks/2F8D46',
+    light: '/gfg.svg',
+    dark: '/gfg.svg',
     fallbackLight: '/gfg.svg',
     fallbackDark: '/gfg.svg',
     hasThemeVariant: false,
@@ -49,15 +48,57 @@ const LOGO_CONFIG: Record<string, LogoConfigItem> = {
   HACKERRANK: {
     light: hackerRankSrc,
     dark: hackerRankSrc,
-    fallbackLight: '/HackerRank.png',
-    fallbackDark: '/HackerRank.png',
+    fallbackLight: '/hackerrank.svg',
+    fallbackDark: '/hackerrank.svg',
     hasThemeVariant: false,
   },
   CODECHEF: {
-    light: 'https://cdn.simpleicons.org/codechef/000000',
-    dark: 'https://cdn.simpleicons.org/codechef/FFFFFF',
+    light: '/codechef.svg',
+    dark: '/codechef-dark.svg',
     fallbackLight: '/codechef.svg',
     fallbackDark: '/codechef-dark.svg',
+    hasThemeVariant: true,
+  },
+  TUF: {
+    light: '/tuf.svg',
+    dark: '/tuf-dark.svg',
+    fallbackLight: '/tuf.svg',
+    fallbackDark: '/tuf-dark.svg',
+    hasThemeVariant: true,
+  },
+  TUF_OG: {
+    light: '/tuf-og.svg',
+    dark: '/tuf-og-dark.svg',
+    fallbackLight: '/tuf-og.svg',
+    fallbackDark: '/tuf-og-dark.svg',
+    hasThemeVariant: true,
+  },
+  CODINGNINJAS: {
+    light: '/codingninjas.svg',
+    dark: '/codingninjas-dark.svg',
+    fallbackLight: '/codingninjas.svg',
+    fallbackDark: '/codingninjas-dark.svg',
+    hasThemeVariant: true,
+  },
+  NEETCODE: {
+    light: '/neetcode.png',
+    dark: '/neetcode.png',
+    fallbackLight: '/neetcode.png',
+    fallbackDark: '/neetcode.png',
+    hasThemeVariant: false,
+  },
+  SPOJ: {
+    light: '/spoj.svg',
+    dark: '/spoj.svg',
+    fallbackLight: '/spoj.svg',
+    fallbackDark: '/spoj.svg',
+    hasThemeVariant: false,
+  },
+  OTHER: {
+    light: '/other-platform.svg',
+    dark: '/other-platform-dark.svg',
+    fallbackLight: '/other-platform.svg',
+    fallbackDark: '/other-platform-dark.svg',
     hasThemeVariant: true,
   },
 };
@@ -69,6 +110,10 @@ export function normalizePlatform(platform: string = ''): string {
   if (p === 'CODE_CHEF') return 'CODECHEF';
   if (p === 'CODE_FORCES') return 'CODEFORCES';
   if (p === 'LEET_CODE') return 'LEETCODE';
+  if (p === 'TAKEUFORWARD' || p === 'TAKE_U_FORWARD') return 'TUF';
+  if (p === 'CODING_NINJAS' || p === 'CODESTUDIO' || p === 'CODE360') return 'CODINGNINJAS';
+  if (p === 'NEETCODE' || p === 'NEET_CODE') return 'NEETCODE';
+  if (p === 'SPOJ' || p === 'SPHERE') return 'SPOJ';
   return p;
 }
 

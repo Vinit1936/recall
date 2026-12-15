@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ExternalLink, Check, ChevronRight, Sparkles, Layers, BookOpen } from 'lucide-react';
+import { ExternalLink, Check, ChevronRight, Sparkles, GalleryVerticalEnd, BookOpen } from 'lucide-react';
 import { DifficultyChip, TopicChips } from '@/components/ui/pill';
 import { PlatformLogo } from '@/lib/platforms/logos';
 
@@ -76,7 +76,7 @@ export function FocusDeck({ problems, revisedIds, onRevised, onToast, onExitFocu
       {/* Progress & Deck Controls */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Layers size={16} style={{ color: '#f97316' }} />
+          <GalleryVerticalEnd size={16} style={{ color: '#f97316' }} />
           <span style={{ fontSize: 13, fontWeight: 500, color: '#aaa' }}>
             Card {completedCards + 1} of {totalCards}
           </span>

@@ -5,7 +5,16 @@ import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import type { ProcessedProblem } from '@/lib/import-utils';
 
-const VALID_PLATFORMS = new Set(['LEETCODE', 'CODEFORCES', 'GFG', 'HACKERRANK', 'CODECHEF']);
+const VALID_PLATFORMS = new Set([
+  'LEETCODE',
+  'CODEFORCES',
+  'GFG',
+  'HACKERRANK',
+  'CODECHEF',
+  'TUF',
+  'CODINGNINJAS',
+  'OTHER',
+]);
 const VALID_DIFFICULTIES = new Set(['EASY', 'MEDIUM', 'HARD']);
 const VALID_STATUSES = new Set(['ACTIVE', 'MASTERED']);
 const BATCH_SIZE = 100;
@@ -36,7 +45,15 @@ export async function POST(request: NextRequest) {
     // Validate each problem
     const validatedProblems: {
       userId: string;
-      platform: 'LEETCODE' | 'CODEFORCES' | 'GFG' | 'HACKERRANK' | 'CODECHEF';
+      platform:
+        | 'LEETCODE'
+        | 'CODEFORCES'
+        | 'GFG'
+        | 'HACKERRANK'
+        | 'CODECHEF'
+        | 'TUF'
+        | 'CODINGNINJAS'
+        | 'OTHER';
       problemNumber: number;
       title: string;
       url: string;
