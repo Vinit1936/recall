@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const CORNER = 6;
@@ -36,6 +36,7 @@ const Rail = ({
   visible,
   color,
   dashed,
+  fadeOnMount = false,
   className,
 }: {
   from?: number;
@@ -43,20 +44,23 @@ const Rail = ({
   visible: boolean;
   color?: string;
   dashed: boolean;
+  fadeOnMount?: boolean;
   className?: string;
 }) => {
   const reduced = useReducedMotion();
   const travel = reduced
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 420, damping: 34, mass: 0.7 };
+    : { type: "spring" as const, stiffness: 280, damping: 30, mass: 0.8 };
+  const targetOpacity = visible && y !== null ? 1 : 0;
 
   return (
     <motion.span
       aria-hidden
-      initial={false}
+      initial={fadeOnMount ? { opacity: 0 } : false}
       style={{ color }}
-      animate={{ opacity: visible && y !== null ? 1 : 0 }}
-      transition={reduced ? { duration: 0 } : { duration: 0.2 }}
+      animate={{ opacity: targetOpacity }}
+      exit={{ opacity: 0 }}
+      transition={reduced ? { duration: 0 } : { duration: 0.16, ease: "easeOut" }}
       className={cn("pointer-events-none absolute inset-0", className)}
     >
       <motion.span
@@ -72,13 +76,14 @@ const Rail = ({
       />
       <motion.svg
         initial={false}
-        animate={{ top: (y ?? 0) - CORNER }}
+        style={{ top: 0 }}
+        animate={{ y: (y ?? 0) - CORNER }}
         transition={travel}
         width="12"
         height="7"
         viewBox="0 0 12 7"
         fill="none"
-        className="absolute left-0.5"
+        className="absolute left-0.5 will-change-transform"
       >
         <path
           d="M0.5 0a6 6 0 0 0 6 6H12"
@@ -117,17 +122,14 @@ export function HookSidebar({
   const activeIndex = value ?? (routed ? routeIndex : internalValue);
   const externalHoverActive = hoverActive && hoverValue != null;
   const internalHoverActive = (pointerInside || focusInside) && ownHoverIndex !== null;
-  // Keep the last known index when hover becomes inactive so the rail fades in place
-  // instead of snapping back to the active row and animating out again.
+  const hoverBandActive = externalHoverActive || internalHoverActive;
   const hoverIndex = externalHoverActive
     ? hoverValue
     : internalHoverActive
       ? ownHoverIndex
-      : (hoverValue ?? ownHoverIndex);
+      : null;
   const hoverVisible =
-    hoverIndex !== null &&
-    hoverIndex !== activeIndex &&
-    (externalHoverActive || internalHoverActive);
+    hoverBandActive && hoverIndex !== null && hoverIndex !== activeIndex;
 
   useEffect(() => {
     const list = listRef.current;
@@ -171,6 +173,7 @@ export function HookSidebar({
 
   const activeY = activeIndex < 0 ? null : (centers[activeIndex] ?? null);
   const hoverY = hoverIndex === null ? null : (centers[hoverIndex] ?? null);
+  const hoverFrom = activeY !== null ? Math.max(0, activeY - CORNER) : 0;
 
   const select = (index: number) => {
     if (value === undefined) setInternalValue(index);
@@ -198,13 +201,19 @@ export function HookSidebar({
         onMouseLeave={() => setPointerInside(false)}
         className="relative flex flex-col gap-0"
       >
-        <Rail
-          from={0}
-          y={hoverY}
-          visible={hoverVisible}
-          dashed={dashed}
-          className="text-foreground/45"
-        />
+        <AnimatePresence initial={false}>
+          {hoverBandActive && hoverY !== null && (
+            <Rail
+              key="hover-rail"
+              from={hoverFrom}
+              y={hoverY}
+              visible={hoverVisible}
+              dashed={dashed}
+              fadeOnMount
+              className="text-foreground/45"
+            />
+          )}
+        </AnimatePresence>
         <Rail
           y={activeY}
           visible={activeY !== null}
@@ -216,6 +225,7 @@ export function HookSidebar({
           const text = labelOf(item);
           const href = hrefOf(item);
           const isActive = index === activeIndex;
+          const isHovered = hoverVisible && hoverIndex === index;
           const setRef = (el: HTMLElement | null) => {
             itemRefs.current[index] = el;
           };
@@ -237,7 +247,9 @@ export function HookSidebar({
               "block w-full truncate rounded-lg py-1 pl-5 pr-2 text-left text-[12px] leading-[18px] transition-colors duration-200 motion-reduce:transition-none",
               isActive
                 ? "font-medium text-foreground"
-                : "text-foreground/50 hover:text-foreground/80",
+                : isHovered
+                  ? "text-foreground/90"
+                  : "text-foreground/50 hover:text-foreground/85",
             ),
           };
 

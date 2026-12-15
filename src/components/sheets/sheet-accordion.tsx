@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from '@/components/ui/accordion';
 import { SheetProblemRow } from './sheet-row';
 import type { SheetItemUserState } from '@/lib/sheets/server';
@@ -67,7 +68,7 @@ function HairlineProgress({ done, total }: { done: number; total: number }) {
   );
 }
 
-export function SheetAccordionTree({
+export const SheetAccordionTree = memo(function SheetAccordionTree({
   sections,
   openSectionIds,
   onOpenSectionsChange,
@@ -119,10 +120,10 @@ export function SheetAccordionTree({
             key={section.id}
             value={section.id}
             id={section.id}
+            onMouseEnter={() => onSectionHover?.(sectionIndex)}
             className="scroll-mt-24 overflow-hidden rounded-xl border border-[var(--table-border)] bg-[var(--daily-card-bg)] transition-colors duration-200 last:border-b"
           >
             <AccordionTrigger
-              onMouseEnter={() => onSectionHover?.(sectionIndex)}
               onFocus={() => onSectionHover?.(sectionIndex)}
               onClick={() => onSectionClick?.(sectionIndex)}
               className="w-full rounded-none bg-[var(--daily-header-bg)] px-4 py-3 text-[14px] font-semibold text-[var(--text-strong)] transition-colors duration-150 hover:bg-[var(--table-row-hover)]/60 hover:no-underline"
@@ -197,4 +198,4 @@ export function SheetAccordionTree({
       })}
     </Accordion>
   );
-}
+});

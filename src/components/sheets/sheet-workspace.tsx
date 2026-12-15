@@ -67,6 +67,79 @@ function useHydrated(): boolean {
   );
 }
 
+type HoverSnapshot = {
+  index: number | null;
+  active: boolean;
+};
+
+const INITIAL_HOVER_SNAPSHOT: HoverSnapshot = { index: null, active: false };
+
+function createSectionHoverChannel() {
+  let snapshot: HoverSnapshot = INITIAL_HOVER_SNAPSHOT;
+  const listeners = new Set<() => void>();
+
+  return {
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    getSnapshot: () => snapshot,
+    getServerSnapshot: () => INITIAL_HOVER_SNAPSHOT,
+    setHover: (index: number | null) => {
+      const next: HoverSnapshot =
+        index === null
+          ? snapshot.active
+            ? { index: snapshot.index, active: false }
+            : snapshot
+          : snapshot.active && snapshot.index === index
+            ? snapshot
+            : { index, active: true };
+      if (next === snapshot) return;
+      snapshot = next;
+      for (const listener of listeners) {
+        listener();
+      }
+    },
+  };
+}
+
+type SectionHoverChannel = ReturnType<typeof createSectionHoverChannel>;
+
+function SyncedHookSidebar({
+  hoverChannel,
+  items,
+  activeSectionIdx,
+  onChange,
+}: {
+  hoverChannel: SectionHoverChannel;
+  items: { label: string }[];
+  activeSectionIdx: number;
+  onChange: (idx: number) => void;
+}) {
+  const hovered = useSyncExternalStore(
+    hoverChannel.subscribe,
+    hoverChannel.getSnapshot,
+    hoverChannel.getServerSnapshot
+  );
+
+  return (
+    <HookSidebar
+      label="Sections"
+      items={items}
+      value={Math.min(activeSectionIdx, Math.max(0, items.length - 1))}
+      hoverValue={
+        hovered.index !== null && hovered.index < items.length ? hovered.index : null
+      }
+      hoverActive={hovered.active}
+      onChange={onChange}
+      color="#F7981E"
+      dashed
+    />
+  );
+}
+
 export function SheetWorkspace({
   initialSheet,
   initialUserStateByKey,
@@ -273,17 +346,9 @@ export function SheetWorkspace({
     }
   };
 
-  // HookSidebar active section (updates only when user clicks a section; hover shows white dotted rail)
+  // HookSidebar active section (updates only when user clicks a section; hover syncs via channel with zero parent re-renders)
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
-  const [hoveredSection, setHoveredSection] = useState<{
-    index: number | null;
-    active: boolean;
-  }>({ index: null, active: false });
-  const handleSectionHover = useCallback((index: number | null) => {
-    setHoveredSection((prev) =>
-      index === null ? { ...prev, active: false } : { index, active: true }
-    );
-  }, []);
+  const [hoverChannel] = useState(createSectionHoverChannel);
 
   const handleJumpToSection = useCallback(
     (idx: number) => {
@@ -886,7 +951,7 @@ export function SheetWorkspace({
             onTrack={handleTrackItem}
             onRevise={handleReviseItem}
             onOpenDrawer={setDrawerItem}
-            onSectionHover={handleSectionHover}
+            onSectionHover={hoverChannel.setHover}
             onSectionClick={setActiveSectionIdx}
           />
         </div>
@@ -895,19 +960,11 @@ export function SheetWorkspace({
         {hookSidebarItems.length > 1 && (
           <aside className="sticky top-8 hidden w-52 shrink-0 lg:block">
             <div className="max-h-[calc(100vh-4rem)] overflow-y-auto pl-0.5 pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <HookSidebar
-                label="Sections"
+              <SyncedHookSidebar
+                hoverChannel={hoverChannel}
                 items={hookSidebarItems}
-                value={Math.min(activeSectionIdx, Math.max(0, hookSidebarItems.length - 1))}
-                hoverValue={
-                  hoveredSection.index !== null && hoveredSection.index < hookSidebarItems.length
-                    ? hoveredSection.index
-                    : null
-                }
-                hoverActive={hoveredSection.active}
+                activeSectionIdx={activeSectionIdx}
                 onChange={handleJumpToSection}
-                color="#F7981E"
-                dashed
               />
             </div>
           </aside>
