@@ -9,7 +9,7 @@ export function buildCatalogMetadata(sheets: SheetManifestEntry[]): Metadata {
   const baseUrl = getSiteBaseUrl();
   const canonicalUrl = `${baseUrl}/sheets`;
   const title = 'Curated DSA Sheets — Striver A2Z, NeetCode 150, Blind 75 & Babbar 450';
-  const description = `Interactive tracker for ${sheets.length} curated DSA sheets (Striver A2Z New & Classic, Striver 180, SDE 191, Blind 75, NeetCode 150 & 250, Sean Prashad, Love Babbar 450) with YouTube walkthroughs, cross-sheet sync, and spaced repetition.`;
+  const description = `Interactive tracker for ${sheets.length} curated DSA sheets (Striver A2Z New & Old, Striver 180, SDE 191, Blind 75, NeetCode 150 & 250, Sean Prashad, Love Babbar 450) with YouTube walkthroughs, cross-sheet sync, and spaced repetition.`;
 
   return {
     title,

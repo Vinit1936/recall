@@ -25,12 +25,16 @@ import { reviseProblemWithToast } from '@/lib/problem-actions';
 import {
   readAutoTrackPref,
   readGuestCompletedKeys,
+  readOpenSections,
+  readOpenSubSections,
   writeAutoTrackPref,
   writeGuestCompletedKeys,
+  writeOpenSections,
+  writeOpenSubSections,
 } from '@/lib/sheets/client-storage';
 import type { SheetItemUserState, SheetUserSummary } from '@/lib/sheets/server';
 import type { NormalizedSection, NormalizedSheet, NormalizedSheetItem } from '@/lib/sheets/types';
-import { SheetAccordionTree } from './sheet-accordion';
+import { SheetAccordionTree, trimSectionTitle } from './sheet-accordion';
 import { SheetCuratorLogo } from './sheet-icons';
 import { VideoNotesDrawer } from './video-notes-drawer';
 
@@ -210,9 +214,44 @@ export function SheetWorkspace({
     effectiveUserStateByKey,
   ]);
 
-  // Open sections state (default first 2 sections open for instant scanability without DOM bloat)
-  const [openSectionIds, setOpenSectionIds] = useState<string[]>(() =>
-    initialSheet.sections.slice(0, 2).map((s) => s.id)
+  // Open sections & subsections state: remembers user's previous choices per sheet (zero hydration mismatch)
+  const [openSectionsOverride, setOpenSectionsOverride] = useState<string[] | null>(null);
+  const [openSubsOverride, setOpenSubsOverride] = useState<string[] | null>(null);
+
+  const openSectionIds = useMemo(() => {
+    if (openSectionsOverride !== null) return openSectionsOverride;
+    if (hydrated) {
+      const saved = readOpenSections(sheet.slug);
+      if (saved !== null) return saved;
+    }
+    return initialSheet.sections.slice(0, 1).map((s) => s.id);
+  }, [openSectionsOverride, hydrated, sheet.slug, initialSheet.sections]);
+
+  const openSubSectionIds = useMemo(() => {
+    if (openSubsOverride !== null) return openSubsOverride;
+    if (hydrated) {
+      const saved = readOpenSubSections(sheet.slug);
+      if (saved !== null) return saved;
+    }
+    return initialSheet.sections
+      .slice(0, 2)
+      .flatMap((s) => s.subSections.slice(0, 1).map((sub) => sub.id));
+  }, [openSubsOverride, hydrated, sheet.slug, initialSheet.sections]);
+
+  const handleOpenSectionsChange = useCallback(
+    (ids: string[]) => {
+      setOpenSectionsOverride(ids);
+      writeOpenSections(sheet.slug, ids);
+    },
+    [sheet.slug]
+  );
+
+  const handleOpenSubSectionsChange = useCallback(
+    (ids: string[]) => {
+      setOpenSubsOverride(ids);
+      writeOpenSubSections(sheet.slug, ids);
+    },
+    [sheet.slug]
   );
 
   // When searching, auto-open matching sections so search hits are immediately visible
@@ -228,9 +267,9 @@ export function SheetWorkspace({
 
   const handleToggleExpandAll = () => {
     if (allExpanded) {
-      setOpenSectionIds([]);
+      handleOpenSectionsChange([]);
     } else {
-      setOpenSectionIds(filteredSections.map((s) => s.id));
+      handleOpenSectionsChange(filteredSections.map((s) => s.id));
     }
   };
 
@@ -265,7 +304,11 @@ export function SheetWorkspace({
       const sec = filteredSections[idx];
       if (!sec) return;
       setActiveSectionIdx(idx);
-      setOpenSectionIds((prev) => (prev.includes(sec.id) ? prev : [...prev, sec.id]));
+      if (!openSectionIds.includes(sec.id)) {
+        const next = [...openSectionIds, sec.id];
+        setOpenSectionsOverride(next);
+        writeOpenSections(sheet.slug, next);
+      }
 
       requestAnimationFrame(() => {
         const el = document.getElementById(sec.id);
@@ -279,7 +322,7 @@ export function SheetWorkspace({
         }
       });
     },
-    [filteredSections]
+    [filteredSections, openSectionIds, sheet.slug]
   );
 
   // Active drawer item
@@ -497,7 +540,7 @@ export function SheetWorkspace({
   const hookSidebarItems = useMemo(
     () =>
       filteredSections.map((s) => ({
-        label: s.title,
+        label: trimSectionTitle(s.title),
       })),
     [filteredSections]
   );
@@ -526,7 +569,7 @@ export function SheetWorkspace({
                 data-checked=""
                 className="text-xs"
               >
-                {sheet.era === 'new' ? `New (${sheet.stats.totalItems})` : `Classic (${sheet.stats.totalItems})`}
+                {sheet.era === 'new' ? `New (${sheet.stats.totalItems})` : `Old (${sheet.stats.totalItems})`}
               </SegmentedControlItem>
               <SegmentedControlItem
                 render={<Link href={`/sheets/${sheet.pairedVersionSlug}`} />}
@@ -575,7 +618,7 @@ export function SheetWorkspace({
       <header className="mb-5 rounded-xl border border-[var(--table-border)] bg-[var(--daily-card-bg)] p-5">
         <div className="flex items-start gap-3.5">
           <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-[var(--table-border)] bg-[var(--daily-header-bg)]">
-            <SheetCuratorLogo slug={sheet.slug} sourceUrl={sheet.sourceUrl} size={18} />
+            <SheetCuratorLogo slug={sheet.slug} era={sheet.era} sourceUrl={sheet.sourceUrl} size={18} />
           </span>
 
           <div className="min-w-0 flex-1">
@@ -805,7 +848,7 @@ export function SheetWorkspace({
                   color: autoTrackChecked ? '#F7981E' : 'var(--text-muted)',
                 }}
               >
-                Auto-track checked: {autoTrackChecked ? 'On' : 'Off'}
+                Auto-track: {autoTrackChecked ? 'On' : 'Off'}
               </button>
             )}
 
@@ -828,7 +871,9 @@ export function SheetWorkspace({
           <SheetAccordionTree
             sections={filteredSections}
             openSectionIds={visibleOpenSectionIds}
-            onOpenSectionsChange={setOpenSectionIds}
+            onOpenSectionsChange={handleOpenSectionsChange}
+            openSubSectionIds={openSubSectionIds}
+            onOpenSubSectionsChange={handleOpenSubSectionsChange}
             userStateByKey={effectiveUserStateByKey}
             authenticated={authenticated}
             onToggleDone={handleToggleDone}

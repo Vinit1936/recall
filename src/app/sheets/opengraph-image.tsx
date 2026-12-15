@@ -49,7 +49,7 @@ export default function SheetsCatalogOgImage() {
             Curated DSA Sheets with Spaced Repetition
           </div>
           <div style={{ fontSize: 26, color: '#9494a0', lineHeight: 1.4 }}>
-            Striver A2Z (New & Classic) · Striver 180 · Blind 75 · NeetCode 150 & 250 · Sean Prashad · Love Babbar 450
+            Striver A2Z (New & Old) · Striver 180 · Blind 75 · NeetCode 150 & 250 · Sean Prashad · Love Babbar 450
           </div>
         </div>
 

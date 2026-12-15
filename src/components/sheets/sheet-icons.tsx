@@ -1,3 +1,4 @@
+import { Layers } from 'lucide-react';
 import { PlatformLogo } from '@/lib/platforms/logos';
 
 /**
@@ -54,25 +55,26 @@ export function resolveResourcePlatform(platform: string, practiceUrl?: string |
 }
 
 /**
- * Displays the authentic source/curator brand mark for a sheet card or workspace hero.
+ * Displays the authentic source/curator brand mark when available,
+ * or a clean generic icon for sheets without an official standalone logo.
  */
 export function SheetCuratorLogo({
   slug,
+  era,
   sourceUrl,
   size = 16,
 }: {
   slug: string;
+  era?: string;
   sourceUrl?: string;
   size?: number;
 }) {
   if (slug.startsWith('striver-') || sourceUrl?.includes('takeuforward.org')) {
-    return <PlatformLogo platform="TUF" size={size} borderRadius={3} />;
+    const isOld = era === 'classic' || slug.endsWith('-classic');
+    return <PlatformLogo platform={isOld ? 'TUF_OG' : 'TUF'} size={size} borderRadius={3} />;
   }
   if (slug.startsWith('neetcode-') || sourceUrl?.includes('neetcode.io')) {
     return <PlatformLogo platform="NEETCODE" size={size} borderRadius={3} />;
   }
-  if (slug === 'love-babbar-450') {
-    return <PlatformLogo platform="GFG" size={size} borderRadius={3} />;
-  }
-  return <PlatformLogo platform="LEETCODE" size={size} borderRadius={3} />;
+  return <Layers size={Math.max(14, size - 1)} strokeWidth={1.75} className="text-[var(--text-muted)]" />;
 }

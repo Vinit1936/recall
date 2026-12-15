@@ -271,7 +271,7 @@ describe('Sheets SEO Metadata, JSON-LD & Sitemap', () => {
 
     const summary = getSheetSummary('striver-a2z')!;
     const sheetMeta = buildSheetMetadata(summary);
-    expect(String(sheetMeta.title)).toContain("Striver's A2Z DSA Sheet");
+    expect(String(sheetMeta.title)).toContain("Striver's A2Z");
     expect(sheetMeta.alternates?.canonical).toContain('/sheets/striver-a2z');
 
     const a2z = (await getSheetBySlug('striver-a2z'))!;

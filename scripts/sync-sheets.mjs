@@ -1097,13 +1097,13 @@ async function main() {
   const sheetSpecs = [
     {
       slug: 'striver-a2z',
-      title: "Striver's A2Z DSA Sheet",
+      title: "Striver's A2Z",
       shortTitle: 'Striver A2Z',
       author: 'Striver (takeUforward)',
       era: 'new',
       categoryGroup: 'roadmaps',
       pairedVersionSlug: 'striver-a2z-classic',
-      pairedVersionLabel: `Classic (${computeSheetStats(classicA2zSections).totalItems})`,
+      pairedVersionLabel: `Old (${computeSheetStats(classicA2zSections).totalItems})`,
       description:
         'Complete step-by-step DSA roadmap from basics to advanced DP & Graphs, with video lectures, articles, and LeetCode links.',
       sourceUrl: 'https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet',
@@ -1111,8 +1111,8 @@ async function main() {
     },
     {
       slug: 'striver-a2z-classic',
-      title: "Striver's A2Z DSA Sheet (Classic)",
-      shortTitle: 'A2Z Classic',
+      title: "Striver's A2Z (Old)",
+      shortTitle: 'A2Z Old',
       author: 'Striver (takeUforward)',
       era: 'classic',
       categoryGroup: 'roadmaps',
@@ -1125,13 +1125,13 @@ async function main() {
     },
     {
       slug: 'striver-180',
-      title: "Striver's 180 (Master Patterns)",
+      title: 'Striver 180',
       shortTitle: 'Striver 180',
       author: 'Striver (takeUforward)',
       era: 'new',
       categoryGroup: 'interview',
       pairedVersionSlug: 'striver-sde-classic',
-      pairedVersionLabel: `Classic SDE (${computeSheetStats(classicSdeSections).totalItems})`,
+      pairedVersionLabel: `Old SDE (${computeSheetStats(classicSdeSections).totalItems})`,
       description:
         'Updated 2026 Striver interview revision sheet organized by core coding patterns for top tech interviews.',
       sourceUrl: 'https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns',
@@ -1139,8 +1139,8 @@ async function main() {
     },
     {
       slug: 'striver-sde-classic',
-      title: "Striver's SDE Sheet (Classic 191)",
-      shortTitle: 'SDE 191',
+      title: 'Striver SDE (Old)',
+      shortTitle: 'SDE Old',
       author: 'Striver (takeUforward)',
       era: 'classic',
       categoryGroup: 'interview',
@@ -1153,7 +1153,7 @@ async function main() {
     },
     {
       slug: 'striver-75',
-      title: "Striver's 75 Last-Minute Sheet",
+      title: 'Striver 75',
       shortTitle: 'Striver 75',
       author: 'Striver (takeUforward)',
       era: 'new',
@@ -1165,7 +1165,7 @@ async function main() {
     },
     {
       slug: 'striver-150',
-      title: "Striver's 150 Master Patterns",
+      title: 'Striver 150',
       shortTitle: 'Striver 150',
       author: 'Striver (takeUforward)',
       era: 'new',
@@ -1177,7 +1177,7 @@ async function main() {
     },
     {
       slug: 'blind-75',
-      title: 'Blind 75 Must-Do List',
+      title: 'Blind 75',
       shortTitle: 'Blind 75',
       author: 'Yangshun Tay / NeetCode',
       era: 'official',
@@ -1213,7 +1213,7 @@ async function main() {
     },
     {
       slug: 'sean-prashad-patterns',
-      title: 'Sean Prashad LeetCode Patterns',
+      title: 'Sean Prashad Patterns',
       shortTitle: 'Sean Prashad',
       author: 'Sean Prashad',
       era: 'official',
@@ -1225,7 +1225,7 @@ async function main() {
     },
     {
       slug: 'love-babbar-450',
-      title: 'Love Babbar 450 DSA Cracker',
+      title: 'Love Babbar 450',
       shortTitle: 'Babbar 450',
       author: 'Love Babbar',
       era: 'classic',

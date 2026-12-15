@@ -66,6 +66,13 @@ const LOGO_CONFIG: Record<string, LogoConfigItem> = {
     fallbackDark: '/tuf-dark.svg',
     hasThemeVariant: true,
   },
+  TUF_OG: {
+    light: '/tuf-og.svg',
+    dark: '/tuf-og-dark.svg',
+    fallbackLight: '/tuf-og.svg',
+    fallbackDark: '/tuf-og-dark.svg',
+    hasThemeVariant: true,
+  },
   CODINGNINJAS: {
     light: '/codingninjas.svg',
     dark: '/codingninjas-dark.svg',

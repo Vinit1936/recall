@@ -114,7 +114,7 @@ export function SheetsCatalog({
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-[var(--table-border)] bg-[var(--daily-header-bg)]">
-                <SheetCuratorLogo slug={sheet.slug} sourceUrl={sheet.sourceUrl} size={15} />
+                <SheetCuratorLogo slug={sheet.slug} era={sheet.era} sourceUrl={sheet.sourceUrl} size={15} />
               </span>
               <span className="truncate text-xs font-medium text-[var(--text-muted)]">
                 {getCuratorShortLabel(sheet.author)}
@@ -136,7 +136,7 @@ export function SheetsCatalog({
               )}
               {sheet.era === 'classic' && (
                 <span className="rounded-md border border-[var(--table-border)] bg-[var(--filter-chip-bg)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-muted)]">
-                  Classic
+                  Old
                 </span>
               )}
 
@@ -159,7 +159,7 @@ export function SheetsCatalog({
           </div>
 
           {/* Title & Concise Summary */}
-          <h2 className="mt-4 text-[15.5px] font-semibold leading-snug tracking-[-0.015em] text-[var(--text-strong)]">
+          <h2 className="mt-4 truncate text-[15.5px] font-semibold leading-snug tracking-[-0.015em] text-[var(--text-strong)]">
             {sheet.title}
           </h2>
           <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--text-muted)]">

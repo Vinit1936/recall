@@ -29,11 +29,11 @@ describe('DSA Sheets UI SSR Rendering', () => {
     expect(html).toContain('Interview Essentials');
     expect(html).toContain('Pattern Lists');
     expect(html).toContain('data-slot="segmented-control"');
-    expect(html).toContain('Striver&#x27;s A2Z DSA Sheet');
-    expect(html).toContain('Blind 75 Must-Do List');
+    expect(html).toContain('Striver&#x27;s A2Z');
+    expect(html).toContain('Blind 75');
     expect(html).toContain('NeetCode 150');
     expect(html).toContain('NeetCode 250');
-    expect(html).toContain('Love Babbar 450 DSA Cracker');
+    expect(html).toContain('Love Babbar 450');
   });
 
   it('renders SheetWorkspace with RareUI HookSidebar, AnimatedCounter, version switcher, and nested accordions', async () => {
@@ -47,13 +47,13 @@ describe('DSA Sheets UI SSR Rendering', () => {
       />
     );
 
-    expect(html).toContain('Striver&#x27;s A2Z DSA Sheet');
+    expect(html).toContain('Striver&#x27;s A2Z');
     expect(html).toContain('data-slot="hook-sidebar"');
     expect(html).toContain('data-slot="animated-counter"');
     expect(html).toContain('data-slot="segmented-control"');
     expect(html).toContain('data-slot="accordion"');
     expect(html).toContain('Beginner Problems');
-    expect(html).toContain('Classic (455)');
+    expect(html).toContain('Old (455)');
     expect(html).toContain('Hide theory (42)');
   });
 });
