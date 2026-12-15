@@ -253,7 +253,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/sudoku-solver/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sudoko-solver",
-                "editorialUrl": "https://takeuforward.org/data-structure/sudoku-solver/",
+                "editorialUrl": "https://www.geeksforgeeks.org/sudoku-backtracking-7/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FWAIf_EVUKE"
               }
             },
@@ -310,7 +310,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/combination-sum-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/combination-sum-ii",
-                "editorialUrl": "https://takeuforward.org/data-structure/combination-sum-ii-find-all-unique-combinations/",
+                "editorialUrl": "https://neetcode.io/problems/combination-target-sum-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FOyRpNUSFeA",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=G1fRTGRxXU8"
               }
@@ -496,7 +496,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/n-queens/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/n-queen",
-                "editorialUrl": "https://takeuforward.org/data-structure/n-queen-problem-return-all-distinct-solutions-to-the-n-queens-puzzle/",
+                "editorialUrl": "https://neetcode.io/problems/n-queens",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Ph95IHmRp5M",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=i05Ju7AftcM"
               }
@@ -788,7 +788,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/subsets/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/power-set",
-                "editorialUrl": "https://takeuforward.org/data-structure/power-set-print-all-the-possible-subsequences-of-the-string/",
+                "editorialUrl": "https://neetcode.io/problems/subsets",
                 "youtubeUrl": "https://www.youtube.com/watch?v=REOH22Xwdkk",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=b7AYbpM5YrE"
               }
@@ -823,7 +823,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/word-search/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/word-search",
-                "editorialUrl": "https://takeuforward.org/data-structure/word-search-leetcode/",
+                "editorialUrl": "https://neetcode.io/problems/search-for-word",
                 "youtubeUrl": "https://www.youtube.com/watch?v=pfiQ_PS1g8E"
               }
             },
@@ -881,7 +881,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/subsets-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/subsets-ii",
-                "editorialUrl": "https://takeuforward.org/data-structure/subset-ii-print-all-the-unique-subsets/",
+                "editorialUrl": "https://neetcode.io/problems/subsets-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Vn2v6ajA7U0",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=RIn3gOkbhQE"
               }
@@ -2321,7 +2321,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/target-sum/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/target-sum",
-                "editorialUrl": "https://takeuforward.org/data-structure/target-sum-dp-21/",
+                "editorialUrl": "https://neetcode.io/problems/target-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=dwMOrl85Xes",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=b3GD8263-PQ"
               }
@@ -2505,7 +2505,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/number-of-longest-increasing-subsequences",
-                "editorialUrl": "https://takeuforward.org/data-structure/number-of-longest-increasing-subsequences-dp-47/",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/longest-increasing-subsequence",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Tuc-rjJbsXU",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=cKVl1TFdNXg"
               }
@@ -4914,7 +4914,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/zig-zag-or-spiral-traversal",
-                "editorialUrl": "https://takeuforward.org/data-structure/zig-zag-traversal-of-binary-tree/",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-tree-level-order-traversal",
                 "youtubeUrl": "https://www.youtube.com/watch?v=igbboQbiwqw",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=3OXWEdlIGl4"
               }
@@ -4946,7 +4946,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/maximum-depth-in-bt",
-                "editorialUrl": "https://takeuforward.org/data-structure/maximum-depth-of-a-binary-tree/",
+                "editorialUrl": "https://neetcode.io/problems/depth-of-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=hTM3phVI6YQ",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=eD3tmO66aBA"
               }
@@ -5328,7 +5328,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/maximum-width-of-bt",
-                "editorialUrl": "https://takeuforward.org/data-structure/maximum-width-of-a-binary-tree/",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-tree-maximum-path-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FPzLE2L7uHs",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=ZbybYvcVLks"
               }

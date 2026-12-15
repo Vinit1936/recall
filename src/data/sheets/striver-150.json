@@ -1446,7 +1446,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/min-stack/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-min-stack",
-                "editorialUrl": "https://takeuforward.org/data-structure/implement-min-stack-o2n-and-on-space-complexity/",
+                "editorialUrl": "https://neetcode.io/problems/minimum-stack",
                 "youtubeUrl": "https://www.youtube.com/watch?v=NdDIaH91P0g",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=qkLl7nAwDPo"
               }
@@ -1469,7 +1469,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/lru-cache/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/lru-cache",
-                "editorialUrl": "https://takeuforward.org/data-structure/implement-lru-cache/",
+                "editorialUrl": "https://neetcode.io/problems/lru-cache",
                 "youtubeUrl": "https://www.youtube.com/watch?v=z9bJUPxzFOw",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=7ABFKPK2hD4"
               }
@@ -1622,7 +1622,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximal-rectangle/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/maximum-rectangles",
-                "editorialUrl": "https://takeuforward.org/data-structure/maximum-rectangle-area-with-all-1s-dp-on-rectangles-dp-55/",
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/85/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=tOylVCugy9k"
               }
             }
@@ -2011,7 +2011,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/maximum-depth-in-bt",
-                "editorialUrl": "https://takeuforward.org/data-structure/maximum-depth-of-a-binary-tree/",
+                "editorialUrl": "https://neetcode.io/problems/depth-of-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=eD3tmO66aBA",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=hTM3phVI6YQ"
               },
@@ -2273,7 +2273,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/zig-zag-or-spiral-traversal",
-                "editorialUrl": "https://takeuforward.org/data-structure/zig-zag-traversal-of-binary-tree/",
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/103/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=3OXWEdlIGl4",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=igbboQbiwqw"
               },
@@ -2642,7 +2642,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/subsets/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/subsets-i",
-                "editorialUrl": "https://takeuforward.org/data-structure/power-set-print-all-the-possible-subsequences-of-the-string/",
+                "editorialUrl": "https://neetcode.io/problems/subsets",
                 "youtubeUrl": "https://www.youtube.com/watch?v=rYkfBRtMJr8",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=b7AYbpM5YrE"
               },
@@ -2813,7 +2813,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/subsets-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/subsets-ii",
-                "editorialUrl": "https://takeuforward.org/data-structure/subset-ii-print-all-the-unique-subsets/",
+                "editorialUrl": "https://neetcode.io/problems/subsets-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=RIn3gOkbhQE",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Vn2v6ajA7U0"
               },
@@ -2882,7 +2882,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/word-search/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/word-search",
-                "editorialUrl": "https://takeuforward.org/data-structure/word-search-leetcode/",
+                "editorialUrl": "https://neetcode.io/problems/search-for-word",
                 "youtubeUrl": "https://www.youtube.com/watch?v=pfiQ_PS1g8E"
               },
               "companies": [
@@ -2913,7 +2913,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/n-queens/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/n-queen",
-                "editorialUrl": "https://takeuforward.org/data-structure/n-queen-problem-return-all-distinct-solutions-to-the-n-queens-puzzle/",
+                "editorialUrl": "https://neetcode.io/problems/n-queens",
                 "youtubeUrl": "https://www.youtube.com/watch?v=i05Ju7AftcM",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Ph95IHmRp5M"
               },
@@ -2943,7 +2943,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/sudoku-solver/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sudoko-solver",
-                "editorialUrl": "https://takeuforward.org/data-structure/sudoku-solver/",
+                "editorialUrl": "https://www.geeksforgeeks.org/sudoku-backtracking-7/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FWAIf_EVUKE"
               },
               "companies": [
@@ -3344,7 +3344,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/is-graph-bipartite/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/bipartite-graph",
-                "editorialUrl": "https://takeuforward.org/graph/bipartite-graph-dfs-implementation/",
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/785/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=KG5YFfR0j8A",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=mev55LTubBY"
               }
@@ -3487,7 +3487,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/accounts-merge/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/accounts-merge",
-                "editorialUrl": "https://takeuforward.org/data-structure/accounts-merge-dsu-g-50/",
+                "editorialUrl": "https://neetcode.io/problems/accounts-merge",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FMwpt_aQOGw",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=6st4IxEF-90"
               }
@@ -3958,7 +3958,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/target-sum/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/target-sum",
-                "editorialUrl": "https://takeuforward.org/data-structure/target-sum-dp-21/",
+                "editorialUrl": "https://neetcode.io/problems/target-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=b3GD8263-PQ",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=dwMOrl85Xes"
               },
@@ -4054,7 +4054,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/edit-distance/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/edit-distance",
-                "editorialUrl": "https://takeuforward.org/data-structure/edit-distance-dp-33/",
+                "editorialUrl": "https://neetcode.io/problems/edit-distance",
                 "youtubeUrl": "https://www.youtube.com/watch?v=fJaKO8FbDdo",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=XYi2-LPrwm4"
               }
@@ -4077,7 +4077,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/distinct-subsequences/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/distinct-subsequences",
-                "editorialUrl": "https://takeuforward.org/data-structure/distinct-subsequences-dp-32/",
+                "editorialUrl": "https://neetcode.io/problems/count-subsequences",
                 "youtubeUrl": "https://www.youtube.com/watch?v=nVG7eTiD2bY",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=-RDzMJ33nx8"
               }
@@ -4100,7 +4100,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/wildcard-matching/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/wildcard-matching",
-                "editorialUrl": "https://takeuforward.org/data-structure/wildcard-matching-dp-34/",
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/44/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=ZmlQ3vgAOMo"
               }
             }
@@ -4150,7 +4150,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/burst-balloons/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/burst-balloons",
-                "editorialUrl": "https://takeuforward.org/data-structure/burst-balloons-partition-dp-dp-51/",
+                "editorialUrl": "https://neetcode.io/problems/burst-balloons",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Yz4LlDSlkns",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=VFskby7lUbw"
               }
@@ -4360,7 +4360,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/powx-n/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/pow(x,n)",
-                "editorialUrl": "https://takeuforward.org/data-structure/implement-powxn-x-raised-to-the-power-n/",
+                "editorialUrl": "https://neetcode.io/problems/pow-x-n",
                 "youtubeUrl": "https://www.youtube.com/watch?v=l0YC3876qxg"
               }
             }

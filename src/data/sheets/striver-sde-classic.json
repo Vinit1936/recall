@@ -18,7 +18,7 @@
     "mediumCount": 116,
     "hardCount": 31,
     "youtubeCount": 191,
-    "editorialCount": 188,
+    "editorialCount": 187,
     "leetcodeCount": 127
   },
   "sections": [
@@ -433,7 +433,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/powx-n/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/pow(x,n)",
-                "editorialUrl": "https://takeuforward.org/data-structure/implement-powxn-x-raised-to-the-power-n/",
+                "editorialUrl": "https://neetcode.io/problems/pow-x-n",
                 "youtubeUrl": "https://www.youtube.com/watch?v=l0YC3876qxg"
               }
             },
@@ -898,7 +898,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/deletion-of-the-head-of-ll",
-                "editorialUrl": "https://takeuforward.org/data-structure/delete-last-node-of-linked-list/",
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/237/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=icnp4FJdZ_c",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=VaECK03Dz-g"
               }
@@ -1367,7 +1367,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
-                "tufUrl": "https://takeuforward.org/data-structure/fractional-knapsack-problem-greedy-approach/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/fractional-knapsack",
                 "editorialUrl": "https://www.geeksforgeeks.org/fractional-knapsack-problem/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=F_DDzYnxO14",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=1ibsQrnuEEg"
@@ -1468,7 +1468,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/subsets-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/subsets-ii",
-                "editorialUrl": "https://takeuforward.org/data-structure/subset-ii-print-all-the-unique-subsets/",
+                "editorialUrl": "https://neetcode.io/problems/subsets-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=RIn3gOkbhQE",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Vn2v6ajA7U0"
               },
@@ -1525,7 +1525,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/combination-sum-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/combination-sum-ii",
-                "editorialUrl": "https://takeuforward.org/data-structure/combination-sum-ii-find-all-unique-combinations/",
+                "editorialUrl": "https://neetcode.io/problems/combination-target-sum-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=G1fRTGRxXU8",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=FOyRpNUSFeA"
               },
@@ -1648,7 +1648,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/n-queens/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/n-queen",
-                "editorialUrl": "https://takeuforward.org/data-structure/n-queen-problem-return-all-distinct-solutions-to-the-n-queens-puzzle/",
+                "editorialUrl": "https://neetcode.io/problems/n-queens",
                 "youtubeUrl": "https://www.youtube.com/watch?v=i05Ju7AftcM",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Ph95IHmRp5M"
               },
@@ -1677,7 +1677,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/sudoku-solver/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sudoko-solver",
-                "editorialUrl": "https://takeuforward.org/data-structure/sudoku-solver/",
+                "editorialUrl": "https://www.geeksforgeeks.org/sudoku-backtracking-7/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FWAIf_EVUKE"
               },
               "companies": [
@@ -2227,7 +2227,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/implement-stack-using-queues/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-stack-using-queue",
-                "editorialUrl": "https://takeuforward.org/data-structure/implement-stack-using-single-queue/",
+                "editorialUrl": "https://neetcode.io/problems/implement-stack-using-queues",
                 "youtubeUrl": "https://www.youtube.com/watch?v=jDZQKzEtbYQ",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
               }
@@ -2388,7 +2388,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/lru-cache/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/lru-cache",
-                "editorialUrl": "https://takeuforward.org/data-structure/implement-lru-cache/",
+                "editorialUrl": "https://neetcode.io/problems/lru-cache",
                 "youtubeUrl": "https://www.youtube.com/watch?v=xDEuM5qa0zg",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=z9bJUPxzFOw"
               }
@@ -2486,7 +2486,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/min-stack/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-min-stack",
-                "editorialUrl": "https://takeuforward.org/data-structure/implement-min-stack-o2n-and-on-space-complexity/",
+                "editorialUrl": "https://neetcode.io/problems/minimum-stack",
                 "youtubeUrl": "https://www.youtube.com/watch?v=V09NfaGf2ao",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=NdDIaH91P0g"
               }
@@ -2969,7 +2969,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/postorder-traversal",
-                "editorialUrl": "https://takeuforward.org/data-structure/post-order-traversal-of-binary-tree/",
+                "editorialUrl": "https://neetcode.io/problems/binary-tree-postorder-traversal",
                 "youtubeUrl": "https://www.youtube.com/watch?v=2YBhNLodD8Q",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=QhszUQhGGlA"
               }
@@ -3163,8 +3163,8 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://www.interviewbit.com/problems/path-to-given-node/",
-                "tufUrl": "https://takeuforward.org/data-structure/print-root-to-node-path-in-a-binary-tree/",
-                "editorialUrl": "https://takeuforward.org/data-structure/print-root-to-node-path-in-a-binary-tree/",
+                "tufUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/print-root-to-leaf-path-in-binary-tree",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/print-root-to-leaf-path-in-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=fmflMqVOC7k"
               }
             },
@@ -3185,7 +3185,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/maximum-width-of-bt",
-                "editorialUrl": "https://takeuforward.org/data-structure/maximum-width-of-a-binary-tree/",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-tree-maximum-path-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=ZbybYvcVLks",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=FPzLE2L7uHs"
               },
@@ -3251,7 +3251,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/maximum-depth-in-bt",
-                "editorialUrl": "https://takeuforward.org/data-structure/maximum-depth-of-a-binary-tree/",
+                "editorialUrl": "https://neetcode.io/problems/depth-of-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=eD3tmO66aBA",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=hTM3phVI6YQ"
               },
@@ -3383,7 +3383,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/zig-zag-or-spiral-traversal",
-                "editorialUrl": "https://takeuforward.org/data-structure/zig-zag-traversal-of-binary-tree/",
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/103/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=3OXWEdlIGl4",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=igbboQbiwqw"
               },
@@ -3513,7 +3513,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/construct-a-bt-from-postorder-and-inorder",
-                "editorialUrl": "https://takeuforward.org/data-structure/construct-binary-tree-from-inorder-and-postorder-traversal/",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/construct-a-binary-tree-from-preorder-and-inorder",
                 "youtubeUrl": "https://www.youtube.com/watch?v=LgLRTaEMRVc",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=vm63HuIU7kw"
               }
@@ -3608,8 +3608,8 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://www.codingninjas.com/codestudio/problems/childrensumproperty_790723",
-                "tufUrl": "https://takeuforward.org/data-structure/check-for-children-sum-property-in-a-binary-tree/",
-                "editorialUrl": "https://takeuforward.org/data-structure/check-for-children-sum-property-in-a-binary-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/children-sum-property-in-binary-tree",
+                "editorialUrl": null,
                 "youtubeUrl": "https://www.youtube.com/watch?v=fnmisPM6cVo"
               }
             }
@@ -4221,7 +4221,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
-                "tufUrl": "https://takeuforward.org/data-structure/depth-first-search-dfs/",
+                "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/depth-first-search-or-dfs-for-a-graph/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=uDWljP2PGmU",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Qzf1a--rhp8"
@@ -4249,7 +4249,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
-                "tufUrl": "https://takeuforward.org/graph/breadth-first-search-bfs-level-order-traversal/",
+                "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=UeE67iCK2lQ",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=-tgVpUgsQ5k"
@@ -4503,7 +4503,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/is-graph-bipartite/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/bipartite-graph",
-                "editorialUrl": "https://takeuforward.org/graph/bipartite-graph-dfs-implementation/",
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/785/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=nbgaEu-pvkU",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=KG5YFfR0j8A"
               }
@@ -4525,7 +4525,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/is-graph-bipartite/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/bipartite-graph",
-                "editorialUrl": "https://takeuforward.org/graph/bipartite-graph-dfs-implementation/",
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/785/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=uC884ske2uQ",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=KG5YFfR0j8A"
               }
@@ -4837,7 +4837,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/edit-distance/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/edit-distance",
-                "editorialUrl": "https://takeuforward.org/data-structure/edit-distance-dp-33/",
+                "editorialUrl": "https://neetcode.io/problems/edit-distance",
                 "youtubeUrl": "https://www.youtube.com/watch?v=fJaKO8FbDdo",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=XYi2-LPrwm4"
               }
@@ -4922,8 +4922,8 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-path-sum/",
-                "tufUrl": "https://takeuforward.org/data-structure/minimum-path-sum-in-a-grid-dp-10/",
-                "editorialUrl": "https://takeuforward.org/data-structure/minimum-path-sum-in-a-grid-dp-10/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/minimum-falling-path-sum",
+                "editorialUrl": "https://neetcode.io/problems/minimum-path-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=_rgTlyky1uQ",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=pGMsrvt0fpk"
               }
@@ -5005,7 +5005,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-cost-to-cut-the-stick",
-                "editorialUrl": "https://takeuforward.org/data-structure/minimum-cost-to-cut-the-stick-dp-50/",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/rod-cutting-problem",
                 "youtubeUrl": "https://www.youtube.com/watch?v=mO8XpGoJwuo",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=xwomavsC86c"
               }

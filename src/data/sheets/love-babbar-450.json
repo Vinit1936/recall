@@ -16,7 +16,7 @@
     "mediumCount": 339,
     "hardCount": 35,
     "youtubeCount": 447,
-    "editorialCount": 429,
+    "editorialCount": 428,
     "leetcodeCount": 28
   },
   "sections": [
@@ -2869,7 +2869,7 @@
               "links": {
                 "practiceUrl": "https://www.codingninjas.com/codestudio/problems/game-of-largest-element_1170064",
                 "tufUrl": null,
-                "editorialUrl": "http://theoryofprogramming.com/2017/12/16/find-pivot-element-sorted-rotated-array/",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/single-element-in-a-sorted-array",
                 "youtubeUrl": "https://www.youtube.com/watch?v=AZOmHuHadxQ"
               }
             },
@@ -4236,7 +4236,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/height-of-binary-tree/1",
-                "tufUrl": "https://takeuforward.org/data-structure/maximum-depth-of-a-binary-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/height-of-special-binary-tree",
                 "editorialUrl": "https://www.geeksforgeeks.org/find-the-maximum-depth-or-height-of-a-tree/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=eD3tmO66aBA"
               },
@@ -4501,7 +4501,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/zigzag-tree-traversal/1",
-                "tufUrl": "https://takeuforward.org/data-structure/zig-zag-traversal-of-binary-tree/",
+                "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/zigzag-tree-traversal/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=3OXWEdlIGl4"
               },
@@ -5732,7 +5732,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/fractional-knapsack/0",
-                "tufUrl": "https://takeuforward.org/data-structure/fractional-knapsack-problem-greedy-approach/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/fractional-knapsack",
                 "editorialUrl": "https://www.geeksforgeeks.org/fractional-knapsack-problem/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=1ibsQrnuEEg"
               },
@@ -6084,7 +6084,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://www.codingninjas.com/codestudio/problems/sjf_1172165",
-                "tufUrl": "https://takeuforward.org/Greedy/shortest-job-first-or-sjf-cpu-scheduling",
+                "tufUrl": "https://takeuforward.org/blogs/operating-system/shortest-job-first-sjf-scheduling-algorithm",
                 "editorialUrl": "https://www.geeksforgeeks.org/program-for-shortest-job-first-or-sjf-cpu-scheduling-set-1-non-preemptive/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=3-QbX1iDbXs"
               }
@@ -7350,7 +7350,7 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/stack-using-two-queues/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-stack-using-queue",
-                "editorialUrl": "https://takeuforward.org/data-structure/implement-stack-using-single-queue/",
+                "editorialUrl": null,
                 "youtubeUrl": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
               }
             },
@@ -8533,7 +8533,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/number-of-operations-to-make-network-connected",
-                "editorialUrl": "https://takeuforward.org/data-structure/number-of-operations-to-make-network-connected-dsu-g-49/",
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/1319/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FYrl7iz9_ZU"
               }
             },
