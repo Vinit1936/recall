@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { NextRequest } from 'next/server';
 import { GET as getSheetHandler } from './[slug]/route';
 import { POST as postProgressHandler } from './progress/route';
+import { POST as postSyncHandler } from './progress/sync/route';
 import { POST as postTrackBulkHandler } from './track-bulk/route';
 import { POST as postPinHandler } from './pin/route';
 import { prisma } from '@/lib/prisma';
@@ -25,6 +26,7 @@ vi.mock('@/lib/prisma', () => ({
       findMany: vi.fn(),
       upsert: vi.fn(),
       createMany: vi.fn(),
+      updateMany: vi.fn(),
     },
     userSheetPin: {
       findUnique: vi.fn(),
@@ -307,5 +309,46 @@ describe('POST /api/sheets/pin', () => {
     );
     expect(unpinRes.status).toBe(200);
     expect(await unpinRes.json()).toEqual({ sheetSlug: 'striver-180', pinned: false });
+  });
+});
+
+describe('POST /api/sheets/progress/sync', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('returns 401 when unauthenticated', async () => {
+    mockAuth.mockResolvedValue(null);
+    const req = new NextRequest('http://localhost/api/sheets/progress/sync', {
+      method: 'POST',
+      body: JSON.stringify({ canonicalKeys: ['leetcode:two-sum'] }),
+    });
+    const res = await postSyncHandler(req);
+    expect(res.status).toBe(401);
+  });
+
+  it('deduplicates, filters invalid keys, and syncs valid guest keys to Postgres', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'u1' } });
+    vi.mocked(prisma.sheetItemProgress.createMany).mockResolvedValue({ count: 2 });
+    vi.mocked(prisma.sheetItemProgress.updateMany).mockResolvedValue({ count: 0 });
+
+    const req = new NextRequest('http://localhost/api/sheets/progress/sync', {
+      method: 'POST',
+      body: JSON.stringify({
+        canonicalKeys: [
+          'leetcode:two-sum',
+          'leetcode:two-sum',
+          'invalid-without-colon',
+          'tuf:pattern-1',
+        ],
+      }),
+    });
+    const res = await postSyncHandler(req);
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.synced).toBe(2);
+    expect(prisma.sheetItemProgress.createMany).toHaveBeenCalledTimes(1);
+    expect(prisma.sheetItemProgress.updateMany).toHaveBeenCalledTimes(1);
   });
 });

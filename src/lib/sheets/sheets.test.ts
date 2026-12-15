@@ -12,7 +12,9 @@ import {
   resolveRscPointer,
   toYouTubeEmbedUrl,
 } from './parser.mjs';
-import { getSheetBySlug, isValidSheetSlug, SHEET_CATALOG } from '@/data/sheets';
+import { getSheetBySlug, getSheetSummary, isValidSheetSlug, SHEET_CATALOG } from '@/data/sheets';
+import { buildCatalogJsonLd, buildCatalogMetadata, buildSheetJsonLd, buildSheetMetadata } from './seo';
+import sitemap from '@/app/sitemap';
 
 describe('TUF RSC Parser & Pointer Resolver', () => {
   it('extracts and concatenates self.__next_f.push chunks and parses balanced sheet_syllabus JSON', () => {
@@ -259,5 +261,32 @@ describe('Generated DSA Sheets Catalog Integrity', () => {
     expect(twoSumSheets).toContain('striver-180');
     expect(twoSumSheets).toContain('striver-a2z');
     expect(twoSumSheets).toContain('sean-prashad-patterns');
+  });
+});
+
+describe('Sheets SEO Metadata, JSON-LD & Sitemap', () => {
+  it('builds catalog and per-sheet metadata, JSON-LD, and sitemap entries for all 11 sheets', async () => {
+    const catalogMeta = buildCatalogMetadata(SHEET_CATALOG);
+    expect(catalogMeta.alternates?.canonical).toContain('/sheets');
+
+    const summary = getSheetSummary('striver-a2z')!;
+    const sheetMeta = buildSheetMetadata(summary);
+    expect(String(sheetMeta.title)).toContain("Striver's A2Z DSA Sheet");
+    expect(sheetMeta.alternates?.canonical).toContain('/sheets/striver-a2z');
+
+    const a2z = (await getSheetBySlug('striver-a2z'))!;
+    const sheetLd = buildSheetJsonLd(a2z);
+    expect(sheetLd['@graph']).toHaveLength(2);
+    expect(sheetLd['@graph'][1].numberOfItems).toBe(495);
+
+    const catalogLd = buildCatalogJsonLd(SHEET_CATALOG);
+    expect(catalogLd['@graph'][1].mainEntity?.numberOfItems).toBe(11);
+
+    const entries = sitemap();
+    const urls = entries.map((e) => e.url);
+    expect(urls.some((u) => u.endsWith('/sheets'))).toBe(true);
+    for (const s of SHEET_CATALOG) {
+      expect(urls.some((u) => u.endsWith(`/sheets/${s.slug}`))).toBe(true);
+    }
   });
 });

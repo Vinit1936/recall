@@ -5,6 +5,7 @@ import { SessionProvider } from 'next-auth/react';
 import { SWRConfig, useSWRConfig } from 'swr';
 import { localStorageProvider } from '@/lib/swr-cache';
 import { registerAppMutate } from '@/lib/problem-actions';
+import { GuestSheetSyncBridge } from '@/components/sheets/guest-sheet-sync';
 
 function SwrMutateBridge() {
   const { mutate } = useSWRConfig();
@@ -27,6 +28,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         }}
       >
         <SwrMutateBridge />
+        <GuestSheetSyncBridge />
         {children}
       </SWRConfig>
     </SessionProvider>
