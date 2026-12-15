@@ -207,25 +207,45 @@ export function SheetsCatalog({
   return (
     <div className="mx-auto w-full max-w-6xl pb-24 sm:pb-12">
       {/* Page Header */}
-      <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[var(--table-border)] pb-5 sm:flex-row sm:items-end">
+      <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-strong)]">
+          <h1 className="text-[24px] font-semibold tracking-[-0.015em] text-[var(--text-strong)]">
             DSA Sheets
           </h1>
-          <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-[var(--text-muted)]">
-            Follow curated coding roadmaps with cross-sheet progress sync, video walkthroughs, and 1-click spaced repetition.
+          <p className="mt-1 text-[13px] text-[var(--text-muted)]">
+            Curated coding roadmaps synced with your Recall problem list.
           </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2.5 font-mono text-xs text-[var(--text-muted)] tabular-nums">
-          <span>{sheets.length} sheets</span>
-          <span className="text-[var(--text-faint)]">·</span>
-          <span>{totalItemsEstimate.toLocaleString()} entries</span>
+        <div className="relative w-full sm:w-64">
+          <Search
+            size={14}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-faint)]"
+          />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Filter sheets..."
+            aria-label="Filter DSA sheets"
+            className="h-8.5 w-full rounded-lg border border-[var(--input-border)] bg-[var(--input-bg)] pl-8 pr-8 text-xs text-[var(--text-strong)] placeholder:text-[var(--text-faint)] focus:border-[var(--input-focus-border)] focus:outline-none"
+          />
+          {search && (
+            <button
+              type="button"
+              data-sheet-compact
+              onClick={() => setSearch('')}
+              aria-label="Clear sheet filter"
+              className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded p-0.5 text-[var(--text-faint)] hover:text-[var(--text-strong)]"
+            >
+              <X size={13} />
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Category Filter + Search Bar */}
-      <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      {/* Category Filter Strip */}
+      <div className="mb-7 flex items-center justify-between gap-3">
         <SegmentedControl size="sm" className="w-full overflow-x-auto sm:w-fit">
           <SegmentedControlItem
             data-checked={tab === 'all' ? '' : undefined}
@@ -257,31 +277,9 @@ export function SheetsCatalog({
           </SegmentedControlItem>
         </SegmentedControl>
 
-        <div className="relative w-full sm:w-64">
-          <Search
-            size={14}
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-faint)]"
-          />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter sheets..."
-            aria-label="Filter DSA sheets"
-            className="h-8 w-full rounded-lg border border-[var(--input-border)] bg-[var(--input-bg)] pl-8 pr-8 text-xs text-[var(--text-strong)] placeholder:text-[var(--text-faint)] focus:border-[var(--input-focus-border)] focus:outline-none"
-          />
-          {search && (
-            <button
-              type="button"
-              data-sheet-compact
-              onClick={() => setSearch('')}
-              aria-label="Clear sheet filter"
-              className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded p-0.5 text-[var(--text-faint)] hover:text-[var(--text-strong)]"
-            >
-              <X size={13} />
-            </button>
-          )}
-        </div>
+        <span className="hidden font-mono text-xs text-[var(--text-faint)] tabular-nums sm:inline">
+          {filteredSheets.length} {filteredSheets.length === 1 ? 'sheet' : 'sheets'} · {totalItemsEstimate.toLocaleString()} problems
+        </span>
       </div>
 
       {/* Empty Search State */}
