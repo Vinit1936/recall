@@ -47,7 +47,19 @@ const SORT_OPTIONS = [
   { value: 'topic', label: 'Topic' },
 ];
 
-function DropdownMenu({ label, children }: { label: string; children: React.ReactNode }) {
+function DropdownMenu({
+  label,
+  minWidth = 185,
+  width,
+  padding = '6px',
+  children,
+}: {
+  label: string;
+  minWidth?: number;
+  width?: string;
+  padding?: string;
+  children: React.ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -113,9 +125,10 @@ function DropdownMenu({ label, children }: { label: string; children: React.Reac
             background: 'var(--popover)',
             border: '1px solid var(--popover-border)',
             borderRadius: 8,
-            padding: '6px',
+            padding,
             zIndex: 50,
-            minWidth: 185,
+            minWidth,
+            width,
             boxShadow: 'var(--shadow-popover)',
             animation: 'popoverIn 0.14s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
@@ -148,20 +161,21 @@ function CheckItem({
       style={{
         display: 'flex',
         alignItems: 'center',
-        gap: 10,
-        padding: '6px 10px',
+        gap: 8,
+        padding: '5px 8px',
         cursor: 'pointer',
         borderRadius: 5,
-        fontSize: 13,
+        fontSize: 12.5,
         color: checked ? 'var(--text-strong)' : hovered ? 'var(--text-strong)' : 'var(--text-normal)',
         background: hovered ? 'var(--dropdown-item-hover-bg)' : 'transparent',
         transition: 'background 0.15s, color 0.15s',
         userSelect: 'none',
+        minWidth: 0,
       }}
     >
-      <CustomCheckbox checked={checked} onChange={onChange} size={15} />
+      <CustomCheckbox checked={checked} onChange={onChange} size={14} />
       {icon && <span style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>{icon}</span>}
-      <span>{label}</span>
+      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
     </div>
   );
 }
@@ -343,28 +357,118 @@ export function Toolbar({
 
         {/* Filter & Sort consolidated row container */}
         <div data-filter-sort-row style={{ display: 'contents' }}>
-          {/* Filter dropdown */}
-          <DropdownMenu label={totalFilterCount > 0 ? `Filters (${totalFilterCount})` : 'Filter'}>
-            <div style={{ padding: '2px 4px 6px', fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Difficulty</div>
-            {DIFFICULTIES.map((d) => (
-              <CheckItem key={d} label={d.charAt(0) + d.slice(1).toLowerCase()} checked={difficultyFilter.includes(d)} onChange={() => toggleDifficulty(d)} />
-            ))}
-            <div style={{ borderTop: '1px solid var(--input-border)', margin: '6px 0' }} />
-            <div style={{ padding: '2px 4px 6px', fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Status</div>
-            {STATUSES.map((s) => (
-              <CheckItem key={s.value} label={s.label} checked={statusFilter.includes(s.value)} onChange={() => toggleStatus(s.value)} />
-            ))}
-            <div style={{ borderTop: '1px solid var(--input-border)', margin: '6px 0' }} />
-            <div style={{ padding: '2px 4px 6px', fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Platform</div>
-            {PLATFORMS.map((p) => (
-              <CheckItem
-                key={p.value}
-                label={p.label}
-                icon={<PlatformLogo platform={p.value} size={14} padding={0} />}
-                checked={platformFilter.includes(p.value)}
-                onChange={() => togglePlatform(p.value)}
-              />
-            ))}
+          {/* Filter dropdown (compact multi-column layout) */}
+          <DropdownMenu
+            label={totalFilterCount > 0 ? `Filters (${totalFilterCount})` : 'Filter'}
+            width="min(316px, calc(100vw - 24px))"
+            minWidth={280}
+            padding="10px"
+          >
+            {/* Difficulty & Status inline compact chips */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 }}>
+                  <span style={{ fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                    Difficulty
+                  </span>
+                  {totalFilterCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onDifficultyChange([]);
+                        onStatusChange([]);
+                        onPlatformChange([]);
+                      }}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        padding: 0,
+                        fontSize: 11,
+                        color: 'var(--text-muted)',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Clear all
+                    </button>
+                  )}
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4 }}>
+                  {DIFFICULTIES.map((d) => {
+                    const active = difficultyFilter.includes(d);
+                    return (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => toggleDifficulty(d)}
+                        style={{
+                          padding: '5px 8px',
+                          borderRadius: 5,
+                          border: `1px solid ${active ? 'var(--text-faint)' : 'var(--input-border)'}`,
+                          background: active ? 'var(--dropdown-item-hover-bg)' : 'transparent',
+                          color: active ? 'var(--text-strong)' : 'var(--text-normal)',
+                          fontSize: 12,
+                          fontWeight: active ? 500 : 400,
+                          cursor: 'pointer',
+                          transition: 'all 0.14s ease',
+                        }}
+                      >
+                        {d.charAt(0) + d.slice(1).toLowerCase()}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div style={{ marginBottom: 5, fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  Status
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4 }}>
+                  {STATUSES.map((s) => {
+                    const active = statusFilter.includes(s.value);
+                    return (
+                      <button
+                        key={s.value}
+                        type="button"
+                        onClick={() => toggleStatus(s.value)}
+                        style={{
+                          padding: '5px 8px',
+                          borderRadius: 5,
+                          border: `1px solid ${active ? 'var(--text-faint)' : 'var(--input-border)'}`,
+                          background: active ? 'var(--dropdown-item-hover-bg)' : 'transparent',
+                          color: active ? 'var(--text-strong)' : 'var(--text-normal)',
+                          fontSize: 12,
+                          fontWeight: active ? 500 : 400,
+                          cursor: 'pointer',
+                          transition: 'all 0.14s ease',
+                        }}
+                      >
+                        {s.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div style={{ borderTop: '1px solid var(--input-border)' }} />
+
+              <div>
+                <div style={{ marginBottom: 4, fontSize: 10, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  Platform
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+                  {PLATFORMS.map((p) => (
+                    <CheckItem
+                      key={p.value}
+                      label={p.label}
+                      icon={<PlatformLogo platform={p.value} size={13} padding={0} />}
+                      checked={platformFilter.includes(p.value)}
+                      onChange={() => togglePlatform(p.value)}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
           </DropdownMenu>
 
           {/* Sort dropdown */}
