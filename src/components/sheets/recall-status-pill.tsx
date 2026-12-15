@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Clock, Plus, RotateCcw, Sparkles } from 'lucide-react';
+import { Check, CheckCircle2, Clock, Plus, RotateCcw } from 'lucide-react';
 import { Popover, PopoverPopup, PopoverTrigger } from '@/components/ui/popover';
 import { getConfidenceIntervalPreviews } from '@/lib/scheduling';
 import type { SheetItemUserState } from '@/lib/sheets/server';
@@ -44,7 +44,7 @@ export function RecallStatusPill({
   if (item.kind === 'learning') {
     return (
       <span
-        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium"
+        className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium"
         style={{
           color: 'var(--text-muted)',
           background: 'var(--filter-chip-bg)',
@@ -85,7 +85,7 @@ export function RecallStatusPill({
             ? 'Add to your Recall problem list'
             : 'Sign in to add problems to your Recall list'
         }
-        className="inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-md border border-[var(--table-border)] bg-[var(--daily-card-bg)] px-2.5 text-[11.5px] font-medium text-[var(--text-dim)] transition-colors hover:border-[var(--text-faint)] hover:text-[var(--text-strong)] disabled:opacity-50"
+        className="inline-flex h-6.5 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md border border-[var(--table-border)] bg-[var(--daily-card-bg)] px-2.5 text-[11.5px] font-medium text-[var(--text-dim)] transition-colors hover:border-[var(--text-faint)] hover:text-[var(--text-strong)] disabled:opacity-50"
       >
         <Plus size={12} />
         <span>{busy ? 'Adding...' : 'Track'}</span>
@@ -101,14 +101,14 @@ export function RecallStatusPill({
         data-sheet-compact
         onClick={() => onOpenDetails(item)}
         title="Mastered in Recall — click to view details or notes"
-        className="inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11.5px] font-medium transition-opacity hover:opacity-85"
+        className="inline-flex h-6.5 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[11.5px] font-medium transition-opacity hover:opacity-85"
         style={{
           background: 'rgba(16, 185, 129, 0.12)',
           border: '1px solid rgba(16, 185, 129, 0.28)',
           color: '#34d399',
         }}
       >
-        <Sparkles size={11} />
+        <CheckCircle2 size={11.5} />
         <span>Mastered</span>
       </button>
     );
@@ -136,7 +136,7 @@ export function RecallStatusPill({
         <PopoverTrigger
           data-sheet-compact
           disabled={busy}
-          className="inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-full px-2.5 font-mono text-[11px] font-medium tabular-nums transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="inline-flex h-6.5 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2.5 font-mono text-[11px] font-medium tabular-nums transition-opacity hover:opacity-90 disabled:opacity-50"
           style={
             state.overdueDays > 0
               ? {
@@ -207,7 +207,7 @@ export function RecallStatusPill({
       data-sheet-compact
       onClick={() => onOpenDetails(item)}
       title={`Step ${(state.currentStep ?? 0) + 1}/4 · Next review ${formatUpcomingLabel(state)}`}
-      className="inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-full px-2.5 font-mono text-[11px] font-medium tabular-nums transition-colors hover:border-[var(--text-faint)]"
+      className="inline-flex h-6.5 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2.5 font-mono text-[11px] font-medium tabular-nums transition-colors hover:border-[var(--text-faint)]"
       style={{
         background: 'var(--filter-chip-bg)',
         border: '1px solid var(--table-border)',

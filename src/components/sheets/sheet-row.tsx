@@ -1,7 +1,7 @@
 'use client';
 
 import { memo } from 'react';
-import { FileText, StickyNote } from 'lucide-react';
+import { BookOpen, NotebookPen } from 'lucide-react';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
 import { PlatformLogo } from '@/lib/platforms/logos';
 import { RecallStatusPill } from './recall-status-pill';
@@ -161,7 +161,7 @@ export const SheetProblemRow = memo(function SheetProblemRow({
               aria-label={`Read editorial for ${item.title}`}
               className="inline-flex size-7 items-center justify-center rounded-md border border-transparent text-[var(--text-muted)] transition-colors hover:border-[var(--table-border)] hover:bg-[var(--daily-card-bg)] hover:text-[var(--text-strong)]"
             >
-              <FileText size={14} strokeWidth={1.75} />
+              <BookOpen size={14} strokeWidth={1.75} />
             </a>
           ) : (
             <span aria-hidden className="size-7" />
@@ -180,11 +180,11 @@ export const SheetProblemRow = memo(function SheetProblemRow({
               color: hasNotes ? '#F7981E' : 'var(--text-muted)',
             }}
           >
-            <StickyNote size={13.5} strokeWidth={1.75} />
+            <NotebookPen size={14} strokeWidth={1.75} />
           </button>
         </div>
 
-        <div className="flex w-[86px] shrink-0 justify-end">
+        <div className="flex w-[112px] shrink-0 justify-end">
           <RecallStatusPill
             item={item}
             state={state}

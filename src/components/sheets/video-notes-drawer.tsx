@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Building2, Check, ExternalLink, FileText, Plus, RotateCcw, Save } from 'lucide-react';
+import { BookOpen, Building2, Check, ExternalLink, Plus, RotateCcw, Save } from 'lucide-react';
 import { resolveResourcePlatform, YouTubeIcon } from './sheet-icons';
 import {
   Sheet,
@@ -156,7 +156,7 @@ function VideoNotesDrawerBody({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded-md border border-[var(--table-border)] bg-[var(--daily-card-bg)] px-2 py-1 text-[11.5px] font-medium text-[var(--text-normal)] transition-colors hover:border-[var(--text-faint)] hover:text-[var(--text-strong)]"
                   >
-                    <FileText size={11.5} />
+                    <BookOpen size={11.5} />
                     <span>Editorial</span>
                   </a>
                 )}
