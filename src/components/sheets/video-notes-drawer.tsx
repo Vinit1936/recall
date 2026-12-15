@@ -26,7 +26,7 @@ type VideoNotesDrawerProps = {
   state?: SheetItemUserState;
   authenticated: boolean;
   onClose: () => void;
-  onTrack: (item: NormalizedSheetItem, preset: 'today' | '3d_ago' | '7d_ago') => Promise<void>;
+  onTrack: (item: NormalizedSheetItem) => Promise<void>;
   onRevise: (
     item: NormalizedSheetItem,
     problemId: string,
@@ -40,7 +40,7 @@ type VideoNotesDrawerBodyProps = {
   state?: SheetItemUserState;
   authenticated: boolean;
   onClose: () => void;
-  onTrack: (item: NormalizedSheetItem, preset: 'today' | '3d_ago' | '7d_ago') => Promise<void>;
+  onTrack: (item: NormalizedSheetItem) => Promise<void>;
   onRevise: (
     item: NormalizedSheetItem,
     problemId: string,
@@ -269,7 +269,7 @@ function VideoNotesDrawerBody({
                         onClick={async () => {
                           setBusyAction(true);
                           try {
-                            await onTrack(item, 'today');
+                            await onTrack(item);
                           } finally {
                             setBusyAction(false);
                           }

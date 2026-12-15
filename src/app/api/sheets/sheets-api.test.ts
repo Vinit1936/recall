@@ -3,7 +3,6 @@ import { NextRequest } from 'next/server';
 import { GET as getSheetHandler } from './[slug]/route';
 import { POST as postProgressHandler } from './progress/route';
 import { POST as postSyncHandler } from './progress/sync/route';
-import { POST as postTrackBulkHandler } from './track-bulk/route';
 import { POST as postPinHandler } from './pin/route';
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/auth';
@@ -205,80 +204,6 @@ describe('POST /api/sheets/progress', () => {
     expect(createCall.data.problemNumber).toBeGreaterThanOrEqual(100000);
     expect(createCall.data.nextRevisionAt.getTime()).toBeGreaterThanOrEqual(before - 1000);
     expect(createCall.data.nextRevisionAt.getTime()).toBeLessThanOrEqual(Date.now() + 2000);
-  });
-});
-
-describe('POST /api/sheets/track-bulk', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it('returns 401 when unauthenticated', async () => {
-    mockAuth.mockResolvedValue(null);
-    const req = new NextRequest('http://localhost/api/sheets/track-bulk', {
-      method: 'POST',
-      body: JSON.stringify({ sheetSlug: 'blind-75', perDay: 3 }),
-    });
-    const res = await postTrackBulkHandler(req);
-    expect(res.status).toBe(401);
-  });
-
-  it('stagger-schedules a section while skipping already-tracked problems', async () => {
-    mockAuth.mockResolvedValue({ user: { id: 'u1' } });
-    const blind75 = (await getSheetBySlug('blind-75'))!;
-    const firstSection = blind75.sections[0];
-    const firstItem = firstSection.subSections[0].items[0];
-
-    vi.mocked(prisma.problem.findMany).mockResolvedValue([
-      {
-        id: 'existing-1',
-        platform: firstItem.platform,
-        problemNumber: firstItem.problemNumber,
-        title: firstItem.title,
-        url: firstItem.links.practiceUrl!,
-        status: 'ACTIVE',
-        currentStep: 0,
-        nextRevisionAt: new Date(),
-        revisionCount: 0,
-        notes: null,
-      },
-    ] as never);
-    vi.mocked(prisma.problem.createMany).mockImplementation((async (args: { data: unknown[] }) => ({
-      count: args.data.length,
-    })) as never);
-    vi.mocked(prisma.sheetItemProgress.createMany).mockResolvedValue({ count: 0 });
-
-    const req = new NextRequest('http://localhost/api/sheets/track-bulk', {
-      method: 'POST',
-      body: JSON.stringify({
-        sheetSlug: 'blind-75',
-        sectionId: firstSection.id,
-        perDay: 2,
-      }),
-    });
-    const res = await postTrackBulkHandler(req);
-    const json = await res.json();
-
-    const sectionItemCount = firstSection.subSections.reduce((acc, s) => acc + s.items.length, 0);
-    expect(res.status).toBe(201);
-    expect(json.totalTargeted).toBe(sectionItemCount);
-    expect(json.added).toBe(sectionItemCount - 1);
-    expect(json.skipped).toBe(1);
-    expect(json.perDay).toBe(2);
-    expect(json.daysSpanned).toBe(Math.ceil((sectionItemCount - 1) / 2));
-
-    const batchData = (
-      vi.mocked(prisma.problem.createMany).mock.calls[0][0] as unknown as {
-        data: { nextRevisionAt: Date }[];
-      }
-    ).data;
-    if (batchData.length >= 3) {
-      const d0 = batchData[0].nextRevisionAt.getDate();
-      const d1 = batchData[1].nextRevisionAt.getDate();
-      const d2 = batchData[2].nextRevisionAt.getDate();
-      expect(d0).toBe(d1);
-      expect(d2).not.toBe(d0);
-    }
   });
 });
 

@@ -5,7 +5,7 @@ import { FileText, StickyNote } from 'lucide-react';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
 import { DifficultyChip } from '@/components/ui/pill';
 import { PlatformLogo } from '@/lib/platforms/logos';
-import { RecallStatusPill, type SolvedPreset } from './recall-status-pill';
+import { RecallStatusPill } from './recall-status-pill';
 import { resolveResourcePlatform, YouTubeIcon } from './sheet-icons';
 import type { SheetItemUserState } from '@/lib/sheets/server';
 import type { NormalizedSheetItem } from '@/lib/sheets/types';
@@ -15,7 +15,7 @@ type SheetProblemRowProps = {
   state?: SheetItemUserState;
   authenticated: boolean;
   onToggleDone: (item: NormalizedSheetItem, nextChecked: boolean) => void;
-  onTrack: (item: NormalizedSheetItem, preset: SolvedPreset) => Promise<void>;
+  onTrack: (item: NormalizedSheetItem) => Promise<void>;
   onRevise: (
     item: NormalizedSheetItem,
     problemId: string,

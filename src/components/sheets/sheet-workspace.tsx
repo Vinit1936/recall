@@ -33,7 +33,6 @@ import type { NormalizedSection, NormalizedSheet, NormalizedSheetItem } from '@/
 import { SheetAccordionTree } from './sheet-accordion';
 import { SheetCuratorLogo } from './sheet-icons';
 import { VideoNotesDrawer } from './video-notes-drawer';
-import type { SolvedPreset } from './recall-status-pill';
 
 type SheetWorkspaceProps = {
   initialSheet: NormalizedSheet;
@@ -377,11 +376,11 @@ export function SheetWorkspace({
     [authenticated, autoTrackChecked, effectiveUserStateByKey, guestKeys, mutate, revalidateRecallCaches, sheet.slug]
   );
 
-  // Actions: Track 1 problem in Recall
+  // Actions: Track 1 problem directly into user's Recall list
   const handleTrackItem = useCallback(
-    async (item: NormalizedSheetItem, preset: SolvedPreset) => {
+    async (item: NormalizedSheetItem) => {
       if (!authenticated) {
-        toast.info('Sign in to add problems to your spaced-repetition queue.');
+        toast.info('Sign in to add problems to your list.');
         return;
       }
 
@@ -395,7 +394,6 @@ export function SheetWorkspace({
             canonicalKey: item.canonicalKey,
             completed: true,
             trackInRecall: true,
-            solvedPreset: preset,
           }),
         });
         if (!res.ok) throw new Error('Track failed');
@@ -415,8 +413,7 @@ export function SheetWorkspace({
           { revalidate: false }
         );
 
-        const suffix = preset === 'today' ? '1st review in 3d' : 'Due today for review';
-        toast.success(`Tracking "${item.title}" · ${suffix}`);
+        toast.success(`Added "${item.title}" to Recall`);
         revalidateRecallCaches();
       } catch {
         toast.error('Failed to add problem to Recall');
@@ -463,40 +460,6 @@ export function SheetWorkspace({
       globalMutate('/api/problems');
     },
     [globalMutate, mutate]
-  );
-
-  // Actions: Batch stagger schedule section
-  const handleScheduleSection = useCallback(
-    async (
-      sectionId: string,
-      subSectionId: string | undefined,
-      perDay: number,
-      startMode: 'today' | 'in_3_days'
-    ) => {
-      const res = await fetch('/api/sheets/track-bulk', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sheetSlug: sheet.slug,
-          sectionId,
-          subSectionId,
-          perDay,
-          startMode,
-          markCompleted: true,
-        }),
-      });
-      if (!res.ok) {
-        toast.error('Failed to schedule section');
-        return;
-      }
-      const json = await res.json();
-      toast.success(
-        `Scheduled ${json.added} problems at ${json.perDay}/day (${json.daysSpanned}d span)`
-      );
-      mutate();
-      revalidateRecallCaches();
-    },
-    [mutate, revalidateRecallCaches, sheet.slug]
   );
 
   // Actions: Pin/Unpin sheet
@@ -872,7 +835,6 @@ export function SheetWorkspace({
             onTrack={handleTrackItem}
             onRevise={handleReviseItem}
             onOpenDrawer={setDrawerItem}
-            onScheduleSection={handleScheduleSection}
           />
         </div>
 

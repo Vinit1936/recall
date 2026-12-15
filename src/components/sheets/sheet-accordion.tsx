@@ -2,8 +2,6 @@
 
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from '@/components/ui/accordion';
 import { SheetProblemRow } from './sheet-row';
-import { ScheduleSectionPopover } from './schedule-section-popover';
-import type { SolvedPreset } from './recall-status-pill';
 import type { SheetItemUserState } from '@/lib/sheets/server';
 import type { NormalizedSection, NormalizedSheetItem, NormalizedSubSection } from '@/lib/sheets/types';
 
@@ -14,19 +12,13 @@ type SheetAccordionTreeProps = {
   userStateByKey: Record<string, SheetItemUserState>;
   authenticated: boolean;
   onToggleDone: (item: NormalizedSheetItem, nextChecked: boolean) => void;
-  onTrack: (item: NormalizedSheetItem, preset: SolvedPreset) => Promise<void>;
+  onTrack: (item: NormalizedSheetItem) => Promise<void>;
   onRevise: (
     item: NormalizedSheetItem,
     problemId: string,
     confidence: 'CLEAN' | 'SHAKY' | 'STRUGGLED'
   ) => Promise<void>;
   onOpenDrawer: (item: NormalizedSheetItem) => void;
-  onScheduleSection: (
-    sectionId: string,
-    subSectionId: string | undefined,
-    perDay: number,
-    startMode: 'today' | 'in_3_days'
-  ) => Promise<void>;
 };
 
 function countSectionStats(
@@ -35,17 +27,15 @@ function countSectionStats(
 ) {
   let total = 0;
   let done = 0;
-  let untrackedProblems = 0;
 
   for (const sub of subSections) {
     for (const item of sub.items) {
       total++;
       const state = userStateByKey[item.canonicalKey];
       if (state?.completed) done++;
-      if (item.kind === 'problem' && !state?.tracked) untrackedProblems++;
     }
   }
-  return { total, done, untrackedProblems };
+  return { total, done };
 }
 
 function HairlineProgress({ done, total }: { done: number; total: number }) {
@@ -79,7 +69,6 @@ export function SheetAccordionTree({
   onTrack,
   onRevise,
   onOpenDrawer,
-  onScheduleSection,
 }: SheetAccordionTreeProps) {
   if (sections.length === 0) {
     return (
@@ -102,7 +91,7 @@ export function SheetAccordionTree({
       className="flex flex-col gap-3"
     >
       {sections.map((section) => {
-        const { total, done, untrackedProblems } = countSectionStats(
+        const { total, done } = countSectionStats(
           section.subSections,
           userStateByKey
         );
@@ -123,15 +112,6 @@ export function SheetAccordionTree({
               </AccordionTrigger>
 
               <div className="flex shrink-0 items-center gap-2.5">
-                {authenticated && untrackedProblems > 0 && (
-                  <ScheduleSectionPopover
-                    sectionTitle={section.title}
-                    remainingCount={untrackedProblems}
-                    onSchedule={(perDay, startMode) =>
-                      onScheduleSection(section.id, undefined, perDay, startMode)
-                    }
-                  />
-                )}
                 <HairlineProgress done={done} total={total} />
               </div>
             </div>
@@ -172,15 +152,6 @@ export function SheetAccordionTree({
                           </AccordionTrigger>
 
                           <div className="flex shrink-0 items-center gap-2.5">
-                            {authenticated && subStats.untrackedProblems > 0 && (
-                              <ScheduleSectionPopover
-                                sectionTitle={sub.title}
-                                remainingCount={subStats.untrackedProblems}
-                                onSchedule={(perDay, startMode) =>
-                                  onScheduleSection(section.id, sub.id, perDay, startMode)
-                                }
-                              />
-                            )}
                             <HairlineProgress done={subStats.done} total={subStats.total} />
                           </div>
                         </div>

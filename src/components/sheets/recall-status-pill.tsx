@@ -1,20 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, Check, Clock, Plus, RotateCcw, Sparkles } from 'lucide-react';
+import { Check, Clock, Plus, RotateCcw, Sparkles } from 'lucide-react';
 import { Popover, PopoverPopup, PopoverTrigger } from '@/components/ui/popover';
 import { getConfidenceIntervalPreviews } from '@/lib/scheduling';
 import type { SheetItemUserState } from '@/lib/sheets/server';
 import type { NormalizedSheetItem } from '@/lib/sheets/types';
 
-export type SolvedPreset = 'today' | '3d_ago' | '7d_ago';
 type Confidence = 'CLEAN' | 'SHAKY' | 'STRUGGLED';
 
 type RecallStatusPillProps = {
   item: NormalizedSheetItem;
   state?: SheetItemUserState;
   authenticated: boolean;
-  onTrack: (item: NormalizedSheetItem, preset: SolvedPreset) => Promise<void>;
+  onTrack: (item: NormalizedSheetItem) => Promise<void>;
   onRevise: (item: NormalizedSheetItem, problemId: string, confidence: Confidence) => Promise<void>;
   onOpenDetails: (item: NormalizedSheetItem) => void;
 };
@@ -40,7 +39,6 @@ export function RecallStatusPill({
   onOpenDetails,
 }: RecallStatusPillProps) {
   const [busy, setBusy] = useState(false);
-  const [presetOpen, setPresetOpen] = useState(false);
   const [reviseOpen, setReviseOpen] = useState(false);
 
   if (item.kind === 'learning') {
@@ -65,77 +63,33 @@ export function RecallStatusPill({
     );
   }
 
-  // Not tracked yet -> + Track + backdate dropdown
+  // Not tracked yet -> single direct + Track button (adds straight to Recall list)
   if (!state?.tracked) {
-    const handleQuickTrack = async (preset: SolvedPreset) => {
-      setPresetOpen(false);
+    const handleQuickTrack = async () => {
       setBusy(true);
       try {
-        await onTrack(item, preset);
+        await onTrack(item);
       } finally {
         setBusy(false);
       }
     };
 
     return (
-      <div className="inline-flex items-center rounded-md border border-[var(--table-border)] bg-[var(--daily-card-bg)] transition-colors hover:border-[var(--text-faint)]">
-        <button
-          type="button"
-          data-sheet-compact
-          disabled={busy}
-          onClick={() => handleQuickTrack('today')}
-          title={
-            authenticated
-              ? 'Add to Recall spaced repetition (+3d)'
-              : 'Sign in to track in Recall spaced repetition'
-          }
-          className="inline-flex h-6.5 cursor-pointer items-center gap-1 px-2 text-[11.5px] font-medium text-[var(--text-dim)] transition-colors hover:text-[var(--text-strong)] disabled:opacity-50"
-        >
-          <Plus size={12} />
-          <span>{busy ? 'Adding' : 'Track'}</span>
-        </button>
-
-        {authenticated && (
-          <Popover open={presetOpen} onOpenChange={setPresetOpen}>
-            <PopoverTrigger
-              data-sheet-compact
-              aria-label="Choose when you solved this problem"
-              className="inline-flex h-6.5 cursor-pointer items-center border-l border-[var(--table-border)] px-1 text-[var(--text-muted)] transition-colors hover:text-[var(--text-strong)]"
-            >
-              <ChevronDown size={11} />
-            </PopoverTrigger>
-            <PopoverPopup side="bottom" align="end" className="w-60 p-1.5">
-              <div className="px-2 py-1 text-[11px] font-medium text-[var(--text-muted)]">
-                When did you solve this?
-              </div>
-              <button
-                type="button"
-                onClick={() => handleQuickTrack('today')}
-                className="flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-left text-xs text-[var(--text-strong)] transition-colors hover:bg-[var(--dropdown-item-hover-bg)]"
-              >
-                <span>Solved today</span>
-                <span className="font-mono text-[11px] text-[var(--text-muted)]">+3d</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickTrack('3d_ago')}
-                className="flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-left text-xs text-[var(--text-strong)] transition-colors hover:bg-[var(--dropdown-item-hover-bg)]"
-              >
-                <span>Solved 3+ days ago</span>
-                <span className="font-mono text-[11px] text-[#fb923c]">Due today</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickTrack('7d_ago')}
-                className="flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-left text-xs text-[var(--text-strong)] transition-colors hover:bg-[var(--dropdown-item-hover-bg)]"
-              >
-                <span>Solved last week</span>
-                <span className="font-mono text-[11px] text-[#fb923c]">Due today</span>
-              </button>
-            </PopoverPopup>
-          </Popover>
-        )}
-      </div>
+      <button
+        type="button"
+        data-sheet-compact
+        disabled={busy}
+        onClick={handleQuickTrack}
+        title={
+          authenticated
+            ? 'Add to your Recall problem list'
+            : 'Sign in to add problems to your Recall list'
+        }
+        className="inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-md border border-[var(--table-border)] bg-[var(--daily-card-bg)] px-2.5 text-[11.5px] font-medium text-[var(--text-dim)] transition-colors hover:border-[var(--text-faint)] hover:text-[var(--text-strong)] disabled:opacity-50"
+      >
+        <Plus size={12} />
+        <span>{busy ? 'Adding...' : 'Track'}</span>
+      </button>
     );
   }
 
