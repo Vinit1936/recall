@@ -2,121 +2,95 @@
 
 import { useRef } from 'react';
 import { motion, useInView } from 'motion/react';
-import { Chrome } from './chrome';
 import { RetentionChart } from './retention-chart';
+
+const BULLETS = [
+  { color: '#f87171', bold: '90% lost', rest: ' within 7 days without timely revision.' },
+  { color: '#4ade80', bold: '4 reviews', rest: ' build permanent pattern retention.' },
+  { color: '#F7981E', bold: 'Adaptive intervals', rest: ' recalculate based on confidence.' },
+];
 
 export function Science() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
-  const BULLETS = [
-    { color: '#f87171', bold: '90% lost', rest: ' within 7 days without timely revision.' },
-    { color: '#4ade80', bold: '4 reviews', rest: ' build permanent pattern retention.' },
-    { color: '#818cf8', bold: 'Adaptive intervals', rest: ' recalculate based on confidence.' },
-  ];
-
   return (
-    <section data-science-section id="science" style={{ maxWidth: 'clamp(1280px, 92vw, 1800px)', margin: '0 auto', padding: '120px 40px', scrollMarginTop: '60px' }}>
+    <section
+      data-science-section
+      id="science"
+      style={{
+        width: '100%',
+        padding: '96px 24px',
+        borderTop: '1px solid var(--border)',
+        scrollMarginTop: '68px',
+      }}
+    >
       <div
         ref={ref}
         data-science-grid
         className="science-grid"
         style={{
+          maxWidth: '1120px',
+          margin: '0 auto',
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: '80px',
+          gridTemplateColumns: 'minmax(320px, 420px) minmax(0, 1fr)',
+          gap: '56px',
           alignItems: 'center',
         }}
       >
         {/* Left */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, x: -16 }}
+          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div
+          <h2
             style={{
-              fontFamily: 'var(--font-geist-mono), monospace',
-              fontSize: '10px',
-              color: 'var(--text-secondary)',
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              marginBottom: '24px',
+              margin: 0,
+              fontFamily: 'var(--font-geist-sans), sans-serif',
+              fontWeight: 500,
+              fontSize: 'clamp(30px, 3.4vw, 42px)',
+              lineHeight: 1.1,
+              letterSpacing: '-0.03em',
+              color: 'var(--text-primary)',
             }}
           >
-            The Science
-          </div>
-
-          <h2 style={{ margin: 0 }}>
-            <span
-              style={{
-                display: 'block',
-                fontFamily: 'var(--font-geist-sans), sans-serif',
-                fontStyle: 'normal',
-                fontWeight: 300,
-                fontSize: '48px',
-                lineHeight: 1.1,
-                color: 'var(--text-primary)',
-                paddingBottom: '8px',
-              }}
-            >
-              Why traditional
-            </span>
-            <div style={{ width: '100%', height: '1px', background: 'var(--border)', marginBottom: '8px' }} />
-            <span
-              style={{
-                display: 'block',
-                fontFamily: 'var(--font-geist-sans), sans-serif',
-                fontStyle: 'normal',
-                fontWeight: 300,
-                fontSize: '48px',
-                lineHeight: 1.1,
-                color: 'var(--text-primary)',
-                paddingTop: '4px',
-              }}
-            >
-              cramming fails.
-            </span>
+            Why traditional cramming fades after a week.
           </h2>
 
           <p
             style={{
               fontFamily: 'var(--font-geist-sans), sans-serif',
-              fontSize: '14px',
+              fontSize: '15px',
               color: 'var(--text-secondary)',
-              lineHeight: 1.8,
-              marginTop: '24px',
-              maxWidth: '380px',
-              margin: '24px 0 0',
+              lineHeight: 1.65,
+              marginTop: '18px',
+              marginBottom: 0,
             }}
           >
-            Hermann Ebbinghaus proved memory decays exponentially after you learn something. Without timely
-            revision, 90% is lost within a week. Spaced repetition interrupts the decay curve. Each review
-            resets the clock before the concept fades.
+            Hermann Ebbinghaus proved memory decays exponentially after solving a problem once. Spaced repetition interrupts the drop—each scheduled review resets retention before the pattern fades.
           </p>
 
-          <div style={{ marginTop: '32px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div style={{ marginTop: '28px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {BULLETS.map((b) => (
-              <div key={b.bold} style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
+              <div key={b.bold} style={{ display: 'flex', alignItems: 'center', gap: '11px' }}>
                 <div
                   style={{
-                    width: '4px',
-                    height: '4px',
+                    width: '5px',
+                    height: '5px',
                     borderRadius: '50%',
                     background: b.color,
                     flexShrink: 0,
-                    marginTop: '2px',
-                    alignSelf: 'center',
                   }}
                 />
                 <span
                   style={{
                     fontFamily: 'var(--font-geist-sans), sans-serif',
-                    fontSize: '13px',
-                    lineHeight: 1.6,
+                    fontSize: '13.5px',
+                    lineHeight: 1.5,
                   }}
                 >
-                  <strong style={{ color: b.color, fontWeight: 700 }}>{b.bold}</strong>
+                  <strong style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{b.bold}</strong>
                   <span style={{ color: 'var(--text-secondary)' }}>{b.rest}</span>
                 </span>
               </div>
@@ -124,25 +98,34 @@ export function Science() {
           </div>
         </motion.div>
 
-        {/* Right — chart */}
+        {/* Right — clean border-framed chart */}
         <motion.div
           data-science-chart
           className="science-chart"
-          initial={{ opacity: 0, x: 20 }}
-          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          initial={{ opacity: 0, x: 16 }}
+          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 16 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
+          style={{
+            borderRadius: '14px',
+            border: '1px solid var(--border)',
+            background: 'var(--surface)',
+            overflow: 'hidden',
+            height: '360px',
+          }}
         >
-          <Chrome url="recallx.tech/science" height={380}>
-            <RetentionChart />
-          </Chrome>
+          <RetentionChart />
         </motion.div>
       </div>
 
       <style>{`
-        @media (max-width: 768px) {
-          #science { padding: 80px 24px !important; }
-          .science-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
-          .science-chart { display: none !important; }
+        @media (max-width: 900px) {
+          .science-grid {
+            grid-template-columns: 1fr !important;
+            gap: 36px !important;
+          }
+          .science-chart {
+            display: none !important;
+          }
         }
       `}</style>
     </section>

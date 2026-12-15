@@ -4,10 +4,8 @@ import dynamic from 'next/dynamic';
 import { SmoothScroll } from '@/components/landing/smooth-scroll';
 import { Navbar } from '@/components/landing/navbar';
 import { Hero } from '@/components/landing/hero';
-import { RevisionSection } from '@/components/landing/revision-section';
-import { SheetsShowcase } from '@/components/landing/sheets-showcase';
-import { HowItWorks } from '@/components/landing/how-it-works';
-import { Capabilities } from '@/components/landing/capabilities';
+import { BentoFeatures } from '@/components/landing/bento-features';
+import { SheetsDirectory } from '@/components/landing/sheets-directory';
 import { FAQ } from '@/components/landing/faq';
 import { FinalCTA } from '@/components/landing/final-cta';
 import { Footer } from '@/components/landing/footer';
@@ -34,12 +32,10 @@ export function LandingClient({ sheets }: { sheets: SheetManifestEntry[] }) {
       <SmoothScroll />
       <Navbar />
       <main>
-        <Hero TableDemo={TableDemo} />
-        <RevisionSection RevisionDemo={RevisionDemo} />
-        <SheetsShowcase sheets={sheets} />
-        <HowItWorks />
+        <Hero TableDemo={TableDemo} RevisionDemo={RevisionDemo} />
+        <BentoFeatures />
         <Science />
-        <Capabilities />
+        <SheetsDirectory sheets={sheets} />
         <FAQ />
         <FinalCTA />
         <Footer />

@@ -41,20 +41,16 @@ const FAQS = [
 function FAQItem({
   q,
   a,
-  index,
   isOpen,
   onToggle,
   isLast,
 }: {
   q: string;
   a: string;
-  index: number;
   isOpen: boolean;
   onToggle: () => void;
   isLast: boolean;
 }) {
-  const numStr = (index + 1).toString().padStart(2, '0');
-
   return (
     <div
       itemScope
@@ -73,7 +69,7 @@ function FAQItem({
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: '18px 0',
+          padding: '20px 0',
           background: 'none',
           border: 'none',
           cursor: 'pointer',
@@ -81,39 +77,26 @@ function FAQItem({
           gap: '20px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flex: 1 }}>
-          <span
-            style={{
-              fontFamily: 'var(--font-geist-mono), monospace',
-              fontSize: '11px',
-              color: isOpen ? '#ff6b00' : 'var(--text-tertiary)',
-              flexShrink: 0,
-              transition: 'color 0.2s ease',
-            }}
-          >
-            {numStr}
-          </span>
-          <span
-            itemProp="name"
-            className="faq-q-text"
-            style={{
-              fontFamily: 'var(--font-geist-sans), sans-serif',
-              fontSize: '15px',
-              color: 'var(--text-primary)',
-              fontWeight: 400,
-              lineHeight: 1.45,
-              transition: 'color 0.2s ease',
-            }}
-          >
-            {q}
-          </span>
-        </div>
+        <span
+          itemProp="name"
+          className="faq-q-text"
+          style={{
+            fontFamily: 'var(--font-geist-sans), sans-serif',
+            fontSize: '15.5px',
+            color: 'var(--text-primary)',
+            fontWeight: 500,
+            lineHeight: 1.45,
+            transition: 'color 0.2s ease',
+          }}
+        >
+          {q}
+        </span>
 
         <span
           style={{
             fontFamily: 'var(--font-geist-mono), monospace',
-            fontSize: '15px',
-            color: isOpen ? 'var(--text-primary)' : 'var(--text-tertiary)',
+            fontSize: '16px',
+            color: isOpen ? '#F7981E' : 'var(--text-tertiary)',
             flexShrink: 0,
             transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
             transition: 'transform 0.2s ease, color 0.2s ease',
@@ -146,10 +129,9 @@ function FAQItem({
                 color: 'var(--text-secondary)',
                 lineHeight: 1.7,
                 paddingTop: '0',
-                paddingBottom: '18px',
-                paddingLeft: '32px',
+                paddingBottom: '20px',
                 margin: 0,
-                maxWidth: '640px',
+                maxWidth: '660px',
               }}
             >
               {a}
@@ -176,7 +158,12 @@ export function FAQ() {
       id="faq"
       itemScope
       itemType="https://schema.org/FAQPage"
-      style={{ maxWidth: '720px', margin: '0 auto', padding: '80px 32px', scrollMarginTop: '60px' }}
+      style={{
+        maxWidth: '760px',
+        margin: '0 auto',
+        padding: '88px 24px',
+        scrollMarginTop: '68px',
+      }}
     >
       <motion.div
         ref={ref}
@@ -184,30 +171,17 @@ export function FAQ() {
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div
-          style={{
-            fontFamily: 'var(--font-geist-mono), monospace',
-            fontSize: '10px',
-            color: 'var(--text-secondary)',
-            letterSpacing: '0.15em',
-            textTransform: 'uppercase',
-            textAlign: 'center',
-            marginBottom: '12px',
-          }}
-        >
-          FAQ
-        </div>
-
         <h2
           data-faq-title
           style={{
             fontFamily: 'var(--font-geist-sans), sans-serif',
             fontStyle: 'normal',
-            fontWeight: 300,
-            fontSize: 'clamp(32px, 3.5vw, 42px)',
+            fontWeight: 500,
+            fontSize: 'clamp(28px, 3.2vw, 38px)',
+            letterSpacing: '-0.025em',
             color: 'var(--text-primary)',
             textAlign: 'center',
-            margin: '0 0 36px',
+            margin: '0 0 40px',
             lineHeight: 1.15,
           }}
         >
@@ -220,7 +194,6 @@ export function FAQ() {
               key={i}
               q={item.q}
               a={item.a}
-              index={i}
               isOpen={openIndex === i}
               onToggle={() => handleToggle(i)}
               isLast={i === FAQS.length - 1}

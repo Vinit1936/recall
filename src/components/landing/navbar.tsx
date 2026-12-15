@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
-import { Play } from 'lucide-react';
 import { GitHubStarButton } from './github-star-button';
 import { ThemeToggle } from '@/components/theme-toggle';
 
@@ -55,9 +54,9 @@ export function Navbar() {
       <div
         data-nav-container
         style={{
-          maxWidth: 'clamp(1280px, 92vw, 1800px)',
+          maxWidth: '1120px',
           margin: '0 auto',
-          padding: '0 40px',
+          padding: '0 24px',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
@@ -85,7 +84,7 @@ export function Navbar() {
         <div data-nav-center style={{ display: 'flex', alignItems: 'center', gap: '36px' }}>
           {[
             { label: 'DSA Sheets', href: '/sheets', isRoute: true },
-            { label: 'How it works', href: isHome ? '#how-it-works' : '/#how-it-works', isRoute: false },
+            { label: 'Features', href: isHome ? '#features' : '/#features', isRoute: false },
             { label: 'Science', href: isHome ? '#science' : '/#science', isRoute: false },
             { label: 'FAQ', href: isHome ? '#faq' : '/#faq', isRoute: false },
           ].map(({ label, href, isRoute }) =>
