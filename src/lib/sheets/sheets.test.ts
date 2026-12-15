@@ -178,9 +178,13 @@ describe('Canonical Keys, URLs & YouTube Normalization', () => {
 });
 
 describe('Generated DSA Sheets Catalog Integrity', () => {
-  it('loads all 11 sheets with valid stats, unique IDs, clean URLs, and 0 key collisions', async () => {
-    expect(SHEET_CATALOG.length).toBe(11);
+  it('loads all 15 sheets with valid stats, unique IDs, clean URLs, and 0 key collisions', async () => {
+    expect(SHEET_CATALOG.length).toBe(15);
     expect(isValidSheetSlug('striver-a2z')).toBe(true);
+    expect(isValidSheetSlug('grind-75')).toBe(true);
+    expect(isValidSheetSlug('grind-169')).toBe(true);
+    expect(isValidSheetSlug('leetcode-top-150')).toBe(true);
+    expect(isValidSheetSlug('leetcode-75')).toBe(true);
     expect(isValidSheetSlug('non-existent')).toBe(false);
 
     const twoSumSheets: string[] = [];
@@ -248,6 +252,15 @@ describe('Generated DSA Sheets Catalog Integrity', () => {
       expect(nc250.has(key), `NeetCode 150 key missing from NeetCode 250: ${key}`).toBe(true);
     }
 
+    // Grind 75 is a strict subset of Grind 169
+    const g75 = sheetCanonicalSets.get('grind-75')!;
+    const g169 = sheetCanonicalSets.get('grind-169')!;
+    expect(g75.size).toBe(75);
+    expect(g169.size).toBe(169);
+    for (const key of g75) {
+      expect(g169.has(key), `Grind 75 key missing from Grind 169: ${key}`).toBe(true);
+    }
+
     // Exact verified Striver A2Z counts
     const a2z = await getSheetBySlug('striver-a2z');
     expect(a2z?.stats.totalItems).toBe(495);
@@ -265,7 +278,7 @@ describe('Generated DSA Sheets Catalog Integrity', () => {
 });
 
 describe('Sheets SEO Metadata, JSON-LD & Sitemap', () => {
-  it('builds catalog and per-sheet metadata, JSON-LD, and sitemap entries for all 11 sheets', async () => {
+  it('builds catalog and per-sheet metadata, JSON-LD, and sitemap entries for all 15 sheets', async () => {
     const catalogMeta = buildCatalogMetadata(SHEET_CATALOG);
     expect(catalogMeta.alternates?.canonical).toContain('/sheets');
 
@@ -280,7 +293,7 @@ describe('Sheets SEO Metadata, JSON-LD & Sitemap', () => {
     expect(sheetLd['@graph'][1].numberOfItems).toBe(495);
 
     const catalogLd = buildCatalogJsonLd(SHEET_CATALOG);
-    expect(catalogLd['@graph'][1].mainEntity?.numberOfItems).toBe(11);
+    expect(catalogLd['@graph'][1].mainEntity?.numberOfItems).toBe(15);
 
     const entries = sitemap();
     const urls = entries.map((e) => e.url);

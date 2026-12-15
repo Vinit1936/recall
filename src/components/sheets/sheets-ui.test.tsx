@@ -19,7 +19,7 @@ vi.mock('swr', () => ({
 }));
 
 describe('DSA Sheets UI SSR Rendering', () => {
-  it('renders SheetsCatalog with all 11 sheets and category controls', () => {
+  it('renders SheetsCatalog with all 15 sheets and category controls', () => {
     const html = renderToStaticMarkup(
       <SheetsCatalog sheets={SHEET_CATALOG} progressBySlug={{}} authenticated={true} />
     );
@@ -31,6 +31,10 @@ describe('DSA Sheets UI SSR Rendering', () => {
     expect(html).toContain('data-slot="segmented-control"');
     expect(html).toContain('Striver&#x27;s A2Z');
     expect(html).toContain('Blind 75');
+    expect(html).toContain('Grind 75');
+    expect(html).toContain('Grind 169');
+    expect(html).toContain('LeetCode Top 150');
+    expect(html).toContain('LeetCode 75');
     expect(html).toContain('NeetCode 150');
     expect(html).toContain('NeetCode 250');
     expect(html).toContain('Love Babbar 450');

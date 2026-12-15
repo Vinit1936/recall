@@ -76,5 +76,8 @@ export function SheetCuratorLogo({
   if (slug.startsWith('neetcode-') || sourceUrl?.includes('neetcode.io')) {
     return <PlatformLogo platform="NEETCODE" size={size} borderRadius={3} />;
   }
+  if (slug.startsWith('leetcode-') || sourceUrl?.includes('leetcode.com')) {
+    return <PlatformLogo platform="LEETCODE" size={size} borderRadius={3} />;
+  }
   return <Layers size={Math.max(14, size - 1)} strokeWidth={1.75} className="text-[var(--text-muted)]" />;
 }

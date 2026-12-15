@@ -45,6 +45,14 @@ export async function getSheetBySlug(slug: string): Promise<NormalizedSheet | nu
       return (await import('./sean-prashad-patterns.json')).default as NormalizedSheet;
     case 'love-babbar-450':
       return (await import('./love-babbar-450.json')).default as NormalizedSheet;
+    case 'grind-75':
+      return (await import('./grind-75.json')).default as NormalizedSheet;
+    case 'grind-169':
+      return (await import('./grind-169.json')).default as NormalizedSheet;
+    case 'leetcode-top-150':
+      return (await import('./leetcode-top-150.json')).default as NormalizedSheet;
+    case 'leetcode-75':
+      return (await import('./leetcode-75.json')).default as NormalizedSheet;
     default:
       return null;
   }

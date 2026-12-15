@@ -561,6 +561,179 @@ function parseNeetCode250(rawData) {
   });
 }
 
+const GRIND_TOPIC_LABELS = {
+  array: 'Array',
+  stack: 'Stack',
+  'linked-list': 'Linked List',
+  string: 'String',
+  'binary-tree': 'Binary Tree',
+  'binary-search': 'Binary Search',
+  graph: 'Graph',
+  'dynamic-programming': 'Dynamic Programming',
+  'binary-search-tree': 'Binary Search Tree',
+  heap: 'Heap',
+  'hash-table': 'Hash Table',
+  trie: 'Trie',
+  recursion: 'Recursion',
+  binary: 'Binary',
+  matrix: 'Matrix',
+  math: 'Math',
+  queue: 'Queue',
+};
+
+function formatGrindTopic(raw) {
+  const key = String(raw || '').trim().toLowerCase();
+  if (GRIND_TOPIC_LABELS[key]) return GRIND_TOPIC_LABELS[key];
+  return key
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+async function fetchGrind169Raw() {
+  const html = await fetchText('https://www.techinterviewhandbook.org/grind75');
+  const srcs = [...html.matchAll(/src="(\/grind75\/_next\/static\/chunks\/[^"]+)"/g)].map(
+    (m) => m[1]
+  );
+  for (const s of srcs) {
+    const js = await fetchText(`https://www.techinterviewhandbook.org${s}`);
+    if (!js.includes('"two-sum"') || !js.includes('JSON.parse(')) continue;
+    const match = js.match(/JSON\.parse\((['"])(\[\{[\s\S]*?\}\])\1\)/);
+    if (!match) continue;
+    const parsed = vm.runInNewContext(match[0], Object.create(null), { timeout: 2000 });
+    if (Array.isArray(parsed) && parsed.length >= 160) {
+      return parsed;
+    }
+  }
+  throw new Error('Could not extract Grind 169 question dataset from techinterviewhandbook.org');
+}
+
+function parseGrindSections(questions, sheetSlug) {
+  const nextId = makeUniqueItemIdFactory(sheetSlug);
+  const grouped = new Map();
+
+  for (const q of questions) {
+    const sectionTitle = formatGrindTopic(q.topic || 'General');
+    if (!grouped.has(sectionTitle)) grouped.set(sectionTitle, []);
+
+    const lcSlug = extractLeetCodeSlug(q.url) || slugify(q.slug || q.title);
+    const lcUrl = `https://leetcode.com/problems/${lcSlug}/`;
+    const routines = Array.isArray(q.routines)
+      ? q.routines.map((r) => formatGrindTopic(r)).filter(Boolean)
+      : [];
+
+    grouped.get(sectionTitle).push({
+      id: nextId(lcSlug),
+      canonicalKey: `leetcode:${lcSlug}`,
+      kind: 'problem',
+      title: String(q.title || '').trim(),
+      platform: 'LEETCODE',
+      problemNumber:
+        typeof q.id === 'number' && q.id > 0
+          ? q.id
+          : deterministicProblemNumber(`LEETCODE:${lcSlug}`),
+      slug: lcSlug,
+      difficulty: normalizeDifficulty(q.difficulty, 'MEDIUM'),
+      topic: normalizeTopicLabel(sectionTitle),
+      patterns: routines.length > 0 ? routines : [sectionTitle],
+      isPremiumOnSource: Boolean(q.premium),
+      links: {
+        practiceUrl: lcUrl,
+        tufUrl: null,
+        editorialUrl: null,
+        youtubeUrl: null,
+      },
+    });
+  }
+
+  return Array.from(grouped.entries()).map(([sectionTitle, items]) => {
+    const secId = slugify(sectionTitle);
+    return {
+      id: secId,
+      title: sectionTitle,
+      subSections: [{ id: `${secId}:__flat__`, title: '__flat__', items }],
+    };
+  });
+}
+
+async function fetchLeetCodeStudyPlan(planSlug) {
+  const res = await fetch('https://leetcode.com/graphql', {
+    method: 'POST',
+    signal: AbortSignal.timeout(15000),
+    headers: {
+      'User-Agent': USER_AGENT,
+      'Content-Type': 'application/json',
+      Referer: `https://leetcode.com/studyplan/${planSlug}/`,
+    },
+    body: JSON.stringify({
+      query: `query { studyPlanV2Detail(planSlug: "${planSlug}") { name slug planSubGroups { name questions { title titleSlug questionFrontendId difficulty topicTags { name } paidOnly } } } }`,
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} fetching LeetCode study plan ${planSlug}`);
+  }
+  const json = await res.json();
+  const groups = json?.data?.studyPlanV2Detail?.planSubGroups;
+  if (!Array.isArray(groups) || groups.length === 0) {
+    throw new Error(`Empty planSubGroups for LeetCode study plan ${planSlug}`);
+  }
+  return groups;
+}
+
+function parseLeetCodeStudyPlan(subGroups, sheetSlug) {
+  const nextId = makeUniqueItemIdFactory(sheetSlug);
+  const sections = [];
+
+  for (const group of subGroups) {
+    const sectionTitle = String(group.name || 'General').trim();
+    const secId = slugify(sectionTitle);
+    const items = [];
+
+    for (const q of group.questions || []) {
+      const lcSlug = slugify(q.titleSlug || q.title);
+      const lcUrl = `https://leetcode.com/problems/${lcSlug}/`;
+      const parsedNum = Number.parseInt(String(q.questionFrontendId || ''), 10);
+      const patterns = Array.isArray(q.topicTags)
+        ? q.topicTags.map((t) => String(t.name || '').trim()).filter(Boolean)
+        : [];
+
+      items.push({
+        id: nextId(lcSlug),
+        canonicalKey: `leetcode:${lcSlug}`,
+        kind: 'problem',
+        title: String(q.title || '').trim(),
+        platform: 'LEETCODE',
+        problemNumber:
+          Number.isFinite(parsedNum) && parsedNum > 0
+            ? parsedNum
+            : deterministicProblemNumber(`LEETCODE:${lcSlug}`),
+        slug: lcSlug,
+        difficulty: normalizeDifficulty(q.difficulty, 'MEDIUM'),
+        topic: normalizeTopicLabel(patterns[0] || sectionTitle, sectionTitle),
+        patterns: patterns.length > 0 ? patterns : [sectionTitle],
+        isPremiumOnSource: Boolean(q.paidOnly),
+        links: {
+          practiceUrl: lcUrl,
+          tufUrl: null,
+          editorialUrl: null,
+          youtubeUrl: null,
+        },
+      });
+    }
+
+    if (items.length > 0) {
+      sections.push({
+        id: secId,
+        title: sectionTitle,
+        subSections: [{ id: `${secId}:__flat__`, title: '__flat__', items }],
+      });
+    }
+  }
+
+  return sections;
+}
+
 function parseSeanPrashad(rawData) {
   const nextId = makeUniqueItemIdFactory('sean-prashad-patterns');
   const grouped = new Map();
@@ -1006,8 +1179,157 @@ function validateAllSheets(sheets) {
 }
 
 async function main() {
+  const newOnly = process.argv.includes('--new-only');
   console.log('Loading local Recall problem indexes...');
   const localIndexes = await buildLocalProblemIndexes();
+  const nowIso = new Date().toISOString();
+
+  if (newOnly) {
+    console.log('Fetching Grind 75/169 and official LeetCode Top 150 / LeetCode 75 datasets...');
+    const [grindRaw, lcTop150Groups, lc75Groups, neetcodeGhRaw, neetcodeLiveRaw, seanRaw] =
+      await Promise.all([
+        fetchGrind169Raw(),
+        fetchLeetCodeStudyPlan('top-interview-150'),
+        fetchLeetCodeStudyPlan('leetcode-75'),
+        fetchText('https://raw.githubusercontent.com/neetcode-gh/leetcode/main/.problemSiteData.json').then(JSON.parse),
+        fetchNeetCodeLiveList(),
+        fetchText('https://raw.githubusercontent.com/seanprashad/leetcode-patterns/main/src/data/questions.json').then(JSON.parse),
+      ]);
+
+    const manifestPath = path.join(OUT_DIR, 'manifest.json');
+    const existingManifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+    const newSlugs = new Set(['grind-75', 'grind-169', 'leetcode-top-150', 'leetcode-75']);
+    const existingEntries = existingManifest.sheets.filter((s) => !newSlugs.has(s.slug));
+    const existingSheets = await Promise.all(
+      existingEntries.map(async (entry) =>
+        JSON.parse(await fs.readFile(path.join(OUT_DIR, `${entry.slug}.json`), 'utf8'))
+      )
+    );
+
+    const neetcodeCombined = neetcodeLiveRaw || neetcodeGhRaw;
+    const rawGraphSources = existingSheets.map((s) => s.sections);
+    const graph = buildKnowledgeGraph(rawGraphSources, neetcodeCombined, seanRaw, localIndexes);
+    const emptyGfgMap = new Map();
+
+    const grind75Sections = parseGrindSections(grindRaw.slice(0, 75), 'grind-75');
+    const grind169Sections = parseGrindSections(grindRaw, 'grind-169');
+    const lcTop150Sections = parseLeetCodeStudyPlan(lcTop150Groups, 'leetcode-top-150');
+    const lc75Sections = parseLeetCodeStudyPlan(lc75Groups, 'leetcode-75');
+
+    const newSpecs = [
+      {
+        slug: 'grind-75',
+        title: 'Grind 75',
+        shortTitle: 'Grind 75',
+        author: 'Yangshun Tay',
+        era: 'official',
+        categoryGroup: 'quick',
+        pairedVersionSlug: 'grind-169',
+        pairedVersionLabel: `Grind 169 (${grindRaw.length})`,
+        description:
+          'Modern successor to Blind 75 by Yangshun Tay, prioritized by interview impact across core DSA topics.',
+        sourceUrl: 'https://www.techinterviewhandbook.org/grind75',
+        sections: grind75Sections,
+      },
+      {
+        slug: 'grind-169',
+        title: 'Grind 169',
+        shortTitle: 'Grind 169',
+        author: 'Yangshun Tay',
+        era: 'official',
+        categoryGroup: 'interview',
+        pairedVersionSlug: 'grind-75',
+        pairedVersionLabel: 'Grind 75 (75)',
+        description:
+          'Extended 169-question Grind curriculum from Tech Interview Handbook deepening Graphs, Trees, and DP patterns.',
+        sourceUrl: 'https://www.techinterviewhandbook.org/grind75?hours=40&weeks=26',
+        sections: grind169Sections,
+      },
+      {
+        slug: 'leetcode-top-150',
+        title: 'LeetCode Top 150',
+        shortTitle: 'LC Top 150',
+        author: 'LeetCode',
+        era: 'official',
+        categoryGroup: 'interview',
+        description:
+          "LeetCode's official Top Interview 150 study plan covering essential algorithms, patterns, and data structures.",
+        sourceUrl: 'https://leetcode.com/studyplan/top-interview-150/',
+        sections: lcTop150Sections,
+      },
+      {
+        slug: 'leetcode-75',
+        title: 'LeetCode 75',
+        shortTitle: 'LeetCode 75',
+        author: 'LeetCode',
+        era: 'official',
+        categoryGroup: 'quick',
+        description:
+          "LeetCode's official 75 essential coding interview questions organized for fast pattern-based revision.",
+        sourceUrl: 'https://leetcode.com/studyplan/leetcode-75/',
+        sections: lc75Sections,
+      },
+    ];
+
+    const newBuiltSheets = newSpecs.map((spec) => {
+      enrichSections(spec.sections, graph, localIndexes, emptyGfgMap, true);
+      const stats = computeSheetStats(spec.sections);
+      return {
+        slug: spec.slug,
+        title: spec.title,
+        shortTitle: spec.shortTitle,
+        author: spec.author,
+        era: spec.era,
+        categoryGroup: spec.categoryGroup,
+        ...(spec.pairedVersionSlug ? { pairedVersionSlug: spec.pairedVersionSlug } : {}),
+        ...(spec.pairedVersionLabel ? { pairedVersionLabel: spec.pairedVersionLabel } : {}),
+        description: spec.description,
+        sourceUrl: spec.sourceUrl,
+        lastSyncedAt: nowIso,
+        stats,
+        sections: spec.sections,
+      };
+    });
+
+    const allSheets = [...existingSheets, ...newBuiltSheets];
+    const collisions = validateAllSheets(allSheets);
+    if (collisions.length > 0) {
+      throw new Error(`Aborted due to ${collisions.length} platform:problemNumber collisions!`);
+    }
+
+    for (const sheetObj of newBuiltSheets) {
+      await fs.writeFile(
+        path.join(OUT_DIR, `${sheetObj.slug}.json`),
+        JSON.stringify(sheetObj, null, 2) + '\n',
+        'utf8'
+      );
+      console.log(
+        `✓ ${sheetObj.slug.padEnd(23)} | total=${String(sheetObj.stats.totalItems).padStart(3)} | E=${String(sheetObj.stats.easyCount).padStart(3)} M=${String(sheetObj.stats.mediumCount).padStart(3)} H=${String(sheetObj.stats.hardCount).padStart(2)} | yt=${String(sheetObj.stats.youtubeCount).padStart(3)} | blog=${String(sheetObj.stats.editorialCount).padStart(3)}`
+      );
+    }
+
+    const combinedManifestEntries = allSheets.map(({ sections, ...rest }) => ({
+      ...rest,
+      sectionCount: sections.length,
+      sectionTitles: sections.map((s) => s.title),
+    }));
+
+    await fs.writeFile(
+      manifestPath,
+      JSON.stringify(
+        {
+          generatedAt: nowIso,
+          totalSheets: combinedManifestEntries.length,
+          sheets: combinedManifestEntries,
+        },
+        null,
+        2
+      ) + '\n',
+      'utf8'
+    );
+    console.log(`\nUpdated manifest.json to ${combinedManifestEntries.length} sheets cleanly.`);
+    return;
+  }
 
   console.log('Fetching live DSA sheet sources...');
   const [
@@ -1023,6 +1345,9 @@ async function main() {
     neetcode250Raw,
     seanRaw,
     babbarJs,
+    grindRaw,
+    lcTop150Groups,
+    lc75Groups,
   ] = await Promise.all([
     fetchTufSyllabus('https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet'),
     fetchTufSyllabus('https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns'),
@@ -1036,6 +1361,9 @@ async function main() {
     fetchText('https://raw.githubusercontent.com/ascherj/neetcode-250-guide/main/neetcode_250_complete.json').then(JSON.parse),
     fetchText('https://raw.githubusercontent.com/seanprashad/leetcode-patterns/main/src/data/questions.json').then(JSON.parse),
     fetchText('https://raw.githubusercontent.com/AsishRaju/450-DSA/master/src/450DSAFinal.js'),
+    fetchGrind169Raw(),
+    fetchLeetCodeStudyPlan('top-interview-150'),
+    fetchLeetCodeStudyPlan('leetcode-75'),
   ]);
 
   const neetcodeCombined = neetcodeLiveRaw || neetcodeGhRaw;
@@ -1060,6 +1388,10 @@ async function main() {
       : parseNeetCode250(neetcode250Raw);
   const seanSections = parseSeanPrashad(seanRaw);
   const babbarSections = parseLoveBabbar(parseLoveBabbarJs(babbarJs));
+  const grind75Sections = parseGrindSections(grindRaw.slice(0, 75), 'grind-75');
+  const grind169Sections = parseGrindSections(grindRaw, 'grind-169');
+  const lcTop150Sections = parseLeetCodeStudyPlan(lcTop150Groups, 'leetcode-top-150');
+  const lc75Sections = parseLeetCodeStudyPlan(lc75Groups, 'leetcode-75');
 
   // Collect all GFG problem slugs across SDE Classic and Love Babbar 450 for live API metadata enrichment
   const gfgSlugs = [];
@@ -1091,8 +1423,6 @@ async function main() {
   ];
   const graphSourcesMerged = neetcodeCombined;
   let graph = buildKnowledgeGraph(rawGraphSources, graphSourcesMerged, seanRaw, localIndexes);
-
-  const nowIso = new Date().toISOString();
 
   const sheetSpecs = [
     {
@@ -1234,6 +1564,58 @@ async function main() {
         'Classic 15-topic Indian placement & DSA mastery checklist covering Arrays, Matrix, Strings, Trees, Graphs, and DP.',
       sourceUrl: 'https://450dsa.com/',
       sections: babbarSections,
+    },
+    {
+      slug: 'grind-75',
+      title: 'Grind 75',
+      shortTitle: 'Grind 75',
+      author: 'Yangshun Tay',
+      era: 'official',
+      categoryGroup: 'quick',
+      pairedVersionSlug: 'grind-169',
+      pairedVersionLabel: `Grind 169 (${grindRaw.length})`,
+      description:
+        'Modern successor to Blind 75 by Yangshun Tay, prioritized by interview impact across core DSA topics.',
+      sourceUrl: 'https://www.techinterviewhandbook.org/grind75',
+      sections: grind75Sections,
+    },
+    {
+      slug: 'grind-169',
+      title: 'Grind 169',
+      shortTitle: 'Grind 169',
+      author: 'Yangshun Tay',
+      era: 'official',
+      categoryGroup: 'interview',
+      pairedVersionSlug: 'grind-75',
+      pairedVersionLabel: 'Grind 75 (75)',
+      description:
+        'Extended 169-question Grind curriculum from Tech Interview Handbook deepening Graphs, Trees, and DP patterns.',
+      sourceUrl: 'https://www.techinterviewhandbook.org/grind75?hours=40&weeks=26',
+      sections: grind169Sections,
+    },
+    {
+      slug: 'leetcode-top-150',
+      title: 'LeetCode Top 150',
+      shortTitle: 'LC Top 150',
+      author: 'LeetCode',
+      era: 'official',
+      categoryGroup: 'interview',
+      description:
+        "LeetCode's official Top Interview 150 study plan covering essential algorithms, patterns, and data structures.",
+      sourceUrl: 'https://leetcode.com/studyplan/top-interview-150/',
+      sections: lcTop150Sections,
+    },
+    {
+      slug: 'leetcode-75',
+      title: 'LeetCode 75',
+      shortTitle: 'LeetCode 75',
+      author: 'LeetCode',
+      era: 'official',
+      categoryGroup: 'quick',
+      description:
+        "LeetCode's official 75 essential coding interview questions organized for fast pattern-based revision.",
+      sourceUrl: 'https://leetcode.com/studyplan/leetcode-75/',
+      sections: lc75Sections,
     },
   ];
 
