@@ -31,6 +31,7 @@ import {
 import type { SheetItemUserState, SheetUserSummary } from '@/lib/sheets/server';
 import type { NormalizedSection, NormalizedSheet, NormalizedSheetItem } from '@/lib/sheets/types';
 import { SheetAccordionTree } from './sheet-accordion';
+import { SheetCuratorLogo } from './sheet-icons';
 import { VideoNotesDrawer } from './video-notes-drawer';
 import type { SolvedPreset } from './recall-status-pill';
 
@@ -532,15 +533,15 @@ export function SheetWorkspace({
 
   const hookSidebarItems = useMemo(
     () =>
-      filteredSections.map((s, idx) => ({
-        label: `${idx + 1}. ${s.title}`,
+      filteredSections.map((s) => ({
+        label: s.title,
       })),
     [filteredSections]
   );
 
   return (
     <div className="mx-auto w-full max-w-6xl pb-24 sm:pb-12">
-      {/* Top Breadcrumb + Version Switcher + Pin */}
+      {/* Top Breadcrumb + Version Switcher + Actions */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
           <Link
@@ -549,7 +550,7 @@ export function SheetWorkspace({
             className="inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[var(--text-dim)] transition-colors hover:bg-[var(--table-row-hover)] hover:text-[var(--text-strong)]"
           >
             <ArrowLeft size={13.5} />
-            <span>All Sheets</span>
+            <span>DSA Sheets</span>
           </Link>
           <span className="text-[var(--text-faint)]">/</span>
           <span className="font-medium text-[var(--text-normal)]">{sheet.shortTitle}</span>
@@ -572,6 +573,18 @@ export function SheetWorkspace({
               </SegmentedControlItem>
             </SegmentedControl>
           )}
+
+          <a
+            href={sheet.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-inline-link
+            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[var(--table-border)] bg-[var(--daily-card-bg)] px-2.5 text-xs font-medium text-[var(--text-dim)] transition-colors hover:border-[var(--text-faint)] hover:text-[var(--text-strong)]"
+            title="View original source sheet"
+          >
+            <span>Source</span>
+            <ExternalLink size={11.5} />
+          </a>
 
           <Button
             variant="outline"
@@ -596,32 +609,23 @@ export function SheetWorkspace({
       </div>
 
       {/* Sheet Hero Header + Animated Progress */}
-      <header className="mb-6 rounded-xl border border-[var(--table-border)] bg-[var(--daily-card-bg)] p-5">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
-          <div className="max-w-2xl">
+      <header className="mb-5 rounded-xl border border-[var(--table-border)] bg-[var(--daily-card-bg)] p-5">
+        <div className="flex items-start gap-3.5">
+          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-[var(--table-border)] bg-[var(--daily-header-bg)]">
+            <SheetCuratorLogo slug={sheet.slug} sourceUrl={sheet.sourceUrl} size={18} />
+          </span>
+
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl font-semibold tracking-tight text-[var(--text-strong)] sm:text-2xl">
                 {sheet.title}
               </h1>
-              <span className="rounded-md border border-[var(--table-border)] bg-[var(--filter-chip-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-dim)]">
-                {sheet.author}
-              </span>
+              <span className="text-xs text-[var(--text-muted)]">· {sheet.author}</span>
             </div>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-muted)]">
+            <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-[var(--text-muted)]">
               {sheet.description}
             </p>
           </div>
-
-          <a
-            href={sheet.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-inline-link
-            className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-lg border border-[var(--table-border)] bg-[var(--daily-header-bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-dim)] transition-colors hover:border-[var(--text-faint)] hover:text-[var(--text-strong)]"
-          >
-            <span>Source</span>
-            <ExternalLink size={12} />
-          </a>
         </div>
 
         {/* Live Telemetry & Progress Bar */}
@@ -674,9 +678,16 @@ export function SheetWorkspace({
               )}
             </div>
 
-            <span className="font-mono text-xs font-medium text-[var(--text-strong)] tabular-nums">
-              {liveStats.pct}%
-            </span>
+            <div className="flex items-center gap-3 font-mono text-[11.5px] tabular-nums">
+              <span className="hidden items-center gap-2 text-[var(--text-muted)] sm:inline-flex">
+                <span className="text-[var(--easy-text)]">{sheet.stats.easyCount}E</span>
+                <span className="text-[var(--text-faint)]">/</span>
+                <span className="text-[var(--medium-text)]">{sheet.stats.mediumCount}M</span>
+                <span className="text-[var(--text-faint)]">/</span>
+                <span className="text-[var(--hard-text)]">{sheet.stats.hardCount}H</span>
+              </span>
+              <span className="font-medium text-[var(--text-strong)]">{liveStats.pct}%</span>
+            </div>
           </div>
 
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--border)]">
@@ -709,8 +720,8 @@ export function SheetWorkspace({
         </div>
       )}
 
-      {/* Sticky Filter & Control Toolbar */}
-      <div className="mb-5 flex flex-col gap-2.5 rounded-xl border border-[var(--table-border)] bg-[var(--daily-header-bg)] p-3">
+      {/* Streamlined Filter & Control Toolbar */}
+      <div className="mb-5 flex flex-col gap-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           {/* Search Input */}
           <div className="relative min-w-52 flex-1">
@@ -764,7 +775,7 @@ export function SheetWorkspace({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--table-border)] pt-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           {/* Recall Status Filter */}
           <div className="flex flex-wrap items-center gap-1.5">
             {(
@@ -848,7 +859,7 @@ export function SheetWorkspace({
         </div>
       </div>
 
-      {/* Main 2-Column Workspace: Nested Accordion + RareUI HookSidebar */}
+      {/* Main 2-Column Workspace: Accordion Tree + RareUI HookSidebar */}
       <div className="flex items-start gap-8">
         <div className="min-w-0 flex-1">
           <SheetAccordionTree
@@ -867,42 +878,16 @@ export function SheetWorkspace({
 
         {/* Sticky Right Rail with RareUI HookSidebar */}
         {hookSidebarItems.length > 1 && (
-          <aside className="sticky top-6 hidden w-56 shrink-0 lg:block">
-            <div className="max-h-[calc(100vh-8rem)] overflow-y-auto pr-1">
+          <aside className="sticky top-6 hidden w-52 shrink-0 lg:block">
+            <div className="max-h-[calc(100vh-5rem)] overflow-y-auto pl-0.5 pr-1">
               <HookSidebar
-                label="Jump to section"
+                label="Sections"
                 items={hookSidebarItems}
                 value={activeSectionIdx}
                 onChange={handleJumpToSection}
                 color="#F7981E"
                 dashed
               />
-            </div>
-
-            <div className="mt-5 rounded-xl border border-[var(--table-border)] bg-[var(--daily-card-bg)] p-3.5 text-xs">
-              <div className="font-medium text-[var(--text-strong)]">Sheet breakdown</div>
-              <div className="mt-2.5 flex flex-col gap-1.5 text-[11.5px] text-[var(--text-muted)]">
-                <div className="flex items-center justify-between">
-                  <span className="text-[var(--easy-text)]">Easy</span>
-                  <span className="font-mono tabular-nums">{sheet.stats.easyCount}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[var(--medium-text)]">Medium</span>
-                  <span className="font-mono tabular-nums">{sheet.stats.mediumCount}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[var(--hard-text)]">Hard</span>
-                  <span className="font-mono tabular-nums">{sheet.stats.hardCount}</span>
-                </div>
-                <div className="mt-1 flex items-center justify-between border-t border-[var(--table-border)] pt-2">
-                  <span>YouTube links</span>
-                  <span className="font-mono tabular-nums">{sheet.stats.youtubeCount}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>Editorials</span>
-                  <span className="font-mono tabular-nums">{sheet.stats.editorialCount}</span>
-                </div>
-              </div>
             </div>
           </aside>
         )}

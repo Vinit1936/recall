@@ -24,7 +24,10 @@ describe('DSA Sheets UI SSR Rendering', () => {
       <SheetsCatalog sheets={SHEET_CATALOG} progressBySlug={{}} authenticated={true} />
     );
 
-    expect(html).toContain('Curated DSA Sheets');
+    expect(html).toContain('DSA Sheets');
+    expect(html).toContain('Complete Roadmaps');
+    expect(html).toContain('Interview Essentials');
+    expect(html).toContain('Pattern Lists');
     expect(html).toContain('data-slot="segmented-control"');
     expect(html).toContain('Striver&#x27;s A2Z DSA Sheet');
     expect(html).toContain('Blind 75 Must-Do List');

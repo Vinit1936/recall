@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { BookOpen, Building2, Check, ExternalLink, Plus, RotateCcw, Save } from 'lucide-react';
-import { YouTubeIcon } from './sheet-icons';
+import { Building2, Check, ExternalLink, FileText, Plus, RotateCcw, Save } from 'lucide-react';
+import { resolveResourcePlatform, YouTubeIcon } from './sheet-icons';
 import {
   Sheet,
   SheetDescription,
@@ -121,7 +121,7 @@ function VideoNotesDrawerBody({
     <>
             <SheetHeader className="border-b border-[var(--table-border)] pb-4 pr-10">
               <div className="flex items-center gap-2">
-                <PlatformLogo platform={item.platform} size={18} />
+                <PlatformLogo platform={resolveResourcePlatform(item.platform, item.links.practiceUrl)} size={18} />
                 {item.platform === 'LEETCODE' && item.problemNumber > 0 && item.problemNumber < 100000 && (
                   <span className="font-mono text-xs text-[var(--text-muted)]">
                     #{item.problemNumber}
@@ -156,7 +156,7 @@ function VideoNotesDrawerBody({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded-md border border-[var(--table-border)] bg-[var(--daily-card-bg)] px-2 py-1 text-[11.5px] font-medium text-[var(--text-normal)] transition-colors hover:border-[var(--text-faint)] hover:text-[var(--text-strong)]"
                   >
-                    <BookOpen size={11.5} />
+                    <FileText size={11.5} />
                     <span>Editorial</span>
                   </a>
                 )}
@@ -180,7 +180,7 @@ function VideoNotesDrawerBody({
                 <div className="flex flex-col gap-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-dim)]">
-                      <YouTubeIcon size={14} className="text-[#ef4444]" />
+                      <YouTubeIcon size={15} />
                       Walkthrough Video
                     </span>
                     {item.links.altYoutubeUrl && (

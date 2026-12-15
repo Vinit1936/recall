@@ -1,12 +1,12 @@
 'use client';
 
 import { memo } from 'react';
-import { BookOpen, StickyNote } from 'lucide-react';
+import { FileText, StickyNote } from 'lucide-react';
 import { CustomCheckbox } from '@/components/ui/custom-checkbox';
 import { DifficultyChip } from '@/components/ui/pill';
 import { PlatformLogo } from '@/lib/platforms/logos';
 import { RecallStatusPill, type SolvedPreset } from './recall-status-pill';
-import { YouTubeIcon } from './sheet-icons';
+import { resolveResourcePlatform, YouTubeIcon } from './sheet-icons';
 import type { SheetItemUserState } from '@/lib/sheets/server';
 import type { NormalizedSheetItem } from '@/lib/sheets/types';
 
@@ -36,16 +36,17 @@ export const SheetProblemRow = memo(function SheetProblemRow({
   const isCompleted = Boolean(state?.completed);
   const hasNotes = Boolean(state?.notes && state.notes.trim().length > 0);
   const practiceUrl = item.links.practiceUrl || item.links.tufUrl || '#';
+  const resolvedPlatform = resolveResourcePlatform(item.platform, item.links.practiceUrl);
 
   return (
     <div
       className="group flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-[var(--table-border)] px-3 py-2 transition-colors duration-150 last:border-b-0 hover:bg-[var(--table-row-hover)] sm:flex-nowrap sm:px-4"
       style={{
-        background: isCompleted ? 'color-mix(in srgb, var(--table-row-hover) 55%, transparent)' : undefined,
+        background: isCompleted ? 'color-mix(in srgb, var(--table-row-hover) 50%, transparent)' : undefined,
       }}
     >
       {/* Left: Checkbox + Title + Subtle Meta */}
-      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         <CustomCheckbox
           checked={isCompleted}
           onChange={() => onToggleDone(item, !isCompleted)}
@@ -92,23 +93,40 @@ export const SheetProblemRow = memo(function SheetProblemRow({
       </div>
 
       {/* Right: Difficulty + Resource Icons + Recall Status */}
-      <div className="flex w-full shrink-0 items-center justify-between gap-2.5 pl-6.5 sm:w-auto sm:justify-end sm:pl-0">
-        <div className="flex items-center gap-2">
+      <div className="flex w-full shrink-0 items-center justify-between gap-3 pl-7 sm:w-auto sm:justify-end sm:pl-0">
+        <div className="flex items-center gap-2.5">
           {item.kind === 'problem' && <DifficultyChip difficulty={item.difficulty} />}
 
-          {/* Compact Resource Icon Rail */}
-          <div className="flex items-center gap-1">
+          {/* Clean Resource Icon Rail */}
+          <div className="flex items-center gap-0.5">
+            {item.links.youtubeUrl && (
+              <button
+                type="button"
+                data-sheet-compact
+                onClick={() => onOpenDrawer(item)}
+                title={
+                  item.links.altYoutubeUrl
+                    ? 'Watch walkthrough (Primary + Alternate)'
+                    : 'Watch YouTube walkthrough'
+                }
+                aria-label={`Watch video walkthrough for ${item.title}`}
+                className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md border border-transparent opacity-90 transition-all hover:border-[var(--table-border)] hover:bg-[var(--daily-card-bg)] hover:opacity-100"
+              >
+                <YouTubeIcon size={16} />
+              </button>
+            )}
+
             {item.links.practiceUrl && (
               <a
                 href={item.links.practiceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-sheet-compact
-                title={`Open on ${item.platform}`}
-                aria-label={`Solve ${item.title} on ${item.platform}`}
-                className="inline-flex size-7 items-center justify-center rounded-md border border-transparent text-[var(--text-muted)] transition-colors hover:border-[var(--table-border)] hover:bg-[var(--daily-card-bg)]"
+                title={`Practice on ${resolvedPlatform}`}
+                aria-label={`Solve ${item.title} on ${resolvedPlatform}`}
+                className="inline-flex size-7 items-center justify-center rounded-md border border-transparent transition-colors hover:border-[var(--table-border)] hover:bg-[var(--daily-card-bg)]"
               >
-                <PlatformLogo platform={item.platform} size={15} />
+                <PlatformLogo platform={resolvedPlatform} size={15} borderRadius={3} />
               </a>
             )}
 
@@ -122,25 +140,8 @@ export const SheetProblemRow = memo(function SheetProblemRow({
                 aria-label={`Read editorial for ${item.title}`}
                 className="inline-flex size-7 items-center justify-center rounded-md border border-transparent text-[var(--text-muted)] transition-colors hover:border-[var(--table-border)] hover:bg-[var(--daily-card-bg)] hover:text-[var(--text-strong)]"
               >
-                <BookOpen size={14} strokeWidth={1.75} />
+                <FileText size={14} strokeWidth={1.75} />
               </a>
-            )}
-
-            {item.links.youtubeUrl && (
-              <button
-                type="button"
-                data-sheet-compact
-                onClick={() => onOpenDrawer(item)}
-                title={
-                  item.links.altYoutubeUrl
-                    ? 'Watch walkthrough (Primary + Alternate)'
-                    : 'Watch YouTube walkthrough'
-                }
-                aria-label={`Watch video walkthrough for ${item.title}`}
-                className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md border border-transparent text-[var(--text-muted)] transition-colors hover:border-[var(--table-border)] hover:bg-[var(--daily-card-bg)] hover:text-[#ef4444]"
-              >
-                <YouTubeIcon size={15} />
-              </button>
             )}
 
             <button
@@ -149,7 +150,9 @@ export const SheetProblemRow = memo(function SheetProblemRow({
               onClick={() => onOpenDrawer(item)}
               title={hasNotes ? 'View or edit Recall notes' : 'Open details & notes'}
               aria-label={`Open details and notes for ${item.title}`}
-              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md border border-transparent transition-colors hover:border-[var(--table-border)] hover:bg-[var(--daily-card-bg)]"
+              className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-md border border-transparent transition-all hover:border-[var(--table-border)] hover:bg-[var(--daily-card-bg)] ${
+                hasNotes ? 'opacity-100' : 'opacity-65 group-hover:opacity-100'
+              }`}
               style={{
                 color: hasNotes ? '#F7981E' : 'var(--text-muted)',
               }}

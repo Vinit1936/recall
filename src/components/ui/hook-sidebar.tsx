@@ -118,15 +118,19 @@ export function HookSidebar({
 
     const measure = () =>
       setCenters(
-        itemRefs.current.map((el) =>
+        itemRefs.current.slice(0, items.length).map((el) =>
           el ? el.offsetTop + el.offsetHeight / 2 : 0,
         ),
       );
 
+    const frame = requestAnimationFrame(measure);
     const observer = new ResizeObserver(measure);
     observer.observe(list);
-    return () => observer.disconnect();
-  }, [items.length]);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [items]);
 
   const activeY = activeIndex < 0 ? null : (centers[activeIndex] ?? null);
   const hoverY = hoverIndex === null ? null : (centers[hoverIndex] ?? null);
@@ -152,7 +156,7 @@ export function HookSidebar({
       {label && (
         <span
           data-slot="hook-sidebar-label"
-          className="pb-3 pl-0.5 pr-2 font-sans text-sm font-medium uppercase tracking-wide text-foreground"
+          className="pb-2.5 pl-0.5 pr-2 font-sans text-[11px] font-medium uppercase tracking-wider text-[var(--text-faint)]"
         >
           {label}
         </span>
@@ -187,6 +191,7 @@ export function HookSidebar({
           const rowProps = {
             "data-slot": "hook-sidebar-item",
             "data-active": isActive,
+            title: text,
             onMouseEnter: () => {
               setHoverIndex(index);
               setPointerInside(true);
@@ -198,9 +203,9 @@ export function HookSidebar({
             onBlur: () => setFocusInside(false),
             onClick: () => select(index),
             className: cn(
-              "rounded-lg py-1.5 pl-5 pr-2 text-left text-sm transition-colors duration-200 motion-reduce:transition-none",
+              "block w-full truncate rounded-lg py-1.5 pl-5 pr-2 text-left text-[12.5px] leading-5 transition-colors duration-200 motion-reduce:transition-none",
               isActive
-                ? "text-foreground"
+                ? "font-medium text-foreground"
                 : "text-foreground/50 hover:text-foreground/80",
             ),
           };

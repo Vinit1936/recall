@@ -53,7 +53,7 @@ function HairlineProgress({ done, total }: { done: number; total: number }) {
 
   return (
     <div className="flex items-center gap-2.5">
-      <div className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-[var(--border)] sm:block">
+      <div className="hidden h-1 w-20 overflow-hidden rounded-full bg-[var(--border)] sm:block">
         <div
           className="h-full rounded-full transition-[width] duration-200 ease-out"
           style={{
@@ -62,7 +62,7 @@ function HairlineProgress({ done, total }: { done: number; total: number }) {
           }}
         />
       </div>
-      <span className="min-w-12 text-right font-mono text-[11.5px] text-[var(--text-muted)] tabular-nums">
+      <span className="min-w-11 text-right font-mono text-[11.5px] text-[var(--text-muted)] tabular-nums">
         {done}/{total}
       </span>
     </div>
@@ -101,7 +101,7 @@ export function SheetAccordionTree({
       onValueChange={(vals) => onOpenSectionsChange(vals as string[])}
       className="flex flex-col gap-3"
     >
-      {sections.map((section, secIndex) => {
+      {sections.map((section) => {
         const { total, done, untrackedProblems } = countSectionStats(
           section.subSections,
           userStateByKey
@@ -119,12 +119,7 @@ export function SheetAccordionTree({
           >
             <div className="flex items-center justify-between gap-2 bg-[var(--daily-header-bg)] pr-3 sm:pr-4">
               <AccordionTrigger className="flex-1 rounded-none px-4 py-3 text-[14px] font-semibold text-[var(--text-strong)] hover:no-underline">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="font-mono text-[11px] font-medium text-[var(--text-faint)] tabular-nums">
-                    {String(secIndex + 1).padStart(2, '0')}
-                  </span>
-                  <span className="truncate">{section.title}</span>
-                </div>
+                <span className="truncate">{section.title}</span>
               </AccordionTrigger>
 
               <div className="flex shrink-0 items-center gap-2.5">
@@ -143,74 +138,72 @@ export function SheetAccordionTree({
 
             <AccordionPanel className="border-t border-[var(--table-border)] pb-0">
               {isFlat ? (
-                  <div>
-                    {section.subSections[0].items.map((item) => (
-                      <SheetProblemRow
-                        key={item.id}
-                        item={item}
-                        state={userStateByKey[item.canonicalKey]}
-                        authenticated={authenticated}
-                        onToggleDone={onToggleDone}
-                        onTrack={onTrack}
-                        onRevise={onRevise}
-                        onOpenDrawer={onOpenDrawer}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="px-2.5 py-2.5 sm:px-3.5">
-                    <Accordion
-                      multiple
-                      defaultValue={section.subSections.slice(0, 1).map((s) => s.id)}
-                      className="flex flex-col gap-2 border-l border-[var(--table-border)] pl-3 sm:pl-4"
-                    >
-                      {section.subSections.map((sub) => {
-                        const subStats = countSectionStats([sub], userStateByKey);
-                        return (
-                          <AccordionItem
-                            key={sub.id}
-                            value={sub.id}
-                            className="overflow-hidden rounded-lg border border-[var(--table-border)] bg-[var(--daily-section-bg)] last:border-b"
-                          >
-                            <div className="flex items-center justify-between gap-2 pr-3">
-                              <AccordionTrigger className="flex-1 rounded-none px-3.5 py-2.5 text-[13px] font-medium text-[var(--text-normal)] hover:no-underline">
-                                <span className="truncate">{sub.title}</span>
-                              </AccordionTrigger>
+                <div>
+                  {section.subSections[0].items.map((item) => (
+                    <SheetProblemRow
+                      key={item.id}
+                      item={item}
+                      state={userStateByKey[item.canonicalKey]}
+                      authenticated={authenticated}
+                      onToggleDone={onToggleDone}
+                      onTrack={onTrack}
+                      onRevise={onRevise}
+                      onOpenDrawer={onOpenDrawer}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <Accordion
+                  multiple
+                  defaultValue={section.subSections.slice(0, 1).map((s) => s.id)}
+                  className="divide-y divide-[var(--table-border)]"
+                >
+                  {section.subSections.map((sub) => {
+                    const subStats = countSectionStats([sub], userStateByKey);
+                    return (
+                      <AccordionItem
+                        key={sub.id}
+                        value={sub.id}
+                        className="border-b-0 bg-[var(--daily-card-bg)]"
+                      >
+                        <div className="flex items-center justify-between gap-2 bg-[var(--daily-section-bg)]/55 pr-3 sm:pr-4">
+                          <AccordionTrigger className="flex-1 rounded-none px-4 py-2.5 text-[12.5px] font-medium text-[var(--text-dim)] hover:text-[var(--text-strong)] hover:no-underline">
+                            <span className="truncate">{sub.title}</span>
+                          </AccordionTrigger>
 
-                              <div className="flex shrink-0 items-center gap-2">
-                                {authenticated && subStats.untrackedProblems > 0 && (
-                                  <ScheduleSectionPopover
-                                    sectionTitle={sub.title}
-                                    remainingCount={subStats.untrackedProblems}
-                                    onSchedule={(perDay, startMode) =>
-                                      onScheduleSection(section.id, sub.id, perDay, startMode)
-                                    }
-                                  />
-                                )}
-                                <HairlineProgress done={subStats.done} total={subStats.total} />
-                              </div>
-                            </div>
+                          <div className="flex shrink-0 items-center gap-2.5">
+                            {authenticated && subStats.untrackedProblems > 0 && (
+                              <ScheduleSectionPopover
+                                sectionTitle={sub.title}
+                                remainingCount={subStats.untrackedProblems}
+                                onSchedule={(perDay, startMode) =>
+                                  onScheduleSection(section.id, sub.id, perDay, startMode)
+                                }
+                              />
+                            )}
+                            <HairlineProgress done={subStats.done} total={subStats.total} />
+                          </div>
+                        </div>
 
-                            <AccordionPanel className="border-t border-[var(--table-border)] bg-[var(--daily-card-bg)] pb-0">
-                              {sub.items.map((item) => (
-                                  <SheetProblemRow
-                                    key={item.id}
-                                    item={item}
-                                    state={userStateByKey[item.canonicalKey]}
-                                    authenticated={authenticated}
-                                    onToggleDone={onToggleDone}
-                                    onTrack={onTrack}
-                                    onRevise={onRevise}
-                                    onOpenDrawer={onOpenDrawer}
-                                  />
-                                ))}
-                            </AccordionPanel>
-                          </AccordionItem>
-                        );
-                      })}
-                    </Accordion>
-                  </div>
-                )}
+                        <AccordionPanel className="border-t border-[var(--table-border)] bg-[var(--daily-card-bg)] pb-0">
+                          {sub.items.map((item) => (
+                            <SheetProblemRow
+                              key={item.id}
+                              item={item}
+                              state={userStateByKey[item.canonicalKey]}
+                              authenticated={authenticated}
+                              onToggleDone={onToggleDone}
+                              onTrack={onTrack}
+                              onRevise={onRevise}
+                              onOpenDrawer={onOpenDrawer}
+                            />
+                          ))}
+                        </AccordionPanel>
+                      </AccordionItem>
+                    );
+                  })}
+                </Accordion>
+              )}
             </AccordionPanel>
           </AccordionItem>
         );
