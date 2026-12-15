@@ -5,11 +5,10 @@ import Link from 'next/link';
 import useSWR, { useSWRConfig } from 'swr';
 import {
   ArrowLeft,
-  Bookmark,
-  BookmarkCheck,
   ChevronsDownUp,
   ChevronsUpDown,
   ExternalLink,
+  Pin,
   Search,
   Sparkles,
   X,
@@ -601,12 +600,12 @@ export function SheetWorkspace({
           >
             {isPinned ? (
               <>
-                <BookmarkCheck size={13} className="text-[#F7981E]" />
+                <Pin size={13} className="fill-current text-[#F7981E]" />
                 <span>Pinned</span>
               </>
             ) : (
               <>
-                <Bookmark size={13} />
+                <Pin size={13} />
                 <span>Pin</span>
               </>
             )}

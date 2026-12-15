@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Bookmark, BookmarkCheck, Search, X } from 'lucide-react';
+import { ArrowRight, Pin, Search, X } from 'lucide-react';
 import { SheetCuratorLogo } from './sheet-icons';
 import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';
 import { toast } from '@/components/ui/toast';
@@ -121,10 +121,10 @@ export function SheetsCatalog({
               </span>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex shrink-0 items-center">
               {sheet.era === 'new' && (
                 <span
-                  className="rounded-md px-1.5 py-0.5 text-[10.5px] font-medium"
+                  className="rounded-md px-1.5 py-0.5 text-[10.5px] font-medium transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{
                     background: 'rgba(247, 152, 30, 0.1)',
                     border: '1px solid rgba(247, 152, 30, 0.24)',
@@ -135,7 +135,7 @@ export function SheetsCatalog({
                 </span>
               )}
               {sheet.era === 'classic' && (
-                <span className="rounded-md border border-[var(--table-border)] bg-[var(--filter-chip-bg)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-muted)]">
+                <span className="rounded-md border border-[var(--table-border)] bg-[var(--filter-chip-bg)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-muted)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
                   Old
                 </span>
               )}
@@ -146,13 +146,14 @@ export function SheetsCatalog({
                   data-sheet-compact
                   onClick={(e) => handleTogglePin(e, sheet.slug, sheet.shortTitle)}
                   aria-label={isPinned ? `Unpin ${sheet.title}` : `Pin ${sheet.title}`}
-                  className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-md transition-opacity duration-150 hover:bg-[var(--table-row-hover)] ${
+                  title={isPinned ? 'Unpin sheet' : 'Pin sheet'}
+                  className={`inline-flex h-7 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md transition-[width,margin,opacity,transform,background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--table-row-hover)] ${
                     isPinned
-                      ? 'text-[#F7981E] opacity-100'
-                      : 'text-[var(--text-faint)] opacity-0 hover:text-[var(--text-strong)] group-hover:opacity-100 focus-visible:opacity-100'
+                      ? 'ml-1.5 w-7 scale-100 text-[#F7981E] opacity-100'
+                      : 'ml-0 w-0 scale-75 text-[var(--text-faint)] opacity-0 hover:text-[var(--text-strong)] group-hover:ml-1.5 group-hover:w-7 group-hover:scale-100 group-hover:opacity-100 focus-visible:ml-1.5 focus-visible:w-7 focus-visible:scale-100 focus-visible:opacity-100'
                   }`}
                 >
-                  {isPinned ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
+                  <Pin size={13.5} className={isPinned ? 'fill-current' : undefined} />
                 </button>
               )}
             </div>
