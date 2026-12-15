@@ -4,6 +4,7 @@ import { GET as getSheetHandler } from './[slug]/route';
 import { POST as postProgressHandler } from './progress/route';
 import { POST as postSyncHandler } from './progress/sync/route';
 import { POST as postPinHandler } from './pin/route';
+import { GET as getDueProblemsHandler } from '../problems/due/route';
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/auth';
 import { getSheetBySlug } from '@/data/sheets';
@@ -306,5 +307,55 @@ describe('POST /api/sheets/progress/sync', () => {
     expect(json.synced).toBe(2);
     expect(prisma.sheetItemProgress.createMany).toHaveBeenCalledTimes(1);
     expect(prisma.sheetItemProgress.updateMany).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('GET /api/problems/due (Sheet Membership & Filter)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('annotates due problems with matching sheet slugs and filters by ?sheet=', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'u1' } });
+    const yesterday = new Date(Date.now() - 86_400_000);
+    vi.mocked(prisma.problem.findMany).mockResolvedValue([
+      {
+        id: 'p-two-sum',
+        userId: 'u1',
+        platform: 'LEETCODE',
+        problemNumber: 1,
+        title: 'Two Sum',
+        url: 'https://leetcode.com/problems/two-sum/',
+        status: 'ACTIVE',
+        nextRevisionAt: yesterday,
+      },
+      {
+        id: 'p-custom',
+        userId: 'u1',
+        platform: 'CODEFORCES',
+        problemNumber: 999999,
+        title: 'Custom Problem Not In Sheets',
+        url: 'https://codeforces.com/problemset/problem/999/Z',
+        status: 'ACTIVE',
+        nextRevisionAt: yesterday,
+      },
+    ] as never);
+
+    const allRes = await getDueProblemsHandler(new NextRequest('http://localhost/api/problems/due'));
+    expect(allRes.status).toBe(200);
+    const allJson = await allRes.json();
+    expect(allJson).toHaveLength(2);
+    expect(allJson[0].sheets).toContain('blind-75');
+    expect(allJson[0].sheets).toContain('grind-75');
+    expect(allJson[0].sheets).toContain('striver-a2z');
+    expect(allJson[1].sheets).toEqual([]);
+
+    const filteredRes = await getDueProblemsHandler(
+      new NextRequest('http://localhost/api/problems/due?sheet=blind-75')
+    );
+    expect(filteredRes.status).toBe(200);
+    const filteredJson = await filteredRes.json();
+    expect(filteredJson).toHaveLength(1);
+    expect(filteredJson[0].id).toBe('p-two-sum');
   });
 });

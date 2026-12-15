@@ -1,8 +1,9 @@
-// GET /api/problems/due — fetch today's due + overdue problems
+// GET /api/problems/due — fetch today's due + overdue problems (with optional ?sheet= filter)
 
 import type { NextRequest } from 'next/server';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
+import { getCatalogMembershipIndex, resolveProblemSheetSlugs } from '@/lib/sheets/server';
 
 export async function GET(request: NextRequest) {
   try {
@@ -12,6 +13,7 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = request.nextUrl;
     const beforeParam = searchParams.get('before');
+    const sheetFilter = searchParams.get('sheet')?.trim() || '';
 
     const now = new Date();
     // If client passes its local end-of-day (e.g. ?before=ISO), use it so timezone boundaries are accurate
@@ -25,16 +27,24 @@ export async function GET(request: NextRequest) {
       endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
     }
 
-    const problems = await prisma.problem.findMany({
-      where: { userId, status: 'ACTIVE', nextRevisionAt: { lte: endOfToday } },
-      orderBy: { nextRevisionAt: 'asc' },
-    });
+    const [problems, membership] = await Promise.all([
+      prisma.problem.findMany({
+        where: { userId, status: 'ACTIVE', nextRevisionAt: { lte: endOfToday } },
+        orderBy: { nextRevisionAt: 'asc' },
+      }),
+      getCatalogMembershipIndex(),
+    ]);
 
     const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const result = problems.map((p) => ({
+    const annotated = problems.map((p) => ({
       ...p,
       isOverdue: p.nextRevisionAt < todayMidnight,
+      sheets: resolveProblemSheetSlugs(p, membership),
     }));
+
+    const result = sheetFilter
+      ? annotated.filter((p) => p.sheets.includes(sheetFilter))
+      : annotated;
 
     return Response.json(result);
   } catch (e) {

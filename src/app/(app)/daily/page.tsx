@@ -1,10 +1,12 @@
 'use client';
 
 import useSWR, { useSWRConfig } from 'swr';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { format } from 'date-fns';
 import { motion, AnimatePresence } from 'motion/react';
 import { Pause } from 'lucide-react';
+import { SHEET_CATALOG } from '@/data/sheets';
+import { SheetCuratorLogo } from '@/components/sheets/sheet-icons';
 import { StatsStrip } from '@/components/daily/stats-strip';
 import { NotionTableHeader } from '@/components/daily/table-header';
 import { ProblemRevisionRow } from '@/components/daily/problem-row';
@@ -21,6 +23,16 @@ import { computeTopicColumnWidth } from '@/lib/topic-colors';
 import { toast } from '@/components/ui/toast';
 
 import { fetcher } from '@/lib/fetcher';
+
+const emptySubscribe = () => () => {};
+
+function useQuerySheetParam(): string | null {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => new URLSearchParams(window.location.search).get('sheet'),
+    () => null
+  );
+}
 
 export default function DailyRevisionPage() {
   const { mutate } = useSWRConfig();
@@ -55,6 +67,13 @@ export default function DailyRevisionPage() {
   const [revisedIds, setRevisedIds] = useState<Set<string>>(new Set());
   const [showHoldModal, setShowHoldModal] = useState(false);
   const [dailyTarget, setDailyTarget] = useState(5);
+  const querySheetParam = useQuerySheetParam();
+  const [selectedSheetOverride, setSelectedSheetOverride] = useState<string | null>(null);
+  const selectedSheet =
+    selectedSheetOverride ??
+    (querySheetParam && SHEET_CATALOG.some((s) => s.slug === querySheetParam)
+      ? querySheetParam
+      : 'ALL');
 
   useEffect(() => {
     try {
@@ -62,6 +81,16 @@ export default function DailyRevisionPage() {
       if (!isNaN(savedTarget) && savedTarget > 0) {
         setDailyTarget(savedTarget);
       }
+    } catch {}
+  }, []);
+
+  const handleSelectSheet = useCallback((slug: string) => {
+    setSelectedSheetOverride(slug);
+    try {
+      const url = new URL(window.location.href);
+      if (slug === 'ALL') url.searchParams.delete('sheet');
+      else url.searchParams.set('sheet', slug);
+      window.history.replaceState(null, '', url.pathname + url.search);
     } catch {}
   }, []);
 
@@ -159,7 +188,46 @@ export default function DailyRevisionPage() {
     return d >= todayMidnight && d <= endOfToday;
   });
 
-  const activeDueList = [...overdue, ...dueToday];
+  const activeDueList = useMemo(() => [...overdue, ...dueToday], [overdue, dueToday]);
+
+  const availableDueSheets = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of activeDueList) {
+      const slugs = Array.isArray(p.sheets) ? (p.sheets as string[]) : [];
+      for (const slug of slugs) {
+        counts.set(slug, (counts.get(slug) ?? 0) + 1);
+      }
+    }
+    return SHEET_CATALOG.filter((s) => (counts.get(s.slug) ?? 0) > 0).map((s) => ({
+      slug: s.slug,
+      shortTitle: s.shortTitle,
+      era: s.era,
+      sourceUrl: s.sourceUrl,
+      count: counts.get(s.slug) ?? 0,
+    }));
+  }, [activeDueList]);
+
+  const activeSheetFilter =
+    selectedSheet !== 'ALL' && SHEET_CATALOG.some((s) => s.slug === selectedSheet)
+      ? selectedSheet
+      : 'ALL';
+
+  const filteredOverdue =
+    activeSheetFilter === 'ALL'
+      ? overdue
+      : overdue.filter(
+          (p: { sheets?: unknown }) =>
+            Array.isArray(p.sheets) && p.sheets.includes(activeSheetFilter)
+        );
+  const filteredDueToday =
+    activeSheetFilter === 'ALL'
+      ? dueToday
+      : dueToday.filter(
+          (p: { sheets?: unknown }) =>
+            Array.isArray(p.sheets) && p.sheets.includes(activeSheetFilter)
+        );
+  const filteredActiveDueList = [...filteredOverdue, ...filteredDueToday];
+
   const totalProblems = allList.length;
   const masteredCount = allList.filter((p: any) => p.status === 'MASTERED').length;
   const dueCount = activeDueList.length;
@@ -234,7 +302,7 @@ export default function DailyRevisionPage() {
 
   const unrevisedDue = activeDueList.filter((p: any) => !revisedIds.has(p.id));
   const dueTopicWidth = computeTopicColumnWidth(
-    activeDueList.map((p: any) => p.topic ?? ''),
+    filteredActiveDueList.map((p: any) => p.topic ?? ''),
     { minWidth: 116, maxWidth: 280, cellPaddingPx: 14 }
   );
   const hasFinishedAll = (activeDueList.length > 0 && unrevisedDue.length === 0) || (activeDueList.length === 0 && completedList.length > 0);
@@ -309,6 +377,87 @@ export default function DailyRevisionPage() {
         completedTodayCount={completedList.length}
       />
 
+      {/* DSA Sheet Filter Strip (shown only when due problems belong to DSA sheets) */}
+      {mounted && !isDailyLoading && !activeHold && !hasFinishedAll && availableDueSheets.length > 0 && (
+        <div
+          data-daily-sheet-filter
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: 6,
+            marginBottom: 14,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 11,
+              fontWeight: 500,
+              textTransform: 'uppercase',
+              letterSpacing: '0.05em',
+              color: 'var(--text-faint)',
+              marginRight: 4,
+            }}
+          >
+            Sheet
+          </span>
+          <button
+            type="button"
+            onClick={() => handleSelectSheet('ALL')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '4px 10px',
+              borderRadius: 6,
+              border: `1px solid ${activeSheetFilter === 'ALL' ? 'var(--text-faint)' : 'var(--table-border)'}`,
+              background: activeSheetFilter === 'ALL' ? 'var(--sidebar-item-active-bg)' : 'var(--daily-card-bg)',
+              color: activeSheetFilter === 'ALL' ? 'var(--text-strong)' : 'var(--text-muted)',
+              fontSize: 11.5,
+              fontWeight: 500,
+              cursor: 'pointer',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            <span>All due</span>
+            <span style={{ fontFamily: 'var(--font-geist-mono), monospace', opacity: 0.75 }}>
+              {activeDueList.length}
+            </span>
+          </button>
+
+          {availableDueSheets.map((s) => {
+            const active = activeSheetFilter === s.slug;
+            return (
+              <button
+                key={s.slug}
+                type="button"
+                onClick={() => handleSelectSheet(active ? 'ALL' : s.slug)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '4px 10px',
+                  borderRadius: 6,
+                  border: `1px solid ${active ? 'rgba(247, 152, 30, 0.45)' : 'var(--table-border)'}`,
+                  background: active ? 'rgba(247, 152, 30, 0.12)' : 'var(--daily-card-bg)',
+                  color: active ? '#F7981E' : 'var(--text-dim)',
+                  fontSize: 11.5,
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                <SheetCuratorLogo slug={s.slug} era={s.era} sourceUrl={s.sourceUrl} size={12} />
+                <span>{s.shortTitle}</span>
+                <span style={{ fontFamily: 'var(--font-geist-mono), monospace', opacity: 0.75 }}>
+                  {s.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Hero Questions Table Area */}
       <AnimatePresence mode="wait">
         {isDailyLoading ? (
@@ -342,6 +491,40 @@ export default function DailyRevisionPage() {
           </motion.div>
         ) : hasFinishedAll ? (
           <AllDone key="done" streak={streak} dueTomorrowCount={dueTomorrowCount} />
+        ) : activeSheetFilter !== 'ALL' && filteredActiveDueList.length === 0 ? (
+          <div
+            key="filtered-empty"
+            style={{
+              border: '1px solid var(--daily-card-border)',
+              borderRadius: 8,
+              background: 'var(--daily-card-bg)',
+              padding: '32px 24px',
+              textAlign: 'center',
+            }}
+          >
+            <p style={{ margin: 0, fontSize: 13.5, fontWeight: 500, color: 'var(--text-strong)' }}>
+              No due problems left in this sheet right now
+            </p>
+            <p style={{ margin: '6px 0 14px', fontSize: 12, color: 'var(--text-muted)' }}>
+              You still have {activeDueList.length} due {activeDueList.length === 1 ? 'problem' : 'problems'} across other lists.
+            </p>
+            <button
+              type="button"
+              onClick={() => handleSelectSheet('ALL')}
+              style={{
+                padding: '6px 12px',
+                borderRadius: 6,
+                border: '1px solid var(--table-border)',
+                background: 'var(--daily-header-bg)',
+                color: 'var(--text-strong)',
+                fontSize: 12,
+                fontWeight: 500,
+                cursor: 'pointer',
+              }}
+            >
+              Show all due problems
+            </button>
+          </div>
         ) : (
           <motion.div
             data-daily-table
@@ -359,7 +542,7 @@ export default function DailyRevisionPage() {
             <NotionTableHeader topicWidth={dueTopicWidth} />
 
             {/* Overdue Section */}
-            {overdue.length > 0 && (
+            {filteredOverdue.length > 0 && (
               <div>
                 <div
                   style={{
@@ -377,19 +560,19 @@ export default function DailyRevisionPage() {
                   }}
                 >
                   <span style={{ display: 'inline-block', width: 6, height: 6, borderRadius: '50%', background: '#f87171', opacity: 0.8 }} />
-                  Overdue ({overdue.length})
+                  Overdue ({filteredOverdue.length})
                 </div>
 
-                {overdue.map((p: any) => (
+                {filteredOverdue.map((p: any) => (
                   <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
                 ))}
               </div>
             )}
 
             {/* Due Today Section */}
-            {dueToday.length > 0 && (
+            {filteredDueToday.length > 0 && (
               <div>
-                {overdue.length > 0 && (
+                {filteredOverdue.length > 0 && (
                   <div
                     style={{
                       padding: '8px 16px',
@@ -402,10 +585,10 @@ export default function DailyRevisionPage() {
                       letterSpacing: '0.05em',
                     }}
                   >
-                    Due Today ({dueToday.length})
+                    Due Today ({filteredDueToday.length})
                   </div>
                 )}
-                {dueToday.map((p: any) => (
+                {filteredDueToday.map((p: any) => (
                   <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
                 ))}
               </div>
