@@ -1,6 +1,7 @@
 'use client';
 
-import { ArrowRight, CheckCircle2, Info, Layers, RotateCcw } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Info, RotateCcw } from 'lucide-react';
+import { SheetRoadmapIcon } from '@/components/ui/sheet-roadmap-icon';
 import { Popover, PopoverPopup, PopoverTrigger } from '@/components/ui/popover';
 
 type RecallGuidePopoverProps = {
@@ -150,7 +151,11 @@ export function RecallGuidePopover({
 
           {/* Footer Strip */}
           <div className="flex items-start gap-2 rounded-b-xl border-t border-[var(--table-border)] bg-[var(--daily-section-bg)] px-4 py-2.5 text-[11.5px] leading-relaxed text-[var(--text-dim)]">
-            <Layers size={13} className="mt-0.5 shrink-0 text-[var(--text-muted)]" />
+            <SheetRoadmapIcon
+              size={14}
+              strokeWidth={1.75}
+              className="mt-0.5 shrink-0 text-[var(--text-muted)]"
+            />
             <span>
               Theory items stay sheet-only. Checkmarks, notes, and revision status stay synced
               automatically across all sheets.

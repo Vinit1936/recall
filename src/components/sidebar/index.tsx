@@ -7,7 +7,6 @@ import { signOut, useSession } from 'next-auth/react';
 import {
   LayoutGrid,
   CalendarDays,
-  Layers,
   Settings,
   MessageSquare,
   HelpCircle,
@@ -15,6 +14,7 @@ import {
   PanelLeftOpen,
   LogOut,
 } from 'lucide-react';
+import { SheetRoadmapIcon } from '@/components/ui/sheet-roadmap-icon';
 import { FeedbackModal } from '@/components/feedback-modal';
 import { HowRecallWorksModal } from '@/components/app/how-recall-works-modal';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -45,7 +45,7 @@ const navItems = [
   {
     label: 'DSA Sheets',
     href: '/sheets',
-    icon: <Layers size={15} strokeWidth={1.65} />,
+    icon: <SheetRoadmapIcon size={15} strokeWidth={1.65} />,
   },
   {
     label: 'Settings',

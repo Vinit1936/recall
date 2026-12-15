@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
-import { ListFilter, Calendar, Layers, Settings, Sun, Moon } from 'lucide-react';
+import { ListFilter, Calendar, Settings, Sun, Moon } from 'lucide-react';
+import { SheetRoadmapIcon } from '@/components/ui/sheet-roadmap-icon';
 import { useTheme } from '@/components/theme-provider';
 import { useDueSummary } from '@/hooks/use-due-summary';
 
@@ -22,7 +23,7 @@ const navItems = [
   {
     label: 'Sheets',
     href: '/sheets',
-    icon: Layers,
+    icon: SheetRoadmapIcon,
   },
   {
     label: 'Settings',

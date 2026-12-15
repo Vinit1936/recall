@@ -1,4 +1,4 @@
-import { Layers } from 'lucide-react';
+import { SheetRoadmapIcon } from '@/components/ui/sheet-roadmap-icon';
 import { PlatformLogo } from '@/lib/platforms/logos';
 
 /**
@@ -79,5 +79,12 @@ export function SheetCuratorLogo({
   if (slug.startsWith('leetcode-') || sourceUrl?.includes('leetcode.com')) {
     return <PlatformLogo platform="LEETCODE" size={size} borderRadius={3} />;
   }
-  return <Layers size={Math.max(14, size - 1)} strokeWidth={1.75} className="text-[var(--text-muted)]" />;
+  return (
+    <SheetRoadmapIcon
+      size={Math.max(15, size)}
+      strokeWidth={1.85}
+      accented
+      className="text-[var(--text-normal)]"
+    />
+  );
 }
