@@ -1,8 +1,9 @@
 'use client';
 
 import { memo } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { BookOpen, NotebookPen } from 'lucide-react';
-import { CustomCheckbox } from '@/components/ui/custom-checkbox';
+import { TASK_STRIKE_STYLE, TaskCheckbox } from '@/components/ui/task-list';
 import { PlatformLogo } from '@/lib/platforms/logos';
 import { RecallStatusPill } from './recall-status-pill';
 import { resolveResourcePlatform, YouTubeIcon } from './sheet-icons';
@@ -41,6 +42,7 @@ export const SheetProblemRow = memo(function SheetProblemRow({
   onRevise,
   onOpenDrawer,
 }: SheetProblemRowProps) {
+  const reducedMotion = useReducedMotion() ?? false;
   const isCompleted = Boolean(state?.completed);
   const hasNotes = Boolean(state?.notes && state.notes.trim().length > 0);
   const practiceUrl = item.links.practiceUrl || item.links.tufUrl || '#';
@@ -54,13 +56,14 @@ export const SheetProblemRow = memo(function SheetProblemRow({
         background: isCompleted ? 'color-mix(in srgb, var(--table-row-hover) 50%, transparent)' : undefined,
       }}
     >
-      {/* Left: Checkbox + Title + Minimal Difficulty Tag + Subtle Meta */}
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <CustomCheckbox
+      {/* Left: RareUI TaskList Checkmark + Title + Minimal Difficulty Tag + Subtle Meta */}
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <TaskCheckbox
           checked={isCompleted}
           onChange={() => onToggleDone(item, !isCompleted)}
           title={`Mark ${item.title} as ${isCompleted ? 'incomplete' : 'completed'}`}
-          size={16}
+          size={18}
+          accent="#F7981E"
         />
 
         <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -69,15 +72,24 @@ export const SheetProblemRow = memo(function SheetProblemRow({
             target="_blank"
             rel="noopener noreferrer"
             data-inline-link
-            className="truncate text-[13.5px] font-medium transition-colors hover:underline"
+            className="truncate text-[13.5px] font-medium transition-colors duration-300 hover:underline"
             style={{
               color: isCompleted ? 'var(--text-muted)' : 'var(--text-strong)',
-              textDecorationLine: isCompleted ? 'line-through' : undefined,
-              textDecorationColor: isCompleted ? 'var(--text-faint)' : undefined,
             }}
             title={item.title}
           >
-            {item.title}
+            <motion.span
+              style={TASK_STRIKE_STYLE}
+              initial={false}
+              animate={{ backgroundSize: `${isCompleted ? 100 : 0}% 1.5px` }}
+              transition={
+                reducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.34, ease: [0.65, 0, 0.35, 1] }
+              }
+            >
+              {item.title}
+            </motion.span>
           </a>
 
           {diffMeta && (
