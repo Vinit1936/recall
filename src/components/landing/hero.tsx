@@ -65,7 +65,7 @@ export function Hero({ TableDemo }: HeroProps) {
                 textTransform: 'uppercase',
               }}
             >
-              Spaced repetition for DSA
+              Spaced repetition · 15 DSA sheets
             </span>
           </motion.div>
 
@@ -110,7 +110,7 @@ export function Hero({ TableDemo }: HeroProps) {
               marginBottom: '28px',
             }}
           >
-            You solve a problem today and forget it next week. Recall reminds you to revisit questions right before you forget them, so you remember patterns in your interviews.
+            Follow Striver&apos;s A2Z, NeetCode 150, Grind 169, or Blind 75—or add any problem from LeetCode and Codeforces. Recall surfaces each pattern right before you forget it.
           </motion.p>
 
           {/* CTA buttons */}
@@ -123,9 +123,9 @@ export function Hero({ TableDemo }: HeroProps) {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '12px',
+              gap: '10px',
               flexWrap: 'wrap',
-              marginBottom: '16px',
+              marginBottom: '14px',
             }}
           >
             <Link
@@ -137,7 +137,7 @@ export function Hero({ TableDemo }: HeroProps) {
                 fontSize: '13px',
                 fontWeight: 600,
                 height: '40px',
-                padding: '0 20px',
+                padding: '0 18px',
                 borderRadius: '8px',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -159,6 +159,53 @@ export function Hero({ TableDemo }: HeroProps) {
               Start tracking free →
             </Link>
 
+            <Link
+              data-hero-sheets-btn
+              href="/sheets"
+              style={{
+                background: 'var(--surface)',
+                color: 'var(--text-primary)',
+                border: '1px solid var(--border)',
+                fontSize: '13px',
+                fontWeight: 500,
+                height: '40px',
+                padding: '0 16px',
+                borderRadius: '8px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                textDecoration: 'none',
+                fontFamily: 'var(--font-geist-sans), sans-serif',
+                transition: 'all 0.15s ease',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'var(--text-secondary)';
+                e.currentTarget.style.transform = 'translateY(-1px)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'var(--border)';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
+            >
+              Browse 15 DSA sheets →
+            </Link>
+          </motion.div>
+
+          {/* Product Hunt + Social Proof Row */}
+          <motion.div
+            custom={4}
+            initial="hidden"
+            animate="visible"
+            variants={itemVariants}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              gap: '12px',
+            }}
+          >
             <a
               href="https://www.producthunt.com/products/recall-27?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-recall-81d0b196-22e4-4d6e-9c06-12f568e670a5"
               target="_blank"
@@ -167,7 +214,7 @@ export function Hero({ TableDemo }: HeroProps) {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                height: '40px',
+                height: '38px',
                 borderRadius: '8px',
                 transition: 'all 0.15s ease',
                 cursor: 'pointer',
@@ -187,22 +234,14 @@ export function Hero({ TableDemo }: HeroProps) {
                 height={54}
                 src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1238527&theme=light&t=1789143552040"
                 style={{
-                  height: '40px',
+                  height: '38px',
                   width: 'auto',
                   borderRadius: '8px',
                   display: 'block',
                 }}
               />
             </a>
-          </motion.div>
 
-          {/* Social proof */}
-          <motion.div
-            custom={4}
-            initial="hidden"
-            animate="visible"
-            variants={itemVariants}
-          >
             <span
               style={{
                 fontFamily: 'var(--font-geist-mono), monospace',
@@ -211,7 +250,7 @@ export function Hero({ TableDemo }: HeroProps) {
                 letterSpacing: '0.04em',
               }}
             >
-              Built by a student, for students grinding DSA
+              Free · Works without login on all 15 sheets
             </span>
           </motion.div>
 

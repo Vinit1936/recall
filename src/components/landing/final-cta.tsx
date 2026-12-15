@@ -127,7 +127,7 @@ export function FinalCTA() {
           Free. No credit card. No nonsense.
         </p>
 
-        <div style={{ marginTop: '36px' }}>
+        <div style={{ marginTop: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
           <Link
             href="/auth/login"
             style={{
@@ -136,7 +136,7 @@ export function FinalCTA() {
               fontSize: '14px',
               fontWeight: 600,
               height: '44px',
-              padding: '0 28px',
+              padding: '0 26px',
               borderRadius: '8px',
               display: 'inline-flex',
               alignItems: 'center',
@@ -153,6 +153,35 @@ export function FinalCTA() {
             }}
           >
             Get started free →
+          </Link>
+          <Link
+            href="/sheets"
+            style={{
+              background: 'var(--surface)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border)',
+              fontSize: '14px',
+              fontWeight: 500,
+              height: '44px',
+              padding: '0 22px',
+              borderRadius: '8px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              textDecoration: 'none',
+              fontFamily: 'var(--font-geist-sans), sans-serif',
+              transition: 'all 0.15s ease',
+              cursor: 'pointer',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--text-secondary)';
+              e.currentTarget.style.transform = 'translateY(-1px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--border)';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+          >
+            Explore 15 DSA sheets →
           </Link>
         </div>
 

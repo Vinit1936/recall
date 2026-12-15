@@ -5,36 +5,36 @@ import { motion, AnimatePresence, useInView } from 'motion/react';
 
 const FAQS = [
   {
+    q: 'Which curated DSA sheets are included in Recall?',
+    a: "Recall hosts 15 complete DSA sheets organized by prep goal: Complete Prep (Striver's A2Z 2026 & Old, Love Babbar 450, NeetCode 250), Interview Prep (Striver 180, Striver SDE Old, Striver 150, NeetCode 150, Grind 169, LeetCode Top 150, Sean Prashad Patterns), and Quick Revision (Blind 75, Grind 75, Striver 75, LeetCode 75)—each paired with YouTube walkthroughs and editorials.",
+  },
+  {
+    q: 'Does solving or bookmarking a problem sync across all sheets?',
+    a: 'Yes. Recall matches problems by canonical identity across platforms (for example, Two Sum or LRU Cache across Blind 75, NeetCode 150, Grind 169, and Striver A2Z). Checking off, bookmarking, adding notes, or tracking a problem once automatically syncs everywhere it appears—even in guest mode before you sign in.',
+  },
+  {
     q: 'How does Recall calculate when a problem is due for revision?',
     a: 'Recall uses a spaced repetition algorithm where problems are reviewed at increasing intervals: 3, 7, 14, and 30 days. When you mark a problem Clean, the interval advances to the next step. Marking Struggled resets it to day 3. Marking Shaky repeats the same interval. This mirrors how human memory consolidates: frequent early reviews, then longer gaps as the concept stabilizes.',
   },
   {
     q: 'Which coding platforms does Recall support?',
-    a: 'Recall supports LeetCode (with a local dataset of 2,800+ problems for instant auto-fill), Codeforces, GeeksForGeeks, HackerRank, and CodeChef. For LeetCode, you only need to enter the problem number: title, difficulty, and topic fill in automatically. For other platforms, paste the URL and Recall extracts the metadata.',
+    a: 'Recall supports LeetCode (3,400+ problems indexed locally for instant auto-fill), Codeforces, GeeksForGeeks, HackerRank, and CodeChef, alongside takeUforward and Code360 / Coding Ninjas links inside DSA sheets. For LeetCode, you only need the problem number; for other platforms, paste the URL.',
   },
   {
-    q: 'Is Recall free to use?',
-    a: 'Yes. Recall is completely free with no credit card required. It runs on Neon PostgreSQL (free tier) and Vercel (hobby tier), so there are no infrastructure costs passed to users. The project is open source, and you can also self-host it.',
+    q: 'Is Recall free to use without creating an account?',
+    a: 'Yes. Recall is completely free with no credit card required. You can open any of the 15 DSA sheets immediately without signing in—checkmarks and bookmarks save locally in your browser and automatically sync to PostgreSQL if you create a free account later.',
   },
   {
     q: 'What is spaced repetition and why does it work for DSA?',
     a: 'Spaced repetition is a learning technique based on the Ebbinghaus forgetting curve, the discovery that memory decays exponentially without reinforcement. By reviewing material at increasing intervals (3, 7, 14, 30 days), you intercept the forgetting curve just before a concept is lost. For DSA, this means you don\'t re-solve problems you\'ve already mastered, and weak problems get more repetition until they\'re solid.',
   },
   {
-    q: 'How is this different from just using a Notion database?',
-    a: 'A Notion database requires you to manually decide what to revise and when. Recall automates the scheduling: you add a problem once, and the system tells you when to revisit it based on your recall confidence. It also tracks revision history, calculates streaks, and surfaces overdue problems automatically. Think of it as Notion\'s table UI with a scheduling engine underneath.',
+    q: 'How is this different from just using a Notion database or sheet PDF?',
+    a: 'Static Notion templates and spreadsheets require you to track overlapping sheets by hand and decide what to revise manually. Recall deduplicates problems across sheets automatically, embeds walkthrough videos and articles, and queues due problems each morning based on your recall confidence.',
   },
   {
-    q: 'Can I add problems that aren\'t on LeetCode?',
-    a: 'Yes. For Codeforces, GFG, HackerRank, and CodeChef, you paste the problem URL and Recall extracts the title and slug automatically. You manually select difficulty and topic. If a problem can\'t be found, you fill in the title manually. The platform logo appears in your tracker to distinguish problems by source.',
-  },
-  {
-    q: 'What happens to my streak if I miss a day?',
-    a: 'Your streak resets to zero if you don\'t clear all due problems on a given day. Overdue problems carry forward to the next day, accumulating in your Daily Revision list until you clear them. Missing a day doesn\'t change the scheduling of individual problems (they still get rescheduled from the date you actually revised them), only the streak counter resets.',
-  },
-  {
-    q: 'Can I import my existing problem list?',
-    a: 'Yes. Upload a CSV or Excel file from Settings or the dashboard, map its columns to Recall fields, and choose how imported problems should be scheduled for revision. Recall validates the rows before importing them and reports anything that needs attention.',
+    q: 'Can I add problems outside sheets or import an existing CSV?',
+    a: 'Yes. Add individual problems from LeetCode, Codeforces, GFG, HackerRank, or CodeChef anytime, or upload a CSV or Excel file from Settings or the dashboard, map its columns to Recall fields, and schedule your entire backlog in one go.',
   },
 ];
 

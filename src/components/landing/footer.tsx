@@ -21,12 +21,12 @@ export function Footer() {
           padding: '0 40px',
         }}
       >
-        {/* 4-Column Main Grid */}
+        {/* 5-Column Main Grid */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.4fr 1fr 1fr 1fr',
-            gap: '48px 32px',
+            gridTemplateColumns: '1.3fr 1fr 1.1fr 1fr 1fr',
+            gap: '48px 28px',
             marginBottom: '64px',
           }}
           className="footer-grid"
@@ -79,6 +79,7 @@ export function Footer() {
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {[
                 { label: 'Home', href: '/' },
+                { label: 'DSA Sheets', href: '/sheets' },
                 { label: 'Features', href: '/#capabilities' },
                 { label: 'About Us', href: '/about' },
                 { label: 'Contact Us', href: '/contact' },
@@ -105,7 +106,50 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Resources */}
+          {/* Col 3: Popular DSA Sheets */}
+          <div>
+            <h4
+              style={{
+                fontFamily: 'var(--font-geist-sans), sans-serif',
+                fontSize: '15px',
+                fontWeight: 600,
+                color: 'var(--foreground)',
+                margin: '0 0 20px 0',
+                letterSpacing: '-0.01em',
+              }}
+            >
+              Popular Sheets
+            </h4>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {[
+                { label: "Striver's A2Z (495)", href: '/sheets/striver-a2z' },
+                { label: 'NeetCode 150', href: '/sheets/neetcode-150' },
+                { label: 'Grind 169', href: '/sheets/grind-169' },
+                { label: 'LeetCode Top 150', href: '/sheets/leetcode-top-150' },
+                { label: 'Blind 75', href: '/sheets/blind-75' },
+                { label: 'Love Babbar 450', href: '/sheets/love-babbar-450' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    style={{
+                      fontFamily: 'var(--font-geist-sans), sans-serif',
+                      fontSize: '14px',
+                      color: 'var(--muted-foreground)',
+                      textDecoration: 'none',
+                      transition: 'color 0.15s ease',
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--foreground)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--muted-foreground)')}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 4: Resources */}
           <div>
             <h4
               style={{
@@ -121,6 +165,7 @@ export function Footer() {
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {[
+                { label: 'DSA Sheets Demo', href: '/#dsa-sheets' },
                 { label: 'The Science', href: '/#science' },
                 { label: 'How It Works', href: '/#how-it-works' },
                 { label: 'FAQ', href: '/#faq' },

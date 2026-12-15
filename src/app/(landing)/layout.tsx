@@ -11,15 +11,18 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Recall | Turn Solved Problems Into Lasting Intuition',
+    absolute: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
   },
   description:
-    'Automated spaced repetition queue for LeetCode, Codeforces, and DSA. Revisit questions right before you forget them, so you remember patterns in your interviews.',
+    'All 15 famous DSA sheets (Striver A2Z, NeetCode 150, Grind 169, Blind 75, LeetCode Top 150, Love Babbar 450) in one synced workspace with adaptive spaced repetition.',
   keywords: [
+    'DSA sheets',
     'DSA revision',
     'spaced repetition',
     'LeetCode tracker',
     'LeetCode spaced repetition',
+    'LeetCode Top 150',
+    'LeetCode 75',
     'Codeforces tracker',
     'GeeksforGeeks tracker',
     'HackerRank tracker',
@@ -32,7 +35,11 @@ export const metadata: Metadata = {
     'NeetCode 250',
     'Striver SDE sheet',
     'Striver A2Z DSA',
+    'Striver 180',
     'Grind 75',
+    'Grind 169',
+    'Love Babbar 450',
+    'Sean Prashad Patterns',
     'active recall coding',
     'Ebbinghaus forgetting curve',
     'dynamic programming practice',
@@ -42,24 +49,24 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://recallx.tech',
     siteName: 'Recall',
-    title: 'Recall | Turn Solved Problems Into Lasting Intuition',
+    title: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
     description:
-      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, HackerRank, and CodeChef.',
+      'Practice 15 famous DSA sheets with YouTube walkthroughs, cross-sheet progress sync, bookmarks, and adaptive spaced repetition.',
     images: [
       {
         url: 'https://recallx.tech/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Recall | Turn Solved Problems Into Lasting Intuition',
+        alt: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Recall | Turn Solved Problems Into Lasting Intuition',
+    title: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
     description:
-      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, HackerRank, and CodeChef.',
+      '15 curated DSA sheets with cross-sheet sync, YouTube walkthroughs, and 3, 7, 14, 30-day spaced repetition.',
     images: ['https://recallx.tech/og-image.png'],
     creator: '@vinitpatil193',
     site: '@vinitpatil193',

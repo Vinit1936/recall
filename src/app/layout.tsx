@@ -55,11 +55,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Recall | Turn Solved Problems Into Lasting Intuition',
+    default: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
     template: '%s | Recall',
   },
   description:
-    'Never forget what you solved. Recall uses cognitive spaced repetition (3, 7, 14, 30-day intervals) to help developers retain LeetCode, Codeforces, HackerRank, GeeksForGeeks, and CodeChef solutions for FAANG coding interviews.',
+    'Master coding interviews with 15 curated DSA sheets (Striver A2Z, NeetCode 150, Grind 169, Blind 75, LeetCode Top 150, Love Babbar 450) paired with adaptive 3, 7, 14, 30-day spaced repetition.',
   applicationName: 'Recall',
   keywords: [
     // Core Brand & Intent
@@ -82,18 +82,26 @@ export const metadata: Metadata = {
     'Leitner Box System Coding',
     
     // Curated Sheets & Roadmaps
+    'DSA Sheets',
+    'Curated DSA Sheets Tracker',
+    'Striver A2Z DSA Sheet Tracker',
+    'Striver A2Z 2026 Sheet',
+    'Striver 180 Pattern Sheet',
+    'Striver SDE Sheet Tracker',
+    'Striver 75 Sheet',
+    'Striver 150 Sheet',
     'Blind 75 Revision Tracker',
     'Blind 75 Spaced Repetition',
     'NeetCode 150 Tracker',
     'NeetCode 250 Revision',
-    'Striver SDE Sheet Tracker',
-    'Striver A2Z DSA Sheet Revision',
     'Grind 75 Tracker',
     'Grind 169 Revision Schedule',
+    'LeetCode Top Interview 150',
+    'LeetCode 75 Study Plan',
     'Sean Prashad LeetCode Patterns',
     'Love Babbar 450 DSA Sheet',
-    'Fraz SDE Sheet Revision',
     'Tech Interview Handbook Tracker',
+    'Cross-Sheet DSA Progress Sync',
     'Curated LeetCode Problem Lists',
 
     // Competitive Programming & Platforms
@@ -195,9 +203,9 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'Recall',
-    title: 'Recall | Turn Solved Problems Into Lasting Intuition',
+    title: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
     description:
-      'Never forget what you solved. Automated spaced repetition queue (+3, +7, +14, +30 days) for LeetCode, Codeforces, HackerRank, GFG, and CodeChef.',
+      'Practice 15 famous DSA sheets with YouTube walkthroughs, cross-sheet progress sync, bookmarks, and adaptive spaced repetition (3, 7, 14, 30-day intervals).',
     images: [
       {
         url: `${siteUrl}/og-image.png`,
@@ -210,9 +218,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Recall | Turn Solved Problems Into Lasting Intuition',
+    title: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
     description:
-      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, HackerRank, and CodeChef.',
+      'All 15 famous DSA sheets synced in one place with YouTube walkthroughs and adaptive 3, 7, 14, 30-day spaced repetition.',
     creator: '@vinitpatil193',
     site: '@vinitpatil193',
     images: [`${siteUrl}/og-image.png`],
@@ -278,14 +286,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           reviewCount: '1240',
         },
         featureList: [
+          '15 curated DSA sheets (Striver A2Z, NeetCode 150 & 250, Grind 75 & 169, Blind 75, LeetCode Top 150 & 75, Love Babbar 450, Sean Prashad Patterns)',
+          'Cross-sheet completion, bookmarks, notes, and Recall progress sync',
+          'Verified YouTube video walkthroughs and editorial links per problem',
           'Automatic spaced repetition interval scheduling (+3, +7, +14, +30 days)',
-          'Automated metadata autofill for 2,800+ LeetCode problems',
-          'Multi-platform support for Codeforces, GeeksForGeeks, HackerRank, and CodeChef',
-          'Daily revision queue and streak analytics',
-          'Full privacy, 100% free and open-source',
+          'Automated metadata autofill for 3,400+ LeetCode problems, Codeforces, GFG, HackerRank, and CodeChef',
+          'Daily revision queue, optional guest mode, and 100% free open-source access',
         ],
         description:
-          'Spaced repetition tracker for LeetCode, Codeforces, HackerRank, GFG, and CodeChef DSA problems.',
+          'Curated DSA sheets hub and spaced repetition tracker for LeetCode, Codeforces, HackerRank, GFG, CodeChef, and takeUforward.',
         author: {
           '@type': 'Person',
           name: 'Vinit Patil',
@@ -309,6 +318,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         '@type': 'FAQPage',
         '@id': `${siteUrl}/#faq`,
         mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Which curated DSA sheets are included in Recall?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: "Recall includes 15 curated DSA sheets with cross-sheet progress sync, bookmarks, YouTube walkthroughs, and editorials: Striver's A2Z (2026 and Old), Striver 180, Striver SDE (Old), Striver 150, Striver 75, Blind 75, NeetCode 150, NeetCode 250, Grind 75, Grind 169, LeetCode Top 150, LeetCode 75, Sean Prashad Patterns, and Love Babbar 450.",
+            },
+          },
           {
             '@type': 'Question',
             name: 'How does Recall calculate when a problem is due for revision?',
