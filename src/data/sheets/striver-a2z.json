@@ -17,8 +17,8 @@
     "easyCount": 132,
     "mediumCount": 292,
     "hardCount": 71,
-    "youtubeCount": 415,
-    "editorialCount": 399,
+    "youtubeCount": 495,
+    "editorialCount": 459,
     "leetcodeCount": 289
   },
   "sections": [
@@ -201,8 +201,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/learn-cpp",
                 "tufUrl": "https://takeuforward.org/learning/dsa/learn-cpp",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/learn-cpp",
+                "youtubeUrl": "https://www.youtube.com/watch?v=EAR7De6Goz4"
               }
             },
             {
@@ -223,8 +223,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/learn-java",
                 "tufUrl": "https://takeuforward.org/learning/dsa/learn-java",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/learn-java",
+                "youtubeUrl": "https://www.youtube.com/watch?v=SaBevq83WbM"
               }
             },
             {
@@ -245,8 +245,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/learn-python",
                 "tufUrl": "https://takeuforward.org/learning/dsa/learn-python",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/learn-python",
+                "youtubeUrl": "https://www.youtube.com/watch?v=4j76dXjfuVc"
               }
             }
           ]
@@ -295,7 +295,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/hard",
                 "tufUrl": "https://takeuforward.org/learning/dsa/hard",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/learning/dsa/hard",
                 "youtubeUrl": "https://www.youtube.com/watch?v=tNm_NNSB3_w"
               }
             }
@@ -863,8 +863,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/java-collections",
                 "tufUrl": "https://takeuforward.org/learning/dsa/java-collections",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/java-collections",
+                "youtubeUrl": "https://www.youtube.com/watch?v=rzA7UJ-hQn4"
               }
             },
             {
@@ -885,8 +885,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/python-libraries-part-1",
                 "tufUrl": "https://takeuforward.org/learning/dsa/python-libraries-part-1",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/python-libraries-part-1",
+                "youtubeUrl": "https://www.youtube.com/watch?v=RRVYpIET_RU"
               }
             },
             {
@@ -907,8 +907,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/python-libraries-part-2",
                 "tufUrl": "https://takeuforward.org/learning/dsa/python-libraries-part-2",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/python-libraries-part-2",
+                "youtubeUrl": "https://www.youtube.com/watch?v=wBmJuEEIbO4"
               }
             }
           ]
@@ -935,8 +935,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/basic-maths",
                 "tufUrl": "https://takeuforward.org/learning/dsa/basic-maths",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/basic-maths",
+                "youtubeUrl": "https://www.youtube.com/watch?v=1xNbjMdbjug"
               }
             },
             {
@@ -958,7 +958,7 @@
                 "practiceUrl": "https://takeuforward.org/learning/dsa/basic-arrays-hashing-and-strings",
                 "tufUrl": "https://takeuforward.org/learning/dsa/basic-arrays-hashing-and-strings",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/array-basics",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=NTHVTY6w2Co"
               }
             },
             {
@@ -1002,7 +1002,7 @@
                 "practiceUrl": "https://takeuforward.org/learning/dsa/basic-string",
                 "tufUrl": "https://takeuforward.org/learning/dsa/basic-string",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing/string-introduction-vowels-consonants-search-frequency-reverse-and-case-conversion",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=MOSjYaVymcU"
               }
             }
           ]
@@ -1052,7 +1052,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/count-number-of-odd-digits-in-a-number",
                 "tufUrl": "https://takeuforward.org/practice/dsa/count-number-of-odd-digits-in-a-number",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-odd-digits-in-a-number",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=rKUAJPUlbNU"
               }
             },
             {
@@ -1120,7 +1120,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/return-the-largest-digit-in-a-number",
                 "tufUrl": "https://takeuforward.org/practice/dsa/return-the-largest-digit-in-a-number",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/find-the-largest-digit-in-a-number",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=Er6O6CcgRTc"
               }
             },
             {
@@ -1186,7 +1186,7 @@
                 "practiceUrl": "https://leetcode.com/problems/perfect-number/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-for-perfect-number",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/perfect-number",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=b8Ryp_0IbVA"
               }
             },
             {
@@ -1274,7 +1274,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/lcm-of-two-numbers",
                 "tufUrl": "https://takeuforward.org/practice/dsa/lcm-of-two-numbers",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/lcm-of-two-numbers",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=Sbq0MRvFxKo"
               }
             },
             {
@@ -1324,7 +1324,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/sum-of-array-elements",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sum-of-array-elements",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/sum-of-array",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=wvcQg43_V8U"
               }
             },
             {
@@ -1346,7 +1346,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/count-of-odd-numbers-in-array",
                 "tufUrl": "https://takeuforward.org/practice/dsa/count-of-odd-numbers-in-array",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/odd-elements-in-an-array",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=AseUmwVNaoY"
               }
             },
             {
@@ -1368,7 +1368,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/check-if-the-array-is-sorted-i",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-if-the-array-is-sorted-i",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/check-if-an-array-is-sorted-in-ascending-order",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=Vzs_vlCIFEw"
               }
             },
             {
@@ -1440,7 +1440,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/second-highest-occurring-element",
                 "tufUrl": "https://takeuforward.org/practice/dsa/second-highest-occurring-element",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing/second-highest-occurring-element",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=nC3egErFUf0"
               }
             },
             {
@@ -1462,7 +1462,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/sum-of-highest-and-lowest-frequency",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sum-of-highest-and-lowest-frequency",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=FEWAeicU_Yk"
               }
             }
           ]
@@ -1489,7 +1489,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/reverse-string/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/reverse-a-string-ii",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/reverse-string",
                 "youtubeUrl": "https://www.youtube.com/watch?v=_d0T_2Lk2qA"
               }
             },
@@ -1543,7 +1543,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/largest-odd-number-in-string/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/largest-odd-number-in-a-string",
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/1903/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=svuPjFAUeDE"
               }
             },
@@ -1610,7 +1610,7 @@
                 "practiceUrl": "https://leetcode.com/problems/rotate-string/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/rotate-string",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/strings/rotate-string-check-for-a-valid-rotation",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=kP2cpOPNYRc"
               }
             },
             {
@@ -1720,8 +1720,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/recursion-concepts-with-parameters",
                 "tufUrl": "https://takeuforward.org/learning/dsa/recursion-concepts-with-parameters",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/recursion-concepts-with-parameters",
+                "youtubeUrl": "https://www.youtube.com/watch?v=69ZCDFy-OUo"
               }
             },
             {
@@ -1787,7 +1787,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/sum-of-array-elements-ii",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sum-of-array-elements-ii",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=h4aBagy4Uok"
               }
             },
             {
@@ -1808,7 +1808,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/reverse-string/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/reverse-a-string-i",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/reverse-string",
                 "youtubeUrl": "https://www.youtube.com/watch?v=_d0T_2Lk2qA"
               }
             },
@@ -1863,8 +1863,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/check-if-a-number-is-prime-or-not",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-if-a-number-is-prime-or-not",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/check-whether-a-number-is-prime",
+                "youtubeUrl": "https://www.youtube.com/watch?v=MJcckSfoYdI"
               }
             },
             {
@@ -1886,7 +1886,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/reverse-an-array-ii",
                 "tufUrl": "https://takeuforward.org/practice/dsa/reverse-an-array-ii",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/reversing-an-array-using-recursion",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=gGtmacuQu-k"
               }
             },
             {
@@ -1931,7 +1931,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/sum-of-digits-in-a-given-number",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sum-of-digits-in-a-given-number",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/sum-of-digits-of-a-number-using-recursion",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=eHHcuxrNy7I"
               }
             },
             {
@@ -2097,7 +2097,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/recursive-bubble-sort",
                 "tufUrl": "https://takeuforward.org/practice/dsa/recursive-bubble-sort",
                 "editorialUrl": "https://takeuforward.org/arrays/recursive-bubble-sort-algorithm/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=HGk_ypEuS24"
               }
             },
             {
@@ -2119,7 +2119,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/recursive-insertion-sort",
                 "tufUrl": "https://takeuforward.org/practice/dsa/recursive-insertion-sort",
                 "editorialUrl": "https://takeuforward.org/arrays/recursive-insertion-sort-algorithm/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=wObxd4Kx8sE"
               }
             }
           ]
@@ -2422,7 +2422,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/intersection-of-two-sorted-arrays",
                 "tufUrl": "https://takeuforward.org/practice/dsa/intersection-of-two-sorted-arrays",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/intersection-of-two-arrays",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=wvcQg43_V8U"
               }
             }
           ]
@@ -2607,7 +2607,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/pascals-triangle-iii",
                 "tufUrl": "https://takeuforward.org/practice/dsa/pascals-triangle-iii",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/multi-dimensional-arrays/pascals-triangle-first-n-rows",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=bR7mQgwQ_o8"
               }
             },
             {
@@ -4011,7 +4011,7 @@
                 "practiceUrl": "https://leetcode.com/problems/remove-outermost-parentheses/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/remove-outermost-parentheses",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/remove-outermost-parentheses",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=w01wUVWZjfk"
               }
             },
             {
@@ -4111,7 +4111,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/count-number-of-substring",
                 "tufUrl": "https://takeuforward.org/practice/dsa/count-number-of-substring",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=FbgkP_T1Vfo"
               }
             },
             {
@@ -4164,8 +4164,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/sum-of-beauty-of-all-substrings/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sum-of-beauty-of-all-substrings",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/1781/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=SpEuYAAX0Yk"
               }
             }
           ]
@@ -4220,7 +4220,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/generate-parentheses/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/generate-parentheses",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/generate-parentheses",
                 "youtubeUrl": "https://www.youtube.com/watch?v=s9fokUqJ76A"
               },
               "companies": [
@@ -4283,7 +4283,7 @@
                 "practiceUrl": "https://leetcode.com/problems/count-good-numbers/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/count-good-numbers",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/count-good-numbers",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=CctVpEGgNf0"
               }
             },
             {
@@ -4304,8 +4304,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/reverse-a-stack",
                 "tufUrl": "https://takeuforward.org/practice/dsa/reverse-a-stack",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://www.geeksforgeeks.org/reverse-a-stack-using-recursion/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=8YXQ68oHjAs"
               }
             }
           ]
@@ -4331,7 +4331,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/learn-all-patterns-of-subsequences",
                 "tufUrl": "https://takeuforward.org/learning/dsa/learn-all-patterns-of-subsequences",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/learning/dsa/learn-all-patterns-of-subsequences",
                 "youtubeUrl": "https://www.youtube.com/watch?v=eQCS_v3bw0Q"
               }
             },
@@ -4354,7 +4354,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/check-if-there-exists-a-subsequence-with-sum-k",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-if-there-exists-a-subsequence-with-sum-k",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=ssL3sHwPeb4"
               }
             },
             {
@@ -4376,7 +4376,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/count-all-subsequences-with-sum-k",
                 "tufUrl": "https://takeuforward.org/practice/dsa/count-all-subsequences-with-sum-k",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=ZHyb-A2Mte4"
               }
             },
             {
@@ -4398,7 +4398,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/generate-binary-strings-without-consecutive-1s",
                 "tufUrl": "https://takeuforward.org/practice/dsa/generate-binary-strings-without-consecutive-1s",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=Z050UDQa6V8"
               }
             }
           ]
@@ -4544,8 +4544,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/combination-sum-iii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/combination-sum-iii",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/combination-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=jkgZw2WEaqA"
               },
               "companies": [
                 "Microsoft",
@@ -4576,7 +4576,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/letter-combinations-of-a-phone-number",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/combinations-of-a-phone-number",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0snEunUacZY"
               },
               "companies": [
@@ -4780,8 +4780,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/expression-add-operators/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/expression-add-operators",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/282/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=GfxBod3HN9Y"
               }
             }
           ]
@@ -4836,8 +4836,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/traversal-in-linked-list",
                 "tufUrl": "https://takeuforward.org/practice/dsa/traversal-in-linked-list",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/singly-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=dmb1i4oN5oE"
               }
             },
             {
@@ -4858,8 +4858,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/deletion-in-linked-list",
                 "tufUrl": "https://takeuforward.org/learning/dsa/deletion-in-linked-list",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/deletion-in-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=ClvYytk5Rlg"
               }
             },
             {
@@ -4880,8 +4880,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/insertion-in-linked-list",
                 "tufUrl": "https://takeuforward.org/learning/dsa/insertion-in-linked-list",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/insertion-in-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=dq3F3e9o2DM"
               }
             },
             {
@@ -4924,8 +4924,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/deletion-of-the-tail-of-ll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/deletion-of-the-tail-of-ll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/singly-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=VaECK03Dz-g"
               }
             },
             {
@@ -4946,8 +4946,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/deletion-of-the-kth-element-of-ll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/deletion-of-the-kth-element-of-ll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/singly-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=VaECK03Dz-g"
               }
             },
             {
@@ -4969,7 +4969,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/delete-the-element-with-value-x",
                 "tufUrl": "https://takeuforward.org/practice/dsa/delete-the-element-with-value-x",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=icnp4FJdZ_c"
               }
             },
             {
@@ -5012,8 +5012,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/insertion-at-the-tail-of-ll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/insertion-at-the-tail-of-ll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/singly-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=8ocB7a_c-Cc"
               }
             },
             {
@@ -5035,7 +5035,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/insertion-at-the-kth-position-of-ll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/insertion-at-the-kth-position-of-ll",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/insert-node-at-kth-position-in-linked-list",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=dq3F3e9o2DM"
               }
             },
             {
@@ -5057,7 +5057,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/insertion-before-the-value-x-in-ll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/insertion-before-the-value-x-in-ll",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/insert-node-before-value-x-in-linked-list",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=8ocB7a_c-Cc"
               }
             },
             {
@@ -5150,8 +5150,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/deletion-in-doubly-ll",
                 "tufUrl": "https://takeuforward.org/learning/dsa/deletion-in-doubly-ll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/deletion-in-doubly-ll",
+                "youtubeUrl": "https://www.youtube.com/watch?v=7yNUXcOcHwE"
               }
             },
             {
@@ -5172,8 +5172,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/insertion-in-dll",
                 "tufUrl": "https://takeuforward.org/learning/dsa/insertion-in-dll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/insertion-in-dll",
+                "youtubeUrl": "https://www.youtube.com/watch?v=v4szCPs9yEY"
               }
             },
             {
@@ -5194,8 +5194,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/convert-array-to-dll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/convert-array-to-dll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/doubly-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=kNZ5VIkqReU"
               }
             },
             {
@@ -5216,8 +5216,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/delete-tail-of-dll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/delete-tail-of-dll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/delete-all-occurrences-of-a-key-in-a-doubly-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Mh0NH_SD92k"
               }
             },
             {
@@ -5238,8 +5238,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/delete-kth-element-of-dll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/delete-kth-element-of-dll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/doubly-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=7yNUXcOcHwE"
               }
             },
             {
@@ -5260,8 +5260,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/removing-given-node-in-dll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/removing-given-node-in-dll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/doubly-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=YJKVTnOJXSY"
               }
             },
             {
@@ -5304,8 +5304,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/insert-node-before-tail-in-dll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/insert-node-before-tail-in-dll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/insert-node-before-value-x-in-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=bO5DasTsaRQ"
               }
             },
             {
@@ -5326,8 +5326,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/insert-node-before-kth-node-in-dll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/insert-node-before-kth-node-in-dll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/insert-node-before-value-x-in-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=bO5DasTsaRQ"
               }
             },
             {
@@ -5348,8 +5348,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/insert-before-given-node-in-dll",
                 "tufUrl": "https://takeuforward.org/practice/dsa/insert-before-given-node-in-dll",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/insert-node-before-value-x-in-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=bO5DasTsaRQ"
               }
             },
             {
@@ -6085,7 +6085,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/check-if-the-i-th-bit-is-set-or-not",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-if-the-i-th-bit-is-set-or-not",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-basics-and-operators",
                 "youtubeUrl": "https://www.youtube.com/watch?v=nttpF8kwgd4"
               }
             },
@@ -6129,7 +6129,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/power-of-two/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-if-a-number-is-power-of-2-or-not",
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/231/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=nttpF8kwgd4",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=H2bjttEV4Vc"
               }
@@ -6179,8 +6179,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/set-the-rightmost-unset-bit",
                 "tufUrl": "https://takeuforward.org/practice/dsa/set-the-rightmost-unset-bit",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-basics-and-operators",
+                "youtubeUrl": "https://www.youtube.com/watch?v=I-y0IcqiRf8"
               }
             },
             {
@@ -6201,7 +6201,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/swap-two-numbers",
                 "tufUrl": "https://takeuforward.org/practice/dsa/swap-two-numbers",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-basics-and-operators",
                 "youtubeUrl": "https://www.youtube.com/watch?v=nttpF8kwgd4"
               }
             }
@@ -6284,7 +6284,7 @@
                 "practiceUrl": "https://leetcode.com/problems/single-number-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/single-number---ii",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/single-number-ii",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=5Bb2nqA40JY"
               }
             },
             {
@@ -6710,7 +6710,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/valid-parenthesis-string/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/valid-paranthesis-checker",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/valid-parenthesis-string",
                 "youtubeUrl": "https://www.youtube.com/watch?v=cHT6sG_hUZI",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=QhPdNS143Qg"
               }
@@ -6792,7 +6792,7 @@
                 "practiceUrl": "https://takeuforward.org/learning/dsa/theory",
                 "tufUrl": "https://takeuforward.org/learning/dsa/theory",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/template-mental-model",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=SGDS6NFN-_U"
               }
             }
           ]
@@ -7023,8 +7023,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-window-subsequence/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-window-subsequence",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://leetcode.com/problems/minimum-window-subsequence/solutions/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=B6scRxy_Zwo"
               }
             }
           ]
@@ -7155,8 +7155,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/implementation-using-different-ds",
                 "tufUrl": "https://takeuforward.org/learning/dsa/implementation-using-different-ds",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/learning/dsa/implementation-using-different-ds",
+                "youtubeUrl": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
               }
             },
             {
@@ -7624,7 +7624,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/next-smaller-element",
                 "tufUrl": "https://takeuforward.org/practice/dsa/next-smaller-element",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/next-smaller-element/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Li08Xq-7gck"
               }
             }
@@ -7809,7 +7809,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-the-celebrity/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/celebrity-problem",
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/277/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=cEadsbTeze4"
               }
             },
@@ -7854,7 +7854,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/lfu-cache/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/lfu-cache",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/lfu-cache",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0PSB9y8ehbk",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=bLEIHn-DgoA"
               }
@@ -7878,7 +7878,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/number-of-greater-elements-to-the-right",
                 "tufUrl": "https://takeuforward.org/practice/dsa/number-of-greater-elements-to-the-right",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=NXOOYYwpbg4"
               }
             }
           ]
@@ -8814,7 +8814,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/minimum-and-maximum-in-bst",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-and-maximum-in-bst",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=vKYXLYAWHA0"
               }
             }
           ]
@@ -9130,7 +9130,7 @@
                 "practiceUrl": "https://takeuforward.org/learning/dsa/heaps-theory",
                 "tufUrl": "https://takeuforward.org/learning/dsa/heaps-theory",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/heaps-and-priority-queues/introduction-to-heap",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=NKJnHewiGdc"
               }
             },
             {
@@ -9151,8 +9151,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/heapify-algorithm",
                 "tufUrl": "https://takeuforward.org/practice/dsa/heapify-algorithm",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+                "youtubeUrl": "https://www.youtube.com/watch?v=HqPJF2L5h9U"
               }
             },
             {
@@ -9173,8 +9173,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/build-heap-from-a-given-array",
                 "tufUrl": "https://takeuforward.org/practice/dsa/build-heap-from-a-given-array",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+                "youtubeUrl": "https://www.youtube.com/watch?v=54J5S_v8Zco"
               }
             },
             {
@@ -9195,8 +9195,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/implement-min-heap",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-min-heap",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Eq0TFkdsL0c"
               }
             },
             {
@@ -9217,8 +9217,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/implement-max-heap",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-max-heap",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+                "youtubeUrl": "https://www.youtube.com/watch?v=557P_MGxZmM"
               }
             },
             {
@@ -9239,8 +9239,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/check-if-an-array-represents-a-min-heap-",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-if-an-array-represents-a-min-heap-",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+                "youtubeUrl": "https://www.youtube.com/watch?v=AxcEJLQBELU"
               }
             },
             {
@@ -9261,8 +9261,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/convert-min-heap-to-max-heap",
                 "tufUrl": "https://takeuforward.org/practice/dsa/convert-min-heap-to-max-heap",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://www.geeksforgeeks.org/convert-min-heap-to-max-heap/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=EISrq45XgC4"
               }
             },
             {
@@ -9284,7 +9284,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/heap-sort",
                 "tufUrl": "https://takeuforward.org/practice/dsa/heap-sort",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/heaps-and-priority-queues/heap-sort",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=HqPJF2L5h9U"
               }
             },
             {
@@ -9368,7 +9368,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/sort-a-k-sorted-array",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sort-a-k-sorted-array",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=dYfM6J1y0mU"
               }
             },
             {
@@ -9424,7 +9424,7 @@
                 "practiceUrl": "https://leetcode.com/problems/rank-transform-of-an-array/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/replace-elements-by-their-rank",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sorting/replace-elements-by-their-rank",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=h4aBagy4Uok"
               }
             },
             {
@@ -9479,7 +9479,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/hand-of-straights/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/hand-of-straights",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/hand-of-straights",
                 "youtubeUrl": "https://www.youtube.com/watch?v=amnrMCVd2YI"
               }
             },
@@ -9501,7 +9501,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/design-twitter/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/design-twitter",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/design-twitter-feed",
                 "youtubeUrl": "https://www.youtube.com/watch?v=pNichitDD2E"
               }
             },
@@ -9525,7 +9525,7 @@
                 "practiceUrl": "https://leetcode.com/problems/minimum-cost-to-connect-sticks/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-cost-to-connect-sticks",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/heaps-and-priority-queues/minimum-cost-to-connect-sticks",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=3dqR2nYElyw"
               }
             },
             {
@@ -9547,7 +9547,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/maximum-sum-combination",
                 "tufUrl": "https://takeuforward.org/practice/dsa/maximum-sum-combination",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/practice/dsa/maximum-sum-combination",
                 "youtubeUrl": "https://www.youtube.com/watch?v=yNLu2kJUjjU"
               }
             },
@@ -10275,7 +10275,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/print-shortest-path-",
                 "tufUrl": "https://takeuforward.org/practice/dsa/print-shortest-path-",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/print-shortest-path",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=rp1SMw7HSO8"
               }
             },
             {
@@ -10500,7 +10500,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/swim-in-rising-water/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/swim-in-rising-water",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/swim-in-rising-water",
                 "youtubeUrl": "https://www.youtube.com/watch?v=amvrKlMLuGY"
               }
             }
@@ -11098,7 +11098,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/cherry-pickup-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/cherry-pickup-ii",
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/1463/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=c1stwk2TbNk"
               }
             },
@@ -11356,7 +11356,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/last-stone-weight-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/partition-a-set-into-two-subsets-with-minimum-absolute-sum-difference",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/last-stone-weight-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=GS_OqZb2CWc",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=gdXkkmzvR3c"
               }
@@ -11973,8 +11973,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/count-palindromic-subsequences/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/count-palindromic-subsequences",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/2484/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=YHSjvswCXC8"
               }
             }
           ]
@@ -12148,7 +12148,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/learning/dsa/bit-prerequisites-for-trie-problems",
                 "tufUrl": "https://takeuforward.org/learning/dsa/bit-prerequisites-for-trie-problems",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/learning/dsa/bit-prerequisites-for-trie-problems",
                 "youtubeUrl": "https://www.youtube.com/watch?v=5iyuU4hQFrw"
               }
             },
@@ -12202,7 +12202,7 @@
                 "practiceUrl": "https://leetcode.com/problems/implement-trie-ii-prefix-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/trie-implementation-and-advanced-operations",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/tries/trie-ii-count-words-erase",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=dBGUmUQhjaM"
               }
             }
           ]
@@ -12351,7 +12351,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-number-of-bracket-reversals-to-make-an-expression-balanced",
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/921/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=UizI7R6ND9Q"
               }
             },
@@ -12401,7 +12401,7 @@
                 "practiceUrl": "https://takeuforward.org/learning/dsa/hashing-in-strings-theory",
                 "tufUrl": "https://takeuforward.org/learning/dsa/hashing-in-strings-theory",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing/string-hashing-rolling-hash",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=JEOj8U54Cek"
               }
             },
             {
@@ -12511,7 +12511,7 @@
                 "practiceUrl": "https://leetcode.com/problems/longest-happy-prefix/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/longest-happy-prefix",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/longest-happy-prefix",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=u1Gd93lM1as"
               }
             }
           ]
@@ -12545,7 +12545,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/print-all-primes-till-n",
                 "tufUrl": "https://takeuforward.org/practice/dsa/print-all-primes-till-n",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/print-all-primes-till-n-sieve-of-eratosthenes",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=Aut43GCCiJI"
               }
             },
             {

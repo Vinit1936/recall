@@ -17,8 +17,8 @@
     "easyCount": 14,
     "mediumCount": 120,
     "hardCount": 45,
-    "youtubeCount": 173,
-    "editorialCount": 170,
+    "youtubeCount": 179,
+    "editorialCount": 179,
     "leetcodeCount": 148
   },
   "sections": [
@@ -1190,7 +1190,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/generate-parentheses/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/generate-parentheses",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/generate-parentheses",
                 "youtubeUrl": "https://www.youtube.com/watch?v=s9fokUqJ76A"
               },
               "companies": [
@@ -1221,7 +1221,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/letter-combinations-of-a-phone-number",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/combinations-of-a-phone-number",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0snEunUacZY"
               },
               "companies": [
@@ -2222,7 +2222,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-the-celebrity/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/celebrity-problem",
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/277/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=cEadsbTeze4"
               }
             },
@@ -2267,7 +2267,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/lfu-cache/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/lfu-cache",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/lfu-cache",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0PSB9y8ehbk",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=bLEIHn-DgoA"
               }
@@ -2334,7 +2334,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/valid-parenthesis-string/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/valid-paranthesis-checker",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/valid-parenthesis-string",
                 "youtubeUrl": "https://www.youtube.com/watch?v=cHT6sG_hUZI",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=QhPdNS143Qg"
               }
@@ -2524,8 +2524,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/heapify-algorithm",
                 "tufUrl": "https://takeuforward.org/practice/dsa/heapify-algorithm",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+                "youtubeUrl": "https://www.youtube.com/watch?v=HqPJF2L5h9U"
               }
             },
             {
@@ -2546,8 +2546,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/build-heap-from-a-given-array",
                 "tufUrl": "https://takeuforward.org/practice/dsa/build-heap-from-a-given-array",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+                "youtubeUrl": "https://www.youtube.com/watch?v=54J5S_v8Zco"
               }
             },
             {
@@ -2568,8 +2568,8 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/implement-min-heap",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-min-heap",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Eq0TFkdsL0c"
               }
             },
             {
@@ -4237,7 +4237,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/last-stone-weight-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/partition-a-set-into-two-subsets-with-minimum-absolute-sum-difference",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/last-stone-weight-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=GS_OqZb2CWc",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=gdXkkmzvR3c"
               }
@@ -4558,7 +4558,7 @@
                 "practiceUrl": "https://leetcode.com/problems/implement-trie-ii-prefix-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/trie-implementation-and-advanced-operations",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/tries/trie-ii-count-words-erase",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=dBGUmUQhjaM"
               }
             },
             {
@@ -4811,7 +4811,7 @@
                 "practiceUrl": "https://leetcode.com/problems/single-number-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/single-number---ii",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/single-number-ii",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=5Bb2nqA40JY"
               }
             },
             {
@@ -4890,7 +4890,7 @@
                 "practiceUrl": "https://takeuforward.org/practice/dsa/print-all-primes-till-n",
                 "tufUrl": "https://takeuforward.org/practice/dsa/print-all-primes-till-n",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/print-all-primes-till-n-sieve-of-eratosthenes",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=Aut43GCCiJI"
               }
             }
           ]

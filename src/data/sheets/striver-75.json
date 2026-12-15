@@ -15,8 +15,8 @@
     "easyCount": 1,
     "mediumCount": 46,
     "hardCount": 28,
-    "youtubeCount": 74,
-    "editorialCount": 73,
+    "youtubeCount": 75,
+    "editorialCount": 75,
     "leetcodeCount": 69
   },
   "sections": [
@@ -985,7 +985,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/lfu-cache/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/lfu-cache",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/lfu-cache",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0PSB9y8ehbk",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=bLEIHn-DgoA"
               }
@@ -1455,7 +1455,7 @@
                 "practiceUrl": "https://leetcode.com/problems/implement-trie-ii-prefix-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/trie-implementation-and-advanced-operations",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/tries/trie-ii-count-words-erase",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=dBGUmUQhjaM"
               }
             },
             {
@@ -2065,7 +2065,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/cherry-pickup-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/cherry-pickup-ii",
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/1463/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=c1stwk2TbNk"
               }
             },

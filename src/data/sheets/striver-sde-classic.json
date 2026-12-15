@@ -17,8 +17,8 @@
     "easyCount": 44,
     "mediumCount": 116,
     "hardCount": 31,
-    "youtubeCount": 189,
-    "editorialCount": 171,
+    "youtubeCount": 191,
+    "editorialCount": 188,
     "leetcodeCount": 127
   },
   "sections": [
@@ -310,7 +310,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/find-duplicate-integer",
                 "youtubeUrl": "https://www.youtube.com/watch?v=32Ll35mhWg0",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=wjYnzkAhcNk"
               },
@@ -684,7 +684,7 @@
               "links": {
                 "practiceUrl": "https://www.interviewbit.com/problems/subarray-with-given-xor/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/count-subarrays-with-a-given-xor-k",
                 "youtubeUrl": "https://www.youtube.com/watch?v=lO9R5CaGRPY"
               }
             },
@@ -1414,7 +1414,7 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/n-meetings-in-one-room",
                 "youtubeUrl": "https://www.youtube.com/watch?v=II6ziNnub1Q"
               }
             }
@@ -1585,7 +1585,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/permutation-sequence/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/60/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=wT7gcXLYoao"
               }
             }
@@ -1618,7 +1618,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/permutations/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/permutations",
                 "youtubeUrl": "https://www.youtube.com/watch?v=f2ic2Rsc9pU",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=FZe0UqISmUw"
               },
@@ -1939,7 +1939,7 @@
               "links": {
                 "practiceUrl": "https://www.interviewbit.com/problems/allocate-books/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/book-allocation-problem",
                 "youtubeUrl": "https://www.youtube.com/watch?v=gYmWHvRHu-s"
               }
             },
@@ -1994,7 +1994,7 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/operations-on-binary-min-heap/1",
                 "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/binary-heap/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=uuot9ItgTEI"
               },
               "companies": [
                 "Amazon",
@@ -2054,7 +2054,7 @@
               "links": {
                 "practiceUrl": "https://www.interviewbit.com/problems/maximum-sum-combinations/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/maximum-sum-combination",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/practice/dsa/maximum-sum-combination",
                 "youtubeUrl": "https://www.youtube.com/watch?v=yNLu2kJUjjU"
               }
             },
@@ -2107,7 +2107,7 @@
               "links": {
                 "practiceUrl": "https://www.codingninjas.com/codestudio/problems/merge-k-sorted-arrays_975379",
                 "tufUrl": "https://takeuforward.org/practice/dsa/merge-k-sorted-arrays",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/merge-k-sorted-arrays/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=VV19JFP6-0c"
               }
             },
@@ -2367,7 +2367,7 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/fab3dbbdce746976ba35c7b9b24afde40eae5a04/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/next-smaller-element",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/next-smaller-element/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Li08Xq-7gck"
               }
             },
@@ -2410,7 +2410,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/lfu-cache/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/lfu-cache",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/lfu-cache",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0PSB9y8ehbk",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=bLEIHn-DgoA"
               }
@@ -2579,7 +2579,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/accounts/login/?next=%2Fproblems%2Ffind-the-celebrity%2F",
                 "tufUrl": "https://takeuforward.org/practice/dsa/celebrity-problem",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/the-celebrity-problem/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=CiiXBvrX-5A",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=cEadsbTeze4"
               }
@@ -2817,7 +2817,7 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/minimum-characters-to-be-added-at-front-to-make-string-palindrome/1",
                 "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/minimum-characters-added-front-make-string-palindrome/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=AEcRW4ylm_c"
               },
               "companies": [
                 "NPCI"
@@ -2892,7 +2892,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/compare-version-numbers/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/compare-version-numbers",
                 "youtubeUrl": "https://www.youtube.com/watch?v=MTSetP6kcRI"
               }
             }
@@ -3642,7 +3642,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/116/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=yl-fdkyQD8A",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=U4hFQCa1Cq0"
               }
@@ -3685,7 +3685,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/108/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0K0uCMYq5ng"
               }
             },
@@ -3822,7 +3822,7 @@
               "links": {
                 "practiceUrl": "https://www.codingninjas.com/codestudio/problems/floor-from-bst_920457?campaign=Striver_Tree_Videos",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/floor-and-ceil-in-a-bst",
                 "youtubeUrl": "https://www.youtube.com/watch?v=xm_W1ub-K-w"
               }
             },
@@ -3967,7 +3967,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/largest-bst-in-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=X0oXMdtUDwo"
               }
             },
@@ -4196,7 +4196,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/clone-graph/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/clone-graph",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/clone-graph",
                 "youtubeUrl": "https://www.youtube.com/watch?v=mQeF6bN8hMk"
               },
               "companies": [

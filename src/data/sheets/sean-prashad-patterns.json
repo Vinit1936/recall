@@ -15,8 +15,8 @@
     "easyCount": 41,
     "mediumCount": 112,
     "hardCount": 26,
-    "youtubeCount": 150,
-    "editorialCount": 101,
+    "youtubeCount": 179,
+    "editorialCount": 179,
     "leetcodeCount": 179
   },
   "sections": [
@@ -124,7 +124,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/container-with-most-water/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/container-with-most-water",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/max-water-container",
                 "youtubeUrl": "https://www.youtube.com/watch?v=UuiTKBwPgAo"
               }
             },
@@ -189,8 +189,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/3sum-closest/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/16/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=hGLjwiPRh0U"
               }
             },
             {
@@ -340,7 +340,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/first-missing-positive/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/first-missing-positive",
                 "youtubeUrl": "https://www.youtube.com/watch?v=8g78yfzMlao"
               }
             },
@@ -406,7 +406,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/permutations/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/permutations",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FZe0UqISmUw",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=f2ic2Rsc9pU"
               }
@@ -434,7 +434,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/permutations-ii/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/permutations-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=qhBVWf0YafA"
               }
             },
@@ -1011,7 +1011,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/gas-station/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/gas-station",
                 "youtubeUrl": "https://www.youtube.com/watch?v=lJwbPZGo05A"
               }
             },
@@ -1308,7 +1308,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-size-subarray-sum/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/minimum-size-subarray-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=aYqYMIqZx5s"
               }
             },
@@ -1336,7 +1336,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/word-search-ii/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/search-for-word-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=asbcE9mZz_U"
               }
             },
@@ -1427,8 +1427,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/combination-sum-iii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/combination-sum-iii",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/combination-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=jkgZw2WEaqA"
               }
             },
             {
@@ -1489,7 +1489,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/product-of-array-except-self/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/product-of-array-except-self",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/products-of-array-discluding-self",
                 "youtubeUrl": "https://www.youtube.com/watch?v=bNvIQI2wAjk"
               }
             },
@@ -1582,7 +1582,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/meeting-rooms/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/meeting-rooms",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/meeting-schedule",
                 "youtubeUrl": "https://www.youtube.com/watch?v=PaJxqZVPhbg"
               }
             },
@@ -1618,7 +1618,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/meeting-rooms-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/meeting-rooms-ii",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/meeting-schedule-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FdzJmTCVyJU"
               }
             },
@@ -1755,7 +1755,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/find-duplicate-integer",
                 "youtubeUrl": "https://www.youtube.com/watch?v=wjYnzkAhcNk",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=32Ll35mhWg0"
               }
@@ -1819,7 +1819,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/range-sum-query-immutable/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/303/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=2pndAmo_sMA"
               }
             },
@@ -1914,8 +1914,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/count-of-range-sum/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/327/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=ILUAY2W0s0E"
               }
             },
             {
@@ -1980,8 +1980,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/find-k-pairs-with-smallest-sums",
+                "youtubeUrl": "https://www.youtube.com/watch?v=PiGYS7BbV_Q"
               }
             },
             {
@@ -2005,7 +2005,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/combination-sum-iv/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/combination-sum-iv",
                 "youtubeUrl": "https://www.youtube.com/watch?v=dw2nMCxG0ik"
               }
             },
@@ -2034,8 +2034,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/kth-smallest-element-in-a-sorted-matrix",
+                "youtubeUrl": "https://www.youtube.com/watch?v=MWYFvdWje7c"
               }
             },
             {
@@ -2094,7 +2094,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/pacific-atlantic-water-flow",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/pacific-atlantic-water-flow",
                 "youtubeUrl": "https://www.youtube.com/watch?v=s-VkcjHqkGI"
               }
             },
@@ -2118,8 +2118,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/word-squares/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/425/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=zWIsnrxL-Zc"
               }
             },
             {
@@ -2177,7 +2177,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/remove-duplicates-from-unsorted-array",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Y8x0iAVEITo"
               }
             },
@@ -2205,7 +2205,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/448/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=8i-f24YFWC4"
               }
             },
@@ -2233,7 +2233,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/452/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=lPmkKnvNPrw"
               }
             },
@@ -2262,7 +2262,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/concatenated-words/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/472/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=iHp7fjw1R28"
               }
             },
@@ -2291,8 +2291,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/sliding-window-median/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/480/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=NT5Lp5vaMm0"
               }
             },
             {
@@ -2388,7 +2388,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/smallest-range-covering-elements-from-k-lists",
                 "youtubeUrl": "https://www.youtube.com/watch?v=L_0aPFMgGpU"
               }
             },
@@ -2418,8 +2418,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-average-subarray-i/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maximum-average-subarray-i",
+                "youtubeUrl": "https://www.youtube.com/watch?v=8UoPd_nn3aI"
               }
             },
             {
@@ -2445,8 +2445,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-binary-tree/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-tree-maximum-path-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=hTM3phVI6YQ"
               }
             },
             {
@@ -2477,7 +2477,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-k-closest-elements/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/find-k-closest-elements",
                 "youtubeUrl": "https://www.youtube.com/watch?v=o-YDQzHoaKM"
               }
             },
@@ -2536,7 +2536,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/partition-to-k-equal-sum-subsets",
                 "youtubeUrl": "https://www.youtube.com/watch?v=mBk4I0X46oI"
               }
             },
@@ -2570,7 +2570,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/subarray-product-less-than-k/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/713/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Cg6_nF7YIks"
               }
             },
@@ -2595,8 +2595,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/longest-word-in-dictionary/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/720/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=waIgDZZp9Wc"
               }
             },
             {
@@ -2617,8 +2617,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-smallest-letter-greater-than-target/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/744/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=MCllDgxFY_k"
               }
             },
             {
@@ -2642,8 +2642,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/prefix-and-suffix-search/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/745/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=IFIGx166u0Q"
               }
             },
             {
@@ -2671,8 +2671,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/employee-free-time/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/761/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=1-A2aMl4I68"
               }
             },
             {
@@ -2730,8 +2730,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/peak-index-in-a-mountain-array/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/852/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=xGIF8avlj64"
               }
             },
             {
@@ -2796,7 +2796,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/k-closest-points-to-origin/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/k-closest-points-to-origin",
                 "youtubeUrl": "https://www.youtube.com/watch?v=rI2EBUEMfTk"
               }
             },
@@ -2829,7 +2829,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/squares-of-a-sorted-array/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/977/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FPCZsG_AkUg"
               }
             },
@@ -2857,8 +2857,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/interval-list-intersections/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/986/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=fmdNUOQnhrU"
               }
             },
             {
@@ -2882,8 +2882,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/index-pairs-of-a-string/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/1075/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=VCuHacgg694"
               }
             },
             {
@@ -2905,7 +2905,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/convert-1d-array-into-2d-array/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/2022/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=l-VLzZ2riTc"
               }
             },
@@ -2962,7 +2962,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/encode-and-decode-strings/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/encode-and-decode-strings",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/string-encode-and-decode",
                 "youtubeUrl": "https://www.youtube.com/watch?v=B1k_sxOSgv8"
               }
             },
@@ -3165,7 +3165,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/swap-nodes-in-pairs/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/swap-nodes-in-pairs",
                 "youtubeUrl": "https://www.youtube.com/watch?v=o811TZLAWOo"
               }
             },
@@ -3255,7 +3255,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/remove-duplicates-from-a-sorted-doubly-linked-list",
                 "youtubeUrl": "https://www.youtube.com/watch?v=p10f-VpO4nE"
               }
             },
@@ -3283,7 +3283,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/reverse-linked-list-ii/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/reverse-linked-list-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=RF_M9tX4Eag"
               }
             },
@@ -3374,7 +3374,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/remove-linked-list-elements/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/203/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=JI71sxtHTng"
               }
             },
@@ -3573,7 +3573,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/letter-combinations-of-a-phone-number",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/combinations-of-a-phone-number",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0snEunUacZY"
               }
             },
@@ -3602,8 +3602,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/30/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=taYRJf-M25I"
               }
             },
             {
@@ -3760,8 +3760,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/rearrange-string-k-distance-apart/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/358/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=DT--N9p_O4Y"
               }
             },
             {
@@ -3860,7 +3860,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/permutation-in-string/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/permutation-string",
                 "youtubeUrl": "https://www.youtube.com/watch?v=UbyhOgBN834"
               }
             },
@@ -3893,7 +3893,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/reorganize-string/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/reorganize-string",
                 "youtubeUrl": "https://www.youtube.com/watch?v=2g_b1aYTHeg"
               }
             },
@@ -3916,8 +3916,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/828/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=JT1NDR-M_8A"
               }
             },
             {
@@ -3972,7 +3972,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-frequency-stack/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/maximum-frequency-stack",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Z6idIicFDOE"
               }
             },
@@ -4034,7 +4034,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/clone-graph/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/clone-graph",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/clone-graph",
                 "youtubeUrl": "https://www.youtube.com/watch?v=mQeF6bN8hMk"
               }
             }
@@ -4145,7 +4145,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/is-subsequence/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/392/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=99RVfqklbCE"
               }
             },
@@ -4203,7 +4203,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/backspace-string-compare/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/844/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=k2qrymM_DOo"
               }
             },
@@ -4280,7 +4280,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/generate-parentheses/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/generate-parentheses",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/generate-parentheses",
                 "youtubeUrl": "https://www.youtube.com/watch?v=s9fokUqJ76A"
               }
             },
@@ -4311,7 +4311,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/decode-ways/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/decode-ways",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/decode-ways",
                 "youtubeUrl": "https://www.youtube.com/watch?v=6aEyTjOwlJU"
               }
             },
@@ -4373,8 +4373,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/binary-tree-paths/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-tree-paths",
+                "youtubeUrl": "https://www.youtube.com/watch?v=AWJD__CfM6A"
               }
             },
             {
@@ -4431,8 +4431,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/generalized-abbreviation/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/320/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=9XqrNvjb-r0"
               }
             },
             {
@@ -4463,8 +4463,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/design-search-autocomplete-system/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/642/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=LLBrV5qRT3o"
               }
             },
             {
@@ -4489,8 +4489,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/letter-case-permutation/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/784/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=4eOPYDOiwFo"
               }
             },
             {
@@ -4551,7 +4551,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/design-word-search-data-structure",
                 "youtubeUrl": "https://www.youtube.com/watch?v=BTf05gs_8iU"
               }
             },
@@ -4686,7 +4686,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/sum-of-two-integers/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/sum-of-two-integers",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/sum-of-two-integers",
                 "youtubeUrl": "https://www.youtube.com/watch?v=gVUrDV4tZfY"
               }
             }
@@ -4724,7 +4724,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/combinations/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/combinations",
                 "youtubeUrl": "https://www.youtube.com/watch?v=q0s6m7AiM7o"
               }
             },
@@ -4753,8 +4753,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/path-sum-ii/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/path-sum-ii",
+                "youtubeUrl": "https://www.youtube.com/watch?v=WszrfSwMz58"
               }
             },
             {
@@ -4775,8 +4775,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/factor-combinations/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/254/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=t8MW5yGKf3A"
               }
             }
           ]
@@ -4973,8 +4973,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal-ii/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-tree-level-order-traversal",
+                "youtubeUrl": "https://www.youtube.com/watch?v=EoAsWbO7sqg"
               }
             },
             {
@@ -5002,8 +5002,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-depth-of-binary-tree/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/111/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=uCvur520ejA"
               }
             },
             {
@@ -5031,7 +5031,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/path-sum/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/path-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=LSKQyOz_P8I"
               }
             },
@@ -5095,7 +5095,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/invert-binary-tree/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/invert-a-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=OnSn2XEQ4MY"
               }
             },
@@ -5221,8 +5221,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/path-sum-iii/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/path-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=WszrfSwMz58"
               }
             },
             {
@@ -5275,7 +5275,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/merge-two-binary-trees/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/617/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=QHH6rIK3dDQ"
               }
             },
@@ -5299,8 +5299,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/average-of-levels-in-binary-tree/",
                 "tufUrl": null,
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://walkccc.me/LeetCode/problems/637/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=BgRuUsatWhw"
               }
             },
             {
@@ -5400,7 +5400,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/counting-bits/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/counting-bits",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/counting-bits",
                 "youtubeUrl": "https://www.youtube.com/watch?v=RyBM56RIWrM"
               }
             }
@@ -5510,7 +5510,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/graph-valid-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/graph-valid-tree",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/valid-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=bXsUuownnoQ"
               }
             },
@@ -5537,7 +5537,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-height-trees/",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/minimum-height-trees",
                 "youtubeUrl": "https://www.youtube.com/watch?v=wQGQnyv_9hI"
               }
             },
@@ -5628,7 +5628,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/reverse-bits/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/reverse-bit",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/reverse-bits",
                 "youtubeUrl": "https://www.youtube.com/watch?v=UcoN6UjAI64"
               }
             }
