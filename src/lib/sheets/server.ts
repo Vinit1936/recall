@@ -325,54 +325,6 @@ async function getCatalogKeyIndex() {
   return map;
 }
 
-type CatalogMembershipIndex = {
-  byCanonicalKey: Map<string, string[]>;
-  byPlatformNum: Map<string, string[]>;
-};
-
-let cachedMembershipIndex: CatalogMembershipIndex | null = null;
-
-export async function getCatalogMembershipIndex(): Promise<CatalogMembershipIndex> {
-  if (cachedMembershipIndex) return cachedMembershipIndex;
-  const catalogIndex = await getCatalogKeyIndex();
-  const byCanonicalKey = new Map<string, string[]>();
-  const byPlatformNum = new Map<string, string[]>();
-
-  for (const [slug, items] of catalogIndex.entries()) {
-    const seenCanonical = new Set<string>();
-    const seenPlatNum = new Set<string>();
-    for (const item of items) {
-      if (!seenCanonical.has(item.canonicalKey)) {
-        seenCanonical.add(item.canonicalKey);
-        const list = byCanonicalKey.get(item.canonicalKey) ?? [];
-        list.push(slug);
-        byCanonicalKey.set(item.canonicalKey, list);
-      }
-      const pk = `${item.platform}:${item.problemNumber}`;
-      if (!seenPlatNum.has(pk)) {
-        seenPlatNum.add(pk);
-        const list = byPlatformNum.get(pk) ?? [];
-        list.push(slug);
-        byPlatformNum.set(pk, list);
-      }
-    }
-  }
-
-  cachedMembershipIndex = { byCanonicalKey, byPlatformNum };
-  return cachedMembershipIndex;
-}
-
-export function resolveProblemSheetSlugs(
-  problem: { platform: string; problemNumber: number; title: string; url: string },
-  membership: CatalogMembershipIndex
-): string[] {
-  const key = deriveProblemCanonicalKey(problem);
-  const byKey = membership.byCanonicalKey.get(key);
-  if (byKey && byKey.length > 0) return byKey;
-  const byPk = membership.byPlatformNum.get(`${problem.platform}:${problem.problemNumber}`);
-  return byPk ?? [];
-}
-
 const FAST_RETRY_DB_ERROR_RE = /connection.*closed|econnreset|p1017/i;
 
 async function withDbRetry<T>(fn: () => Promise<T>): Promise<T> {
