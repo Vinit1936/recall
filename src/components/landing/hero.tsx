@@ -105,15 +105,15 @@ export function Hero({ TableDemo }: HeroProps) {
               color: 'var(--text-secondary)',
               lineHeight: 1.6,
               letterSpacing: '-0.01em',
-              maxWidth: '420px',
+              maxWidth: '410px',
               margin: 0,
               marginBottom: '28px',
             }}
           >
-            Follow Striver&apos;s A2Z, NeetCode 150, Grind 169, or Blind 75—or add any problem from LeetCode and Codeforces. Recall surfaces each pattern right before you forget it.
+            Track 15 curated DSA sheets—or add any problem from LeetCode and Codeforces. Recall surfaces each pattern right before you forget it.
           </motion.p>
 
-          {/* CTA buttons */}
+          {/* CTA button & Product Hunt Badge */}
           <motion.div
             data-hero-cta
             custom={3}
@@ -123,7 +123,7 @@ export function Hero({ TableDemo }: HeroProps) {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '10px',
+              gap: '12px',
               flexWrap: 'wrap',
               marginBottom: '14px',
             }}
@@ -137,7 +137,7 @@ export function Hero({ TableDemo }: HeroProps) {
                 fontSize: '13px',
                 fontWeight: 600,
                 height: '40px',
-                padding: '0 18px',
+                padding: '0 20px',
                 borderRadius: '8px',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -159,53 +159,6 @@ export function Hero({ TableDemo }: HeroProps) {
               Start tracking free →
             </Link>
 
-            <Link
-              data-hero-sheets-btn
-              href="/sheets"
-              style={{
-                background: 'var(--surface)',
-                color: 'var(--text-primary)',
-                border: '1px solid var(--border)',
-                fontSize: '13px',
-                fontWeight: 500,
-                height: '40px',
-                padding: '0 16px',
-                borderRadius: '8px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                textDecoration: 'none',
-                fontFamily: 'var(--font-geist-sans), sans-serif',
-                transition: 'all 0.15s ease',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--text-secondary)';
-                e.currentTarget.style.transform = 'translateY(-1px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border)';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
-            >
-              Browse 15 DSA sheets →
-            </Link>
-          </motion.div>
-
-          {/* Product Hunt + Social Proof Row */}
-          <motion.div
-            custom={4}
-            initial="hidden"
-            animate="visible"
-            variants={itemVariants}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-start',
-              gap: '12px',
-            }}
-          >
             <a
               href="https://www.producthunt.com/products/recall-27?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-recall-81d0b196-22e4-4d6e-9c06-12f568e670a5"
               target="_blank"
@@ -214,7 +167,7 @@ export function Hero({ TableDemo }: HeroProps) {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                height: '38px',
+                height: '40px',
                 borderRadius: '8px',
                 transition: 'all 0.15s ease',
                 cursor: 'pointer',
@@ -234,14 +187,48 @@ export function Hero({ TableDemo }: HeroProps) {
                 height={54}
                 src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1238527&theme=light&t=1789143552040"
                 style={{
-                  height: '38px',
+                  height: '40px',
                   width: 'auto',
                   borderRadius: '8px',
                   display: 'block',
                 }}
               />
             </a>
+          </motion.div>
 
+          {/* Quiet secondary route + social proof */}
+          <motion.div
+            custom={4}
+            initial="hidden"
+            animate="visible"
+            variants={itemVariants}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              gap: '8px',
+            }}
+          >
+            <Link
+              data-hero-sheets-btn
+              href="/sheets"
+              style={{
+                fontFamily: 'var(--font-geist-sans), sans-serif',
+                fontSize: '13px',
+                fontWeight: 500,
+                color: 'var(--text-secondary)',
+                textDecoration: 'none',
+                transition: 'color 0.15s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = 'var(--text-primary)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = 'var(--text-secondary)';
+              }}
+            >
+              Or explore 15 DSA sheets without signing in →
+            </Link>
             <span
               style={{
                 fontFamily: 'var(--font-geist-mono), monospace',
@@ -250,7 +237,7 @@ export function Hero({ TableDemo }: HeroProps) {
                 letterSpacing: '0.04em',
               }}
             >
-              Free · Works without login on all 15 sheets
+              Free · Cross-sheet sync · 3, 7, 14, 30-day schedule
             </span>
           </motion.div>
 

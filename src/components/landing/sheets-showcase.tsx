@@ -2,11 +2,12 @@
 
 import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useInView } from 'motion/react';
-import { BookOpen, Bookmark, Check, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Bookmark, Check, ChevronDown } from 'lucide-react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
 import { Chrome } from './chrome';
 import { SheetCuratorLogo, YouTubeIcon } from '@/components/sheets/sheet-icons';
-import { PlatformLogo } from '@/lib/platforms/logos';
+import { HookSidebar } from '@/components/ui/hook-sidebar';
+import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';
 import {
   TASK_FLICK,
   TASK_NUDGE_TRANSITION,
@@ -15,154 +16,281 @@ import {
   TaskCheckbox,
   useTaskCheckStage,
 } from '@/components/ui/task-list';
+import { PlatformLogo } from '@/lib/platforms/logos';
 import type { SheetCategoryGroup, SheetManifestEntry } from '@/lib/sheets/types';
 
 type DemoProblem = {
   canonicalKey: string;
   title: string;
-  num?: number;
   difficulty: 'Easy' | 'Med' | 'Hard';
   platform: 'LEETCODE' | 'GFG';
-  syncsIn: number;
+};
+
+type DemoSection = {
+  title: string;
+  doneBase: number;
+  totalCount: number;
+  problems: DemoProblem[];
 };
 
 type DemoSheetConfig = {
   slug: string;
   label: string;
-  curator: string;
+  fullTitle: string;
   era?: string;
   sourceUrl: string;
   totalCount: number;
   baseCompleted: number;
-  sectionTitle: string;
-  sections: string[];
-  activeSectionIdx: number;
-  problems: DemoProblem[];
+  defaultSectionIdx: number;
+  sections: DemoSection[];
 };
 
 const DEMO_SHEETS: DemoSheetConfig[] = [
   {
     slug: 'striver-a2z',
     label: "Striver's A2Z",
-    curator: 'takeUforward',
+    fullTitle: "Striver's A2Z DSA Sheet",
     era: 'new',
     sourceUrl: 'https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet',
     totalCount: 495,
     baseCompleted: 42,
-    sectionTitle: 'Arrays & Hashing',
-    sections: ['Beginner Problems', 'Sorting', 'Arrays', 'Binary Search', 'Graphs', 'Dynamic Programming'],
-    activeSectionIdx: 2,
-    problems: [
-      { canonicalKey: 'leetcode:two-sum', title: 'Two Sum', num: 1, difficulty: 'Easy', platform: 'LEETCODE', syncsIn: 11 },
-      { canonicalKey: 'leetcode:maximum-subarray', title: "Kadane's Algorithm / Max Subarray", num: 53, difficulty: 'Med', platform: 'LEETCODE', syncsIn: 9 },
-      { canonicalKey: 'leetcode:merge-intervals', title: 'Merge Overlapping Intervals', num: 56, difficulty: 'Med', platform: 'LEETCODE', syncsIn: 10 },
-      { canonicalKey: 'leetcode:trapping-rain-water', title: 'Trapping Rain Water', num: 42, difficulty: 'Hard', platform: 'LEETCODE', syncsIn: 8 },
+    defaultSectionIdx: 1,
+    sections: [
+      {
+        title: 'Sorting',
+        doneBase: 6,
+        totalCount: 7,
+        problems: [
+          { canonicalKey: 'tuf:selection-sort', title: 'Selection Sort', difficulty: 'Easy', platform: 'GFG' },
+          { canonicalKey: 'tuf:bubble-sort', title: 'Bubble Sort', difficulty: 'Easy', platform: 'GFG' },
+          { canonicalKey: 'tuf:merge-sort', title: 'Merge Sort', difficulty: 'Med', platform: 'GFG' },
+          { canonicalKey: 'tuf:quick-sort', title: 'Quick Sort', difficulty: 'Med', platform: 'GFG' },
+        ],
+      },
+      {
+        title: 'Arrays',
+        doneBase: 14,
+        totalCount: 40,
+        problems: [
+          { canonicalKey: 'leetcode:two-sum', title: 'Two Sum', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:maximum-subarray', title: "Kadane's Algorithm", difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:merge-intervals', title: 'Merge Overlapping Intervals', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:trapping-rain-water', title: 'Trapping Rain Water', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Binary Search',
+        doneBase: 8,
+        totalCount: 32,
+        problems: [
+          { canonicalKey: 'leetcode:binary-search', title: 'Binary Search', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:search-in-rotated-sorted-array', title: 'Search in Rotated Sorted Array', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:koko-eating-bananas', title: 'Koko Eating Bananas', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:median-of-two-sorted-arrays', title: 'Median of Two Sorted Arrays', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Graphs',
+        doneBase: 5,
+        totalCount: 54,
+        problems: [
+          { canonicalKey: 'leetcode:number-of-islands', title: 'Number of Islands', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:rotting-oranges', title: 'Rotting Oranges', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:course-schedule', title: 'Course Schedule', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:word-ladder', title: 'Word Ladder', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Dynamic Programming',
+        doneBase: 9,
+        totalCount: 56,
+        problems: [
+          { canonicalKey: 'leetcode:climbing-stairs', title: 'Climbing Stairs', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:house-robber', title: 'House Robber', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:coin-change', title: 'Coin Change', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:edit-distance', title: 'Edit Distance', difficulty: 'Med', platform: 'LEETCODE' },
+        ],
+      },
     ],
   },
   {
     slug: 'neetcode-150',
     label: 'NeetCode 150',
-    curator: 'NeetCode',
+    fullTitle: 'NeetCode 150',
     era: 'official',
     sourceUrl: 'https://neetcode.io/practice?tab=neetcode150',
     totalCount: 150,
     baseCompleted: 31,
-    sectionTitle: 'Sliding Window & Stack',
-    sections: ['Arrays & Hashing', 'Two Pointers', 'Sliding Window', 'Stack', 'Trees', '1-D DP'],
-    activeSectionIdx: 2,
-    problems: [
-      { canonicalKey: 'leetcode:two-sum', title: 'Two Sum', num: 1, difficulty: 'Easy', platform: 'LEETCODE', syncsIn: 11 },
-      { canonicalKey: 'leetcode:valid-parentheses', title: 'Valid Parentheses', num: 20, difficulty: 'Easy', platform: 'LEETCODE', syncsIn: 11 },
-      { canonicalKey: 'leetcode:lru-cache', title: 'LRU Cache', num: 146, difficulty: 'Med', platform: 'LEETCODE', syncsIn: 10 },
-      { canonicalKey: 'leetcode:trapping-rain-water', title: 'Trapping Rain Water', num: 42, difficulty: 'Hard', platform: 'LEETCODE', syncsIn: 8 },
+    defaultSectionIdx: 1,
+    sections: [
+      {
+        title: 'Arrays & Hashing',
+        doneBase: 7,
+        totalCount: 9,
+        problems: [
+          { canonicalKey: 'leetcode:two-sum', title: 'Two Sum', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:group-anagrams', title: 'Group Anagrams', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:top-k-frequent-elements', title: 'Top K Frequent Elements', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:longest-consecutive-sequence', title: 'Longest Consecutive Sequence', difficulty: 'Med', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Sliding Window',
+        doneBase: 4,
+        totalCount: 6,
+        problems: [
+          { canonicalKey: 'leetcode:best-time-to-buy-and-sell-stock', title: 'Best Time to Buy & Sell Stock', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:longest-substring-without-repeating-characters', title: 'Longest Substring Without Repeating', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:minimum-window-substring', title: 'Minimum Window Substring', difficulty: 'Hard', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:sliding-window-maximum', title: 'Sliding Window Maximum', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Stack',
+        doneBase: 5,
+        totalCount: 7,
+        problems: [
+          { canonicalKey: 'leetcode:valid-parentheses', title: 'Valid Parentheses', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:min-stack', title: 'Min Stack', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:daily-temperatures', title: 'Daily Temperatures', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:largest-rectangle-in-histogram', title: 'Largest Rectangle in Histogram', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Trees',
+        doneBase: 8,
+        totalCount: 15,
+        problems: [
+          { canonicalKey: 'leetcode:invert-binary-tree', title: 'Invert Binary Tree', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:lowest-common-ancestor-of-a-binary-search-tree', title: 'Lowest Common Ancestor of BST', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:binary-tree-level-order-traversal', title: 'Binary Tree Level Order Traversal', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:binary-tree-maximum-path-sum', title: 'Binary Tree Maximum Path Sum', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
     ],
   },
   {
     slug: 'grind-169',
     label: 'Grind 169',
-    curator: 'Yangshun Tay',
+    fullTitle: 'Grind 169',
     era: 'official',
     sourceUrl: 'https://www.techinterviewhandbook.org/grind75?hours=40&weeks=26',
     totalCount: 169,
     baseCompleted: 27,
-    sectionTitle: 'Priority Interview Patterns',
-    sections: ['Array', 'Stack', 'Linked List', 'Binary Search', 'Graph', 'Dynamic Programming'],
-    activeSectionIdx: 4,
-    problems: [
-      { canonicalKey: 'leetcode:two-sum', title: 'Two Sum', num: 1, difficulty: 'Easy', platform: 'LEETCODE', syncsIn: 11 },
-      { canonicalKey: 'leetcode:merge-intervals', title: 'Merge Intervals', num: 56, difficulty: 'Med', platform: 'LEETCODE', syncsIn: 10 },
-      { canonicalKey: 'leetcode:lru-cache', title: 'LRU Cache', num: 146, difficulty: 'Med', platform: 'LEETCODE', syncsIn: 10 },
-      { canonicalKey: 'leetcode:word-ladder', title: 'Word Ladder', num: 127, difficulty: 'Hard', platform: 'LEETCODE', syncsIn: 7 },
+    defaultSectionIdx: 0,
+    sections: [
+      {
+        title: 'Array & Intervals',
+        doneBase: 10,
+        totalCount: 24,
+        problems: [
+          { canonicalKey: 'leetcode:two-sum', title: 'Two Sum', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:merge-intervals', title: 'Merge Intervals', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:insert-interval', title: 'Insert Interval', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:trapping-rain-water', title: 'Trapping Rain Water', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Linked List & Cache',
+        doneBase: 6,
+        totalCount: 14,
+        problems: [
+          { canonicalKey: 'leetcode:reverse-linked-list', title: 'Reverse Linked List', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:lru-cache', title: 'LRU Cache', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:merge-k-sorted-lists', title: 'Merge K Sorted Lists', difficulty: 'Hard', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:copy-list-with-random-pointer', title: 'Copy List with Random Pointer', difficulty: 'Med', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Graph',
+        doneBase: 5,
+        totalCount: 21,
+        problems: [
+          { canonicalKey: 'leetcode:clone-graph', title: 'Clone Graph', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:course-schedule', title: 'Course Schedule', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:rotting-oranges', title: 'Rotting Oranges', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:word-ladder', title: 'Word Ladder', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Dynamic Programming',
+        doneBase: 6,
+        totalCount: 17,
+        problems: [
+          { canonicalKey: 'leetcode:maximum-subarray', title: 'Maximum Subarray', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:coin-change', title: 'Coin Change', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:word-break', title: 'Word Break', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:longest-increasing-subsequence', title: 'Longest Increasing Subsequence', difficulty: 'Med', platform: 'LEETCODE' },
+        ],
+      },
     ],
   },
   {
     slug: 'leetcode-top-150',
     label: 'LC Top 150',
-    curator: 'LeetCode',
+    fullTitle: 'LeetCode Top Interview 150',
     era: 'official',
     sourceUrl: 'https://leetcode.com/studyplan/top-interview-150/',
     totalCount: 150,
     baseCompleted: 24,
-    sectionTitle: 'Core Study Plan',
-    sections: ['Array / String', 'Two Pointers', 'Intervals', 'Binary Tree', 'Graph General', '1D DP'],
-    activeSectionIdx: 0,
-    problems: [
-      { canonicalKey: 'leetcode:two-sum', title: 'Two Sum', num: 1, difficulty: 'Easy', platform: 'LEETCODE', syncsIn: 11 },
-      { canonicalKey: 'leetcode:valid-parentheses', title: 'Valid Parentheses', num: 20, difficulty: 'Easy', platform: 'LEETCODE', syncsIn: 11 },
-      { canonicalKey: 'leetcode:maximum-subarray', title: 'Maximum Subarray', num: 53, difficulty: 'Med', platform: 'LEETCODE', syncsIn: 9 },
-      { canonicalKey: 'leetcode:merge-intervals', title: 'Merge Intervals', num: 56, difficulty: 'Med', platform: 'LEETCODE', syncsIn: 10 },
-    ],
-  },
-  {
-    slug: 'love-babbar-450',
-    label: 'Babbar 450',
-    curator: 'Love Babbar',
-    era: 'classic',
-    sourceUrl: 'https://450dsa.com/',
-    totalCount: 448,
-    baseCompleted: 54,
-    sectionTitle: 'Arrays & Placement Prep',
-    sections: ['Array', 'Matrix', 'String', 'Searching & Sorting', 'BackTracking', 'Dynamic Programming'],
-    activeSectionIdx: 0,
-    problems: [
-      { canonicalKey: 'leetcode:maximum-subarray', title: "Kadane's Algorithm", num: 53, difficulty: 'Med', platform: 'LEETCODE', syncsIn: 9 },
-      { canonicalKey: 'leetcode:merge-intervals', title: 'Merge Intervals', num: 56, difficulty: 'Med', platform: 'LEETCODE', syncsIn: 10 },
-      { canonicalKey: 'leetcode:valid-parentheses', title: 'Balanced Parenthesis', num: 20, difficulty: 'Easy', platform: 'LEETCODE', syncsIn: 11 },
-      { canonicalKey: 'leetcode:trapping-rain-water', title: 'Trapping Rain Water', num: 42, difficulty: 'Hard', platform: 'LEETCODE', syncsIn: 8 },
+    defaultSectionIdx: 0,
+    sections: [
+      {
+        title: 'Array / String',
+        doneBase: 9,
+        totalCount: 24,
+        problems: [
+          { canonicalKey: 'leetcode:two-sum', title: 'Two Sum', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:jump-game', title: 'Jump Game', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:product-of-array-except-self', title: 'Product of Array Except Self', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:trapping-rain-water', title: 'Trapping Rain Water', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Intervals',
+        doneBase: 4,
+        totalCount: 4,
+        problems: [
+          { canonicalKey: 'leetcode:summary-ranges', title: 'Summary Ranges', difficulty: 'Easy', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:merge-intervals', title: 'Merge Intervals', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:insert-interval', title: 'Insert Interval', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:minimum-number-of-arrows-to-burst-balloons', title: 'Min Arrows to Burst Balloons', difficulty: 'Med', platform: 'LEETCODE' },
+        ],
+      },
+      {
+        title: 'Kadane & Heap',
+        doneBase: 5,
+        totalCount: 6,
+        problems: [
+          { canonicalKey: 'leetcode:maximum-subarray', title: 'Maximum Subarray', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:kth-largest-element-in-an-array', title: 'Kth Largest Element', difficulty: 'Med', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:find-median-from-data-stream', title: 'Find Median from Data Stream', difficulty: 'Hard', platform: 'LEETCODE' },
+          { canonicalKey: 'leetcode:ipo', title: 'IPO', difficulty: 'Hard', platform: 'LEETCODE' },
+        ],
+      },
     ],
   },
 ];
 
-const CATEGORY_COLUMNS: Array<{
-  key: SheetCategoryGroup;
-  title: string;
-  subtitle: string;
-}> = [
-  {
-    key: 'complete',
-    title: 'Complete Prep',
-    subtitle: 'Zero-to-advanced DSA roadmaps',
-  },
-  {
-    key: 'interview',
-    title: 'Interview Prep',
-    subtitle: 'Curated pattern & company sets',
-  },
-  {
-    key: 'quick',
-    title: 'Quick Revision',
-    subtitle: 'High-yield final sprint lists',
-  },
+type DirectoryTab = 'all' | SheetCategoryGroup;
+
+const DIRECTORY_TABS: Array<{ key: DirectoryTab; label: string }> = [
+  { key: 'all', label: 'All' },
+  { key: 'complete', label: 'Complete Prep' },
+  { key: 'interview', label: 'Interview Prep' },
+  { key: 'quick', label: 'Quick Revision' },
 ];
 
-function diffStyle(difficulty: DemoProblem['difficulty']) {
-  if (difficulty === 'Easy') {
-    return { color: 'var(--easy-text)', background: 'var(--easy-bg)' };
-  }
-  if (difficulty === 'Hard') {
-    return { color: 'var(--hard-text)', background: 'var(--hard-bg)' };
-  }
-  return { color: 'var(--medium-text)', background: 'var(--medium-bg)' };
+const BULLETS = [
+  { title: 'Cross-sheet sync', desc: 'Solve a shared problem once and update every overlapping sheet' },
+  { title: 'Built-in walkthroughs', desc: 'YouTube explanations, clean articles, and per-problem notes' },
+  { title: 'Zero-login start', desc: 'Check off any roadmap immediately and sync when you sign in' },
+];
+
+function diffTextVar(difficulty: DemoProblem['difficulty']): string {
+  if (difficulty === 'Easy') return 'var(--easy-text)';
+  if (difficulty === 'Hard') return 'var(--hard-text)';
+  return 'var(--medium-text)';
 }
 
 function DemoSheetRow({
@@ -193,7 +321,7 @@ function DemoSheetRow({
         gap: '10px',
         padding: '9px 14px',
         borderBottom: '1px solid var(--demo-border-subtle)',
-        background: struck ? 'var(--demo-surface)' : 'transparent',
+        background: struck ? 'rgba(255, 255, 255, 0.02)' : 'transparent',
         transition: 'background 0.2s ease',
       }}
     >
@@ -217,7 +345,7 @@ function DemoSheetRow({
           <span
             style={{
               fontFamily: 'var(--font-geist-sans), sans-serif',
-              fontSize: '12.5px',
+              fontSize: '13px',
               fontWeight: 500,
               color: struck ? 'var(--demo-text-muted)' : 'var(--demo-text)',
               whiteSpace: 'nowrap',
@@ -239,39 +367,23 @@ function DemoSheetRow({
 
           <span
             style={{
-              ...diffStyle(problem.difficulty),
               fontFamily: 'var(--font-geist-sans), sans-serif',
               fontSize: '10px',
               fontWeight: 500,
-              padding: '1px 5px',
-              borderRadius: '4px',
-              lineHeight: 1.4,
+              color: diffTextVar(problem.difficulty),
+              opacity: 0.88,
               flexShrink: 0,
             }}
           >
             {problem.difficulty}
           </span>
-
-          {problem.num && (
-            <span
-              className="demo-num-tag"
-              style={{
-                fontFamily: 'var(--font-geist-mono), monospace',
-                fontSize: '10.5px',
-                color: 'var(--demo-text-faint)',
-                flexShrink: 0,
-              }}
-            >
-              #{problem.num}
-            </span>
-          )}
         </motion.div>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
         <span
           className="demo-resource-icons"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', opacity: 0.8 }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', opacity: 0.78 }}
         >
           <YouTubeIcon size={13} />
           <PlatformLogo platform={problem.platform} size={13} borderRadius={2} />
@@ -318,7 +430,7 @@ function DemoSheetRow({
             background: tracked ? 'rgba(52, 211, 153, 0.12)' : 'var(--demo-control)',
             color: tracked ? '#34d399' : 'var(--demo-text-muted)',
             transition: 'all 0.15s ease',
-            minWidth: '64px',
+            minWidth: '62px',
             justifyContent: 'center',
           }}
         >
@@ -336,15 +448,27 @@ function DemoSheetRow({
   );
 }
 
+const leftItemVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const, delay: 0.1 + i * 0.08 },
+  }),
+};
+
 export function SheetsShowcase({ sheets }: { sheets: SheetManifestEntry[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   const [activeSheetIdx, setActiveSheetIdx] = useState(0);
-  const [hoveredSidebarIdx, setHoveredSidebarIdx] = useState<number | null>(null);
-  // Pre-seed Two Sum as completed + tracked so first-time visitors immediately see live cross-sheet sync
+  const [sectionOverrides, setSectionOverrides] = useState<Record<string, number>>({});
+  const [hoveredSecIdx, setHoveredSecIdx] = useState<number | null>(null);
+  const [hoverActive, setHoverActive] = useState(false);
+
   const [completedKeys, setCompletedKeys] = useState<Record<string, boolean>>({
     'leetcode:two-sum': true,
+    'tuf:selection-sort': true,
   });
   const [trackedKeys, setTrackedKeys] = useState<Record<string, boolean>>({
     'leetcode:two-sum': true,
@@ -353,70 +477,40 @@ export function SheetsShowcase({ sheets }: { sheets: SheetManifestEntry[] }) {
   const [bookmarkedKeys, setBookmarkedKeys] = useState<Record<string, boolean>>({
     'leetcode:trapping-rain-water': true,
   });
-  const [lastSyncedNotice, setLastSyncedNotice] = useState<string>(
-    'Two Sum synced across 11 matching sheets'
-  );
+
+  const [directoryTab, setDirectoryTab] = useState<DirectoryTab>('all');
 
   const activeSheet = DEMO_SHEETS[activeSheetIdx] ?? DEMO_SHEETS[0];
+  const activeSectionIdx = sectionOverrides[activeSheet.slug] ?? activeSheet.defaultSectionIdx;
 
-  const groupedCatalog = useMemo(() => {
-    const byGroup = new Map<SheetCategoryGroup, SheetManifestEntry[]>();
-    for (const col of CATEGORY_COLUMNS) {
-      byGroup.set(
-        col.key,
-        sheets.filter((s) => s.categoryGroup === col.key)
-      );
-    }
-    return byGroup;
-  }, [sheets]);
+  const setActiveSectionIdx = (idx: number) => {
+    setSectionOverrides((prev) => ({ ...prev, [activeSheet.slug]: idx }));
+  };
 
-  const totalEntries = useMemo(
-    () => sheets.reduce((acc, s) => acc + s.stats.totalItems, 0),
-    [sheets]
-  );
-
-  const liveDoneInSheet = activeSheet.problems.reduce(
-    (acc, p) => acc + (completedKeys[p.canonicalKey] ? 1 : 0),
+  const liveDoneInSheet = activeSheet.sections.reduce(
+    (sum, sec) =>
+      sum + sec.problems.reduce((acc, p) => acc + (completedKeys[p.canonicalKey] ? 1 : 0), 0),
     0
   );
-  const displayDoneCount = activeSheet.baseCompleted + liveDoneInSheet;
+  const totalDone = activeSheet.baseCompleted + liveDoneInSheet;
+  const pct = Math.min(100, Math.round((totalDone / activeSheet.totalCount) * 100));
+
+  const visibleCatalog = useMemo(() => {
+    if (directoryTab === 'all') return sheets;
+    return sheets.filter((s) => s.categoryGroup === directoryTab);
+  }, [sheets, directoryTab]);
 
   const toggleDone = (p: DemoProblem) => {
-    setCompletedKeys((prev) => {
-      const next = !prev[p.canonicalKey];
-      setLastSyncedNotice(
-        next
-          ? `${p.title} checked across all ${p.syncsIn} sheets containing it`
-          : `${p.title} updated across ${p.syncsIn} matching sheets`
-      );
-      return { ...prev, [p.canonicalKey]: next };
-    });
+    setCompletedKeys((prev) => ({ ...prev, [p.canonicalKey]: !prev[p.canonicalKey] }));
   };
 
   const toggleTrack = (p: DemoProblem) => {
-    setTrackedKeys((prev) => {
-      const next = !prev[p.canonicalKey];
-      setLastSyncedNotice(
-        next
-          ? `${p.title} scheduled in Daily Revision (+3d)`
-          : `${p.title} removed from demo queue`
-      );
-      return { ...prev, [p.canonicalKey]: next };
-    });
+    setTrackedKeys((prev) => ({ ...prev, [p.canonicalKey]: !prev[p.canonicalKey] }));
   };
 
   const toggleBookmark = (p: DemoProblem) => {
-    setBookmarkedKeys((prev) => {
-      const next = !prev[p.canonicalKey];
-      setLastSyncedNotice(
-        next ? `${p.title} bookmarked across all sheets` : `${p.title} bookmark cleared`
-      );
-      return { ...prev, [p.canonicalKey]: next };
-    });
+    setBookmarkedKeys((prev) => ({ ...prev, [p.canonicalKey]: !prev[p.canonicalKey] }));
   };
-
-  const activeRailIdx = hoveredSidebarIdx ?? activeSheet.activeSectionIdx;
-  const railCenterPx = 14 + activeRailIdx * 28;
 
   return (
     <section
@@ -432,155 +526,166 @@ export function SheetsShowcase({ sheets }: { sheets: SheetManifestEntry[] }) {
     >
       <div
         ref={ref}
-        style={{
-          maxWidth: 'clamp(1280px, 92vw, 1800px)',
-          margin: '0 auto',
-          padding: '96px 40px 84px',
-        }}
         className="sheets-showcase-wrap"
+        style={{
+          maxWidth: 'clamp(1280px, 92vw, 1640px)',
+          margin: '0 auto',
+          padding: '108px 40px 96px',
+        }}
       >
-        {/* Top Split Showcase */}
+        {/* Top Split Showcase — Matches Hero & RevisionSection editorial grammar */}
         <div
           className="sheets-showcase-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'minmax(340px, 440px) minmax(0, 1fr)',
+            gridTemplateColumns: 'minmax(360px, 430px) minmax(0, 1fr)',
             gap: '56px',
             alignItems: 'center',
           }}
         >
           {/* Left Copy Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div
-              style={{
-                fontFamily: 'var(--font-geist-mono), monospace',
-                fontSize: '10.5px',
-                color: '#ff6b00',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                marginBottom: '16px',
-              }}
+          <div>
+            <motion.div
+              custom={0}
+              initial="hidden"
+              animate={isInView ? 'visible' : 'hidden'}
+              variants={leftItemVariants}
+              style={{ marginBottom: '16px' }}
             >
-              Curated DSA Sheets · {sheets.length} Roadmaps
-            </div>
-
-            <h2
-              style={{
-                fontFamily: 'var(--font-geist-sans), sans-serif',
-                fontWeight: 300,
-                fontSize: 'clamp(30px, 3vw, 44px)',
-                lineHeight: 1.12,
-                letterSpacing: '-0.025em',
-                margin: 0,
-                marginBottom: '18px',
-                color: 'var(--text-primary)',
-              }}
-            >
-              Every famous sheet.
-              <span style={{ display: 'block', color: 'var(--hero-muted-text, #71717a)' }}>
-                Synced in one workspace.
+              <span
+                style={{
+                  fontFamily: 'var(--font-geist-mono), monospace',
+                  fontSize: '11px',
+                  color: 'var(--text-secondary)',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                DSA Sheets
               </span>
-            </h2>
+            </motion.div>
 
-            <p
+            <motion.div
+              custom={1}
+              initial="hidden"
+              animate={isInView ? 'visible' : 'hidden'}
+              variants={leftItemVariants}
+              style={{ marginBottom: '18px' }}
+            >
+              <h2 style={{ margin: 0, padding: 0 }}>
+                <span
+                  style={{
+                    display: 'block',
+                    fontFamily: 'var(--font-geist-sans), sans-serif',
+                    fontStyle: 'normal',
+                    fontWeight: 300,
+                    fontSize: 'clamp(30px, 3vw, 40px)',
+                    lineHeight: 1.15,
+                    letterSpacing: '-0.025em',
+                  }}
+                >
+                  <span style={{ color: 'var(--text-primary)', display: 'block' }}>
+                    {sheets.length} curated roadmaps.
+                  </span>
+                  <span style={{ color: 'var(--hero-muted-text, #71717a)', display: 'block' }}>
+                    Synced in one workspace.
+                  </span>
+                </span>
+              </h2>
+            </motion.div>
+
+            <motion.p
+              custom={2}
+              initial="hidden"
+              animate={isInView ? 'visible' : 'hidden'}
+              variants={leftItemVariants}
               style={{
                 fontFamily: 'var(--font-geist-sans), sans-serif',
                 fontSize: '14.5px',
-                lineHeight: 1.7,
                 color: 'var(--text-secondary)',
+                lineHeight: 1.6,
+                letterSpacing: '-0.01em',
+                maxWidth: '420px',
                 margin: 0,
                 marginBottom: '24px',
-                maxWidth: '430px',
               }}
             >
-              Pick Striver&apos;s A2Z, NeetCode 150, Grind 169, LeetCode Top 150, Blind 75, or Love Babbar 450 without scattered spreadsheets. Every shared problem links cleanly by canonical key—with verified YouTube walkthroughs, editorials, and 1-click spaced repetition.
-            </p>
+              Follow Striver&apos;s A2Z, NeetCode 150, Grind 169, or Blind 75 without messy spreadsheets. Every shared problem stays synced automatically.
+            </motion.p>
 
-            {/* Concise mechanical truths (no decorative icon boxes) */}
-            <div
+            <motion.div
+              custom={3}
+              initial="hidden"
+              animate={isInView ? 'visible' : 'hidden'}
+              variants={leftItemVariants}
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '10px',
-                paddingTop: '16px',
-                borderTop: '1px solid var(--border)',
+                gap: '12px',
                 marginBottom: '28px',
-                fontFamily: 'var(--font-geist-sans), sans-serif',
-                fontSize: '13px',
-                color: 'var(--text-secondary)',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-                <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Cross-sheet sync</span>
-                <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '12px' }}>
-                  {totalEntries.toLocaleString()} indexed entries
-                </span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-                <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Walkthroughs &amp; editorials</span>
-                <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '12px' }}>
-                  Verified YouTube + articles
-                </span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-                <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Instant guest start</span>
-                <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '12px' }}>
-                  Checkmarks &amp; bookmarks, 0 login
-                </span>
-              </div>
-            </div>
+              {BULLETS.map((b) => (
+                <div key={b.title} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                  <span
+                    style={{
+                      width: '5px',
+                      height: '5px',
+                      borderRadius: '50%',
+                      background: 'var(--text-secondary)',
+                      marginTop: '8px',
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                    <strong style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{b.title}:</strong> {b.desc}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <motion.div
+              custom={4}
+              initial="hidden"
+              animate={isInView ? 'visible' : 'hidden'}
+              variants={leftItemVariants}
+            >
               <Link
-                href={`/sheets/${activeSheet.slug}`}
+                href="/sheets"
                 style={{
                   background: 'var(--text-primary)',
                   color: 'var(--bg)',
                   fontSize: '13px',
                   fontWeight: 600,
-                  height: '38px',
-                  padding: '0 18px',
+                  height: '40px',
+                  padding: '0 20px',
                   borderRadius: '8px',
                   display: 'inline-flex',
                   alignItems: 'center',
                   textDecoration: 'none',
                   fontFamily: 'var(--font-geist-sans), sans-serif',
-                  transition: 'transform 0.15s ease, opacity 0.15s ease',
+                  transition: 'all 0.15s ease',
+                  cursor: 'pointer',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.opacity = '0.9';
+                  e.currentTarget.style.transform = 'translateY(-1px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.opacity = '1';
+                  e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
-                Open {activeSheet.label} →
+                Explore all {sheets.length} sheets →
               </Link>
-              <Link
-                href="/sheets"
-                style={{
-                  color: 'var(--text-secondary)',
-                  fontSize: '13px',
-                  fontWeight: 500,
-                  height: '38px',
-                  padding: '0 14px',
-                  borderRadius: '8px',
-                  border: '1px solid var(--border)',
-                  background: 'var(--surface)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  textDecoration: 'none',
-                  fontFamily: 'var(--font-geist-sans), sans-serif',
-                }}
-              >
-                View all {sheets.length} sheets
-              </Link>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
-          {/* Right Column — Live Interactive DSA Sheets Explorer inside Chrome */}
+          {/* Right Column — Authentic Recall Sheet Workspace Preview inside Chrome */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
+            initial={{ opacity: 0, x: 24, scale: 0.985 }}
+            animate={isInView ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 24, scale: 0.985 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             style={{ minWidth: 0, width: '100%' }}
           >
             <Chrome url={`recallx.tech/sheets/${activeSheet.slug}`}>
@@ -588,21 +693,17 @@ export function SheetsShowcase({ sheets }: { sheets: SheetManifestEntry[] }) {
                 style={{
                   background: 'var(--demo-bg)',
                   color: 'var(--demo-text)',
-                  padding: '16px 18px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '14px',
                 }}
               >
-                {/* Interactive Sheet Switcher Bar */}
+                {/* Clean Underline Tab Switcher */}
                 <div
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '6px',
-                    flexWrap: 'wrap',
-                    paddingBottom: '12px',
+                    gap: '4px',
+                    padding: '0 16px',
                     borderBottom: '1px solid var(--demo-border-subtle)',
+                    overflowX: 'auto',
                   }}
                 >
                   {DEMO_SHEETS.map((s, idx) => {
@@ -613,436 +714,439 @@ export function SheetsShowcase({ sheets }: { sheets: SheetManifestEntry[] }) {
                         type="button"
                         onClick={() => {
                           setActiveSheetIdx(idx);
-                          setHoveredSidebarIdx(null);
+                          setHoveredSecIdx(null);
+                          setHoverActive(false);
                         }}
                         style={{
+                          position: 'relative',
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '6px',
-                          padding: '5px 10px',
-                          borderRadius: '6px',
-                          border: `1px solid ${active ? 'rgba(247, 152, 30, 0.45)' : 'var(--demo-border)'}`,
-                          background: active ? 'rgba(247, 152, 30, 0.12)' : 'var(--demo-surface)',
+                          gap: '7px',
+                          padding: '11px 12px',
+                          border: 'none',
+                          background: 'transparent',
                           color: active ? 'var(--demo-text)' : 'var(--demo-text-muted)',
                           fontFamily: 'var(--font-geist-sans), sans-serif',
                           fontSize: '12px',
-                          fontWeight: active ? 600 : 500,
+                          fontWeight: active ? 500 : 400,
                           cursor: 'pointer',
-                          transition: 'all 0.15s ease',
+                          whiteSpace: 'nowrap',
+                          transition: 'color 0.15s ease',
                         }}
                       >
                         <SheetCuratorLogo slug={s.slug} era={s.era} sourceUrl={s.sourceUrl} size={13} />
                         <span>{s.label}</span>
-                        <span
-                          style={{
-                            fontFamily: 'var(--font-geist-mono), monospace',
-                            fontSize: '10.5px',
-                            color: active ? '#F7981E' : 'var(--demo-text-faint)',
-                          }}
-                        >
-                          {s.totalCount}
-                        </span>
+                        {active && (
+                          <motion.span
+                            layoutId="landing-sheet-tab-underline"
+                            transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                            style={{
+                              position: 'absolute',
+                              left: '10px',
+                              right: '10px',
+                              bottom: 0,
+                              height: '1.5px',
+                              background: '#F7981E',
+                            }}
+                          />
+                        )}
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Inner 2-column Workspace Preview (Accordion Card + HookSidebar) */}
-                <div
-                  className="sheets-chrome-inner"
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'minmax(0, 1fr) 172px',
-                    gap: '18px',
-                    alignItems: 'start',
-                  }}
-                >
-                  {/* Problem Card */}
+                {/* Authentic Workspace Interior */}
+                <div style={{ padding: '20px 22px 22px' }}>
+                  {/* Compact Sheet Hero Strip */}
                   <div
                     style={{
-                      border: '1px solid var(--demo-border)',
-                      borderRadius: '10px',
-                      background: 'var(--demo-surface-raised)',
-                      overflow: 'hidden',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '16px',
+                      marginBottom: '16px',
                     }}
                   >
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '12px',
-                        padding: '10px 14px',
-                        borderBottom: '1px solid var(--demo-border)',
-                        background: 'var(--demo-surface)',
-                      }}
-                    >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                      <SheetCuratorLogo
+                        slug={activeSheet.slug}
+                        era={activeSheet.era}
+                        sourceUrl={activeSheet.sourceUrl}
+                        size={18}
+                      />
                       <span
                         style={{
                           fontFamily: 'var(--font-geist-sans), sans-serif',
-                          fontSize: '13px',
+                          fontSize: '15px',
                           fontWeight: 600,
+                          letterSpacing: '-0.015em',
                           color: 'var(--demo-text)',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
                         }}
                       >
-                        {activeSheet.sectionTitle}
+                        {activeSheet.fullTitle}
                       </span>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <div
-                          style={{
-                            width: '56px',
-                            height: '4px',
-                            borderRadius: '999px',
-                            background: 'var(--demo-border)',
-                            overflow: 'hidden',
-                          }}
-                        >
-                          <div
-                            style={{
-                              height: '100%',
-                              width: `${Math.min(100, Math.round((displayDoneCount / activeSheet.totalCount) * 100) + 12)}%`,
-                              background: '#F7981E',
-                              transition: 'width 0.3s ease',
-                            }}
-                          />
-                        </div>
-                        <span
-                          style={{
-                            fontFamily: 'var(--font-geist-mono), monospace',
-                            fontSize: '11px',
-                            color: 'var(--demo-text-muted)',
-                            fontVariantNumeric: 'tabular-nums',
-                          }}
-                        >
-                          {displayDoneCount}/{activeSheet.totalCount}
-                        </span>
-                      </div>
                     </div>
 
-                    <div>
-                      {activeSheet.problems.map((p) => (
-                        <DemoSheetRow
-                          key={`${activeSheet.slug}:${p.canonicalKey}`}
-                          problem={p}
-                          done={Boolean(completedKeys[p.canonicalKey])}
-                          tracked={Boolean(trackedKeys[p.canonicalKey])}
-                          bookmarked={Boolean(bookmarkedKeys[p.canonicalKey])}
-                          onToggleDone={() => toggleDone(p)}
-                          onToggleTrack={() => toggleTrack(p)}
-                          onToggleBookmark={() => toggleBookmark(p)}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+                      <div
+                        style={{
+                          width: '72px',
+                          height: '4px',
+                          borderRadius: '999px',
+                          background: 'var(--demo-border)',
+                          overflow: 'hidden',
+                        }}
+                      >
+                        <div
+                          style={{
+                            height: '100%',
+                            width: `${Math.max(8, pct)}%`,
+                            background: '#F7981E',
+                            transition: 'width 0.3s ease',
+                          }}
                         />
-                      ))}
+                      </div>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-geist-mono), monospace',
+                          fontSize: '11.5px',
+                          color: 'var(--demo-text-muted)',
+                          fontVariantNumeric: 'tabular-nums',
+                        }}
+                      >
+                        {totalDone}/{activeSheet.totalCount}
+                      </span>
                     </div>
                   </div>
 
-                  {/* Mini HookSidebar Preview */}
+                  {/* Accordion Cards + Real RareUI HookSidebar */}
                   <div
-                    className="sheets-chrome-rail"
-                    onMouseLeave={() => setHoveredSidebarIdx(null)}
-                    style={{ paddingTop: '2px' }}
+                    className="sheets-chrome-inner"
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'minmax(0, 1fr) 168px',
+                      gap: '20px',
+                      alignItems: 'start',
+                    }}
                   >
+                    {/* Accordion Stack */}
                     <div
-                      style={{
-                        fontFamily: 'var(--font-geist-sans), sans-serif',
-                        fontSize: '10.5px',
-                        fontWeight: 600,
-                        letterSpacing: '0.06em',
-                        textTransform: 'uppercase',
-                        color: 'var(--demo-text-muted)',
-                        paddingBottom: '8px',
-                        paddingLeft: '2px',
-                      }}
+                      onMouseLeave={() => setHoverActive(false)}
+                      style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
                     >
-                      Sections
-                    </div>
-                    <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                      {/* Vertical dashed rail + curve to active/hovered item */}
-                      <span
-                        aria-hidden
-                        style={{
-                          position: 'absolute',
-                          left: '2px',
-                          top: 0,
-                          width: '1px',
-                          height: `${Math.max(0, railCenterPx - 6)}px`,
-                          backgroundImage:
-                            'repeating-linear-gradient(to top, transparent 0 2px, #F7981E 2px 4px)',
-                          transition: 'height 0.25s cubic-bezier(0.22, 1, 0.36, 1)',
-                        }}
-                      />
-                      <svg
-                        width="12"
-                        height="7"
-                        viewBox="0 0 12 7"
-                        fill="none"
-                        aria-hidden
-                        style={{
-                          position: 'absolute',
-                          left: '2px',
-                          top: `${railCenterPx - 6}px`,
-                          color: '#F7981E',
-                          transition: 'top 0.25s cubic-bezier(0.22, 1, 0.36, 1)',
-                        }}
-                      >
-                        <path d="M0.5 0a6 6 0 0 0 6 6H12" stroke="currentColor" strokeDasharray="2 2" />
-                      </svg>
-
                       {activeSheet.sections.map((sec, idx) => {
-                        const isCur = idx === activeRailIdx;
+                        const isOpen = idx === activeSectionIdx;
+                        const secDone =
+                          sec.doneBase +
+                          sec.problems.reduce((acc, p) => acc + (completedKeys[p.canonicalKey] ? 1 : 0), 0);
+
                         return (
-                          <button
-                            key={sec}
-                            type="button"
-                            onMouseEnter={() => setHoveredSidebarIdx(idx)}
+                          <div
+                            key={`${activeSheet.slug}-${sec.title}`}
+                            onMouseEnter={() => {
+                              setHoveredSecIdx(idx);
+                              setHoverActive(true);
+                            }}
                             style={{
-                              height: '26px',
-                              paddingLeft: '18px',
-                              paddingRight: '4px',
-                              border: 'none',
-                              background: 'transparent',
-                              textAlign: 'left',
-                              fontFamily: 'var(--font-geist-sans), sans-serif',
-                              fontSize: '11.5px',
-                              color: isCur ? 'var(--demo-text)' : 'var(--demo-text-faint)',
-                              cursor: 'pointer',
-                              whiteSpace: 'nowrap',
+                              border: `1px solid ${isOpen ? 'var(--demo-control-border)' : 'var(--demo-border)'}`,
+                              borderRadius: '10px',
+                              background: 'var(--demo-surface)',
                               overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                              transition: 'color 0.15s ease',
+                              transition: 'border-color 0.2s ease',
                             }}
                           >
-                            {sec}
-                          </button>
+                            <button
+                              type="button"
+                              onClick={() => setActiveSectionIdx(idx)}
+                              style={{
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                gap: '12px',
+                                padding: isOpen ? '10px 14px' : '8px 14px',
+                                border: 'none',
+                                borderBottom: isOpen ? '1px solid var(--demo-border)' : 'none',
+                                background: isOpen ? 'var(--demo-surface-raised)' : 'transparent',
+                                cursor: 'pointer',
+                                textAlign: 'left',
+                              }}
+                            >
+                              <span
+                                style={{
+                                  fontFamily: 'var(--font-geist-sans), sans-serif',
+                                  fontSize: '13px',
+                                  fontWeight: isOpen ? 600 : 500,
+                                  color: isOpen ? 'var(--demo-text)' : 'var(--demo-text-muted)',
+                                }}
+                              >
+                                {sec.title}
+                              </span>
+
+                              <span
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '8px',
+                                  flexShrink: 0,
+                                }}
+                              >
+                                <span
+                                  style={{
+                                    fontFamily: 'var(--font-geist-mono), monospace',
+                                    fontSize: '11px',
+                                    color: 'var(--demo-text-faint)',
+                                    fontVariantNumeric: 'tabular-nums',
+                                  }}
+                                >
+                                  {secDone}/{sec.totalCount}
+                                </span>
+                                <ChevronDown
+                                  size={13.5}
+                                  style={{
+                                    color: 'var(--demo-text-faint)',
+                                    transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                                    transition: 'transform 0.2s ease',
+                                  }}
+                                />
+                              </span>
+                            </button>
+
+                            <AnimatePresence initial={false}>
+                              {isOpen && (
+                                <motion.div
+                                  initial={{ height: 0, opacity: 0 }}
+                                  animate={{ height: 'auto', opacity: 1 }}
+                                  exit={{ height: 0, opacity: 0 }}
+                                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                                  style={{ overflow: 'hidden' }}
+                                >
+                                  {sec.problems.map((p) => (
+                                    <DemoSheetRow
+                                      key={`${activeSheet.slug}:${sec.title}:${p.canonicalKey}`}
+                                      problem={p}
+                                      done={Boolean(completedKeys[p.canonicalKey])}
+                                      tracked={Boolean(trackedKeys[p.canonicalKey])}
+                                      bookmarked={Boolean(bookmarkedKeys[p.canonicalKey])}
+                                      onToggleDone={() => toggleDone(p)}
+                                      onToggleTrack={() => toggleTrack(p)}
+                                      onToggleBookmark={() => toggleBookmark(p)}
+                                    />
+                                  ))}
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
                         );
                       })}
                     </div>
-                  </div>
-                </div>
 
-                {/* Live Sync Callout Footer inside Chrome */}
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '12px',
-                    flexWrap: 'wrap',
-                    paddingTop: '10px',
-                    borderTop: '1px solid var(--demo-border-subtle)',
-                    fontSize: '11.5px',
-                    color: 'var(--demo-text-muted)',
-                  }}
-                >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                    <Sparkles size={12.5} style={{ color: '#F7981E', flexShrink: 0 }} />
-                    <span>{lastSyncedNotice}</span>
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-geist-mono), monospace',
-                      fontSize: '10.5px',
-                      color: 'var(--demo-text-faint)',
-                    }}
-                  >
-                    Try clicking a checkmark or switching sheets
-                  </span>
+                    {/* Real RareUI HookSidebar */}
+                    <div className="sheets-chrome-rail" style={{ paddingTop: '2px' }}>
+                      <HookSidebar
+                        label="Sections"
+                        items={activeSheet.sections.map((s) => s.title)}
+                        value={activeSectionIdx}
+                        hoverValue={hoveredSecIdx}
+                        hoverActive={hoverActive}
+                        color="#F7981E"
+                        dashed
+                        onChange={(idx) => setActiveSectionIdx(idx)}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
             </Chrome>
           </motion.div>
         </div>
 
-        {/* Full 15-Sheet Architectural Directory (SSR HTML Internal Links for SEO) */}
+        {/* Clean Airy 15-Sheet Catalog Strip (SSR HTML Internal Links for SEO) */}
         <nav
-          aria-label="Curated DSA sheets directory"
+          aria-label="All 15 curated DSA sheets"
           style={{
-            marginTop: '72px',
-            borderTop: '1px solid var(--border)',
+            marginTop: '88px',
             paddingTop: '48px',
+            borderTop: '1px solid var(--border)',
           }}
         >
           <div
             style={{
               display: 'flex',
-              alignItems: 'baseline',
+              alignItems: 'center',
               justifyContent: 'space-between',
               gap: '16px',
               flexWrap: 'wrap',
-              marginBottom: '28px',
+              marginBottom: '24px',
             }}
           >
-            <h3
-              style={{
-                fontFamily: 'var(--font-geist-sans), sans-serif',
-                fontSize: '16px',
-                fontWeight: 500,
-                color: 'var(--text-primary)',
-                margin: 0,
-                letterSpacing: '-0.01em',
-              }}
-            >
-              All {sheets.length} sheets indexed &amp; ready to track
-            </h3>
-            <Link
-              href="/sheets"
-              style={{
-                fontFamily: 'var(--font-geist-mono), monospace',
-                fontSize: '11.5px',
-                color: 'var(--text-secondary)',
-                textDecoration: 'none',
-              }}
-            >
-              Open Sheets Catalog →
-            </Link>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', flexWrap: 'wrap' }}>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-geist-mono), monospace',
+                  fontSize: '10.5px',
+                  fontWeight: 500,
+                  color: 'var(--text-secondary)',
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  margin: 0,
+                }}
+              >
+                All {sheets.length} DSA Sheets
+              </h3>
+              <span
+                style={{
+                  fontFamily: 'var(--font-geist-sans), sans-serif',
+                  fontSize: '12.5px',
+                  color: 'var(--text-tertiary)',
+                }}
+              >
+                Direct workspace links · Progress syncs automatically
+              </span>
+            </div>
+
+            <SegmentedControl size="sm">
+              {DIRECTORY_TABS.map((t) => (
+                <SegmentedControlItem
+                  key={t.key}
+                  data-checked={directoryTab === t.key ? '' : undefined}
+                  onClick={() => setDirectoryTab(t.key)}
+                  className="text-xs"
+                >
+                  {t.label}
+                </SegmentedControlItem>
+              ))}
+            </SegmentedControl>
           </div>
 
           <div
-            className="sheets-directory-grid"
+            className="sheets-cards-grid"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: '1px',
-              background: 'var(--border)',
-              border: '1px solid var(--border)',
+              gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+              gap: '12px',
             }}
           >
-            {CATEGORY_COLUMNS.map((col) => {
-              const items = groupedCatalog.get(col.key) ?? [];
-              return (
-                <div
-                  key={col.key}
-                  style={{
-                    background: 'var(--surface)',
-                    padding: '24px 24px 20px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '14px',
-                  }}
-                >
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-geist-mono), monospace',
-                        fontSize: '10.5px',
-                        letterSpacing: '0.1em',
-                        textTransform: 'uppercase',
-                        color: 'var(--text-primary)',
-                        fontWeight: 600,
-                      }}
-                    >
-                      {col.title}
-                    </div>
-                    <div
+            {visibleCatalog.map((sheet) => (
+              <Link
+                key={sheet.slug}
+                href={`/sheets/${sheet.slug}`}
+                className="landing-sheet-card"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '14px',
+                  padding: '16px 18px',
+                  borderRadius: '10px',
+                  border: '1px solid var(--border)',
+                  background: 'var(--surface)',
+                  textDecoration: 'none',
+                  transition: 'border-color 0.16s ease, background 0.16s ease',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
+                    <SheetCuratorLogo
+                      slug={sheet.slug}
+                      era={sheet.era}
+                      sourceUrl={sheet.sourceUrl}
+                      size={16}
+                    />
+                    <span
                       style={{
                         fontFamily: 'var(--font-geist-sans), sans-serif',
-                        fontSize: '12px',
-                        color: 'var(--text-secondary)',
-                        marginTop: '3px',
+                        fontSize: '13.5px',
+                        fontWeight: 500,
+                        color: 'var(--text-primary)',
+                        letterSpacing: '-0.01em',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
                       }}
                     >
-                      {col.subtitle}
-                    </div>
+                      {sheet.title}
+                    </span>
                   </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    {items.map((sheet) => (
-                      <Link
-                        key={sheet.slug}
-                        href={`/sheets/${sheet.slug}`}
-                        className="sheet-directory-row"
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: '10px',
-                          padding: '7px 8px',
-                          margin: '0 -8px',
-                          borderRadius: '6px',
-                          textDecoration: 'none',
-                          transition: 'background 0.14s ease',
-                        }}
-                      >
-                        <span
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            minWidth: 0,
-                          }}
-                        >
-                          <SheetCuratorLogo
-                            slug={sheet.slug}
-                            era={sheet.era}
-                            sourceUrl={sheet.sourceUrl}
-                            size={14}
-                          />
-                          <span
-                            style={{
-                              fontFamily: 'var(--font-geist-sans), sans-serif',
-                              fontSize: '13px',
-                              fontWeight: 500,
-                              color: 'var(--text-primary)',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                            }}
-                          >
-                            {sheet.title}
-                          </span>
-                          {sheet.era === 'new' && (
-                            <span
-                              style={{
-                                fontFamily: 'var(--font-geist-mono), monospace',
-                                fontSize: '9.5px',
-                                padding: '1px 5px',
-                                borderRadius: '4px',
-                                color: '#F7981E',
-                                background: 'rgba(247, 152, 30, 0.1)',
-                              }}
-                            >
-                              2026
-                            </span>
-                          )}
-                          {sheet.era === 'classic' && (
-                            <span
-                              style={{
-                                fontFamily: 'var(--font-geist-mono), monospace',
-                                fontSize: '9.5px',
-                                padding: '1px 5px',
-                                borderRadius: '4px',
-                                color: 'var(--text-secondary)',
-                                border: '1px solid var(--border)',
-                              }}
-                            >
-                              Old
-                            </span>
-                          )}
-                        </span>
-
-                        <span
-                          style={{
-                            fontFamily: 'var(--font-geist-mono), monospace',
-                            fontSize: '11.5px',
-                            color: 'var(--text-secondary)',
-                            fontVariantNumeric: 'tabular-nums',
-                            flexShrink: 0,
-                          }}
-                        >
-                          {sheet.stats.totalItems} →
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
+                  {sheet.era === 'new' && (
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-geist-mono), monospace',
+                        fontSize: '10px',
+                        color: '#F7981E',
+                        background: 'rgba(247, 152, 30, 0.1)',
+                        padding: '1px 6px',
+                        borderRadius: '4px',
+                        flexShrink: 0,
+                      }}
+                    >
+                      2026
+                    </span>
+                  )}
+                  {sheet.era === 'classic' && (
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-geist-mono), monospace',
+                        fontSize: '10px',
+                        color: 'var(--text-secondary)',
+                        border: '1px solid var(--border)',
+                        padding: '1px 6px',
+                        borderRadius: '4px',
+                        flexShrink: 0,
+                      }}
+                    >
+                      Old
+                    </span>
+                  )}
                 </div>
-              );
-            })}
+
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-geist-mono), monospace',
+                      fontSize: '11.5px',
+                      color: 'var(--text-secondary)',
+                      fontVariantNumeric: 'tabular-nums',
+                    }}
+                  >
+                    {sheet.stats.totalItems} problems · {sheet.sectionCount} topics
+                  </span>
+
+                  <ArrowRight
+                    size={13.5}
+                    className="landing-sheet-card-arrow"
+                    style={{
+                      color: 'var(--text-tertiary)',
+                      flexShrink: 0,
+                      transition: 'transform 0.16s ease, color 0.16s ease',
+                    }}
+                  />
+                </div>
+              </Link>
+            ))}
           </div>
         </nav>
       </div>
 
       <style>{`
-        .sheet-directory-row:hover {
-          background: var(--demo-surface-raised);
+        .landing-sheet-card:hover {
+          border-color: var(--demo-control-border) !important;
+          background: var(--demo-surface) !important;
+        }
+        .landing-sheet-card:hover .landing-sheet-card-arrow {
+          transform: translateX(2px);
+          color: var(--text-primary) !important;
         }
         @media (max-width: 1024px) {
           .sheets-showcase-wrap {
@@ -1052,8 +1156,8 @@ export function SheetsShowcase({ sheets }: { sheets: SheetManifestEntry[] }) {
             grid-template-columns: 1fr !important;
             gap: 36px !important;
           }
-          .sheets-directory-grid {
-            grid-template-columns: 1fr !important;
+          .sheets-cards-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
           }
         }
         @media (max-width: 640px) {
@@ -1063,8 +1167,10 @@ export function SheetsShowcase({ sheets }: { sheets: SheetManifestEntry[] }) {
           .sheets-chrome-rail {
             display: none !important;
           }
-          .demo-resource-icons,
-          .demo-num-tag {
+          .sheets-cards-grid {
+            grid-template-columns: 1fr !important;
+          }
+          .demo-resource-icons {
             display: none !important;
           }
         }
