@@ -311,6 +311,19 @@ async function getCatalogKeyIndex() {
   return map;
 }
 
+const FAST_RETRY_DB_ERROR_RE = /connection.*closed|econnreset|p1017/i;
+
+async function withDbRetry<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (!FAST_RETRY_DB_ERROR_RE.test(msg)) throw err;
+    await new Promise((r) => setTimeout(r, 250));
+    return await fn();
+  }
+}
+
 export async function getUserSheetPayload(slug: string, userId: string | null) {
   const sheet = await getSheetBySlug(slug);
   if (!sheet) return null;
@@ -325,86 +338,113 @@ export async function getUserSheetPayload(slug: string, userId: string | null) {
     };
   }
 
-  const [problems, progressRows, pin] = await Promise.all([
-    prisma.problem.findMany({
-      where: { userId },
-      select: {
-        id: true,
-        platform: true,
-        problemNumber: true,
-        title: true,
-        url: true,
-        status: true,
-        currentStep: true,
-        nextRevisionAt: true,
-        revisionCount: true,
-        notes: true,
-        revisions: {
-          orderBy: { revisedAt: 'desc' },
-          take: 1,
+  try {
+    const [problems, progressRows, pin] = await withDbRetry(() =>
+      Promise.all([
+        prisma.problem.findMany({
+          where: { userId },
           select: {
-            confidence: true,
-            revisedAt: true,
+            id: true,
+            platform: true,
+            problemNumber: true,
+            title: true,
+            url: true,
+            status: true,
+            currentStep: true,
+            nextRevisionAt: true,
+            revisionCount: true,
+            notes: true,
+            revisions: {
+              orderBy: { revisedAt: 'desc' },
+              take: 1,
+              select: {
+                confidence: true,
+                revisedAt: true,
+              },
+            },
           },
-        },
-      },
-    }),
-    prisma.sheetItemProgress.findMany({
-      where: { userId, completed: true },
-      select: { canonicalKey: true, completed: true },
-    }),
-    prisma.userSheetPin.findUnique({
-      where: { userId_sheetSlug: { userId, sheetSlug: slug } },
-      select: { id: true },
-    }),
-  ]);
+        }),
+        prisma.sheetItemProgress.findMany({
+          where: { userId, completed: true },
+          select: { canonicalKey: true, completed: true },
+        }),
+        prisma.userSheetPin.findUnique({
+          where: { userId_sheetSlug: { userId, sheetSlug: slug } },
+          select: { id: true },
+        }),
+      ])
+    );
 
-  const { userStateByKey, summary } = mergeSheetWithUserState(
-    sheet,
-    problems as UserProblemSnapshot[],
-    progressRows
-  );
+    const { userStateByKey, summary } = mergeSheetWithUserState(
+      sheet,
+      problems as UserProblemSnapshot[],
+      progressRows
+    );
 
-  return {
-    sheet,
-    userStateByKey,
-    summary,
-    isPinned: Boolean(pin),
-    authenticated: true,
-  };
+    return {
+      sheet,
+      userStateByKey,
+      summary,
+      isPinned: Boolean(pin),
+      authenticated: true,
+    };
+  } catch (err) {
+    console.warn('[getUserSheetPayload] DB fallback due to connection error:', err instanceof Error ? err.message : err);
+    const { userStateByKey, summary } = mergeSheetWithUserState(sheet, [], []);
+    return {
+      sheet,
+      userStateByKey,
+      summary,
+      isPinned: false,
+      authenticated: true,
+    };
+  }
 }
 
 export async function getCatalogProgressForUser(
   userId: string
 ): Promise<Record<string, SheetCatalogItemProgress>> {
-  const [keyIndex, problems, progressRows, pins] = await Promise.all([
-    getCatalogKeyIndex(),
-    prisma.problem.findMany({
-      where: { userId },
-      select: {
-        id: true,
-        platform: true,
-        problemNumber: true,
-        title: true,
-        url: true,
-        status: true,
-        currentStep: true,
-        nextRevisionAt: true,
-        revisionCount: true,
-        notes: true,
-      },
-    }),
-    prisma.sheetItemProgress.findMany({
-      where: { userId, completed: true },
-      select: { canonicalKey: true },
-    }),
-    prisma.userSheetPin.findMany({
-      where: { userId },
-      select: { sheetSlug: true },
-    }),
-  ]);
+  const keyIndex = await getCatalogKeyIndex();
+  let problems: UserProblemSnapshot[] = [];
+  let progressRows: { canonicalKey: string }[] = [];
+  let pins: { sheetSlug: string }[] = [];
 
-  const maps = buildProblemLookupMaps(problems as UserProblemSnapshot[]);
+  try {
+    const res = await withDbRetry(() =>
+      Promise.all([
+        prisma.problem.findMany({
+          where: { userId },
+          select: {
+            id: true,
+            platform: true,
+            problemNumber: true,
+            title: true,
+            url: true,
+            status: true,
+            currentStep: true,
+            nextRevisionAt: true,
+            revisionCount: true,
+            notes: true,
+          },
+        }),
+        prisma.sheetItemProgress.findMany({
+          where: { userId, completed: true },
+          select: { canonicalKey: true },
+        }),
+        prisma.userSheetPin.findMany({
+          where: { userId },
+          select: { sheetSlug: true },
+        }),
+      ])
+    );
+    problems = res[0] as UserProblemSnapshot[];
+    progressRows = res[1];
+    pins = res[2];
+  } catch (err) {
+    console.warn('[getCatalogProgressForUser] DB fallback due to connection error:', err instanceof Error ? err.message : err);
+  }
+
+  const maps = buildProblemLookupMaps(problems);
   const doneKeys = new Set(progressRows.map((r) => r.canonicalKey));
   const pinnedSet = new Set(pins.map((p) => p.sheetSlug));
 
