@@ -34,6 +34,7 @@ import {
 import type { SheetItemUserState, SheetUserSummary } from '@/lib/sheets/server';
 import type { NormalizedSection, NormalizedSheet, NormalizedSheetItem } from '@/lib/sheets/types';
 import { SheetAccordionTree, trimSectionTitle } from './sheet-accordion';
+import { RecallGuidePopover } from './recall-guide-popover';
 import { SheetCuratorLogo } from './sheet-icons';
 import { VideoNotesDrawer } from './video-notes-drawer';
 
@@ -742,12 +743,18 @@ export function SheetWorkspace({
               Checkmarks are saved locally in your browser. Sign in to sync across all sheets and schedule spaced-repetition reviews.
             </span>
           </div>
-          <Link
-            href={`/auth/login?callbackUrl=${encodeURIComponent(`/sheets/${sheet.slug}`)}`}
-            className="inline-flex h-7 shrink-0 items-center rounded-md bg-[var(--new-problem-btn-bg)] px-3 text-xs font-medium text-[var(--new-problem-btn-color)] transition-opacity hover:opacity-90"
-          >
-            Save progress & schedule
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <RecallGuidePopover
+              triggerLabel="What is Recall?"
+              triggerClassName="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--table-border)] bg-[var(--daily-card-bg)] px-2.5 text-xs font-medium text-[var(--text-dim)] transition-colors hover:border-[var(--text-faint)] hover:text-[var(--text-strong)]"
+            />
+            <Link
+              href={`/auth/login?callbackUrl=${encodeURIComponent(`/sheets/${sheet.slug}`)}`}
+              className="inline-flex h-7 shrink-0 items-center rounded-md bg-[var(--new-problem-btn-bg)] px-3 text-xs font-medium text-[var(--new-problem-btn-color)] transition-opacity hover:opacity-90"
+            >
+              Save progress & schedule
+            </Link>
+          </div>
         </div>
       )}
 
@@ -861,20 +868,34 @@ export function SheetWorkspace({
             )}
 
             {authenticated && (
-              <button
-                type="button"
-                data-sheet-compact
-                onClick={handleToggleAutoTrack}
-                title="Automatically schedule checked problems into Recall (+3d)"
-                className="cursor-pointer rounded-md border px-2.5 py-1 text-[11.5px] font-medium transition-colors"
+              <div
+                className="inline-flex items-center overflow-hidden rounded-md border transition-colors"
                 style={{
                   background: autoTrackChecked ? 'rgba(247, 152, 30, 0.12)' : 'transparent',
                   borderColor: autoTrackChecked ? 'rgba(247, 152, 30, 0.35)' : 'var(--table-border)',
-                  color: autoTrackChecked ? '#F7981E' : 'var(--text-muted)',
                 }}
               >
-                Auto-track: {autoTrackChecked ? 'On' : 'Off'}
-              </button>
+                <button
+                  type="button"
+                  data-sheet-compact
+                  onClick={handleToggleAutoTrack}
+                  title="Automatically schedule checked problems into Recall (+3d)"
+                  className="cursor-pointer px-2.5 py-1 text-[11.5px] font-medium transition-colors"
+                  style={{
+                    color: autoTrackChecked ? '#F7981E' : 'var(--text-muted)',
+                  }}
+                >
+                  Auto-track: {autoTrackChecked ? 'On' : 'Off'}
+                </button>
+                <span
+                  className="flex h-6 items-center border-l px-1.5"
+                  style={{
+                    borderColor: autoTrackChecked ? 'rgba(247, 152, 30, 0.28)' : 'var(--table-border)',
+                  }}
+                >
+                  <RecallGuidePopover />
+                </span>
+              </div>
             )}
 
             <button
