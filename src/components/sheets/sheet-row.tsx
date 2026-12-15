@@ -3,7 +3,14 @@
 import { memo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { BookOpen, NotebookPen } from 'lucide-react';
-import { TASK_STRIKE_STYLE, TaskCheckbox } from '@/components/ui/task-list';
+import {
+  TASK_FLICK,
+  TASK_NUDGE_TRANSITION,
+  TASK_STRIKE_STYLE,
+  TASK_STRIKE_TRANSITION,
+  TaskCheckbox,
+  useTaskCheckStage,
+} from '@/components/ui/task-list';
 import { PlatformLogo } from '@/lib/platforms/logos';
 import { RecallStatusPill } from './recall-status-pill';
 import { resolveResourcePlatform, YouTubeIcon } from './sheet-icons';
@@ -44,6 +51,8 @@ export const SheetProblemRow = memo(function SheetProblemRow({
 }: SheetProblemRowProps) {
   const reducedMotion = useReducedMotion() ?? false;
   const isCompleted = Boolean(state?.completed);
+  const { filled, struck, nudging, onDrawn, onStruck, onFlicked } =
+    useTaskCheckStage(isCompleted);
   const hasNotes = Boolean(state?.notes && state.notes.trim().length > 0);
   const practiceUrl = item.links.practiceUrl || item.links.tufUrl || '#';
   const resolvedPlatform = resolveResourcePlatform(item.platform, item.links.practiceUrl);
@@ -51,22 +60,35 @@ export const SheetProblemRow = memo(function SheetProblemRow({
 
   return (
     <div
-      className="group flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-[var(--table-border)] px-3 py-2 transition-colors duration-150 last:border-b-0 hover:bg-[var(--table-row-hover)] sm:flex-nowrap sm:px-4"
+      className="group flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-[var(--table-border)] px-3 py-2 transition-colors duration-200 last:border-b-0 hover:bg-[var(--table-row-hover)] sm:flex-nowrap sm:px-4"
       style={{
-        background: isCompleted ? 'color-mix(in srgb, var(--table-row-hover) 50%, transparent)' : undefined,
+        background: struck ? 'color-mix(in srgb, var(--table-row-hover) 50%, transparent)' : undefined,
       }}
     >
       {/* Left: RareUI TaskList Checkmark + Title + Minimal Difficulty Tag + Subtle Meta */}
-      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         <TaskCheckbox
           checked={isCompleted}
+          filled={filled}
+          onDrawn={onDrawn}
           onChange={() => onToggleDone(item, !isCompleted)}
           title={`Mark ${item.title} as ${isCompleted ? 'incomplete' : 'completed'}`}
-          size={18}
+          size={20}
           accent="#F7981E"
         />
 
-        <div className="flex min-w-0 flex-1 items-center gap-2">
+        <motion.div
+          animate={{ x: nudging ? TASK_FLICK : 0 }}
+          transition={
+            reducedMotion
+              ? { duration: 0 }
+              : nudging
+                ? TASK_NUDGE_TRANSITION
+                : { duration: 0 }
+          }
+          onAnimationComplete={onFlicked}
+          className="flex min-w-0 flex-1 items-center gap-2"
+        >
           <a
             href={practiceUrl}
             target="_blank"
@@ -74,19 +96,16 @@ export const SheetProblemRow = memo(function SheetProblemRow({
             data-inline-link
             className="truncate text-[13.5px] font-medium transition-colors duration-300 hover:underline"
             style={{
-              color: isCompleted ? 'var(--text-muted)' : 'var(--text-strong)',
+              color: struck ? 'var(--text-muted)' : 'var(--text-strong)',
             }}
             title={item.title}
           >
             <motion.span
               style={TASK_STRIKE_STYLE}
               initial={false}
-              animate={{ backgroundSize: `${isCompleted ? 100 : 0}% 1.5px` }}
-              transition={
-                reducedMotion
-                  ? { duration: 0 }
-                  : { duration: 0.34, ease: [0.65, 0, 0.35, 1] }
-              }
+              animate={{ backgroundSize: `${struck ? 100 : 0}% 1.5px` }}
+              transition={reducedMotion ? { duration: 0 } : TASK_STRIKE_TRANSITION}
+              onAnimationComplete={onStruck}
             >
               {item.title}
             </motion.span>
@@ -122,7 +141,7 @@ export const SheetProblemRow = memo(function SheetProblemRow({
               TUF+
             </span>
           )}
-        </div>
+        </motion.div>
       </div>
 
       {/* Right: Fixed-Column Resource Rail (YouTube | Platform | Editorial | Notes | Recall) */}

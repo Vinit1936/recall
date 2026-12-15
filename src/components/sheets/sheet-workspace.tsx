@@ -1,6 +1,13 @@
 'use client';
 
-import { useCallback, useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react';
+import {
+  startTransition,
+  useCallback,
+  useDeferredValue,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import Link from 'next/link';
 import useSWR, { useSWRConfig } from 'swr';
 import {
@@ -245,8 +252,14 @@ export function SheetWorkspace({
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
   const [hideTheory, setHideTheory] = useState(false);
 
+  const statusFilterState = statusFilter === 'ALL' ? null : effectiveUserStateByKey;
+
   const filteredSections = useMemo<NormalizedSection[]>(() => {
     const q = deferredSearch.trim().toLowerCase();
+    if (!q && difficultyFilter === 'ALL' && !statusFilterState && !hideTheory) {
+      return sheet.sections;
+    }
+
     const out: NormalizedSection[] = [];
 
     for (const sec of sheet.sections) {
@@ -256,11 +269,13 @@ export function SheetWorkspace({
           if (hideTheory && item.kind === 'learning') return false;
           if (difficultyFilter !== 'ALL' && item.difficulty !== difficultyFilter) return false;
 
-          const st = effectiveUserStateByKey[item.canonicalKey];
-          if (statusFilter === 'TODO' && st?.completed) return false;
-          if (statusFilter === 'UNTRACKED' && (st?.tracked || item.kind === 'learning')) return false;
-          if (statusFilter === 'DUE' && !st?.isDue) return false;
-          if (statusFilter === 'MASTERED' && st?.status !== 'MASTERED') return false;
+          if (statusFilterState) {
+            const st = statusFilterState[item.canonicalKey];
+            if (statusFilter === 'TODO' && st?.completed) return false;
+            if (statusFilter === 'UNTRACKED' && (st?.tracked || item.kind === 'learning')) return false;
+            if (statusFilter === 'DUE' && !st?.isDue) return false;
+            if (statusFilter === 'MASTERED' && st?.status !== 'MASTERED') return false;
+          }
 
           if (q) {
             const haystack = `${item.title} ${item.topic} ${item.patterns.join(' ')} ${(item.companies || []).join(' ')} ${item.problemNumber}`.toLowerCase();
@@ -283,8 +298,8 @@ export function SheetWorkspace({
     deferredSearch,
     difficultyFilter,
     statusFilter,
+    statusFilterState,
     hideTheory,
-    effectiveUserStateByKey,
   ]);
 
   // Open sections & subsections state: remembers user's previous choices per sheet (zero hydration mismatch)
@@ -444,19 +459,21 @@ export function SheetWorkspace({
         if (!res.ok) throw new Error('Failed to save progress');
         const json = await res.json();
 
-        await mutate(
-          (current) => {
-            if (!current) return current;
-            return {
-              ...current,
-              userStateByKey: {
-                ...current.userStateByKey,
-                [item.canonicalKey]: json.state,
-              },
-            };
-          },
-          { revalidate: false }
-        );
+        startTransition(() => {
+          void mutate(
+            (current) => {
+              if (!current) return current;
+              return {
+                ...current,
+                userStateByKey: {
+                  ...current.userStateByKey,
+                  [item.canonicalKey]: json.state,
+                },
+              };
+            },
+            { revalidate: false }
+          );
+        });
 
         if (shouldAutoTrack) {
           toast.success(`Added "${item.title}" to Recall (+3d)`);
@@ -493,19 +510,21 @@ export function SheetWorkspace({
         if (!res.ok) throw new Error('Track failed');
         const json = await res.json();
 
-        await mutate(
-          (current) => {
-            if (!current) return current;
-            return {
-              ...current,
-              userStateByKey: {
-                ...current.userStateByKey,
-                [item.canonicalKey]: json.state,
-              },
-            };
-          },
-          { revalidate: false }
-        );
+        startTransition(() => {
+          void mutate(
+            (current) => {
+              if (!current) return current;
+              return {
+                ...current,
+                userStateByKey: {
+                  ...current.userStateByKey,
+                  [item.canonicalKey]: json.state,
+                },
+              };
+            },
+            { revalidate: false }
+          );
+        });
 
         toast.success(`Added "${item.title}" to Recall`);
         revalidateRecallCaches();

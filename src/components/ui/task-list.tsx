@@ -8,16 +8,56 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const;
 
 const POP_SCALE = [1, 1.08, 1];
+export const TASK_FLICK = [0, 6, -1.5, 0];
 const FLICK = [0, 8, -2, 0];
 const FLICK_TIMES = [0, 0.35, 0.7, 1];
 
 const FILL: Transition = { duration: 0.24, ease: EASE_OUT };
 const POP: Transition = { duration: 0.34, ease: EASE_OUT, times: [0, 0.4, 1] };
 const TICK: Transition = { duration: 0.22, ease: EASE_OUT, delay: 0.06 };
+export const TASK_STRIKE_TRANSITION: Transition = { duration: 0.36, ease: EASE_IN_OUT };
+export const TASK_NUDGE_TRANSITION: Transition = { duration: 0.28, ease: EASE_OUT, times: FLICK_TIMES };
 const STRIKE: Transition = { duration: 0.38, ease: EASE_IN_OUT };
 const NUDGE: Transition = { duration: 0.3, ease: EASE_OUT, times: FLICK_TIMES };
 const REORDER: Transition = { type: "spring", stiffness: 320, damping: 30 };
 const INSTANT: Transition = { duration: 0 };
+
+/** Choreographs RareUI's multi-beat tick -> strike -> nudge (and reverse) sequence. */
+export function useTaskCheckStage(
+  done: boolean,
+  callbacks?: { onSettled?: () => void; onReverted?: () => void },
+) {
+  const [stage, setStage] = useState<Stage>(done ? STAGE.settled : STAGE.idle);
+  const [was, setWas] = useState(done);
+
+  if (was !== done) {
+    setWas(done);
+    setStage(done ? STAGE.tick : STAGE.unstrike);
+  }
+
+  return {
+    stage,
+    filled: FILLED.includes(stage),
+    struck: STRUCK.includes(stage),
+    nudging: stage === STAGE.nudge,
+    onDrawn: () => {
+      if (stage === STAGE.tick) setStage(STAGE.strike);
+      if (stage === STAGE.untick) {
+        setStage(STAGE.idle);
+        callbacks?.onReverted?.();
+      }
+    },
+    onStruck: () => {
+      if (stage === STAGE.strike) setStage(STAGE.nudge);
+      if (stage === STAGE.unstrike) setStage(STAGE.untick);
+    },
+    onFlicked: () => {
+      if (stage !== STAGE.nudge) return;
+      setStage(STAGE.settled);
+      callbacks?.onSettled?.();
+    },
+  };
+}
 
 // Dashes divide the circumference so the ring closes without a seam
 const RING_R = 11;
@@ -104,7 +144,7 @@ export function TaskCheck({
       width={sizePx}
       height={sizePx}
       className={cn(
-        "shrink-0 text-neutral-400/70 transition-colors duration-150 group-hover/check:text-neutral-600 dark:text-neutral-600 dark:group-hover/check:text-neutral-400",
+        "shrink-0 overflow-visible text-neutral-400/75 transition-colors duration-150 group-hover/check:text-neutral-600 dark:text-neutral-600 dark:group-hover/check:text-neutral-400",
         sizePx === undefined ? SIZES[size].check : undefined,
         className,
       )}
@@ -153,7 +193,9 @@ export function TaskCheck({
 
 export type TaskCheckboxProps = {
   checked: boolean;
+  filled?: boolean;
   onChange: (event: MouseEvent<HTMLButtonElement>) => void;
+  onDrawn?: () => void;
   title?: string;
   size?: number;
   accent?: string;
@@ -163,9 +205,11 @@ export type TaskCheckboxProps = {
 /** Standalone RareUI animated circular checkmark control matching Recall's theme. */
 export function TaskCheckbox({
   checked,
+  filled,
   onChange,
+  onDrawn,
   title,
-  size = 18,
+  size = 20,
   accent = "#F7981E",
   className,
 }: TaskCheckboxProps) {
@@ -184,12 +228,12 @@ export function TaskCheckbox({
         onChange(e);
       }}
       className={cn(
-        "group/check inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full p-0.5 transition-transform duration-150 active:scale-95",
+        "group/check inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full",
         FOCUS,
         className,
       )}
     >
-      <TaskCheck filled={checked} sizePx={size} />
+      <TaskCheck filled={filled ?? checked} sizePx={size} onDrawn={onDrawn} />
     </button>
   );
 }
@@ -262,32 +306,8 @@ export function TaskItem({
   const [own, setOwn] = useState(defaultChecked);
   const done = checked ?? own;
 
-  const [stage, setStage] = useState<Stage>(done ? STAGE.settled : STAGE.idle);
-  const [was, setWas] = useState(done);
-
-  if (was !== done) {
-    setWas(done);
-    setStage(done ? STAGE.tick : STAGE.unstrike);
-  }
-
-  const onDrawn = () => {
-    if (stage === STAGE.tick) setStage(STAGE.strike);
-    if (stage === STAGE.untick) {
-      setStage(STAGE.idle);
-      onReverted?.();
-    }
-  };
-
-  const onStruck = () => {
-    if (stage === STAGE.strike) setStage(STAGE.nudge);
-    if (stage === STAGE.unstrike) setStage(STAGE.untick);
-  };
-
-  const onFlicked = () => {
-    if (stage !== STAGE.nudge) return;
-    setStage(STAGE.settled);
-    onSettled?.();
-  };
+  const { filled, struck, nudging, onDrawn, onStruck, onFlicked } =
+    useTaskCheckStage(done, { onSettled, onReverted });
 
   return (
     <motion.button
@@ -302,8 +322,8 @@ export function TaskItem({
         if (checked === undefined) setOwn(!done);
         onCheckedChange?.(!done);
       }}
-      animate={{ x: stage === STAGE.nudge ? FLICK : 0 }}
-      transition={stage === STAGE.nudge ? timing(NUDGE) : INSTANT}
+      animate={{ x: nudging ? FLICK : 0 }}
+      transition={nudging ? timing(NUDGE) : INSTANT}
       onAnimationComplete={onFlicked}
       className={cn(
         "group/check flex w-fit max-w-full cursor-pointer items-start text-left transition-[filter,box-shadow] duration-300",
@@ -314,10 +334,10 @@ export function TaskItem({
       )}
       {...props}
     >
-      <TaskCheck filled={FILLED.includes(stage)} size={size} onDrawn={onDrawn} />
+      <TaskCheck filled={filled} size={size} onDrawn={onDrawn} />
       <TaskLabel
         label={label}
-        struck={STRUCK.includes(stage)}
+        struck={struck}
         size={size}
         onStruck={onStruck}
       />

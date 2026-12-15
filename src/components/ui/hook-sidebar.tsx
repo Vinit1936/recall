@@ -50,7 +50,7 @@ const Rail = ({
   const reduced = useReducedMotion();
   const travel = reduced
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 280, damping: 30, mass: 0.8 };
+    : { type: "spring" as const, stiffness: 420, damping: 34, mass: 0.7 };
   const targetOpacity = visible && y !== null ? 1 : 0;
 
   return (
@@ -60,7 +60,7 @@ const Rail = ({
       style={{ color }}
       animate={{ opacity: targetOpacity }}
       exit={{ opacity: 0 }}
-      transition={reduced ? { duration: 0 } : { duration: 0.16, ease: "easeOut" }}
+      transition={reduced ? { duration: 0 } : { duration: 0.14, ease: "easeOut" }}
       className={cn("pointer-events-none absolute inset-0", className)}
     >
       <motion.span
