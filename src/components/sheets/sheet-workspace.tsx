@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import useSWR, { useSWRConfig } from 'swr';
 import {
@@ -273,62 +273,13 @@ export function SheetWorkspace({
     }
   };
 
-  // HookSidebar scroll-spy & jump
+  // HookSidebar active section (updates only when user clicks a section; hover shows white dotted rail)
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
-  const ignoreSpyUntilRef = useRef(0);
-
-  useEffect(() => {
-    if (filteredSections.length === 0) return;
-
-    let rafId = 0;
-    const updateActive = () => {
-      rafId = 0;
-      if (Date.now() < ignoreSpyUntilRef.current) return;
-
-      if (window.scrollY < 60) {
-        setActiveSectionIdx(0);
-        return;
-      }
-
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
-      if (atBottom) {
-        setActiveSectionIdx(filteredSections.length - 1);
-        return;
-      }
-
-      const threshold = 140;
-      let nextIdx = 0;
-      for (let i = 0; i < filteredSections.length; i++) {
-        const el = document.getElementById(filteredSections[i].id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= threshold) {
-          nextIdx = i;
-        } else {
-          break;
-        }
-      }
-      setActiveSectionIdx(nextIdx);
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateActive);
-      }
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [filteredSections]);
 
   const handleJumpToSection = useCallback(
     (idx: number) => {
       const sec = filteredSections[idx];
       if (!sec) return;
-      ignoreSpyUntilRef.current = Date.now() + 850;
       setActiveSectionIdx(idx);
       if (!openSectionIds.includes(sec.id)) {
         const next = [...openSectionIds, sec.id];
@@ -936,7 +887,7 @@ export function SheetWorkspace({
               <HookSidebar
                 label="Sections"
                 items={hookSidebarItems}
-                value={activeSectionIdx}
+                value={Math.min(activeSectionIdx, Math.max(0, hookSidebarItems.length - 1))}
                 onChange={handleJumpToSection}
                 color="#F7981E"
                 dashed

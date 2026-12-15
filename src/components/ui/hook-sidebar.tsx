@@ -192,7 +192,7 @@ export function HookSidebar({
           y={hoverY}
           visible={(pointerInside || focusInside) && hoverIndex !== activeIndex}
           dashed={dashed}
-          className="text-foreground/30"
+          className="text-foreground/45"
         />
         <Rail
           y={activeY}
