@@ -9,7 +9,7 @@
   "pairedVersionLabel": "Classic (455)",
   "description": "Complete step-by-step DSA roadmap from basics to advanced DP & Graphs, with video lectures, articles, and LeetCode links.",
   "sourceUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
-  "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
   "stats": {
     "totalItems": 495,
     "problemCount": 453,
@@ -18,7 +18,7 @@
     "mediumCount": 292,
     "hardCount": 71,
     "youtubeCount": 405,
-    "editorialCount": 373,
+    "editorialCount": 374,
     "leetcodeCount": 289
   },
   "sections": [
@@ -1905,7 +1905,7 @@
               ],
               "isPremiumOnSource": true,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/#:~:text=Input%3A%20nums%20%3D%20%5B2%2C,no%20rotation)%20to%20make%20nums.",
+                "practiceUrl": "https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-if-the-array-is-sorted-ii",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/check-if-an-array-is-sorted-in-ascending-order",
                 "youtubeUrl": "https://www.youtube.com/watch?v=37E9ckMDdTk&t=17224s"
@@ -3291,7 +3291,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/floor-and-ceil-in-sorted-array",
                 "tufUrl": "https://takeuforward.org/practice/dsa/floor-and-ceil-in-sorted-array",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/arrays/floor-and-ceil-in-sorted-array/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=6zhGS79oQ4k"
               }
             },
@@ -10698,7 +10698,7 @@
               ],
               "isPremiumOnSource": true,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/discuss/766485/kosaraju-algorithm-on",
+                "practiceUrl": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/kosaraju's-algorithm",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/kosarajus-algorithm",
                 "youtubeUrl": "https://www.youtube.com/watch?v=V8qIqJxCioo"
@@ -12393,7 +12393,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/repeated-string-match/discuss/416144/Rabin-Karp-algorithm-C%2B%2B-implementation",
+                "practiceUrl": "https://leetcode.com/problems/repeated-string-match/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm",
                 "editorialUrl": null,
                 "youtubeUrl": null

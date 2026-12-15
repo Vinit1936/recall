@@ -9,16 +9,16 @@
   "pairedVersionLabel": "New 180 (179)",
   "description": "The classic 191-question Striver SDE Sheet across 27 focused sections with direct LeetCode/GFG links and video solutions.",
   "sourceUrl": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
-  "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
   "stats": {
     "totalItems": 191,
     "problemCount": 191,
     "learningCount": 0,
-    "easyCount": 34,
-    "mediumCount": 138,
-    "hardCount": 19,
+    "easyCount": 44,
+    "mediumCount": 116,
+    "hardCount": 31,
     "youtubeCount": 189,
-    "editorialCount": 136,
+    "editorialCount": 170,
     "leetcodeCount": 127
   },
   "sections": [
@@ -328,10 +328,10 @@
               "kind": "problem",
               "title": "Repeat and Missing Number",
               "platform": "GFG",
-              "problemNumber": 213960,
+              "problemNumber": 702678,
               "slug": "find-missing-and-repeating2512",
-              "difficulty": "MEDIUM",
-              "topic": "Arrays",
+              "difficulty": "EASY",
+              "topic": "Bit Magic",
               "patterns": [
                 "Arrays Part-II"
               ],
@@ -339,7 +339,7 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/find-missing-and-repeating2512/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/find-a-repeating-and-a-missing-number/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=5nMGY4VUoRY"
               }
             },
@@ -349,7 +349,7 @@
               "kind": "problem",
               "title": "Inversion of Array",
               "platform": "GFG",
-              "problemNumber": 1004,
+              "problemNumber": 701226,
               "slug": "inversion-of-array-1587115620",
               "difficulty": "MEDIUM",
               "topic": "Arrays",
@@ -360,9 +360,18 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/inversion-count-in-array-using-merge-sort/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=kQ1mJlwW-c0"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Amazon",
+                "Microsoft",
+                "MakeMyTrip",
+                "Adobe",
+                "BankBazaar",
+                "Myntra"
+              ]
             }
           ]
         }
@@ -637,7 +646,7 @@
               "kind": "problem",
               "title": "Longest subarray with 0 sum",
               "platform": "GFG",
-              "problemNumber": 635141,
+              "problemNumber": 700254,
               "slug": "largest-subarray-with-0-sum",
               "difficulty": "MEDIUM",
               "topic": "Arrays",
@@ -648,9 +657,15 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/largest-subarray-with-0-sum/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/find-the-largest-subarray-with-0-sum/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=xmguZ6GbatA"
-              }
+              },
+              "companies": [
+                "Amazon",
+                "Microsoft",
+                "MakeMyTrip",
+                "NPCI"
+              ]
             },
             {
               "id": "striver-sde-classic:count-number-of-subarrays-with-given-xor",
@@ -1048,7 +1063,7 @@
               "kind": "problem",
               "title": "Flattening of a linked list",
               "platform": "GFG",
-              "problemNumber": 349014,
+              "problemNumber": 700192,
               "slug": "flattening-a-linked-list",
               "difficulty": "MEDIUM",
               "topic": "Linked List",
@@ -1059,9 +1074,19 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/flattening-a-linked-list/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/flattening-a-linked-list/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=ysytSSXpAI0"
-              }
+              },
+              "companies": [
+                "Paytm",
+                "Flipkart",
+                "Amazon",
+                "Microsoft",
+                "Snapdeal",
+                "24*7 Innovation Labs",
+                "Payu",
+                "Visa"
+              ]
             }
           ]
         }
@@ -1272,10 +1297,10 @@
               "kind": "problem",
               "title": "Minimum number of platforms required for a railway",
               "platform": "GFG",
-              "problemNumber": 372388,
+              "problemNumber": 701368,
               "slug": "minimum-platforms-1587115620",
               "difficulty": "MEDIUM",
-              "topic": "Greedy Algorithm",
+              "topic": "Arrays",
               "patterns": [
                 "Greedy Algorithm"
               ],
@@ -1283,10 +1308,20 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/minimum-platforms-1587115620/1#",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-number-of-platforms-required-for-a-railway",
-                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/minimum-platforms-required-for-a-railway-station",
+                "editorialUrl": "https://www.geeksforgeeks.org/minimum-number-platforms-required-railwaybus-station/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=dxVcMDI7vyI",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=AsGzwR_FWok"
-              }
+              },
+              "companies": [
+                "Paytm",
+                "Amazon",
+                "Microsoft",
+                "D-E-Shaw",
+                "Hike",
+                "Walmart",
+                "Adobe",
+                "Google"
+              ]
             },
             {
               "id": "striver-sde-classic:job-sequencing-problem-1587115620",
@@ -1294,10 +1329,10 @@
               "kind": "problem",
               "title": "Job sequencing Problem",
               "platform": "GFG",
-              "problemNumber": 315661,
+              "problemNumber": 701367,
               "slug": "job-sequencing-problem-1587115620",
               "difficulty": "MEDIUM",
-              "topic": "Greedy Algorithm",
+              "topic": "Greedy",
               "patterns": [
                 "Greedy Algorithm"
               ],
@@ -1305,10 +1340,16 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1#",
                 "tufUrl": "https://takeuforward.org/practice/dsa/job-sequencing-problem",
-                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/job-sequencing-problem",
+                "editorialUrl": "https://www.geeksforgeeks.org/job-sequencing-problem-using-disjoint-set/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=LjPx4wQaRIs",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=QbwltemZbRg"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Accolite",
+                "Microsoft",
+                "NPCI"
+              ]
             },
             {
               "id": "striver-sde-classic:fractional-knapsack-1587115620",
@@ -1316,21 +1357,24 @@
               "kind": "problem",
               "title": "Fractional Knapsack Problem",
               "platform": "GFG",
-              "problemNumber": 393288,
+              "problemNumber": 701365,
               "slug": "fractional-knapsack-1587115620",
-              "difficulty": "MEDIUM",
-              "topic": "Greedy Algorithm",
+              "difficulty": "EASY",
+              "topic": "Greedy",
               "patterns": [
                 "Greedy Algorithm"
               ],
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/fractional-knapsack",
-                "editorialUrl": "https://takeuforward.org/data-structure/fractional-knapsack-problem-greedy-approach/",
+                "tufUrl": "https://takeuforward.org/data-structure/fractional-knapsack-problem-greedy-approach/",
+                "editorialUrl": "https://www.geeksforgeeks.org/fractional-knapsack-problem/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=F_DDzYnxO14",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=1ibsQrnuEEg"
-              }
+              },
+              "companies": [
+                "Microsoft"
+              ]
             },
             {
               "id": "striver-sde-classic:find-minimum-number-of-coins-that-make-a-change",
@@ -1348,7 +1392,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://www.geeksforgeeks.org/find-minimum-number-of-coins-that-make-a-change/",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/minimum-coins",
+                "tufUrl": "https://takeuforward.org/data-structure/find-minimum-number-of-coins/",
                 "editorialUrl": "https://takeuforward.org/data-structure/find-minimum-number-of-coins/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=mVg9CfJvayM"
               }
@@ -1392,7 +1436,7 @@
               "kind": "problem",
               "title": "Subset Sums",
               "platform": "GFG",
-              "problemNumber": 851390,
+              "problemNumber": 704723,
               "slug": "subset-sums2234",
               "difficulty": "MEDIUM",
               "topic": "Recursion",
@@ -1403,7 +1447,7 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/subset-sums2234/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/print-sums-subsets-given-set/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=rYkfBRtMJr8"
               }
             },
@@ -1648,10 +1692,10 @@
               "kind": "problem",
               "title": "M coloring Problem",
               "platform": "GFG",
-              "problemNumber": 779065,
+              "problemNumber": 701374,
               "slug": "m-coloring-problem-1587115620",
               "difficulty": "MEDIUM",
-              "topic": "Recursion & Backtracking",
+              "topic": "Backtracking",
               "patterns": [
                 "Recursion & Backtracking"
               ],
@@ -1659,9 +1703,12 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1#",
                 "tufUrl": "https://takeuforward.org/practice/dsa/m-coloring-problem",
-                "editorialUrl": "https://takeuforward.org/data-structure/m-coloring-problem/",
+                "editorialUrl": "https://www.geeksforgeeks.org/m-coloring-problem/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=wuVwUK25Rfc"
-              }
+              },
+              "companies": [
+                "Amazon"
+              ]
             },
             {
               "id": "striver-sde-classic:rat-in-a-maze-problem",
@@ -1669,10 +1716,10 @@
               "kind": "problem",
               "title": "Rat in a Maze",
               "platform": "GFG",
-              "problemNumber": 687974,
+              "problemNumber": 700408,
               "slug": "rat-in-a-maze-problem",
               "difficulty": "MEDIUM",
-              "topic": "Recursion & Backtracking",
+              "topic": "Backtracking",
               "patterns": [
                 "Recursion & Backtracking"
               ],
@@ -1680,18 +1727,22 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/rat-in-a-maze",
-                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/rat-in-a-maze",
+                "editorialUrl": "https://www.geeksforgeeks.org/rat-in-a-maze/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=bLGZhJlt4y0"
-              }
+              },
+              "companies": [
+                "Amazon",
+                "Microsoft"
+              ]
             },
             {
-              "id": "striver-sde-classic:word-break-print-all-ways",
-              "canonicalKey": "other:word-break-print-all-ways",
+              "id": "striver-sde-classic:983635",
+              "canonicalKey": "codingninjas:983635",
               "kind": "problem",
               "title": "Word Break (print all ways)",
-              "platform": "OTHER",
-              "problemNumber": 380542,
-              "slug": "word-break-print-all-ways",
+              "platform": "CODINGNINJAS",
+              "problemNumber": 917120,
+              "slug": "983635",
               "difficulty": "MEDIUM",
               "topic": "Recursion & Backtracking",
               "patterns": [
@@ -1699,7 +1750,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://bit.ly/3FxgW92",
+                "practiceUrl": "https://www.codingninjas.com/codestudio/problems/983635",
                 "tufUrl": null,
                 "editorialUrl": null,
                 "youtubeUrl": "https://www.youtube.com/watch?v=LmHWIsBQBU4"
@@ -1718,13 +1769,13 @@
           "title": "__flat__",
           "items": [
             {
-              "id": "striver-sde-classic:the-n-th-root-of-an-integer",
-              "canonicalKey": "other:the-n-th-root-of-an-integer",
+              "id": "striver-sde-classic:1062679",
+              "canonicalKey": "codingninjas:1062679",
               "kind": "problem",
               "title": "The N-th root of an integer",
-              "platform": "OTHER",
-              "problemNumber": 441472,
-              "slug": "the-n-th-root-of-an-integer",
+              "platform": "CODINGNINJAS",
+              "problemNumber": 366786,
+              "slug": "1062679",
               "difficulty": "MEDIUM",
               "topic": "Binary Search",
               "patterns": [
@@ -1732,7 +1783,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://bit.ly/3rj7Ib1",
+                "practiceUrl": "https://www.codingninjas.com/codestudio/problems/1062679",
                 "tufUrl": null,
                 "editorialUrl": null,
                 "youtubeUrl": "https://www.youtube.com/watch?v=WjpswYrS2nY"
@@ -1746,7 +1797,7 @@
               "platform": "OTHER",
               "problemNumber": 550209,
               "slug": "matrix-median",
-              "difficulty": "MEDIUM",
+              "difficulty": "HARD",
               "topic": "Binary Search",
               "patterns": [
                 "Binary Search"
@@ -1851,10 +1902,10 @@
               "kind": "problem",
               "title": "K-th element of two sorted arrays",
               "platform": "GFG",
-              "problemNumber": 122112,
+              "problemNumber": 703253,
               "slug": "k-th-element-of-two-sorted-array1317",
               "difficulty": "MEDIUM",
-              "topic": "Binary Search",
+              "topic": "Arrays",
               "patterns": [
                 "Binary Search"
               ],
@@ -1862,9 +1913,14 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array1317/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/k-th-element-two-sorted-arrays/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=nv7F4PiLUzo"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Microsoft",
+                "NPCI"
+              ]
             },
             {
               "id": "striver-sde-classic:allocate-minimum-number-of-pages",
@@ -1895,7 +1951,7 @@
               "platform": "OTHER",
               "problemNumber": 219493,
               "slug": "aggressive-cows",
-              "difficulty": "MEDIUM",
+              "difficulty": "HARD",
               "topic": "Binary Search",
               "patterns": [
                 "Binary Search"
@@ -1926,10 +1982,10 @@
               "kind": "problem",
               "title": "Max heap, Min Heap Implementation",
               "platform": "GFG",
-              "problemNumber": 261250,
+              "problemNumber": 700240,
               "slug": "operations-on-binary-min-heap",
               "difficulty": "MEDIUM",
-              "topic": "Heaps",
+              "topic": "Heap",
               "patterns": [
                 "Heaps"
               ],
@@ -1937,9 +1993,17 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/operations-on-binary-min-heap/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/binary-heap/",
                 "youtubeUrl": null
-              }
+              },
+              "companies": [
+                "Amazon",
+                "Microsoft",
+                "Samsung",
+                "Ola Cabs",
+                "Walmart",
+                "Synopsys"
+              ]
             },
             {
               "id": "striver-sde-classic:kth-largest-element-in-an-array",
@@ -2027,14 +2091,14 @@
               ]
             },
             {
-              "id": "striver-sde-classic:merge-k-sorted-arrays",
-              "canonicalKey": "codingninjas:merge-k-sorted-arrays",
+              "id": "striver-sde-classic:merge-k-sorted-arrays-975379",
+              "canonicalKey": "codingninjas:merge-k-sorted-arrays-975379",
               "kind": "problem",
               "title": "Merge K sorted arrays",
               "platform": "CODINGNINJAS",
-              "problemNumber": 768317,
-              "slug": "merge-k-sorted-arrays",
-              "difficulty": "MEDIUM",
+              "problemNumber": 437038,
+              "slug": "merge-k-sorted-arrays_975379",
+              "difficulty": "HARD",
               "topic": "Heaps",
               "patterns": [
                 "Heaps"
@@ -2097,10 +2161,10 @@
               "kind": "problem",
               "title": "Implement Stack Using Arrays",
               "platform": "GFG",
-              "problemNumber": 922448,
+              "problemNumber": 700208,
               "slug": "implement-stack-using-array",
-              "difficulty": "MEDIUM",
-              "topic": "Stack & Queue",
+              "difficulty": "EASY",
+              "topic": "Arrays",
               "patterns": [
                 "Stack & Queue Part-I"
               ],
@@ -2108,10 +2172,17 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/implement-stack-using-array/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-stack-using-arrays",
-                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/implement-a-stack-using-an-array",
+                "editorialUrl": "https://www.geeksforgeeks.org/implement-stack-using-array/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=GYptUgnIM_I",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
-              }
+              },
+              "companies": [
+                "FactSet",
+                "Visa",
+                "Goldman Sachs",
+                "Qualcomm",
+                "Kritikal Solutions"
+              ]
             },
             {
               "id": "striver-sde-classic:implement-queue-using-array",
@@ -2119,10 +2190,10 @@
               "kind": "problem",
               "title": "Implement Queue Using Arrays",
               "platform": "GFG",
-              "problemNumber": 423143,
+              "problemNumber": 700211,
               "slug": "implement-queue-using-array",
-              "difficulty": "MEDIUM",
-              "topic": "Stack & Queue",
+              "difficulty": "EASY",
+              "topic": "Arrays",
               "patterns": [
                 "Stack & Queue Part-I"
               ],
@@ -2130,10 +2201,14 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/implement-queue-using-array/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-queue-using-arrays",
-                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/implement-a-queue-using-an-array",
+                "editorialUrl": "https://www.geeksforgeeks.org/introduction-to-circular-queue/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=M6GnoUDpqEE",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
-              }
+              },
+              "companies": [
+                "Amazon",
+                "Goldman Sachs"
+              ]
             },
             {
               "id": "striver-sde-classic:implement-stack-using-queues",
@@ -2239,10 +2314,10 @@
               "kind": "problem",
               "title": "Sort a Stack",
               "platform": "GFG",
-              "problemNumber": 775951,
+              "problemNumber": 700469,
               "slug": "sort-a-stack",
               "difficulty": "MEDIUM",
-              "topic": "Stack & Queue",
+              "topic": "Recursion",
               "patterns": [
                 "Stack & Queue Part-I"
               ],
@@ -2250,9 +2325,18 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/sort-a-stack/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/sort-a-stack-using-recursion/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=MOGBRkkOhkY"
-              }
+              },
+              "companies": [
+                "Amazon",
+                "Microsoft",
+                "Goldman Sachs",
+                "Intuit",
+                "Yahoo",
+                "IBM",
+                "Kuliza"
+              ]
             }
           ]
         }
@@ -2457,10 +2541,10 @@
               "kind": "problem",
               "title": "Find the maximum of minimums of every window size",
               "platform": "GFG",
-              "problemNumber": 371691,
+              "problemNumber": 701344,
               "slug": "maximum-of-minimum-for-every-window-size3453",
-              "difficulty": "MEDIUM",
-              "topic": "Stack & Queue",
+              "difficulty": "HARD",
+              "topic": "sliding-window",
               "patterns": [
                 "Stack & Queue Part-II"
               ],
@@ -2468,9 +2552,15 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/maximum-of-minimum-for-every-window-size3453/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/find-the-maximum-of-minimums-for-every-window-size-in-a-given-array/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=CK8PIAF-m2E"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Amazon",
+                "Microsoft",
+                "NPCI"
+              ]
             },
             {
               "id": "striver-sde-classic:the-celebrity-problem",
@@ -2487,8 +2577,8 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/accounts/login/?next=/problems/find-the-celebrity/",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/celebrity-problem",
+                "practiceUrl": "https://leetcode.com/accounts/login/?next=%2Fproblems%2Ffind-the-celebrity%2F",
+                "tufUrl": "https://takeuforward.org/practice/dsa/celebrity-problem",
                 "editorialUrl": null,
                 "youtubeUrl": "https://www.youtube.com/watch?v=CiiXBvrX-5A",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=cEadsbTeze4"
@@ -2626,24 +2716,27 @@
             },
             {
               "id": "striver-sde-classic:31272eef104840f7430ad9fd1d43b434a4b9596b",
-              "canonicalKey": "gfg:31272eef104840f7430ad9fd1d43b434a4b9596b",
+              "canonicalKey": "gfg:search-pattern-rabin-karp-algorithm--141631",
               "kind": "problem",
               "title": "Rabin Karp",
               "platform": "GFG",
-              "problemNumber": 494045,
-              "slug": "31272eef104840f7430ad9fd1d43b434a4b9596b",
-              "difficulty": "MEDIUM",
-              "topic": "String",
+              "problemNumber": 706183,
+              "slug": "search-pattern-rabin-karp-algorithm--141631",
+              "difficulty": "HARD",
+              "topic": "Strings",
               "patterns": [
                 "String Part-I"
               ],
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/31272eef104840f7430ad9fd1d43b434a4b9596b/1",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/rabin-karp-algorithm",
-                "editorialUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm",
+                "editorialUrl": "https://www.geeksforgeeks.org/rabin-karp-algorithm-for-pattern-searching/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=BQ9E-2umSWc"
-              }
+              },
+              "companies": [
+                "Microsoft"
+              ]
             }
           ]
         }
@@ -2674,7 +2767,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/implement-strstr/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/strings/z-function",
                 "youtubeUrl": "https://www.youtube.com/watch?v=cx4MEJZu9kk"
               }
             },
@@ -2684,20 +2777,26 @@
               "kind": "problem",
               "title": "KMP algo / LPS(pi) array",
               "platform": "GFG",
-              "problemNumber": 427275,
+              "problemNumber": 703119,
               "slug": "search-pattern0205",
-              "difficulty": "MEDIUM",
-              "topic": "String",
+              "difficulty": "HARD",
+              "topic": "Strings",
               "patterns": [
                 "String Part-II"
               ],
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/search-pattern0205/1/",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/kmp-algorithm-or-lps-array",
-                "editorialUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array",
+                "editorialUrl": "https://www.geeksforgeeks.org/kmp-algorithm-for-pattern-searching/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=V5-7GzOfADQ"
-              }
+              },
+              "companies": [
+                "Microsoft",
+                "Payu",
+                "MAQ Software",
+                "Oracle"
+              ]
             },
             {
               "id": "striver-sde-classic:minimum-characters-to-be-added-at-front-to-make-string-palindrome",
@@ -2705,10 +2804,10 @@
               "kind": "problem",
               "title": "Minimum characters needed to be inserted in the beginning to make it palindromic",
               "platform": "GFG",
-              "problemNumber": 975411,
+              "problemNumber": 709865,
               "slug": "minimum-characters-to-be-added-at-front-to-make-string-palindrome",
-              "difficulty": "MEDIUM",
-              "topic": "String",
+              "difficulty": "HARD",
+              "topic": "Strings",
               "patterns": [
                 "String Part-II"
               ],
@@ -2716,9 +2815,12 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/minimum-characters-to-be-added-at-front-to-make-string-palindrome/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/minimum-characters-added-front-make-string-palindrome/",
                 "youtubeUrl": null
-              }
+              },
+              "companies": [
+                "NPCI"
+              ]
             },
             {
               "id": "striver-sde-classic:valid-anagram",
@@ -2920,10 +3022,10 @@
               "kind": "problem",
               "title": "Leftview Of Binary Tree",
               "platform": "GFG",
-              "problemNumber": 803048,
+              "problemNumber": 700174,
               "slug": "left-view-of-binary-tree",
-              "difficulty": "MEDIUM",
-              "topic": "Binary Tree",
+              "difficulty": "EASY",
+              "topic": "Tree",
               "patterns": [
                 "Binary Tree Part-I"
               ],
@@ -2931,9 +3033,19 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/left-view-of-binary-tree/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/print-left-view-binary-tree/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=KV4mRzTjlAk"
-              }
+              },
+              "companies": [
+                "Paytm",
+                "Flipkart",
+                "Accolite",
+                "Amazon",
+                "OYO Rooms",
+                "Samsung",
+                "Snapdeal",
+                "MakeMyTrip"
+              ]
             },
             {
               "id": "striver-sde-classic:bottom-view-of-binary-tree",
@@ -2941,20 +3053,29 @@
               "kind": "problem",
               "title": "Bottom View of Binary Tree",
               "platform": "GFG",
-              "problemNumber": 485776,
+              "problemNumber": 700160,
               "slug": "bottom-view-of-binary-tree",
               "difficulty": "MEDIUM",
-              "topic": "Binary Tree",
+              "topic": "Tree",
               "patterns": [
                 "Binary Tree Part-I"
               ],
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/bottom-view-of-bt",
-                "editorialUrl": "https://takeuforward.org/data-structure/bottom-view-of-a-binary-tree/",
+                "tufUrl": "https://takeuforward.org/data-structure/bottom-view-of-a-binary-tree/",
+                "editorialUrl": "https://www.geeksforgeeks.org/bottom-view-binary-tree/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0FtVY6I4pB8"
-              }
+              },
+              "companies": [
+                "Paytm",
+                "Flipkart",
+                "Accolite",
+                "Amazon",
+                "OYO Rooms",
+                "Walmart",
+                "CouponDunia"
+              ]
             },
             {
               "id": "striver-sde-classic:top-view-of-binary-tree",
@@ -2962,29 +3083,35 @@
               "kind": "problem",
               "title": "Top View of Binary Tree",
               "platform": "GFG",
-              "problemNumber": 935847,
+              "problemNumber": 700490,
               "slug": "top-view-of-binary-tree",
               "difficulty": "MEDIUM",
-              "topic": "Binary Tree",
+              "topic": "Tree",
               "patterns": [
                 "Binary Tree Part-I"
               ],
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/top-view-of-bt",
-                "editorialUrl": "https://takeuforward.org/data-structure/top-view-of-a-binary-tree/",
+                "tufUrl": "https://takeuforward.org/data-structure/top-view-of-a-binary-tree/",
+                "editorialUrl": "https://www.geeksforgeeks.org/print-nodes-top-view-binary-tree/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Et9OCDNvJ78"
-              }
+              },
+              "companies": [
+                "Paytm",
+                "Ola Cabs",
+                "Walmart",
+                "NPCI"
+              ]
             },
             {
-              "id": "striver-sde-classic:preorder-inorder-postorder-in-a-single-traversal",
-              "canonicalKey": "other:preorder-inorder-postorder-in-a-single-traversal",
+              "id": "striver-sde-classic:981269",
+              "canonicalKey": "codingninjas:981269",
               "kind": "problem",
               "title": "Preorder inorder postorder in a single traversal",
-              "platform": "OTHER",
-              "problemNumber": 466830,
-              "slug": "preorder-inorder-postorder-in-a-single-traversal",
+              "platform": "CODINGNINJAS",
+              "problemNumber": 993247,
+              "slug": "981269",
               "difficulty": "MEDIUM",
               "topic": "Binary Tree",
               "patterns": [
@@ -2992,7 +3119,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://bit.ly/3rlXpTX",
+                "practiceUrl": "https://www.codingninjas.com/codestudio/problems/981269",
                 "tufUrl": null,
                 "editorialUrl": null,
                 "youtubeUrl": "https://www.youtube.com/watch?v=ySp2epYvgTE"
@@ -3035,8 +3162,8 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://www.interviewbit.com/problems/path-to-given-node/",
-                "tufUrl": null,
-                "editorialUrl": null,
+                "tufUrl": "https://takeuforward.org/data-structure/print-root-to-node-path-in-a-binary-tree/",
+                "editorialUrl": "https://takeuforward.org/data-structure/print-root-to-node-path-in-a-binary-tree/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=fmflMqVOC7k"
               }
             },
@@ -3274,20 +3401,30 @@
               "kind": "problem",
               "title": "Boundary Traversal of Binary Tree",
               "platform": "GFG",
-              "problemNumber": 721434,
+              "problemNumber": 700204,
               "slug": "boundary-traversal-of-binary-tree",
               "difficulty": "MEDIUM",
-              "topic": "Binary Tree",
+              "topic": "Tree",
               "patterns": [
                 "Binary Tree Part-II"
               ],
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/boundary-traversal-of-binary-tree/0",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/boundary-traversal",
-                "editorialUrl": "https://takeuforward.org/data-structure/boundary-traversal-of-a-binary-tree/",
+                "tufUrl": "https://takeuforward.org/data-structure/boundary-traversal-of-a-binary-tree/",
+                "editorialUrl": "https://www.geeksforgeeks.org/boundary-traversal-of-binary-tree/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=0ca1nvR0be4"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Morgan Stanley",
+                "Accolite",
+                "Amazon",
+                "Microsoft",
+                "OYO Rooms",
+                "Samsung",
+                "Snapdeal"
+              ]
             }
           ]
         }
@@ -3429,10 +3566,10 @@
               "kind": "problem",
               "title": "Check if Binary Tree is the mirror of itself or not",
               "platform": "GFG",
-              "problemNumber": 915524,
+              "problemNumber": 700155,
               "slug": "mirror-tree",
-              "difficulty": "MEDIUM",
-              "topic": "Binary Tree",
+              "difficulty": "EASY",
+              "topic": "Tree",
               "patterns": [
                 "Binary Tree Part-III"
               ],
@@ -3440,27 +3577,37 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/mirror-tree/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/write-an-efficient-c-function-to-convert-a-tree-into-its-mirror-tree/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=lLdyqkdFNi0"
-              }
+              },
+              "companies": [
+                "Paytm",
+                "VMWare",
+                "Morgan Stanley",
+                "Accolite",
+                "Amazon",
+                "Microsoft",
+                "Samsung",
+                "Snapdeal"
+              ]
             },
             {
-              "id": "striver-sde-classic:check-for-children-sum-property",
-              "canonicalKey": "other:check-for-children-sum-property",
+              "id": "striver-sde-classic:childrensumproperty-790723",
+              "canonicalKey": "codingninjas:childrensumproperty-790723",
               "kind": "problem",
               "title": "Check for Children Sum Property",
-              "platform": "OTHER",
-              "problemNumber": 153538,
-              "slug": "check-for-children-sum-property",
-              "difficulty": "MEDIUM",
+              "platform": "CODINGNINJAS",
+              "problemNumber": 591737,
+              "slug": "childrensumproperty_790723",
+              "difficulty": "HARD",
               "topic": "Binary Tree",
               "patterns": [
                 "Binary Tree Part-III"
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://bit.ly/33yExIQ",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/children-sum-property-in-binary-tree",
+                "practiceUrl": "https://www.codingninjas.com/codestudio/problems/childrensumproperty_790723",
+                "tufUrl": "https://takeuforward.org/data-structure/check-for-children-sum-property-in-a-binary-tree/",
                 "editorialUrl": "https://takeuforward.org/data-structure/check-for-children-sum-property-in-a-binary-tree/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=fnmisPM6cVo"
               }
@@ -3626,7 +3773,7 @@
               "kind": "problem",
               "title": "Find the inorder predecessor/successor of a given Key in BST.",
               "platform": "GFG",
-              "problemNumber": 542469,
+              "problemNumber": 700614,
               "slug": "predecessor-and-successor",
               "difficulty": "MEDIUM",
               "topic": "Binary Search Tree",
@@ -3637,9 +3784,13 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/predecessor-and-successor/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/inorder-predecessor-successor-given-key-bst/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=SXKAD2svfmI"
-              }
+              },
+              "companies": [
+                "Ola Cabs",
+                "NPCI"
+              ]
             }
           ]
         }
@@ -3654,13 +3805,13 @@
           "title": "__flat__",
           "items": [
             {
-              "id": "striver-sde-classic:floor-in-a-bst",
-              "canonicalKey": "codingninjas:floor-in-a-bst",
+              "id": "striver-sde-classic:floor-from-bst-920457",
+              "canonicalKey": "codingninjas:floor-from-bst-920457",
               "kind": "problem",
               "title": "Floor in a BST",
               "platform": "CODINGNINJAS",
-              "problemNumber": 240818,
-              "slug": "floor-in-a-bst",
+              "problemNumber": 301253,
+              "slug": "floor-from-bst_920457",
               "difficulty": "MEDIUM",
               "topic": "Binary Search Tree",
               "patterns": [
@@ -3668,7 +3819,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://www.codingninjas.com/codestudio/problems/floor-from-bst_920457?source=youtube&campaign=Striver_Tree_Videos&utm_source=youtube&utm_medium=affiliate&utm_campaign=Striver_Tree_Videos",
+                "practiceUrl": "https://www.codingninjas.com/codestudio/problems/floor-from-bst_920457?campaign=Striver_Tree_Videos",
                 "tufUrl": null,
                 "editorialUrl": null,
                 "youtubeUrl": "https://www.youtube.com/watch?v=xm_W1ub-K-w"
@@ -3680,9 +3831,9 @@
               "kind": "problem",
               "title": "Ceil in a BST",
               "platform": "GFG",
-              "problemNumber": 638311,
+              "problemNumber": 701135,
               "slug": "implementing-ceil-in-bst",
-              "difficulty": "MEDIUM",
+              "difficulty": "EASY",
               "topic": "Binary Search Tree",
               "patterns": [
                 "Binary Search Tree Part-II"
@@ -3691,9 +3842,12 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/implementing-ceil-in-bst/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/floor-and-ceil-from-a-bst/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=KSsk8AhdOZA"
-              }
+              },
+              "companies": [
+                "Samsung"
+              ]
             },
             {
               "id": "striver-sde-classic:kth-smallest-element-in-a-bst",
@@ -3730,9 +3884,9 @@
               "kind": "problem",
               "title": "Find K-th largest element in BST",
               "platform": "GFG",
-              "problemNumber": 384170,
+              "problemNumber": 700427,
               "slug": "kth-largest-element-in-bst",
-              "difficulty": "MEDIUM",
+              "difficulty": "EASY",
               "topic": "Binary Search Tree",
               "patterns": [
                 "Binary Search Tree Part-II"
@@ -3741,9 +3895,16 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/kth-largest-element-in-bst/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/kth-largest-element-in-bst-when-modification-to-bst-is-not-allowed/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=9TJYWh0adfk"
-              }
+              },
+              "companies": [
+                "Accolite",
+                "Amazon",
+                "Microsoft",
+                "Samsung",
+                "SAP Labs"
+              ]
             },
             {
               "id": "striver-sde-classic:two-sum-iv-input-is-a-bst",
@@ -3930,10 +4091,10 @@
               "kind": "problem",
               "title": "Distinct numbers in Window.",
               "platform": "GFG",
-              "problemNumber": 646567,
+              "problemNumber": 700444,
               "slug": "count-distinct-elements-in-every-window",
               "difficulty": "MEDIUM",
-              "topic": "Binary Trees (Misc)",
+              "topic": "sliding-window",
               "patterns": [
                 "Binary Trees (Misc)"
               ],
@@ -3941,9 +4102,15 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/count-distinct-elements-in-every-window/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/count-distinct-elements-in-every-window-of-size-k/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=j48e8ac7r20"
-              }
+              },
+              "companies": [
+                "Accolite",
+                "Amazon",
+                "Microsoft",
+                "NPCI"
+              ]
             },
             {
               "id": "striver-sde-classic:kth-largest-element-in-an-array-2",
@@ -4043,21 +4210,27 @@
               "kind": "problem",
               "title": "DFS",
               "platform": "GFG",
-              "problemNumber": 808883,
+              "problemNumber": 700203,
               "slug": "depth-first-traversal-for-a-graph",
-              "difficulty": "MEDIUM",
-              "topic": "Graph",
+              "difficulty": "EASY",
+              "topic": "DFS",
               "patterns": [
                 "Graph Part-I"
               ],
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/traversal-techniques",
-                "editorialUrl": "https://takeuforward.org/data-structure/depth-first-search-dfs/",
+                "tufUrl": "https://takeuforward.org/data-structure/depth-first-search-dfs/",
+                "editorialUrl": "https://www.geeksforgeeks.org/depth-first-search-or-dfs-for-a-graph/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=uDWljP2PGmU",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Qzf1a--rhp8"
-              }
+              },
+              "companies": [
+                "Accolite",
+                "Amazon",
+                "Samsung",
+                "Intuit"
+              ]
             },
             {
               "id": "striver-sde-classic:bfs-traversal-of-graph",
@@ -4065,9 +4238,9 @@
               "kind": "problem",
               "title": "BFS",
               "platform": "GFG",
-              "problemNumber": 567218,
+              "problemNumber": 700217,
               "slug": "bfs-traversal-of-graph",
-              "difficulty": "MEDIUM",
+              "difficulty": "EASY",
               "topic": "Graph",
               "patterns": [
                 "Graph Part-I"
@@ -4075,11 +4248,20 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/traversal-techniques",
-                "editorialUrl": "https://takeuforward.org/graph/breadth-first-search-bfs-level-order-traversal/",
+                "tufUrl": "https://takeuforward.org/graph/breadth-first-search-bfs-level-order-traversal/",
+                "editorialUrl": "https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=UeE67iCK2lQ",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=-tgVpUgsQ5k"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Amazon",
+                "Microsoft",
+                "Samsung",
+                "Ola Cabs",
+                "Adobe",
+                "SAP Labs"
+              ]
             },
             {
               "id": "striver-sde-classic:course-schedule",
@@ -4215,7 +4397,7 @@
               "kind": "problem",
               "title": "Topological Sort BFS",
               "platform": "GFG",
-              "problemNumber": 379469,
+              "problemNumber": 700255,
               "slug": "topological-sort",
               "difficulty": "MEDIUM",
               "topic": "Graph",
@@ -4226,9 +4408,19 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/topological-sort/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/topological-sort-using-dfs/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=rZv_jHZva34"
-              }
+              },
+              "companies": [
+                "Moonfrog Labs",
+                "Flipkart",
+                "Morgan Stanley",
+                "Accolite",
+                "Amazon",
+                "Microsoft",
+                "OYO Rooms",
+                "Samsung"
+              ]
             },
             {
               "id": "striver-sde-classic:topological-sort-2",
@@ -4236,7 +4428,7 @@
               "kind": "problem",
               "title": "Topological Sort DFS",
               "platform": "GFG",
-              "problemNumber": 379469,
+              "problemNumber": 700255,
               "slug": "topological-sort",
               "difficulty": "MEDIUM",
               "topic": "Graph",
@@ -4247,9 +4439,19 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/topological-sort/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/topological-sort-using-dfs/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Yh6EFazXipA"
-              }
+              },
+              "companies": [
+                "Moonfrog Labs",
+                "Flipkart",
+                "Morgan Stanley",
+                "Accolite",
+                "Amazon",
+                "Microsoft",
+                "OYO Rooms",
+                "Samsung"
+              ]
             },
             {
               "id": "striver-sde-classic:number-of-islands",
@@ -4366,7 +4568,7 @@
               "kind": "problem",
               "title": "Dijkstra’s Algorithm",
               "platform": "GFG",
-              "problemNumber": 904467,
+              "problemNumber": 700334,
               "slug": "implementing-dijkstra-set-1-adjacency-matrix",
               "difficulty": "MEDIUM",
               "topic": "Graph",
@@ -4377,10 +4579,14 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/dijkstra's-algorithm",
-                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/dijkstras-algorithm",
+                "editorialUrl": "https://www.geeksforgeeks.org/dijkstras-shortest-path-algorithm-greedy-algo-7/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=jbhuqIASjoM",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=rp1SMw7HSO8"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Microsoft"
+              ]
             },
             {
               "id": "striver-sde-classic:distance-from-the-source-bellman-ford-algorithm",
@@ -4388,10 +4594,10 @@
               "kind": "problem",
               "title": "Bellman-Ford Algo",
               "platform": "GFG",
-              "problemNumber": 425540,
+              "problemNumber": 706218,
               "slug": "distance-from-the-source-bellman-ford-algorithm",
               "difficulty": "MEDIUM",
-              "topic": "Graph",
+              "topic": "Dynamic Programming",
               "patterns": [
                 "Graph Part-II"
               ],
@@ -4399,9 +4605,13 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/0/?fbclid=IwAR2_lL0T84DnciLyzMTQuVTMBOi82nTWNLuXjUgahnrtBgkphKiYk6xcyJU",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/bellman-ford-algorithm-dp-23/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=75yC1vbS8S8"
-              }
+              },
+              "companies": [
+                "Amazon",
+                "Microsoft"
+              ]
             },
             {
               "id": "striver-sde-classic:implementing-floyd-warshall2042",
@@ -4409,10 +4619,10 @@
               "kind": "problem",
               "title": "Floyd Warshall Algorithm",
               "platform": "GFG",
-              "problemNumber": 374056,
+              "problemNumber": 705716,
               "slug": "implementing-floyd-warshall2042",
               "difficulty": "MEDIUM",
-              "topic": "Graph",
+              "topic": "Dynamic Programming",
               "patterns": [
                 "Graph Part-II"
               ],
@@ -4420,10 +4630,13 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/floyd-warshall-algorithm-dp-16/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=oNI0rf2P9gE",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=YbY8cVwWAvw"
-              }
+              },
+              "companies": [
+                "Samsung"
+              ]
             },
             {
               "id": "striver-sde-classic:minimum-spanning-tree",
@@ -4431,10 +4644,10 @@
               "kind": "problem",
               "title": "MST using Prim’s Algo",
               "platform": "GFG",
-              "problemNumber": 668608,
+              "problemNumber": 700343,
               "slug": "minimum-spanning-tree",
               "difficulty": "MEDIUM",
-              "topic": "Graph",
+              "topic": "Greedy",
               "patterns": [
                 "Graph Part-II"
               ],
@@ -4442,9 +4655,16 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/minimum-spanning-tree/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/prims-minimum-spanning-tree-mst-greedy-algo-5/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=HnD676J56ak"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Amazon",
+                "Microsoft",
+                "Samsung",
+                "Cisco"
+              ]
             },
             {
               "id": "striver-sde-classic:minimum-spanning-tree-2",
@@ -4452,10 +4672,10 @@
               "kind": "problem",
               "title": "MST using Kruskal’s Algo",
               "platform": "GFG",
-              "problemNumber": 668608,
+              "problemNumber": 700343,
               "slug": "minimum-spanning-tree",
               "difficulty": "MEDIUM",
-              "topic": "Graph",
+              "topic": "Greedy",
               "patterns": [
                 "Graph Part-II"
               ],
@@ -4463,9 +4683,16 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/minimum-spanning-tree/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/prims-minimum-spanning-tree-mst-greedy-algo-5/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=1KRmCzBl_mQ"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Amazon",
+                "Microsoft",
+                "Samsung",
+                "Cisco"
+              ]
             }
           ]
         }
@@ -4586,8 +4813,8 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/ones-and-zeroes/",
-                "tufUrl": null,
-                "editorialUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/0-and-1-knapsack",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/01-knapsack",
                 "youtubeUrl": "https://www.youtube.com/watch?v=GqOmJHQZivw",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=miZ3qV04b1g"
               }
@@ -4620,7 +4847,7 @@
               "kind": "problem",
               "title": "Maximum sum increasing subsequence",
               "platform": "GFG",
-              "problemNumber": 409552,
+              "problemNumber": 704037,
               "slug": "maximum-sum-increasing-subsequence4749",
               "difficulty": "MEDIUM",
               "topic": "Dynamic Programming",
@@ -4631,9 +4858,14 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/maximum-sum-increasing-subsequence4749/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/maximum-sum-increasing-subsequence-dp-14/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=R7DrJsTkK8w"
-              }
+              },
+              "companies": [
+                "Morgan Stanley",
+                "Amazon",
+                "Microsoft"
+              ]
             },
             {
               "id": "striver-sde-classic:matrix-chain-multiplication0303",
@@ -4641,9 +4873,9 @@
               "kind": "problem",
               "title": "Matrix Chain Multiplication",
               "platform": "GFG",
-              "problemNumber": 356834,
+              "problemNumber": 704556,
               "slug": "matrix-chain-multiplication0303",
-              "difficulty": "MEDIUM",
+              "difficulty": "HARD",
               "topic": "Dynamic Programming",
               "patterns": [
                 "Dynamic Programming Part-I"
@@ -4652,9 +4884,14 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=vRVfmbCFW7Y"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Microsoft",
+                "FactSet"
+              ]
             }
           ]
         }
@@ -4684,7 +4921,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-path-sum/",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/minimum-path-sum-in-grid",
+                "tufUrl": "https://takeuforward.org/data-structure/minimum-path-sum-in-a-grid-dp-10/",
                 "editorialUrl": "https://takeuforward.org/data-structure/minimum-path-sum-in-a-grid-dp-10/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=_rgTlyky1uQ",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=pGMsrvt0fpk"
@@ -4778,7 +5015,7 @@
               "kind": "problem",
               "title": "Egg Dropping",
               "platform": "GFG",
-              "problemNumber": 989586,
+              "problemNumber": 701420,
               "slug": "egg-dropping-puzzle-1587115620",
               "difficulty": "MEDIUM",
               "topic": "Dynamic Programming",
@@ -4789,9 +5026,19 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/egg-dropping-puzzle-1587115620/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/egg-dropping-puzzle-dp-11/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=gr2NtY-2QUY"
-              }
+              },
+              "companies": [
+                "VMWare",
+                "Amazon",
+                "Microsoft",
+                "Samsung",
+                "D-E-Shaw",
+                "Hike",
+                "MakeMyTrip",
+                "Oracle"
+              ]
             },
             {
               "id": "striver-sde-classic:word-break1352",
@@ -4799,7 +5046,7 @@
               "kind": "problem",
               "title": "Word Break",
               "platform": "GFG",
-              "problemNumber": 778995,
+              "problemNumber": 702073,
               "slug": "word-break1352",
               "difficulty": "MEDIUM",
               "topic": "Dynamic Programming",
@@ -4810,18 +5057,19 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/word-break1352/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/word-break",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/word-break-problem-dp-32/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=th4OnoGasMU",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Sx9NNgInc3A"
               },
               "companies": [
+                "Zoho",
+                "Flipkart",
                 "Amazon",
-                "Google",
                 "Microsoft",
-                "Walmart Labs",
-                "Grammarly",
-                "Sonatus",
-                "Etsy"
+                "Hike",
+                "Walmart",
+                "MAQ Software",
+                "Google"
               ]
             },
             {
@@ -4830,9 +5078,9 @@
               "kind": "problem",
               "title": "Palindrome Partitioning (MCM Variation)",
               "platform": "GFG",
-              "problemNumber": 681999,
+              "problemNumber": 704187,
               "slug": "palindromic-patitioning4845",
-              "difficulty": "MEDIUM",
+              "difficulty": "HARD",
               "topic": "Dynamic Programming",
               "patterns": [
                 "Dynamic Programming Part-II"
@@ -4841,9 +5089,14 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/palindromic-patitioning4845/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/palindrome-partitioning-dp-17/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=_H8V5hJUGd0"
-              }
+              },
+              "companies": [
+                "Amazon",
+                "Microsoft",
+                "Google"
+              ]
             },
             {
               "id": "striver-sde-classic:job-sequencing-problem-1587115620-2",
@@ -4851,10 +5104,10 @@
               "kind": "problem",
               "title": "Maximum profit in Job scheduling",
               "platform": "GFG",
-              "problemNumber": 315661,
+              "problemNumber": 701367,
               "slug": "job-sequencing-problem-1587115620",
               "difficulty": "MEDIUM",
-              "topic": "Dynamic Programming",
+              "topic": "Greedy",
               "patterns": [
                 "Dynamic Programming Part-II"
               ],
@@ -4862,9 +5115,15 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/job-sequencing-problem-using-disjoint-set/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=ZOP43iB_E_8"
-              }
+              },
+              "companies": [
+                "Flipkart",
+                "Accolite",
+                "Microsoft",
+                "NPCI"
+              ]
             }
           ]
         }
@@ -4909,34 +5168,34 @@
               ]
             },
             {
-              "id": "striver-sde-classic:implement-trie-2-prefix-tree",
-              "canonicalKey": "other:implement-trie-2-prefix-tree",
+              "id": "striver-sde-classic:implement-trie-1387095",
+              "canonicalKey": "codingninjas:implement-trie-1387095",
               "kind": "problem",
               "title": "Implement Trie – 2 (Prefix Tree)",
-              "platform": "OTHER",
-              "problemNumber": 128475,
-              "slug": "implement-trie-2-prefix-tree",
-              "difficulty": "MEDIUM",
+              "platform": "CODINGNINJAS",
+              "problemNumber": 571301,
+              "slug": "implement-trie_1387095",
+              "difficulty": "HARD",
               "topic": "Trie",
               "patterns": [
                 "Trie"
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://bit.ly/3qwT4OL",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/trie-implementation-and-advanced-operations",
+                "practiceUrl": "https://www.codingninjas.com/codestudio/problems/implement-trie_1387095",
+                "tufUrl": "https://takeuforward.org/data-structure/implement-trie-ii/",
                 "editorialUrl": "https://takeuforward.org/data-structure/implement-trie-ii/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=K5pcpkEMCN0"
               }
             },
             {
-              "id": "striver-sde-classic:longest-string-with-all-prefixes",
-              "canonicalKey": "other:longest-string-with-all-prefixes",
+              "id": "striver-sde-classic:complete-string-2687860",
+              "canonicalKey": "codingninjas:complete-string-2687860",
               "kind": "problem",
               "title": "Longest String with All Prefixes",
-              "platform": "OTHER",
-              "problemNumber": 285667,
-              "slug": "longest-string-with-all-prefixes",
+              "platform": "CODINGNINJAS",
+              "problemNumber": 184044,
+              "slug": "complete-string_2687860",
               "difficulty": "MEDIUM",
               "topic": "Trie",
               "patterns": [
@@ -4944,28 +5203,28 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://bit.ly/3n3kedU",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/longest-word-with-all-prefixes",
+                "practiceUrl": "https://www.codingninjas.com/codestudio/problems/complete-string_2687860",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-word-with-all-prefixes",
                 "editorialUrl": null,
                 "youtubeUrl": "https://www.youtube.com/watch?v=AWnBa91lThI"
               }
             },
             {
-              "id": "striver-sde-classic:number-of-distinct-substrings-in-a-string",
-              "canonicalKey": "other:number-of-distinct-substrings-in-a-string",
+              "id": "striver-sde-classic:count-distinct-substrings-985292",
+              "canonicalKey": "codingninjas:count-distinct-substrings-985292",
               "kind": "problem",
               "title": "Number of Distinct Substrings in a String",
-              "platform": "OTHER",
-              "problemNumber": 402200,
-              "slug": "number-of-distinct-substrings-in-a-string",
-              "difficulty": "MEDIUM",
+              "platform": "CODINGNINJAS",
+              "problemNumber": 727816,
+              "slug": "count-distinct-substrings_985292",
+              "difficulty": "HARD",
               "topic": "Trie",
               "patterns": [
                 "Trie"
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://bit.ly/3ocRQW0",
+                "practiceUrl": "https://www.codingninjas.com/codestudio/problems/count-distinct-substrings_985292",
                 "tufUrl": "https://takeuforward.org/practice/dsa/number-of-distinct-substrings-in-a-string",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/number-of-distinct-substrings-in-a-string",
                 "youtubeUrl": "https://www.youtube.com/watch?v=RV0QeTyHZxo"
@@ -4977,10 +5236,10 @@
               "kind": "problem",
               "title": "Power Set",
               "platform": "GFG",
-              "problemNumber": 388373,
+              "problemNumber": 704428,
               "slug": "power-set4302",
               "difficulty": "MEDIUM",
-              "topic": "Trie",
+              "topic": "Bit Magic",
               "patterns": [
                 "Trie"
               ],
@@ -4988,9 +5247,12 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/power-set4302/1#",
                 "tufUrl": "https://takeuforward.org/practice/dsa/power-set",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/print-subsequences-string/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=b7AYbpM5YrE"
-              }
+              },
+              "companies": [
+                "Snapdeal"
+              ]
             },
             {
               "id": "striver-sde-classic:maximum-xor-of-two-numbers-in-an-array",

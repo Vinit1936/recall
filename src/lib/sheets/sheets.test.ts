@@ -176,12 +176,14 @@ describe('Canonical Keys, URLs & YouTube Normalization', () => {
 });
 
 describe('Generated DSA Sheets Catalog Integrity', () => {
-  it('loads all 11 sheets with valid stats, unique IDs, and shared canonicalKeys', async () => {
+  it('loads all 11 sheets with valid stats, unique IDs, clean URLs, and 0 key collisions', async () => {
     expect(SHEET_CATALOG.length).toBe(11);
     expect(isValidSheetSlug('striver-a2z')).toBe(true);
     expect(isValidSheetSlug('non-existent')).toBe(false);
 
     const twoSumSheets: string[] = [];
+    const platNumToKeys = new Map<string, Set<string>>();
+    const sheetCanonicalSets = new Map<string, Set<string>>();
 
     for (const summary of SHEET_CATALOG) {
       const sheet = await getSheetBySlug(summary.slug);
@@ -193,25 +195,67 @@ describe('Generated DSA Sheets Catalog Integrity', () => {
       expect(sheet.stats.totalItems).toBeGreaterThan(0);
 
       const seenIds = new Set<string>();
+      const canonicalSet = new Set<string>();
+
       for (const sec of sheet.sections) {
         for (const sub of sec.subSections) {
           for (const item of sub.items) {
             expect(item.title.trim().length).toBeGreaterThan(0);
             expect(seenIds.has(item.id)).toBe(false);
             seenIds.add(item.id);
+            canonicalSet.add(item.canonicalKey);
+
             expect(item.problemNumber).toBeGreaterThan(0);
             expect(['EASY', 'MEDIUM', 'HARD']).toContain(item.difficulty);
+            expect(item.links.practiceUrl).toBeTruthy();
+            expect(item.links.practiceUrl).not.toContain('bit.ly');
+            expect(item.links.practiceUrl).not.toContain('/plus/');
+            expect(item.links.practiceUrl).not.toContain('#:~:text');
+
+            if (item.links.youtubeUrl) {
+              expect(item.links.youtubeUrl).toMatch(/^https:\/\/www\.youtube\.com\/(watch\?v=|playlist)/);
+            }
+
+            const pk = `${item.platform}:${item.problemNumber}`;
+            if (!platNumToKeys.has(pk)) platNumToKeys.set(pk, new Set());
+            platNumToKeys.get(pk)!.add(item.canonicalKey);
+
             if (item.canonicalKey === 'leetcode:two-sum') {
               twoSumSheets.push(summary.slug);
             }
           }
         }
       }
+
+      sheetCanonicalSets.set(summary.slug, canonicalSet);
     }
+
+    // Ensure zero (platform, problemNumber) collisions between distinct canonicalKeys
+    for (const [pk, keys] of platNumToKeys.entries()) {
+      expect(keys.size, `Collision on ${pk}: ${[...keys].join(', ')}`).toBe(1);
+    }
+
+    // Subset completeness across NeetCode progression
+    const b75 = sheetCanonicalSets.get('blind-75')!;
+    const nc150 = sheetCanonicalSets.get('neetcode-150')!;
+    const nc250 = sheetCanonicalSets.get('neetcode-250')!;
+    for (const key of b75) {
+      expect(nc150.has(key), `Blind 75 key missing from NeetCode 150: ${key}`).toBe(true);
+    }
+    for (const key of nc150) {
+      expect(nc250.has(key), `NeetCode 150 key missing from NeetCode 250: ${key}`).toBe(true);
+    }
+
+    // Exact verified Striver A2Z counts
+    const a2z = await getSheetBySlug('striver-a2z');
+    expect(a2z?.stats.totalItems).toBe(495);
+    expect(a2z?.stats.problemCount).toBe(453);
+    expect(a2z?.stats.learningCount).toBe(42);
 
     // Two Sum should share the exact same canonicalKey across core interview sheets
     expect(twoSumSheets).toContain('blind-75');
     expect(twoSumSheets).toContain('neetcode-150');
+    expect(twoSumSheets).toContain('neetcode-250');
     expect(twoSumSheets).toContain('striver-180');
     expect(twoSumSheets).toContain('striver-a2z');
     expect(twoSumSheets).toContain('sean-prashad-patterns');

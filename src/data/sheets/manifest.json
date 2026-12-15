@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T13:20:45.810Z",
+  "generatedAt": "2026-12-15T13:34:07.044Z",
   "totalSheets": 11,
   "sheets": [
     {
@@ -13,7 +13,7 @@
       "pairedVersionLabel": "Classic (455)",
       "description": "Complete step-by-step DSA roadmap from basics to advanced DP & Graphs, with video lectures, articles, and LeetCode links.",
       "sourceUrl": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 495,
         "problemCount": 453,
@@ -22,7 +22,7 @@
         "mediumCount": 292,
         "hardCount": 71,
         "youtubeCount": 405,
-        "editorialCount": 373,
+        "editorialCount": 374,
         "leetcodeCount": 289
       },
       "sectionCount": 20,
@@ -60,16 +60,16 @@
       "pairedVersionLabel": "New 2026 (495)",
       "description": "Classic 18-step Striver A2Z DSA archive preserved with original YouTube walkthroughs, posts, and LeetCode problems.",
       "sourceUrl": "https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 455,
-        "problemCount": 455,
-        "learningCount": 0,
+        "problemCount": 445,
+        "learningCount": 10,
         "easyCount": 139,
         "mediumCount": 220,
         "hardCount": 96,
-        "youtubeCount": 417,
-        "editorialCount": 390,
+        "youtubeCount": 420,
+        "editorialCount": 408,
         "leetcodeCount": 269
       },
       "sectionCount": 18,
@@ -105,7 +105,7 @@
       "pairedVersionLabel": "Classic SDE (191)",
       "description": "Updated 2026 Striver interview revision sheet organized by core coding patterns for top tech interviews.",
       "sourceUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 179,
         "problemCount": 179,
@@ -149,16 +149,16 @@
       "pairedVersionLabel": "New 180 (179)",
       "description": "The classic 191-question Striver SDE Sheet across 27 focused sections with direct LeetCode/GFG links and video solutions.",
       "sourceUrl": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 191,
         "problemCount": 191,
         "learningCount": 0,
-        "easyCount": 34,
-        "mediumCount": 138,
-        "hardCount": 19,
+        "easyCount": 44,
+        "mediumCount": 116,
+        "hardCount": 31,
         "youtubeCount": 189,
-        "editorialCount": 136,
+        "editorialCount": 170,
         "leetcodeCount": 127
       },
       "sectionCount": 27,
@@ -201,7 +201,7 @@
       "categoryGroup": "interview",
       "description": "High-yield 75-problem rapid interview revision list curated by Striver for final-week prep.",
       "sourceUrl": "https://takeuforward.org/prep-hub/strivers-75-sheet",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 75,
         "problemCount": 75,
@@ -238,7 +238,7 @@
       "categoryGroup": "interview",
       "description": "150 pattern-focused DSA problems bridging Blind 75 and Striver 180 for mid-to-senior interview prep.",
       "sourceUrl": "https://takeuforward.org/prep-hub/strivers-150-master-patterns-in-dsa",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 150,
         "problemCount": 150,
@@ -280,7 +280,7 @@
       "categoryGroup": "interview",
       "description": "The iconic 75 LeetCode interview questions grouped by pattern, enriched with both NeetCode and Striver walkthroughs.",
       "sourceUrl": "https://neetcode.io/practice?tab=blind75",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 75,
         "problemCount": 75,
@@ -323,7 +323,7 @@
       "categoryGroup": "interview",
       "description": "All 150 essential LeetCode problems across 18 foundational patterns with full video explanations.",
       "sourceUrl": "https://neetcode.io/practice?tab=neetcode150",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 150,
         "problemCount": 150,
@@ -366,7 +366,7 @@
       "categoryGroup": "patterns",
       "description": "Expanded 250-problem NeetCode curriculum covering additional medium/hard variations across 18 DSA categories.",
       "sourceUrl": "https://neetcode.io/practice?tab=neetcode250",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 250,
         "problemCount": 250,
@@ -409,7 +409,7 @@
       "categoryGroup": "patterns",
       "description": "179 pattern-tagged LeetCode questions with real company frequency tags (Google, Amazon, Meta, Microsoft) and video enrichments.",
       "sourceUrl": "https://seanprashad.com/leetcode-patterns/",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 179,
         "problemCount": 179,
@@ -445,16 +445,16 @@
       "categoryGroup": "roadmaps",
       "description": "Classic 15-topic Indian placement & DSA mastery checklist covering Arrays, Matrix, Strings, Trees, Graphs, and DP.",
       "sourceUrl": "https://450dsa.com/",
-      "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+      "lastSyncedAt": "2026-12-15T13:34:07.044Z",
       "stats": {
         "totalItems": 448,
         "problemCount": 448,
         "learningCount": 0,
-        "easyCount": 7,
-        "mediumCount": 436,
-        "hardCount": 5,
-        "youtubeCount": 55,
-        "editorialCount": 33,
+        "easyCount": 75,
+        "mediumCount": 338,
+        "hardCount": 35,
+        "youtubeCount": 64,
+        "editorialCount": 408,
         "leetcodeCount": 28
       },
       "sectionCount": 15,

@@ -7,7 +7,7 @@
   "categoryGroup": "interview",
   "description": "The iconic 75 LeetCode interview questions grouped by pattern, enriched with both NeetCode and Striver walkthroughs.",
   "sourceUrl": "https://neetcode.io/practice?tab=blind75",
-  "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
   "stats": {
     "totalItems": 75,
     "problemCount": 75,
@@ -1846,7 +1846,8 @@
                 "practiceUrl": "https://leetcode.com/problems/word-break/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/word-break",
                 "editorialUrl": "https://neetcode.io/problems/word-break",
-                "youtubeUrl": "https://www.youtube.com/watch?v=Sx9NNgInc3A"
+                "youtubeUrl": "https://www.youtube.com/watch?v=Sx9NNgInc3A",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=th4OnoGasMU"
               },
               "companies": [
                 "Amazon",

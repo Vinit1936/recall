@@ -7,7 +7,7 @@
   "categoryGroup": "interview",
   "description": "All 150 essential LeetCode problems across 18 foundational patterns with full video explanations.",
   "sourceUrl": "https://neetcode.io/practice?tab=neetcode150",
-  "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
   "stats": {
     "totalItems": 150,
     "problemCount": 150,
@@ -3132,7 +3132,8 @@
                 "practiceUrl": "https://leetcode.com/problems/word-break/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/word-break",
                 "editorialUrl": "https://neetcode.io/problems/word-break",
-                "youtubeUrl": "https://www.youtube.com/watch?v=Sx9NNgInc3A"
+                "youtubeUrl": "https://www.youtube.com/watch?v=Sx9NNgInc3A",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=th4OnoGasMU"
               },
               "companies": [
                 "Amazon",
@@ -4009,12 +4010,12 @@
             },
             {
               "id": "neetcode-150:pow-x-n",
-              "canonicalKey": "leetcode:pow-x-n",
+              "canonicalKey": "leetcode:powx-n",
               "kind": "problem",
               "title": "Pow(x, n)",
               "platform": "LEETCODE",
               "problemNumber": 50,
-              "slug": "pow-x-n",
+              "slug": "powx-n",
               "difficulty": "MEDIUM",
               "topic": "Math & Geometry",
               "patterns": [
@@ -4023,9 +4024,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/pow-x-n/",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/pow(x,n)",
                 "editorialUrl": "https://neetcode.io/problems/pow-x-n",
-                "youtubeUrl": "https://www.youtube.com/watch?v=g9YQyYi4IQQ"
+                "youtubeUrl": "https://www.youtube.com/watch?v=g9YQyYi4IQQ",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=l0YC3876qxg"
               }
             },
             {

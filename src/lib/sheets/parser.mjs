@@ -413,12 +413,13 @@ export function parseTufSyllabusTree(syllabus, sheetSlug) {
 
     const itemSlug = slugify(node.slug || node.redirectTo?.itemSlug || title);
     const tufUrl = buildTufDirectUrl(node);
-    const lcUrl = normalizeExternalUrl(node.leetcode_link);
+    const rawLcUrl = normalizeExternalUrl(node.leetcode_link);
+    const lcSlug = extractLeetCodeSlug(rawLcUrl);
+    const lcUrl = lcSlug ? `https://leetcode.com/problems/${lcSlug}/` : rawLcUrl;
     const blogUrl = normalizeExternalUrl(node.free_blog_link);
     const ytUrl = normalizeYouTubeUrl(node.yt_video);
     const practiceUrl = lcUrl || tufUrl;
     const platform = lcUrl ? 'LEETCODE' : 'TUF';
-    const lcSlug = extractLeetCodeSlug(lcUrl);
     const rawKind = node.layoutType || node.redirectTo?.layoutType || 'practice';
     const kind = rawKind === 'learning' ? 'learning' : 'problem';
 

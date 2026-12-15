@@ -7,7 +7,7 @@
   "categoryGroup": "patterns",
   "description": "Expanded 250-problem NeetCode curriculum covering additional medium/hard variations across 18 DSA categories.",
   "sourceUrl": "https://neetcode.io/practice?tab=neetcode250",
-  "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
   "stats": {
     "totalItems": 250,
     "problemCount": 250,
@@ -50,13 +50,13 @@
               }
             },
             {
-              "id": "neetcode-250:duplicate-integer",
-              "canonicalKey": "leetcode:duplicate-integer",
+              "id": "neetcode-250:contains-duplicate",
+              "canonicalKey": "leetcode:contains-duplicate",
               "kind": "problem",
               "title": "Contains Duplicate",
               "platform": "LEETCODE",
               "problemNumber": 217,
-              "slug": "duplicate-integer",
+              "slug": "contains-duplicate",
               "difficulty": "EASY",
               "topic": "Arrays & Hashing",
               "patterns": [
@@ -80,13 +80,13 @@
               ]
             },
             {
-              "id": "neetcode-250:is-anagram",
-              "canonicalKey": "leetcode:is-anagram",
+              "id": "neetcode-250:valid-anagram",
+              "canonicalKey": "leetcode:valid-anagram",
               "kind": "problem",
               "title": "Valid Anagram",
               "platform": "LEETCODE",
               "problemNumber": 242,
-              "slug": "is-anagram",
+              "slug": "valid-anagram",
               "difficulty": "EASY",
               "topic": "Arrays & Hashing",
               "patterns": [
@@ -111,13 +111,13 @@
               ]
             },
             {
-              "id": "neetcode-250:two-integer-sum",
-              "canonicalKey": "leetcode:two-integer-sum",
+              "id": "neetcode-250:two-sum",
+              "canonicalKey": "leetcode:two-sum",
               "kind": "problem",
               "title": "Two Sum",
               "platform": "LEETCODE",
               "problemNumber": 1,
-              "slug": "two-integer-sum",
+              "slug": "two-sum",
               "difficulty": "EASY",
               "topic": "Arrays & Hashing",
               "patterns": [
@@ -163,13 +163,13 @@
               }
             },
             {
-              "id": "neetcode-250:anagram-groups",
-              "canonicalKey": "leetcode:anagram-groups",
+              "id": "neetcode-250:group-anagrams",
+              "canonicalKey": "leetcode:group-anagrams",
               "kind": "problem",
               "title": "Group Anagrams",
               "platform": "LEETCODE",
               "problemNumber": 49,
-              "slug": "anagram-groups",
+              "slug": "group-anagrams",
               "difficulty": "MEDIUM",
               "topic": "Arrays & Hashing",
               "patterns": [
@@ -340,13 +340,13 @@
               ]
             },
             {
-              "id": "neetcode-250:top-k-elements-in-list",
-              "canonicalKey": "leetcode:top-k-elements-in-list",
+              "id": "neetcode-250:top-k-frequent-elements",
+              "canonicalKey": "leetcode:top-k-frequent-elements",
               "kind": "problem",
               "title": "Top K Frequent Elements",
               "platform": "LEETCODE",
               "problemNumber": 347,
-              "slug": "top-k-elements-in-list",
+              "slug": "top-k-frequent-elements",
               "difficulty": "MEDIUM",
               "topic": "Arrays & Hashing",
               "patterns": [
@@ -371,13 +371,13 @@
               ]
             },
             {
-              "id": "neetcode-250:string-encode-and-decode",
-              "canonicalKey": "leetcode:string-encode-and-decode",
+              "id": "neetcode-250:encode-and-decode-strings",
+              "canonicalKey": "leetcode:encode-and-decode-strings",
               "kind": "problem",
               "title": "Encode and Decode Strings",
               "platform": "LEETCODE",
               "problemNumber": 271,
-              "slug": "string-encode-and-decode",
+              "slug": "encode-and-decode-strings",
               "difficulty": "MEDIUM",
               "topic": "Arrays & Hashing",
               "patterns": [
@@ -413,13 +413,13 @@
               }
             },
             {
-              "id": "neetcode-250:products-of-array-discluding-self",
-              "canonicalKey": "leetcode:products-of-array-discluding-self",
+              "id": "neetcode-250:product-of-array-except-self",
+              "canonicalKey": "leetcode:product-of-array-except-self",
               "kind": "problem",
               "title": "Product of Array Except Self",
               "platform": "LEETCODE",
               "problemNumber": 238,
-              "slug": "products-of-array-discluding-self",
+              "slug": "product-of-array-except-self",
               "difficulty": "MEDIUM",
               "topic": "Arrays & Hashing",
               "patterns": [
@@ -529,7 +529,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/majority-element-ii",
+                "practiceUrl": "https://leetcode.com/problems/majority-element-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/majority-element-ii",
                 "editorialUrl": "https://neetcode.io/problems/majority-element-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=vwZj1K0e9U8"
@@ -618,13 +618,13 @@
               }
             },
             {
-              "id": "neetcode-250:is-palindrome",
-              "canonicalKey": "leetcode:is-palindrome",
+              "id": "neetcode-250:valid-palindrome",
+              "canonicalKey": "leetcode:valid-palindrome",
               "kind": "problem",
               "title": "Valid Palindrome",
               "platform": "LEETCODE",
               "problemNumber": 125,
-              "slug": "is-palindrome",
+              "slug": "valid-palindrome",
               "difficulty": "EASY",
               "topic": "Two Pointers",
               "patterns": [
@@ -733,13 +733,13 @@
               }
             },
             {
-              "id": "neetcode-250:two-integer-sum-ii",
-              "canonicalKey": "leetcode:two-integer-sum-ii",
+              "id": "neetcode-250:two-sum-ii-input-array-is-sorted",
+              "canonicalKey": "leetcode:two-sum-ii-input-array-is-sorted",
               "kind": "problem",
               "title": "Two Sum II Input Array Is Sorted",
               "platform": "LEETCODE",
               "problemNumber": 167,
-              "slug": "two-integer-sum-ii",
+              "slug": "two-sum-ii-input-array-is-sorted",
               "difficulty": "MEDIUM",
               "topic": "Two Pointers",
               "patterns": [
@@ -754,13 +754,13 @@
               }
             },
             {
-              "id": "neetcode-250:three-integer-sum",
-              "canonicalKey": "leetcode:three-integer-sum",
+              "id": "neetcode-250:3sum",
+              "canonicalKey": "leetcode:3sum",
               "kind": "problem",
               "title": "3Sum",
               "platform": "LEETCODE",
               "problemNumber": 15,
-              "slug": "three-integer-sum",
+              "slug": "3sum",
               "difficulty": "MEDIUM",
               "topic": "Two Pointers",
               "patterns": [
@@ -837,13 +837,13 @@
               ]
             },
             {
-              "id": "neetcode-250:max-water-container",
-              "canonicalKey": "leetcode:max-water-container",
+              "id": "neetcode-250:container-with-most-water",
+              "canonicalKey": "leetcode:container-with-most-water",
               "kind": "problem",
               "title": "Container With Most Water",
               "platform": "LEETCODE",
               "problemNumber": 11,
-              "slug": "max-water-container",
+              "slug": "container-with-most-water",
               "difficulty": "MEDIUM",
               "topic": "Two Pointers",
               "patterns": [
@@ -953,13 +953,13 @@
               }
             },
             {
-              "id": "neetcode-250:buy-and-sell-crypto",
-              "canonicalKey": "leetcode:buy-and-sell-crypto",
+              "id": "neetcode-250:best-time-to-buy-and-sell-stock",
+              "canonicalKey": "leetcode:best-time-to-buy-and-sell-stock",
               "kind": "problem",
               "title": "Best Time to Buy And Sell Stock",
               "platform": "LEETCODE",
               "problemNumber": 121,
-              "slug": "buy-and-sell-crypto",
+              "slug": "best-time-to-buy-and-sell-stock",
               "difficulty": "EASY",
               "topic": "Sliding Window",
               "patterns": [
@@ -984,13 +984,13 @@
               ]
             },
             {
-              "id": "neetcode-250:longest-substring-without-duplicates",
-              "canonicalKey": "leetcode:longest-substring-without-duplicates",
+              "id": "neetcode-250:longest-substring-without-repeating-characters",
+              "canonicalKey": "leetcode:longest-substring-without-repeating-characters",
               "kind": "problem",
               "title": "Longest Substring Without Repeating Characters",
               "platform": "LEETCODE",
               "problemNumber": 3,
-              "slug": "longest-substring-without-duplicates",
+              "slug": "longest-substring-without-repeating-characters",
               "difficulty": "MEDIUM",
               "topic": "Sliding Window",
               "patterns": [
@@ -1015,13 +1015,13 @@
               ]
             },
             {
-              "id": "neetcode-250:longest-repeating-substring-with-replacement",
-              "canonicalKey": "leetcode:longest-repeating-substring-with-replacement",
+              "id": "neetcode-250:longest-repeating-character-replacement",
+              "canonicalKey": "leetcode:longest-repeating-character-replacement",
               "kind": "problem",
               "title": "Longest Repeating Character Replacement",
               "platform": "LEETCODE",
               "problemNumber": 424,
-              "slug": "longest-repeating-substring-with-replacement",
+              "slug": "longest-repeating-character-replacement",
               "difficulty": "MEDIUM",
               "topic": "Sliding Window",
               "patterns": [
@@ -1046,13 +1046,13 @@
               ]
             },
             {
-              "id": "neetcode-250:permutation-string",
-              "canonicalKey": "leetcode:permutation-string",
+              "id": "neetcode-250:permutation-in-string",
+              "canonicalKey": "leetcode:permutation-in-string",
               "kind": "problem",
               "title": "Permutation In String",
               "platform": "LEETCODE",
               "problemNumber": 567,
-              "slug": "permutation-string",
+              "slug": "permutation-in-string",
               "difficulty": "MEDIUM",
               "topic": "Sliding Window",
               "patterns": [
@@ -1131,13 +1131,13 @@
               ]
             },
             {
-              "id": "neetcode-250:minimum-window-with-characters",
-              "canonicalKey": "leetcode:minimum-window-with-characters",
+              "id": "neetcode-250:minimum-window-substring",
+              "canonicalKey": "leetcode:minimum-window-substring",
               "kind": "problem",
               "title": "Minimum Window Substring",
               "platform": "LEETCODE",
               "problemNumber": 76,
-              "slug": "minimum-window-with-characters",
+              "slug": "minimum-window-substring",
               "difficulty": "HARD",
               "topic": "Sliding Window",
               "patterns": [
@@ -1226,13 +1226,13 @@
               }
             },
             {
-              "id": "neetcode-250:validate-parentheses",
-              "canonicalKey": "leetcode:validate-parentheses",
+              "id": "neetcode-250:valid-parentheses",
+              "canonicalKey": "leetcode:valid-parentheses",
               "kind": "problem",
               "title": "Valid Parentheses",
               "platform": "LEETCODE",
               "problemNumber": 20,
-              "slug": "validate-parentheses",
+              "slug": "valid-parentheses",
               "difficulty": "EASY",
               "topic": "Stack",
               "patterns": [
@@ -1292,20 +1292,20 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/implement-queue-using-stacks",
+                "practiceUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-queue-using-stack",
                 "editorialUrl": "https://neetcode.io/problems/implement-queue-using-stacks",
                 "youtubeUrl": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
               }
             },
             {
-              "id": "neetcode-250:minimum-stack",
-              "canonicalKey": "leetcode:minimum-stack",
+              "id": "neetcode-250:min-stack",
+              "canonicalKey": "leetcode:min-stack",
               "kind": "problem",
               "title": "Min Stack",
               "platform": "LEETCODE",
               "problemNumber": 155,
-              "slug": "minimum-stack",
+              "slug": "min-stack",
               "difficulty": "MEDIUM",
               "topic": "Stack",
               "patterns": [
@@ -1642,13 +1642,13 @@
               }
             },
             {
-              "id": "neetcode-250:search-2d-matrix",
-              "canonicalKey": "leetcode:search-2d-matrix",
+              "id": "neetcode-250:search-a-2d-matrix",
+              "canonicalKey": "leetcode:search-a-2d-matrix",
               "kind": "problem",
               "title": "Search a 2D Matrix",
               "platform": "LEETCODE",
               "problemNumber": 74,
-              "slug": "search-2d-matrix",
+              "slug": "search-a-2d-matrix",
               "difficulty": "MEDIUM",
               "topic": "Binary Search",
               "patterns": [
@@ -1672,13 +1672,13 @@
               ]
             },
             {
-              "id": "neetcode-250:eating-bananas",
-              "canonicalKey": "leetcode:eating-bananas",
+              "id": "neetcode-250:koko-eating-bananas",
+              "canonicalKey": "leetcode:koko-eating-bananas",
               "kind": "problem",
               "title": "Koko Eating Bananas",
               "platform": "LEETCODE",
               "problemNumber": 875,
-              "slug": "eating-bananas",
+              "slug": "koko-eating-bananas",
               "difficulty": "MEDIUM",
               "topic": "Binary Search",
               "patterns": [
@@ -1741,13 +1741,13 @@
               ]
             },
             {
-              "id": "neetcode-250:find-target-in-rotated-sorted-array",
-              "canonicalKey": "leetcode:find-target-in-rotated-sorted-array",
+              "id": "neetcode-250:search-in-rotated-sorted-array",
+              "canonicalKey": "leetcode:search-in-rotated-sorted-array",
               "kind": "problem",
               "title": "Search In Rotated Sorted Array",
               "platform": "LEETCODE",
               "problemNumber": 33,
-              "slug": "find-target-in-rotated-sorted-array",
+              "slug": "search-in-rotated-sorted-array",
               "difficulty": "MEDIUM",
               "topic": "Binary Search",
               "patterns": [
@@ -1885,7 +1885,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/find-in-mountain-array",
+                "practiceUrl": "https://leetcode.com/problems/find-in-mountain-array/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/find-in-mountain-array",
                 "youtubeUrl": null
@@ -1904,13 +1904,13 @@
           "title": "__flat__",
           "items": [
             {
-              "id": "neetcode-250:reverse-a-linked-list",
-              "canonicalKey": "leetcode:reverse-a-linked-list",
+              "id": "neetcode-250:reverse-linked-list",
+              "canonicalKey": "leetcode:reverse-linked-list",
               "kind": "problem",
               "title": "Reverse Linked List",
               "platform": "LEETCODE",
               "problemNumber": 206,
-              "slug": "reverse-a-linked-list",
+              "slug": "reverse-linked-list",
               "difficulty": "EASY",
               "topic": "Linked List",
               "patterns": [
@@ -1935,13 +1935,13 @@
               ]
             },
             {
-              "id": "neetcode-250:merge-two-sorted-linked-lists",
-              "canonicalKey": "leetcode:merge-two-sorted-linked-lists",
+              "id": "neetcode-250:merge-two-sorted-lists",
+              "canonicalKey": "leetcode:merge-two-sorted-lists",
               "kind": "problem",
               "title": "Merge Two Sorted Lists",
               "platform": "LEETCODE",
               "problemNumber": 21,
-              "slug": "merge-two-sorted-linked-lists",
+              "slug": "merge-two-sorted-lists",
               "difficulty": "EASY",
               "topic": "Linked List",
               "patterns": [
@@ -1965,13 +1965,13 @@
               ]
             },
             {
-              "id": "neetcode-250:linked-list-cycle-detection",
-              "canonicalKey": "leetcode:linked-list-cycle-detection",
+              "id": "neetcode-250:linked-list-cycle",
+              "canonicalKey": "leetcode:linked-list-cycle",
               "kind": "problem",
               "title": "Linked List Cycle",
               "platform": "LEETCODE",
               "problemNumber": 141,
-              "slug": "linked-list-cycle-detection",
+              "slug": "linked-list-cycle",
               "difficulty": "EASY",
               "topic": "Linked List",
               "patterns": [
@@ -1995,13 +1995,13 @@
               ]
             },
             {
-              "id": "neetcode-250:reorder-linked-list",
-              "canonicalKey": "leetcode:reorder-linked-list",
+              "id": "neetcode-250:reorder-list",
+              "canonicalKey": "leetcode:reorder-list",
               "kind": "problem",
               "title": "Reorder List",
               "platform": "LEETCODE",
               "problemNumber": 143,
-              "slug": "reorder-linked-list",
+              "slug": "reorder-list",
               "difficulty": "MEDIUM",
               "topic": "Linked List",
               "patterns": [
@@ -2024,13 +2024,13 @@
               ]
             },
             {
-              "id": "neetcode-250:remove-node-from-end-of-linked-list",
-              "canonicalKey": "leetcode:remove-node-from-end-of-linked-list",
+              "id": "neetcode-250:remove-nth-node-from-end-of-list",
+              "canonicalKey": "leetcode:remove-nth-node-from-end-of-list",
               "kind": "problem",
               "title": "Remove Nth Node From End of List",
               "platform": "LEETCODE",
               "problemNumber": 19,
-              "slug": "remove-node-from-end-of-linked-list",
+              "slug": "remove-nth-node-from-end-of-list",
               "difficulty": "MEDIUM",
               "topic": "Linked List",
               "patterns": [
@@ -2052,13 +2052,13 @@
               ]
             },
             {
-              "id": "neetcode-250:copy-linked-list-with-random-pointer",
-              "canonicalKey": "leetcode:copy-linked-list-with-random-pointer",
+              "id": "neetcode-250:copy-list-with-random-pointer",
+              "canonicalKey": "leetcode:copy-list-with-random-pointer",
               "kind": "problem",
               "title": "Copy List With Random Pointer",
               "platform": "LEETCODE",
               "problemNumber": 138,
-              "slug": "copy-linked-list-with-random-pointer",
+              "slug": "copy-list-with-random-pointer",
               "difficulty": "MEDIUM",
               "topic": "Linked List",
               "patterns": [
@@ -2101,13 +2101,13 @@
               ]
             },
             {
-              "id": "neetcode-250:find-duplicate-integer",
-              "canonicalKey": "leetcode:find-duplicate-integer",
+              "id": "neetcode-250:find-the-duplicate-number",
+              "canonicalKey": "leetcode:find-the-duplicate-number",
               "kind": "problem",
               "title": "Find The Duplicate Number",
               "platform": "LEETCODE",
               "problemNumber": 287,
-              "slug": "find-duplicate-integer",
+              "slug": "find-the-duplicate-number",
               "difficulty": "MEDIUM",
               "topic": "Linked List",
               "patterns": [
@@ -2220,13 +2220,13 @@
               }
             },
             {
-              "id": "neetcode-250:merge-k-sorted-linked-lists",
-              "canonicalKey": "leetcode:merge-k-sorted-linked-lists",
+              "id": "neetcode-250:merge-k-sorted-lists",
+              "canonicalKey": "leetcode:merge-k-sorted-lists",
               "kind": "problem",
               "title": "Merge K Sorted Lists",
               "platform": "LEETCODE",
               "problemNumber": 23,
-              "slug": "merge-k-sorted-linked-lists",
+              "slug": "merge-k-sorted-lists",
               "difficulty": "HARD",
               "topic": "Linked List",
               "patterns": [
@@ -2357,13 +2357,13 @@
               }
             },
             {
-              "id": "neetcode-250:invert-a-binary-tree",
-              "canonicalKey": "leetcode:invert-a-binary-tree",
+              "id": "neetcode-250:invert-binary-tree",
+              "canonicalKey": "leetcode:invert-binary-tree",
               "kind": "problem",
               "title": "Invert Binary Tree",
               "platform": "LEETCODE",
               "problemNumber": 226,
-              "slug": "invert-a-binary-tree",
+              "slug": "invert-binary-tree",
               "difficulty": "EASY",
               "topic": "Trees",
               "patterns": [
@@ -2384,13 +2384,13 @@
               ]
             },
             {
-              "id": "neetcode-250:depth-of-binary-tree",
-              "canonicalKey": "leetcode:depth-of-binary-tree",
+              "id": "neetcode-250:maximum-depth-of-binary-tree",
+              "canonicalKey": "leetcode:maximum-depth-of-binary-tree",
               "kind": "problem",
               "title": "Maximum Depth of Binary Tree",
               "platform": "LEETCODE",
               "problemNumber": 104,
-              "slug": "depth-of-binary-tree",
+              "slug": "maximum-depth-of-binary-tree",
               "difficulty": "EASY",
               "topic": "Trees",
               "patterns": [
@@ -2412,13 +2412,13 @@
               ]
             },
             {
-              "id": "neetcode-250:binary-tree-diameter",
-              "canonicalKey": "leetcode:binary-tree-diameter",
+              "id": "neetcode-250:diameter-of-binary-tree",
+              "canonicalKey": "leetcode:diameter-of-binary-tree",
               "kind": "problem",
               "title": "Diameter of Binary Tree",
               "platform": "LEETCODE",
               "problemNumber": 543,
-              "slug": "binary-tree-diameter",
+              "slug": "diameter-of-binary-tree",
               "difficulty": "EASY",
               "topic": "Trees",
               "patterns": [
@@ -2454,13 +2454,13 @@
               }
             },
             {
-              "id": "neetcode-250:same-binary-tree",
-              "canonicalKey": "leetcode:same-binary-tree",
+              "id": "neetcode-250:same-tree",
+              "canonicalKey": "leetcode:same-tree",
               "kind": "problem",
               "title": "Same Tree",
               "platform": "LEETCODE",
               "problemNumber": 100,
-              "slug": "same-binary-tree",
+              "slug": "same-tree",
               "difficulty": "EASY",
               "topic": "Trees",
               "patterns": [
@@ -2483,13 +2483,13 @@
               ]
             },
             {
-              "id": "neetcode-250:subtree-of-a-binary-tree",
-              "canonicalKey": "leetcode:subtree-of-a-binary-tree",
+              "id": "neetcode-250:subtree-of-another-tree",
+              "canonicalKey": "leetcode:subtree-of-another-tree",
               "kind": "problem",
               "title": "Subtree of Another Tree",
               "platform": "LEETCODE",
               "problemNumber": 572,
-              "slug": "subtree-of-a-binary-tree",
+              "slug": "subtree-of-another-tree",
               "difficulty": "EASY",
               "topic": "Trees",
               "patterns": [
@@ -2509,13 +2509,13 @@
               ]
             },
             {
-              "id": "neetcode-250:lowest-common-ancestor-in-binary-search-tree",
-              "canonicalKey": "leetcode:lowest-common-ancestor-in-binary-search-tree",
+              "id": "neetcode-250:lowest-common-ancestor-of-a-binary-search-tree",
+              "canonicalKey": "leetcode:lowest-common-ancestor-of-a-binary-search-tree",
               "kind": "problem",
               "title": "Lowest Common Ancestor of a Binary Search Tree",
               "platform": "LEETCODE",
               "problemNumber": 235,
-              "slug": "lowest-common-ancestor-in-binary-search-tree",
+              "slug": "lowest-common-ancestor-of-a-binary-search-tree",
               "difficulty": "MEDIUM",
               "topic": "Trees",
               "patterns": [
@@ -2577,13 +2577,13 @@
               }
             },
             {
-              "id": "neetcode-250:level-order-traversal-of-binary-tree",
-              "canonicalKey": "leetcode:level-order-traversal-of-binary-tree",
+              "id": "neetcode-250:binary-tree-level-order-traversal",
+              "canonicalKey": "leetcode:binary-tree-level-order-traversal",
               "kind": "problem",
               "title": "Binary Tree Level Order Traversal",
               "platform": "LEETCODE",
               "problemNumber": 102,
-              "slug": "level-order-traversal-of-binary-tree",
+              "slug": "binary-tree-level-order-traversal",
               "difficulty": "MEDIUM",
               "topic": "Trees",
               "patterns": [
@@ -2675,13 +2675,13 @@
               }
             },
             {
-              "id": "neetcode-250:valid-binary-search-tree",
-              "canonicalKey": "leetcode:valid-binary-search-tree",
+              "id": "neetcode-250:validate-binary-search-tree",
+              "canonicalKey": "leetcode:validate-binary-search-tree",
               "kind": "problem",
               "title": "Validate Binary Search Tree",
               "platform": "LEETCODE",
               "problemNumber": 98,
-              "slug": "valid-binary-search-tree",
+              "slug": "validate-binary-search-tree",
               "difficulty": "MEDIUM",
               "topic": "Trees",
               "patterns": [
@@ -2705,13 +2705,13 @@
               ]
             },
             {
-              "id": "neetcode-250:kth-smallest-integer-in-bst",
-              "canonicalKey": "leetcode:kth-smallest-integer-in-bst",
+              "id": "neetcode-250:kth-smallest-element-in-a-bst",
+              "canonicalKey": "leetcode:kth-smallest-element-in-a-bst",
               "kind": "problem",
               "title": "Kth Smallest Element In a Bst",
               "platform": "LEETCODE",
               "problemNumber": 230,
-              "slug": "kth-smallest-integer-in-bst",
+              "slug": "kth-smallest-element-in-a-bst",
               "difficulty": "MEDIUM",
               "topic": "Trees",
               "patterns": [
@@ -2733,13 +2733,13 @@
               ]
             },
             {
-              "id": "neetcode-250:binary-tree-from-preorder-and-inorder-traversal",
-              "canonicalKey": "leetcode:binary-tree-from-preorder-and-inorder-traversal",
+              "id": "neetcode-250:construct-binary-tree-from-preorder-and-inorder-traversal",
+              "canonicalKey": "leetcode:construct-binary-tree-from-preorder-and-inorder-traversal",
               "kind": "problem",
               "title": "Construct Binary Tree From Preorder And Inorder Traversal",
               "platform": "LEETCODE",
               "problemNumber": 105,
-              "slug": "binary-tree-from-preorder-and-inorder-traversal",
+              "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
               "difficulty": "MEDIUM",
               "topic": "Trees",
               "patterns": [
@@ -2795,7 +2795,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/delete-leaves-with-a-given-value",
+                "practiceUrl": "https://leetcode.com/problems/delete-leaves-with-a-given-value/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/delete-leaves-with-a-given-value",
                 "youtubeUrl": null
@@ -2871,13 +2871,13 @@
           "title": "__flat__",
           "items": [
             {
-              "id": "neetcode-250:kth-largest-integer-in-a-stream",
-              "canonicalKey": "leetcode:kth-largest-integer-in-a-stream",
+              "id": "neetcode-250:kth-largest-element-in-a-stream",
+              "canonicalKey": "leetcode:kth-largest-element-in-a-stream",
               "kind": "problem",
               "title": "Kth Largest Element In a Stream",
               "platform": "LEETCODE",
               "problemNumber": 703,
-              "slug": "kth-largest-integer-in-a-stream",
+              "slug": "kth-largest-element-in-a-stream",
               "difficulty": "EASY",
               "topic": "Heap / Priority Queue",
               "patterns": [
@@ -2970,13 +2970,13 @@
               ]
             },
             {
-              "id": "neetcode-250:task-scheduling",
-              "canonicalKey": "leetcode:task-scheduling",
+              "id": "neetcode-250:task-scheduler",
+              "canonicalKey": "leetcode:task-scheduler",
               "kind": "problem",
               "title": "Task Scheduler",
               "platform": "LEETCODE",
               "problemNumber": 621,
-              "slug": "task-scheduling",
+              "slug": "task-scheduler",
               "difficulty": "MEDIUM",
               "topic": "Heap / Priority Queue",
               "patterns": [
@@ -3000,13 +3000,13 @@
               ]
             },
             {
-              "id": "neetcode-250:design-twitter-feed",
-              "canonicalKey": "leetcode:design-twitter-feed",
+              "id": "neetcode-250:design-twitter",
+              "canonicalKey": "leetcode:design-twitter",
               "kind": "problem",
               "title": "Design Twitter",
               "platform": "LEETCODE",
               "problemNumber": 355,
-              "slug": "design-twitter-feed",
+              "slug": "design-twitter",
               "difficulty": "MEDIUM",
               "topic": "Heap / Priority Queue",
               "patterns": [
@@ -3112,13 +3112,13 @@
               }
             },
             {
-              "id": "neetcode-250:find-median-in-a-data-stream",
-              "canonicalKey": "leetcode:find-median-in-a-data-stream",
+              "id": "neetcode-250:find-median-from-data-stream",
+              "canonicalKey": "leetcode:find-median-from-data-stream",
               "kind": "problem",
               "title": "Find Median From Data Stream",
               "platform": "LEETCODE",
               "problemNumber": 295,
-              "slug": "find-median-in-a-data-stream",
+              "slug": "find-median-from-data-stream",
               "difficulty": "HARD",
               "topic": "Heap / Priority Queue",
               "patterns": [
@@ -3190,7 +3190,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/sum-of-all-subset-xor-totals",
+                "practiceUrl": "https://leetcode.com/problems/sum-of-all-subset-xor-totals/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/sum-of-all-subset-xor-totals",
                 "youtubeUrl": null
@@ -3226,13 +3226,13 @@
               ]
             },
             {
-              "id": "neetcode-250:combination-target-sum",
-              "canonicalKey": "leetcode:combination-target-sum",
+              "id": "neetcode-250:combination-sum",
+              "canonicalKey": "leetcode:combination-sum",
               "kind": "problem",
               "title": "Combination Sum",
               "platform": "LEETCODE",
               "problemNumber": 39,
-              "slug": "combination-target-sum",
+              "slug": "combination-sum",
               "difficulty": "MEDIUM",
               "topic": "Backtracking",
               "patterns": [
@@ -3253,13 +3253,13 @@
               ]
             },
             {
-              "id": "neetcode-250:combination-target-sum-ii",
-              "canonicalKey": "leetcode:combination-target-sum-ii",
+              "id": "neetcode-250:combination-sum-ii",
+              "canonicalKey": "leetcode:combination-sum-ii",
               "kind": "problem",
               "title": "Combination Sum II",
               "platform": "LEETCODE",
               "problemNumber": 40,
-              "slug": "combination-target-sum-ii",
+              "slug": "combination-sum-ii",
               "difficulty": "MEDIUM",
               "topic": "Backtracking",
               "patterns": [
@@ -3388,13 +3388,13 @@
               ]
             },
             {
-              "id": "neetcode-250:search-for-word",
-              "canonicalKey": "leetcode:search-for-word",
+              "id": "neetcode-250:word-search",
+              "canonicalKey": "leetcode:word-search",
               "kind": "problem",
               "title": "Word Search",
               "platform": "LEETCODE",
               "problemNumber": 79,
-              "slug": "search-for-word",
+              "slug": "word-search",
               "difficulty": "MEDIUM",
               "topic": "Backtracking",
               "patterns": [
@@ -3449,13 +3449,13 @@
               ]
             },
             {
-              "id": "neetcode-250:combinations-of-a-phone-number",
-              "canonicalKey": "leetcode:combinations-of-a-phone-number",
+              "id": "neetcode-250:letter-combinations-of-a-phone-number",
+              "canonicalKey": "leetcode:letter-combinations-of-a-phone-number",
               "kind": "problem",
               "title": "Letter Combinations of a Phone Number",
               "platform": "LEETCODE",
               "problemNumber": 17,
-              "slug": "combinations-of-a-phone-number",
+              "slug": "letter-combinations-of-a-phone-number",
               "difficulty": "MEDIUM",
               "topic": "Backtracking",
               "patterns": [
@@ -3589,7 +3589,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/word-break-ii",
+                "practiceUrl": "https://leetcode.com/problems/word-break-ii/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/word-break-ii",
                 "youtubeUrl": null
@@ -3608,13 +3608,13 @@
           "title": "__flat__",
           "items": [
             {
-              "id": "neetcode-250:implement-prefix-tree",
-              "canonicalKey": "leetcode:implement-prefix-tree",
+              "id": "neetcode-250:implement-trie-prefix-tree",
+              "canonicalKey": "leetcode:implement-trie-prefix-tree",
               "kind": "problem",
               "title": "Implement Trie Prefix Tree",
               "platform": "LEETCODE",
               "problemNumber": 208,
-              "slug": "implement-prefix-tree",
+              "slug": "implement-trie-prefix-tree",
               "difficulty": "MEDIUM",
               "topic": "Tries",
               "patterns": [
@@ -3637,13 +3637,13 @@
               ]
             },
             {
-              "id": "neetcode-250:design-word-search-data-structure",
-              "canonicalKey": "leetcode:design-word-search-data-structure",
+              "id": "neetcode-250:design-add-and-search-words-data-structure",
+              "canonicalKey": "leetcode:design-add-and-search-words-data-structure",
               "kind": "problem",
               "title": "Design Add And Search Words Data Structure",
               "platform": "LEETCODE",
               "problemNumber": 211,
-              "slug": "design-word-search-data-structure",
+              "slug": "design-add-and-search-words-data-structure",
               "difficulty": "MEDIUM",
               "topic": "Tries",
               "patterns": [
@@ -3683,13 +3683,13 @@
               }
             },
             {
-              "id": "neetcode-250:search-for-word-ii",
-              "canonicalKey": "leetcode:search-for-word-ii",
+              "id": "neetcode-250:word-search-ii",
+              "canonicalKey": "leetcode:word-search-ii",
               "kind": "problem",
               "title": "Word Search II",
               "platform": "LEETCODE",
               "problemNumber": 212,
-              "slug": "search-for-word-ii",
+              "slug": "word-search-ii",
               "difficulty": "HARD",
               "topic": "Tries",
               "patterns": [
@@ -3775,20 +3775,20 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/find-the-town-judge",
+                "practiceUrl": "https://leetcode.com/problems/find-the-town-judge/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/find-the-town-judge",
                 "youtubeUrl": null
               }
             },
             {
-              "id": "neetcode-250:count-number-of-islands",
-              "canonicalKey": "leetcode:count-number-of-islands",
+              "id": "neetcode-250:number-of-islands",
+              "canonicalKey": "leetcode:number-of-islands",
               "kind": "problem",
               "title": "Number of Islands",
               "platform": "LEETCODE",
               "problemNumber": 200,
-              "slug": "count-number-of-islands",
+              "slug": "number-of-islands",
               "difficulty": "MEDIUM",
               "topic": "Graphs",
               "patterns": [
@@ -3860,13 +3860,13 @@
               ]
             },
             {
-              "id": "neetcode-250:islands-and-treasure",
-              "canonicalKey": "leetcode:islands-and-treasure",
+              "id": "neetcode-250:walls-and-gates",
+              "canonicalKey": "leetcode:walls-and-gates",
               "kind": "problem",
               "title": "Walls And Gates",
               "platform": "LEETCODE",
               "problemNumber": 286,
-              "slug": "islands-and-treasure",
+              "slug": "walls-and-gates",
               "difficulty": "MEDIUM",
               "topic": "Graphs",
               "patterns": [
@@ -3881,13 +3881,13 @@
               }
             },
             {
-              "id": "neetcode-250:rotting-fruit",
-              "canonicalKey": "leetcode:rotting-fruit",
+              "id": "neetcode-250:rotting-oranges",
+              "canonicalKey": "leetcode:rotting-oranges",
               "kind": "problem",
               "title": "Rotting Oranges",
               "platform": "LEETCODE",
               "problemNumber": 994,
-              "slug": "rotting-fruit",
+              "slug": "rotting-oranges",
               "difficulty": "MEDIUM",
               "topic": "Graphs",
               "patterns": [
@@ -4031,13 +4031,13 @@
               ]
             },
             {
-              "id": "neetcode-250:valid-tree",
-              "canonicalKey": "leetcode:valid-tree",
+              "id": "neetcode-250:graph-valid-tree",
+              "canonicalKey": "leetcode:graph-valid-tree",
               "kind": "problem",
               "title": "Graph Valid Tree",
               "platform": "LEETCODE",
               "problemNumber": 261,
-              "slug": "valid-tree",
+              "slug": "graph-valid-tree",
               "difficulty": "MEDIUM",
               "topic": "Graphs",
               "patterns": [
@@ -4076,13 +4076,13 @@
               }
             },
             {
-              "id": "neetcode-250:count-connected-components",
-              "canonicalKey": "leetcode:count-connected-components",
+              "id": "neetcode-250:number-of-connected-components-in-an-undirected-graph",
+              "canonicalKey": "leetcode:number-of-connected-components-in-an-undirected-graph",
               "kind": "problem",
               "title": "Number of Connected Components In An Undirected Graph",
               "platform": "LEETCODE",
               "problemNumber": 323,
-              "slug": "count-connected-components",
+              "slug": "number-of-connected-components-in-an-undirected-graph",
               "difficulty": "MEDIUM",
               "topic": "Graphs",
               "patterns": [
@@ -4177,7 +4177,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/minimum-height-trees",
+                "practiceUrl": "https://leetcode.com/problems/minimum-height-trees/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/minimum-height-trees",
                 "youtubeUrl": null
@@ -4262,13 +4262,13 @@
               }
             },
             {
-              "id": "neetcode-250:reconstruct-flight-path",
-              "canonicalKey": "leetcode:reconstruct-flight-path",
+              "id": "neetcode-250:reconstruct-itinerary",
+              "canonicalKey": "leetcode:reconstruct-itinerary",
               "kind": "problem",
               "title": "Reconstruct Itinerary",
               "platform": "LEETCODE",
               "problemNumber": 332,
-              "slug": "reconstruct-flight-path",
+              "slug": "reconstruct-itinerary",
               "difficulty": "HARD",
               "topic": "Advanced Graphs",
               "patterns": [
@@ -4283,13 +4283,13 @@
               }
             },
             {
-              "id": "neetcode-250:min-cost-to-connect-points",
-              "canonicalKey": "leetcode:min-cost-to-connect-points",
+              "id": "neetcode-250:min-cost-to-connect-all-points",
+              "canonicalKey": "leetcode:min-cost-to-connect-all-points",
               "kind": "problem",
               "title": "Min Cost to Connect All Points",
               "platform": "LEETCODE",
               "problemNumber": 1584,
-              "slug": "min-cost-to-connect-points",
+              "slug": "min-cost-to-connect-all-points",
               "difficulty": "MEDIUM",
               "topic": "Advanced Graphs",
               "patterns": [
@@ -4325,13 +4325,13 @@
               }
             },
             {
-              "id": "neetcode-250:foreign-dictionary",
-              "canonicalKey": "leetcode:foreign-dictionary",
+              "id": "neetcode-250:alien-dictionary",
+              "canonicalKey": "leetcode:alien-dictionary",
               "kind": "problem",
               "title": "Alien Dictionary",
               "platform": "LEETCODE",
               "problemNumber": 269,
-              "slug": "foreign-dictionary",
+              "slug": "alien-dictionary",
               "difficulty": "HARD",
               "topic": "Advanced Graphs",
               "patterns": [
@@ -4354,13 +4354,13 @@
               ]
             },
             {
-              "id": "neetcode-250:cheapest-flight-path",
-              "canonicalKey": "leetcode:cheapest-flight-path",
+              "id": "neetcode-250:cheapest-flights-within-k-stops",
+              "canonicalKey": "leetcode:cheapest-flights-within-k-stops",
               "kind": "problem",
               "title": "Cheapest Flights Within K Stops",
               "platform": "LEETCODE",
               "problemNumber": 787,
-              "slug": "cheapest-flight-path",
+              "slug": "cheapest-flights-within-k-stops",
               "difficulty": "MEDIUM",
               "topic": "Advanced Graphs",
               "patterns": [
@@ -4410,7 +4410,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/build-a-matrix-with-conditions",
+                "practiceUrl": "https://leetcode.com/problems/build-a-matrix-with-conditions/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/build-a-matrix-with-conditions",
                 "youtubeUrl": null
@@ -4431,7 +4431,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/greatest-common-divisor-traversal",
+                "practiceUrl": "https://leetcode.com/problems/greatest-common-divisor-traversal/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/greatest-common-divisor-traversal",
                 "youtubeUrl": null
@@ -4915,13 +4915,13 @@
           "title": "__flat__",
           "items": [
             {
-              "id": "neetcode-250:count-paths",
-              "canonicalKey": "leetcode:count-paths",
+              "id": "neetcode-250:unique-paths",
+              "canonicalKey": "leetcode:unique-paths",
               "kind": "problem",
               "title": "Unique Paths",
               "platform": "LEETCODE",
               "problemNumber": 62,
-              "slug": "count-paths",
+              "slug": "unique-paths",
               "difficulty": "MEDIUM",
               "topic": "2-D Dynamic Programming",
               "patterns": [
@@ -4979,7 +4979,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-path-sum/",
-                "tufUrl": "https://takeuforward.org/plus/dsa/problems/minimum-path-sum-in-grid",
+                "tufUrl": "https://takeuforward.org/data-structure/minimum-path-sum-in-a-grid-dp-10/",
                 "editorialUrl": "https://neetcode.io/problems/minimum-path-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=pGMsrvt0fpk"
               }
@@ -5034,13 +5034,13 @@
               }
             },
             {
-              "id": "neetcode-250:buy-and-sell-crypto-with-cooldown",
-              "canonicalKey": "leetcode:buy-and-sell-crypto-with-cooldown",
+              "id": "neetcode-250:best-time-to-buy-and-sell-stock-with-cooldown",
+              "canonicalKey": "leetcode:best-time-to-buy-and-sell-stock-with-cooldown",
               "kind": "problem",
               "title": "Best Time to Buy And Sell Stock With Cooldown",
               "platform": "LEETCODE",
               "problemNumber": 309,
-              "slug": "buy-and-sell-crypto-with-cooldown",
+              "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
               "difficulty": "MEDIUM",
               "topic": "2-D Dynamic Programming",
               "patterns": [
@@ -5169,13 +5169,13 @@
               }
             },
             {
-              "id": "neetcode-250:longest-increasing-path-in-matrix",
-              "canonicalKey": "leetcode:longest-increasing-path-in-matrix",
+              "id": "neetcode-250:longest-increasing-path-in-a-matrix",
+              "canonicalKey": "leetcode:longest-increasing-path-in-a-matrix",
               "kind": "problem",
               "title": "Longest Increasing Path In a Matrix",
               "platform": "LEETCODE",
               "problemNumber": 329,
-              "slug": "longest-increasing-path-in-matrix",
+              "slug": "longest-increasing-path-in-a-matrix",
               "difficulty": "HARD",
               "topic": "2-D Dynamic Programming",
               "patterns": [
@@ -5190,13 +5190,13 @@
               }
             },
             {
-              "id": "neetcode-250:count-subsequences",
-              "canonicalKey": "leetcode:count-subsequences",
+              "id": "neetcode-250:distinct-subsequences",
+              "canonicalKey": "leetcode:distinct-subsequences",
               "kind": "problem",
               "title": "Distinct Subsequences",
               "platform": "LEETCODE",
               "problemNumber": 115,
-              "slug": "count-subsequences",
+              "slug": "distinct-subsequences",
               "difficulty": "HARD",
               "topic": "2-D Dynamic Programming",
               "patterns": [
@@ -5523,13 +5523,13 @@
               }
             },
             {
-              "id": "neetcode-250:merge-triplets-to-form-target",
-              "canonicalKey": "leetcode:merge-triplets-to-form-target",
+              "id": "neetcode-250:merge-triplets-to-form-target-triplet",
+              "canonicalKey": "leetcode:merge-triplets-to-form-target-triplet",
               "kind": "problem",
               "title": "Merge Triplets to Form Target Triplet",
               "platform": "LEETCODE",
               "problemNumber": 1899,
-              "slug": "merge-triplets-to-form-target",
+              "slug": "merge-triplets-to-form-target-triplet",
               "difficulty": "MEDIUM",
               "topic": "Greedy",
               "patterns": [
@@ -5619,13 +5619,13 @@
           "title": "__flat__",
           "items": [
             {
-              "id": "neetcode-250:insert-new-interval",
-              "canonicalKey": "leetcode:insert-new-interval",
+              "id": "neetcode-250:insert-interval",
+              "canonicalKey": "leetcode:insert-interval",
               "kind": "problem",
               "title": "Insert Interval",
               "platform": "LEETCODE",
               "problemNumber": 57,
-              "slug": "insert-new-interval",
+              "slug": "insert-interval",
               "difficulty": "MEDIUM",
               "topic": "Intervals",
               "patterns": [
@@ -5704,13 +5704,13 @@
               ]
             },
             {
-              "id": "neetcode-250:meeting-schedule",
-              "canonicalKey": "leetcode:meeting-schedule",
+              "id": "neetcode-250:meeting-rooms",
+              "canonicalKey": "leetcode:meeting-rooms",
               "kind": "problem",
               "title": "Meeting Rooms",
               "platform": "LEETCODE",
               "problemNumber": 252,
-              "slug": "meeting-schedule",
+              "slug": "meeting-rooms",
               "difficulty": "EASY",
               "topic": "Intervals",
               "patterns": [
@@ -5728,13 +5728,13 @@
               ]
             },
             {
-              "id": "neetcode-250:meeting-schedule-ii",
-              "canonicalKey": "leetcode:meeting-schedule-ii",
+              "id": "neetcode-250:meeting-rooms-ii",
+              "canonicalKey": "leetcode:meeting-rooms-ii",
               "kind": "problem",
               "title": "Meeting Rooms II",
               "platform": "LEETCODE",
               "problemNumber": 253,
-              "slug": "meeting-schedule-ii",
+              "slug": "meeting-rooms-ii",
               "difficulty": "MEDIUM",
               "topic": "Intervals",
               "patterns": [
@@ -5773,20 +5773,20 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/meeting-rooms-iii",
+                "practiceUrl": "https://leetcode.com/problems/meeting-rooms-iii/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/meeting-rooms-iii",
                 "youtubeUrl": null
               }
             },
             {
-              "id": "neetcode-250:minimum-interval-including-query",
-              "canonicalKey": "leetcode:minimum-interval-including-query",
+              "id": "neetcode-250:minimum-interval-to-include-each-query",
+              "canonicalKey": "leetcode:minimum-interval-to-include-each-query",
               "kind": "problem",
               "title": "Minimum Interval to Include Each Query",
               "platform": "LEETCODE",
               "problemNumber": 1851,
-              "slug": "minimum-interval-including-query",
+              "slug": "minimum-interval-to-include-each-query",
               "difficulty": "HARD",
               "topic": "Intervals",
               "patterns": [
@@ -5890,20 +5890,20 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/transpose-matrix",
+                "practiceUrl": "https://leetcode.com/problems/transpose-matrix/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/transpose-matrix",
                 "youtubeUrl": null
               }
             },
             {
-              "id": "neetcode-250:rotate-matrix",
-              "canonicalKey": "leetcode:rotate-matrix",
+              "id": "neetcode-250:rotate-image",
+              "canonicalKey": "leetcode:rotate-image",
               "kind": "problem",
               "title": "Rotate Image",
               "platform": "LEETCODE",
               "problemNumber": 48,
-              "slug": "rotate-matrix",
+              "slug": "rotate-image",
               "difficulty": "MEDIUM",
               "topic": "Math & Geometry",
               "patterns": [
@@ -5957,13 +5957,13 @@
               ]
             },
             {
-              "id": "neetcode-250:set-zeroes-in-matrix",
-              "canonicalKey": "leetcode:set-zeroes-in-matrix",
+              "id": "neetcode-250:set-matrix-zeroes",
+              "canonicalKey": "leetcode:set-matrix-zeroes",
               "kind": "problem",
               "title": "Set Matrix Zeroes",
               "platform": "LEETCODE",
               "problemNumber": 73,
-              "slug": "set-zeroes-in-matrix",
+              "slug": "set-matrix-zeroes",
               "difficulty": "MEDIUM",
               "topic": "Math & Geometry",
               "patterns": [
@@ -5983,13 +5983,13 @@
               ]
             },
             {
-              "id": "neetcode-250:non-cyclical-number",
-              "canonicalKey": "leetcode:non-cyclical-number",
+              "id": "neetcode-250:happy-number",
+              "canonicalKey": "leetcode:happy-number",
               "kind": "problem",
               "title": "Happy Number",
               "platform": "LEETCODE",
               "problemNumber": 202,
-              "slug": "non-cyclical-number",
+              "slug": "happy-number",
               "difficulty": "EASY",
               "topic": "Math & Geometry",
               "patterns": [
@@ -6046,13 +6046,13 @@
               }
             },
             {
-              "id": "neetcode-250:pow-x-n",
-              "canonicalKey": "leetcode:pow-x-n",
+              "id": "neetcode-250:powx-n",
+              "canonicalKey": "leetcode:powx-n",
               "kind": "problem",
               "title": "Pow(x, n)",
               "platform": "LEETCODE",
               "problemNumber": 50,
-              "slug": "pow-x-n",
+              "slug": "powx-n",
               "difficulty": "MEDIUM",
               "topic": "Math & Geometry",
               "patterns": [
@@ -6088,13 +6088,13 @@
               }
             },
             {
-              "id": "neetcode-250:count-squares",
-              "canonicalKey": "leetcode:count-squares",
+              "id": "neetcode-250:detect-squares",
+              "canonicalKey": "leetcode:detect-squares",
               "kind": "problem",
               "title": "Detect Squares",
               "platform": "LEETCODE",
               "problemNumber": 2013,
-              "slug": "count-squares",
+              "slug": "detect-squares",
               "difficulty": "MEDIUM",
               "topic": "Math & Geometry",
               "patterns": [
@@ -6150,13 +6150,13 @@
               ]
             },
             {
-              "id": "neetcode-250:number-of-one-bits",
-              "canonicalKey": "leetcode:number-of-one-bits",
+              "id": "neetcode-250:number-of-1-bits",
+              "canonicalKey": "leetcode:number-of-1-bits",
               "kind": "problem",
               "title": "Number of 1 Bits",
               "platform": "LEETCODE",
               "problemNumber": 191,
-              "slug": "number-of-one-bits",
+              "slug": "number-of-1-bits",
               "difficulty": "EASY",
               "topic": "Bit Manipulation",
               "patterns": [
@@ -6336,7 +6336,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/bitwise-and-of-numbers-range",
+                "practiceUrl": "https://leetcode.com/problems/bitwise-and-of-numbers-range/",
                 "tufUrl": null,
                 "editorialUrl": "https://neetcode.io/problems/bitwise-and-of-numbers-range",
                 "youtubeUrl": null

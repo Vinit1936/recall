@@ -9,7 +9,7 @@
   "pairedVersionLabel": "Classic SDE (191)",
   "description": "Updated 2026 Striver interview revision sheet organized by core coding patterns for top tech interviews.",
   "sourceUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
-  "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
   "stats": {
     "totalItems": 179,
     "problemCount": 179,
@@ -3655,7 +3655,7 @@
               ],
               "isPremiumOnSource": true,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/discuss/766485/kosaraju-algorithm-on",
+                "practiceUrl": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/kosaraju's-algorithm",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/kosarajus-algorithm",
                 "youtubeUrl": "https://www.youtube.com/watch?v=V8qIqJxCioo"
@@ -4670,7 +4670,7 @@
               ],
               "isPremiumOnSource": false,
               "links": {
-                "practiceUrl": "https://leetcode.com/problems/repeated-string-match/discuss/416144/Rabin-Karp-algorithm-C%2B%2B-implementation",
+                "practiceUrl": "https://leetcode.com/problems/repeated-string-match/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm",
                 "editorialUrl": null,
                 "youtubeUrl": null
