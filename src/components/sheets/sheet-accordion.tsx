@@ -21,6 +21,8 @@ type SheetAccordionTreeProps = {
     confidence: 'CLEAN' | 'SHAKY' | 'STRUGGLED'
   ) => Promise<void>;
   onOpenDrawer: (item: NormalizedSheetItem) => void;
+  onSectionHover?: (index: number | null) => void;
+  onSectionClick?: (index: number) => void;
 };
 
 export function trimSectionTitle(title: string): string {
@@ -77,6 +79,8 @@ export function SheetAccordionTree({
   onTrack,
   onRevise,
   onOpenDrawer,
+  onSectionHover,
+  onSectionClick,
 }: SheetAccordionTreeProps) {
   if (sections.length === 0) {
     return (
@@ -98,7 +102,7 @@ export function SheetAccordionTree({
       onValueChange={(vals) => onOpenSectionsChange(vals as string[])}
       className="flex flex-col gap-3"
     >
-      {sections.map((section) => {
+      {sections.map((section, sectionIndex) => {
         const { total, done } = countSectionStats(section.subSections, userStateByKey);
         const isFlat =
           section.subSections.length === 1 && section.subSections[0].title === '__flat__';
@@ -111,7 +115,14 @@ export function SheetAccordionTree({
             id={section.id}
             className="scroll-mt-24 overflow-hidden rounded-xl border border-[var(--table-border)] bg-[var(--daily-card-bg)] transition-colors duration-200 last:border-b"
           >
-            <AccordionTrigger className="w-full rounded-none bg-[var(--daily-header-bg)] px-4 py-3 text-[14px] font-semibold text-[var(--text-strong)] transition-colors duration-150 hover:bg-[var(--table-row-hover)]/60 hover:no-underline">
+            <AccordionTrigger
+              onMouseEnter={() => onSectionHover?.(sectionIndex)}
+              onMouseLeave={() => onSectionHover?.(null)}
+              onFocus={() => onSectionHover?.(sectionIndex)}
+              onBlur={() => onSectionHover?.(null)}
+              onClick={() => onSectionClick?.(sectionIndex)}
+              className="w-full rounded-none bg-[var(--daily-header-bg)] px-4 py-3 text-[14px] font-semibold text-[var(--text-strong)] transition-colors duration-150 hover:bg-[var(--table-row-hover)]/60 hover:no-underline"
+            >
               <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
                 <span className="truncate">{displayTitle}</span>
                 <HairlineProgress done={done} total={total} />

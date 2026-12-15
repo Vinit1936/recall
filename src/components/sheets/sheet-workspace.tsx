@@ -275,6 +275,7 @@ export function SheetWorkspace({
 
   // HookSidebar active section (updates only when user clicks a section; hover shows white dotted rail)
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
+  const [hoveredSectionIdx, setHoveredSectionIdx] = useState<number | null>(null);
 
   const handleJumpToSection = useCallback(
     (idx: number) => {
@@ -877,6 +878,8 @@ export function SheetWorkspace({
             onTrack={handleTrackItem}
             onRevise={handleReviseItem}
             onOpenDrawer={setDrawerItem}
+            onSectionHover={setHoveredSectionIdx}
+            onSectionClick={setActiveSectionIdx}
           />
         </div>
 
@@ -888,6 +891,11 @@ export function SheetWorkspace({
                 label="Sections"
                 items={hookSidebarItems}
                 value={Math.min(activeSectionIdx, Math.max(0, hookSidebarItems.length - 1))}
+                hoverValue={
+                  hoveredSectionIdx !== null && hoveredSectionIdx < hookSidebarItems.length
+                    ? hoveredSectionIdx
+                    : null
+                }
                 onChange={handleJumpToSection}
                 color="#F7981E"
                 dashed

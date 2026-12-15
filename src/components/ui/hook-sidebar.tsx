@@ -17,6 +17,7 @@ export type HookSidebarProps = Omit<ComponentProps<"nav">, "onChange"> & {
   label?: string;
   value?: number;
   defaultValue?: number;
+  hoverValue?: number | null;
   onChange?: (index: number) => void;
   color?: string;
   dashed?: boolean;
@@ -93,6 +94,7 @@ export function HookSidebar({
   label,
   value,
   defaultValue = 0,
+  hoverValue,
   onChange,
   color = "#FC4C01",
   dashed = true,
@@ -104,13 +106,18 @@ export function HookSidebar({
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const [centers, setCenters] = useState<number[]>([]);
   const [internalValue, setInternalValue] = useState(defaultValue);
-  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const [ownHoverIndex, setOwnHoverIndex] = useState<number | null>(null);
   const [pointerInside, setPointerInside] = useState(false);
   const [focusInside, setFocusInside] = useState(false);
 
   const routed = items.some((item) => hrefOf(item));
   const routeIndex = items.findIndex((item) => hrefOf(item) === pathname);
   const activeIndex = value ?? (routed ? routeIndex : internalValue);
+  const hoverIndex = hoverValue ?? ownHoverIndex;
+  const hoverVisible =
+    hoverIndex !== null &&
+    hoverIndex !== activeIndex &&
+    (hoverValue != null || pointerInside || focusInside);
 
   useEffect(() => {
     const list = listRef.current;
@@ -190,7 +197,7 @@ export function HookSidebar({
         <Rail
           from={hoverFrom}
           y={hoverY}
-          visible={(pointerInside || focusInside) && hoverIndex !== activeIndex}
+          visible={hoverVisible}
           dashed={dashed}
           className="text-foreground/45"
         />
@@ -213,11 +220,11 @@ export function HookSidebar({
             "data-active": isActive,
             title: text,
             onMouseEnter: () => {
-              setHoverIndex(index);
+              setOwnHoverIndex(index);
               setPointerInside(true);
             },
             onFocus: () => {
-              setHoverIndex(index);
+              setOwnHoverIndex(index);
               setFocusInside(true);
             },
             onBlur: () => setFocusInside(false),
