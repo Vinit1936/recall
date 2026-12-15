@@ -60,6 +60,27 @@ const LOGO_CONFIG: Record<string, LogoConfigItem> = {
     fallbackDark: '/codechef-dark.svg',
     hasThemeVariant: true,
   },
+  TUF: {
+    light: '/tuf.svg',
+    dark: '/tuf-dark.svg',
+    fallbackLight: '/tuf.svg',
+    fallbackDark: '/tuf-dark.svg',
+    hasThemeVariant: true,
+  },
+  CODINGNINJAS: {
+    light: '/codingninjas.svg',
+    dark: '/codingninjas-dark.svg',
+    fallbackLight: '/codingninjas.svg',
+    fallbackDark: '/codingninjas-dark.svg',
+    hasThemeVariant: true,
+  },
+  OTHER: {
+    light: '/other-platform.svg',
+    dark: '/other-platform-dark.svg',
+    fallbackLight: '/other-platform.svg',
+    fallbackDark: '/other-platform-dark.svg',
+    hasThemeVariant: true,
+  },
 };
 
 export function normalizePlatform(platform: string = ''): string {
@@ -69,6 +90,8 @@ export function normalizePlatform(platform: string = ''): string {
   if (p === 'CODE_CHEF') return 'CODECHEF';
   if (p === 'CODE_FORCES') return 'CODEFORCES';
   if (p === 'LEET_CODE') return 'LEETCODE';
+  if (p === 'TAKEUFORWARD' || p === 'TAKE_U_FORWARD') return 'TUF';
+  if (p === 'CODING_NINJAS' || p === 'CODESTUDIO' || p === 'CODE360') return 'CODINGNINJAS';
   return p;
 }
 

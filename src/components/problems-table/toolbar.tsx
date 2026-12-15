@@ -34,6 +34,9 @@ const PLATFORMS = [
   { value: 'CODECHEF', label: 'CodeChef' },
   { value: 'GFG', label: 'GeeksForGeeks' },
   { value: 'HACKERRANK', label: 'HackerRank' },
+  { value: 'TUF', label: 'takeUforward' },
+  { value: 'CODINGNINJAS', label: 'Code360 / CN' },
+  { value: 'OTHER', label: 'Other' },
 ];
 const SORT_OPTIONS = [
   { value: 'dateAdded', label: 'Date Added' },

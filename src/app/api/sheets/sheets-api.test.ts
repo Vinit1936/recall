@@ -1,0 +1,311 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { NextRequest } from 'next/server';
+import { GET as getSheetHandler } from './[slug]/route';
+import { POST as postProgressHandler } from './progress/route';
+import { POST as postTrackBulkHandler } from './track-bulk/route';
+import { POST as postPinHandler } from './pin/route';
+import { prisma } from '@/lib/prisma';
+import { auth } from '@/auth';
+import { getSheetBySlug } from '@/data/sheets';
+import { mergeSheetWithUserState } from '@/lib/sheets/server';
+
+vi.mock('@/auth', () => ({
+  auth: vi.fn(),
+}));
+
+vi.mock('@/lib/prisma', () => ({
+  prisma: {
+    problem: {
+      findMany: vi.fn(),
+      findUnique: vi.fn(),
+      create: vi.fn(),
+      createMany: vi.fn(),
+    },
+    sheetItemProgress: {
+      findMany: vi.fn(),
+      upsert: vi.fn(),
+      createMany: vi.fn(),
+    },
+    userSheetPin: {
+      findUnique: vi.fn(),
+      upsert: vi.fn(),
+      deleteMany: vi.fn(),
+    },
+  },
+}));
+
+const mockAuth = vi.mocked(auth) as unknown as {
+  mockResolvedValue: (val: { user: { id: string } } | null) => void;
+};
+
+describe('Sheet Merge Engine (Cross-Sheet Sync)', () => {
+  it('merges existing Problem rows across multiple sheets via canonicalKey and computes overdue status', async () => {
+    const blind75 = (await getSheetBySlug('blind-75'))!;
+    const striver180 = (await getSheetBySlug('striver-180'))!;
+
+    const now = new Date('2026-12-15T10:00:00.000Z');
+    const twoDaysAgo = new Date('2026-12-13T10:00:00.000Z');
+
+    const mockProblems = [
+      {
+        id: 'prob-two-sum',
+        platform: 'LEETCODE',
+        problemNumber: 1,
+        title: 'Two Sum',
+        url: 'https://leetcode.com/problems/two-sum/',
+        status: 'ACTIVE' as const,
+        currentStep: 1,
+        nextRevisionAt: twoDaysAgo,
+        revisionCount: 1,
+        notes: 'Use hash map',
+        revisions: [{ confidence: 'CLEAN' as const, revisedAt: twoDaysAgo }],
+      },
+    ];
+
+    const b75Merged = mergeSheetWithUserState(blind75, mockProblems, [], now);
+    const s180Merged = mergeSheetWithUserState(striver180, mockProblems, [], now);
+
+    for (const merged of [b75Merged, s180Merged]) {
+      const state = merged.userStateByKey['leetcode:two-sum'];
+      expect(state).toBeDefined();
+      expect(state.tracked).toBe(true);
+      expect(state.completed).toBe(true);
+      expect(state.problemId).toBe('prob-two-sum');
+      expect(state.isDue).toBe(true);
+      expect(state.overdueDays).toBe(2);
+      expect(state.lastConfidence).toBe('CLEAN');
+      expect(merged.summary.trackedCount).toBe(1);
+      expect(merged.summary.dueCount).toBe(1);
+    }
+  });
+});
+
+describe('GET /api/sheets/[slug]', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('returns 404 for unknown sheet slug', async () => {
+    const req = new NextRequest('http://localhost/api/sheets/does-not-exist');
+    const res = await getSheetHandler(req, { params: Promise.resolve({ slug: 'does-not-exist' }) });
+    expect(res.status).toBe(404);
+  });
+
+  it('returns static sheet payload cleanly for guests (unauthenticated)', async () => {
+    mockAuth.mockResolvedValue(null);
+    const req = new NextRequest('http://localhost/api/sheets/blind-75');
+    const res = await getSheetHandler(req, { params: Promise.resolve({ slug: 'blind-75' }) });
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.authenticated).toBe(false);
+    expect(json.sheet.slug).toBe('blind-75');
+    expect(json.sheet.stats.totalItems).toBe(75);
+    expect(json.userStateByKey).toEqual({});
+    expect(json.summary).toBeNull();
+  });
+
+  it('returns merged user state and pin status when authenticated', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'u1' } });
+    vi.mocked(prisma.problem.findMany).mockResolvedValue([]);
+    vi.mocked(prisma.sheetItemProgress.findMany).mockResolvedValue([
+      { canonicalKey: 'leetcode:two-sum', completed: true },
+    ] as never);
+    vi.mocked(prisma.userSheetPin.findUnique).mockResolvedValue({ id: 'pin-1' } as never);
+
+    const req = new NextRequest('http://localhost/api/sheets/blind-75');
+    const res = await getSheetHandler(req, { params: Promise.resolve({ slug: 'blind-75' }) });
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.authenticated).toBe(true);
+    expect(json.isPinned).toBe(true);
+    expect(json.userStateByKey['leetcode:two-sum'].completed).toBe(true);
+    expect(json.userStateByKey['leetcode:two-sum'].tracked).toBe(false);
+    expect(json.summary.completedCount).toBe(1);
+  });
+});
+
+describe('POST /api/sheets/progress', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('returns 401 when unauthenticated', async () => {
+    mockAuth.mockResolvedValue(null);
+    const req = new NextRequest('http://localhost/api/sheets/progress', {
+      method: 'POST',
+      body: JSON.stringify({ canonicalKey: 'leetcode:two-sum', completed: true }),
+    });
+    const res = await postProgressHandler(req);
+    expect(res.status).toBe(401);
+  });
+
+  it('toggles SheetItemProgress without creating Problem when trackInRecall is false', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'u1' } });
+    vi.mocked(prisma.sheetItemProgress.upsert).mockResolvedValue({
+      canonicalKey: 'tuf:breaking-the-myth',
+      completed: true,
+    } as never);
+
+    const req = new NextRequest('http://localhost/api/sheets/progress', {
+      method: 'POST',
+      body: JSON.stringify({
+        sheetSlug: 'striver-a2z',
+        canonicalKey: 'tuf:breaking-the-myth',
+        completed: true,
+        trackInRecall: false,
+      }),
+    });
+    const res = await postProgressHandler(req);
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.completed).toBe(true);
+    expect(json.tracked).toBe(false);
+    expect(prisma.problem.create).not.toHaveBeenCalled();
+  });
+
+  it('tracks a TUF-only problem in Recall with deterministic problemNumber and backdated dueNow when 3d_ago', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'u1' } });
+    vi.mocked(prisma.sheetItemProgress.upsert).mockResolvedValue({
+      canonicalKey: 'tuf:pattern-1',
+      completed: true,
+    } as never);
+    vi.mocked(prisma.problem.findUnique).mockResolvedValue(null);
+    vi.mocked(prisma.problem.create).mockImplementation((async (args: { data: Record<string, unknown> }) => ({
+      id: 'new-p1',
+      ...args.data,
+      revisionCount: 0,
+    })) as never);
+
+    const before = Date.now();
+    const req = new NextRequest('http://localhost/api/sheets/progress', {
+      method: 'POST',
+      body: JSON.stringify({
+        sheetSlug: 'striver-a2z',
+        itemId: 'striver-a2z:pattern-1',
+        trackInRecall: true,
+        solvedPreset: '3d_ago',
+      }),
+    });
+    const res = await postProgressHandler(req);
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.tracked).toBe(true);
+    expect(json.completed).toBe(true);
+
+    const createCall = vi.mocked(prisma.problem.create).mock.calls[0][0] as unknown as {
+      data: { platform: string; problemNumber: number; nextRevisionAt: Date };
+    };
+    expect(createCall.data.platform).toBe('TUF');
+    expect(createCall.data.problemNumber).toBeGreaterThanOrEqual(100000);
+    expect(createCall.data.nextRevisionAt.getTime()).toBeGreaterThanOrEqual(before - 1000);
+    expect(createCall.data.nextRevisionAt.getTime()).toBeLessThanOrEqual(Date.now() + 2000);
+  });
+});
+
+describe('POST /api/sheets/track-bulk', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('returns 401 when unauthenticated', async () => {
+    mockAuth.mockResolvedValue(null);
+    const req = new NextRequest('http://localhost/api/sheets/track-bulk', {
+      method: 'POST',
+      body: JSON.stringify({ sheetSlug: 'blind-75', perDay: 3 }),
+    });
+    const res = await postTrackBulkHandler(req);
+    expect(res.status).toBe(401);
+  });
+
+  it('stagger-schedules a section while skipping already-tracked problems', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'u1' } });
+    const blind75 = (await getSheetBySlug('blind-75'))!;
+    const firstSection = blind75.sections[0];
+    const firstItem = firstSection.subSections[0].items[0];
+
+    vi.mocked(prisma.problem.findMany).mockResolvedValue([
+      {
+        id: 'existing-1',
+        platform: firstItem.platform,
+        problemNumber: firstItem.problemNumber,
+        title: firstItem.title,
+        url: firstItem.links.practiceUrl!,
+        status: 'ACTIVE',
+        currentStep: 0,
+        nextRevisionAt: new Date(),
+        revisionCount: 0,
+        notes: null,
+      },
+    ] as never);
+    vi.mocked(prisma.problem.createMany).mockImplementation((async (args: { data: unknown[] }) => ({
+      count: args.data.length,
+    })) as never);
+    vi.mocked(prisma.sheetItemProgress.createMany).mockResolvedValue({ count: 0 });
+
+    const req = new NextRequest('http://localhost/api/sheets/track-bulk', {
+      method: 'POST',
+      body: JSON.stringify({
+        sheetSlug: 'blind-75',
+        sectionId: firstSection.id,
+        perDay: 2,
+      }),
+    });
+    const res = await postTrackBulkHandler(req);
+    const json = await res.json();
+
+    const sectionItemCount = firstSection.subSections.reduce((acc, s) => acc + s.items.length, 0);
+    expect(res.status).toBe(201);
+    expect(json.totalTargeted).toBe(sectionItemCount);
+    expect(json.added).toBe(sectionItemCount - 1);
+    expect(json.skipped).toBe(1);
+    expect(json.perDay).toBe(2);
+    expect(json.daysSpanned).toBe(Math.ceil((sectionItemCount - 1) / 2));
+
+    const batchData = (
+      vi.mocked(prisma.problem.createMany).mock.calls[0][0] as unknown as {
+        data: { nextRevisionAt: Date }[];
+      }
+    ).data;
+    if (batchData.length >= 3) {
+      const d0 = batchData[0].nextRevisionAt.getDate();
+      const d1 = batchData[1].nextRevisionAt.getDate();
+      const d2 = batchData[2].nextRevisionAt.getDate();
+      expect(d0).toBe(d1);
+      expect(d2).not.toBe(d0);
+    }
+  });
+});
+
+describe('POST /api/sheets/pin', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('pins and unpins a valid sheet cleanly', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'u1' } });
+    vi.mocked(prisma.userSheetPin.upsert).mockResolvedValue({ id: 'p1' } as never);
+    vi.mocked(prisma.userSheetPin.deleteMany).mockResolvedValue({ count: 1 });
+
+    const pinRes = await postPinHandler(
+      new NextRequest('http://localhost/api/sheets/pin', {
+        method: 'POST',
+        body: JSON.stringify({ sheetSlug: 'striver-180', pinned: true }),
+      })
+    );
+    expect(pinRes.status).toBe(200);
+    expect(await pinRes.json()).toEqual({ sheetSlug: 'striver-180', pinned: true });
+
+    const unpinRes = await postPinHandler(
+      new NextRequest('http://localhost/api/sheets/pin', {
+        method: 'POST',
+        body: JSON.stringify({ sheetSlug: 'striver-180', pinned: false }),
+      })
+    );
+    expect(unpinRes.status).toBe(200);
+    expect(await unpinRes.json()).toEqual({ sheetSlug: 'striver-180', pinned: false });
+  });
+});

@@ -6,6 +6,7 @@ import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { getResolver } from '@/lib/platforms';
 import { getInitialSchedule } from '@/lib/scheduling';
+import { deterministicProblemNumber } from '@/lib/sheets/parser.mjs';
 
 export async function GET(request: NextRequest) {
   try {
@@ -54,13 +55,13 @@ export async function POST(request: NextRequest) {
     const userId = session.user.id;
 
     const body = await request.json();
-    const { platform, problemNumber, notes, dateSolved, customFields } = body;
+    const { platform, problemNumber, notes, dateSolved, customFields, skipLookup } = body;
 
     if (!platform) {
       return Response.json({ error: 'platform is required' }, { status: 400 });
     }
 
-    const resolver = getResolver(platform);
+    const resolver = skipLookup ? null : getResolver(platform);
     let meta: { title: string; difficulty: string; topic: string; url: string };
 
     if (resolver) {
@@ -81,7 +82,7 @@ export async function POST(request: NextRequest) {
       const { title, difficulty, topic, url } = body;
       if (!title || !difficulty || !url) {
         return Response.json(
-          { error: 'Unknown platform. Provide title, difficulty, and url.' },
+          { error: 'Unknown platform or missing metadata. Provide title, difficulty, and url.' },
           { status: 422 }
         );
       }
@@ -90,7 +91,8 @@ export async function POST(request: NextRequest) {
 
     // Validate difficulty — it's a required enum; empty string will crash Prisma
     const validDifficulties = ['EASY', 'MEDIUM', 'HARD'];
-    if (!validDifficulties.includes(meta.difficulty?.toUpperCase?.())) {
+    const normalizedDifficulty = meta.difficulty?.toUpperCase?.();
+    if (!validDifficulties.includes(normalizedDifficulty)) {
       return Response.json({ error: 'difficulty is required and must be EASY, MEDIUM, or HARD' }, { status: 400 });
     }
 
@@ -103,17 +105,11 @@ export async function POST(request: NextRequest) {
         ? (meta as any).problemNumber
         : parseInt(String(problemNumber), 10) || 0;
 
-    // Safety net: If problemNumber is <= 0 for LeetCode, hash the URL slug so we never save duplicate 0s
-    if (finalProblemNumber <= 0 && platform === 'LEETCODE' && meta.url) {
-      const match = meta.url.match(/leetcode\.com\/problems\/([^/?#]+)/);
-      if (match) {
-        let hash = 5381;
-        for (let i = 0; i < match[1].length; i++) {
-          hash = ((hash << 5) + hash) + match[1].charCodeAt(i);
-          hash |= 0;
-        }
-        finalProblemNumber = 100000 + (Math.abs(hash) % 899999);
-      }
+    // Safety net: never save 0 for LeetCode or sheet platforms (TUF, GFG, CODINGNINJAS, OTHER)
+    if (finalProblemNumber <= 0) {
+      const lcMatch = platform === 'LEETCODE' ? meta.url?.match(/leetcode\.com\/problems\/([^/?#]+)/) : null;
+      const seed = lcMatch?.[1] || `${platform}:${meta.url || meta.title}`;
+      finalProblemNumber = deterministicProblemNumber(seed);
     }
 
     try {
@@ -124,7 +120,7 @@ export async function POST(request: NextRequest) {
           problemNumber: finalProblemNumber,
           title: meta.title,
           url: meta.url,
-          difficulty: meta.difficulty as any,
+          difficulty: normalizedDifficulty as any,
           topic: meta.topic,
           dateSolved: dateSolved ? new Date(dateSolved) : now,
           notes: notes ?? null,
