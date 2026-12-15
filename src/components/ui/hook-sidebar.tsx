@@ -18,6 +18,7 @@ export type HookSidebarProps = Omit<ComponentProps<"nav">, "onChange"> & {
   value?: number;
   defaultValue?: number;
   hoverValue?: number | null;
+  hoverActive?: boolean;
   onChange?: (index: number) => void;
   color?: string;
   dashed?: boolean;
@@ -95,6 +96,7 @@ export function HookSidebar({
   value,
   defaultValue = 0,
   hoverValue,
+  hoverActive = true,
   onChange,
   color = "#FC4C01",
   dashed = true,
@@ -113,11 +115,19 @@ export function HookSidebar({
   const routed = items.some((item) => hrefOf(item));
   const routeIndex = items.findIndex((item) => hrefOf(item) === pathname);
   const activeIndex = value ?? (routed ? routeIndex : internalValue);
-  const hoverIndex = hoverValue ?? ownHoverIndex;
+  const externalHoverActive = hoverActive && hoverValue != null;
+  const internalHoverActive = (pointerInside || focusInside) && ownHoverIndex !== null;
+  // Keep the last known index when hover becomes inactive so the rail fades in place
+  // instead of snapping back to the active row and animating out again.
+  const hoverIndex = externalHoverActive
+    ? hoverValue
+    : internalHoverActive
+      ? ownHoverIndex
+      : (hoverValue ?? ownHoverIndex);
   const hoverVisible =
     hoverIndex !== null &&
     hoverIndex !== activeIndex &&
-    (hoverValue != null || pointerInside || focusInside);
+    (externalHoverActive || internalHoverActive);
 
   useEffect(() => {
     const list = listRef.current;
@@ -162,12 +172,6 @@ export function HookSidebar({
   const activeY = activeIndex < 0 ? null : (centers[activeIndex] ?? null);
   const hoverY = hoverIndex === null ? null : (centers[hoverIndex] ?? null);
 
-  // above the active row the accent line already covers the span, so draw only the corner
-  const hoverFrom =
-    activeY !== null && hoverY !== null && hoverY <= activeY
-      ? Math.max(0, hoverY - CORNER)
-      : (activeY ?? 0);
-
   const select = (index: number) => {
     if (value === undefined) setInternalValue(index);
     onChange?.(index);
@@ -195,7 +199,7 @@ export function HookSidebar({
         className="relative flex flex-col gap-0"
       >
         <Rail
-          from={hoverFrom}
+          from={0}
           y={hoverY}
           visible={hoverVisible}
           dashed={dashed}

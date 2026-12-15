@@ -100,6 +100,12 @@ export function SheetAccordionTree({
       multiple
       value={openSectionIds}
       onValueChange={(vals) => onOpenSectionsChange(vals as string[])}
+      onMouseLeave={() => onSectionHover?.(null)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          onSectionHover?.(null);
+        }
+      }}
       className="flex flex-col gap-3"
     >
       {sections.map((section, sectionIndex) => {
@@ -117,9 +123,7 @@ export function SheetAccordionTree({
           >
             <AccordionTrigger
               onMouseEnter={() => onSectionHover?.(sectionIndex)}
-              onMouseLeave={() => onSectionHover?.(null)}
               onFocus={() => onSectionHover?.(sectionIndex)}
-              onBlur={() => onSectionHover?.(null)}
               onClick={() => onSectionClick?.(sectionIndex)}
               className="w-full rounded-none bg-[var(--daily-header-bg)] px-4 py-3 text-[14px] font-semibold text-[var(--text-strong)] transition-colors duration-150 hover:bg-[var(--table-row-hover)]/60 hover:no-underline"
             >
