@@ -9,7 +9,7 @@
   "pairedVersionLabel": "Classic SDE (191)",
   "description": "Updated 2026 Striver interview revision sheet organized by core coding patterns for top tech interviews.",
   "sourceUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
-  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
+  "lastSyncedAt": "2026-12-15T13:45:13.223Z",
   "stats": {
     "totalItems": 179,
     "problemCount": 179,
@@ -17,8 +17,8 @@
     "easyCount": 14,
     "mediumCount": 120,
     "hardCount": 45,
-    "youtubeCount": 170,
-    "editorialCount": 163,
+    "youtubeCount": 173,
+    "editorialCount": 170,
     "leetcodeCount": 148
   },
   "sections": [
@@ -115,7 +115,8 @@
                 "practiceUrl": "https://leetcode.com/problems/majority-element-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/majority-element-ii",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing/majority-element-ii-n-by-3",
-                "youtubeUrl": "https://www.youtube.com/watch?v=vwZj1K0e9U8"
+                "youtubeUrl": "https://www.youtube.com/watch?v=vwZj1K0e9U8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Eua-UrQ_ANo"
               }
             },
             {
@@ -720,7 +721,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/find-nth-root-of-a-number",
                 "tufUrl": "https://takeuforward.org/practice/dsa/find-nth-root-of-a-number",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/data-structure/nth-root-of-a-number-using-binary-search/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=WjpswYrS2nY"
               }
             },
@@ -1004,7 +1005,7 @@
               "kind": "problem",
               "title": "Longest Substring With At Most K Distinct Characters",
               "platform": "LEETCODE",
-              "problemNumber": 590898,
+              "problemNumber": 340,
               "slug": "longest-substring-with-at-most-k-distinct-characters",
               "difficulty": "HARD",
               "sourceDifficulty": "pro",
@@ -1078,7 +1079,8 @@
                 "practiceUrl": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/number-of-substrings-containing-all-three-characters",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/count-substrings-containing-all-three-characters-a-b-and-c",
-                "youtubeUrl": "https://www.youtube.com/watch?v=xtqN4qlgr8s"
+                "youtubeUrl": "https://www.youtube.com/watch?v=xtqN4qlgr8s",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=iSf7d2ldp70"
               }
             },
             {
@@ -1100,7 +1102,8 @@
                 "practiceUrl": "https://leetcode.com/problems/binary-subarrays-with-sum/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/binary-subarrays-with-sum",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/binary-subarrays-with-sum",
-                "youtubeUrl": "https://www.youtube.com/watch?v=XnMdNUkX6VM"
+                "youtubeUrl": "https://www.youtube.com/watch?v=XnMdNUkX6VM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=j4JDr4-jvo4"
               }
             },
             {
@@ -1122,7 +1125,8 @@
                 "practiceUrl": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/count-number-of-nice-subarrays",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/count-nice-subarrays",
-                "youtubeUrl": "https://www.youtube.com/watch?v=j_QOv9OT9Og"
+                "youtubeUrl": "https://www.youtube.com/watch?v=j_QOv9OT9Og",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=4zNK0rhFfcA"
               }
             }
           ]
@@ -1280,7 +1284,7 @@
                 "tufUrl": "https://takeuforward.org/practice/dsa/combination-sum-ii",
                 "editorialUrl": "https://takeuforward.org/data-structure/combination-sum-ii-find-all-unique-combinations/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=G1fRTGRxXU8",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=rSA3t6BDDwg"
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=FOyRpNUSFeA"
               },
               "companies": [
                 "Amazon",
@@ -2021,7 +2025,8 @@
                 "practiceUrl": "https://leetcode.com/problems/sum-of-subarray-minimums/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sum-of-subarray-minimums",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/sum-of-subarray-minimums",
-                "youtubeUrl": "https://www.youtube.com/watch?v=v0e8p9JCgRc"
+                "youtubeUrl": "https://www.youtube.com/watch?v=v0e8p9JCgRc",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=aX1F2-DrBkQ"
               }
             },
             {
@@ -2205,7 +2210,7 @@
               "kind": "problem",
               "title": "Celebrity Problem",
               "platform": "LEETCODE",
-              "problemNumber": 929134,
+              "problemNumber": 277,
               "slug": "find-the-celebrity",
               "difficulty": "MEDIUM",
               "sourceDifficulty": "core",
@@ -2463,7 +2468,8 @@
                 "practiceUrl": "https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-number-of-platforms-required-for-a-railway",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/minimum-platforms-required-for-a-railway-station",
-                "youtubeUrl": "https://www.youtube.com/watch?v=AsGzwR_FWok"
+                "youtubeUrl": "https://www.youtube.com/watch?v=AsGzwR_FWok",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=FVjKrhdMutc"
               }
             },
             {
@@ -2875,7 +2881,7 @@
                 "tufUrl": "https://takeuforward.org/practice/dsa/diameter-of-binary-tree",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/diameter-of-a-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Rezetez59Nk",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=bkxqA8Rfv04"
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=K81C31ytOZE"
               }
             },
             {
@@ -2914,7 +2920,7 @@
               "kind": "problem",
               "title": "Boundary Traversal",
               "platform": "LEETCODE",
-              "problemNumber": 621348,
+              "problemNumber": 545,
               "slug": "boundary-of-binary-tree",
               "difficulty": "MEDIUM",
               "sourceDifficulty": "core",
@@ -3285,7 +3291,7 @@
               "kind": "problem",
               "title": "Largest BST in Binary Tree",
               "platform": "LEETCODE",
-              "problemNumber": 849890,
+              "problemNumber": 333,
               "slug": "largest-bst-subtree",
               "difficulty": "HARD",
               "sourceDifficulty": "pro",
@@ -3442,7 +3448,7 @@
               "kind": "problem",
               "title": "Number of distinct islands",
               "platform": "LEETCODE",
-              "problemNumber": 746139,
+              "problemNumber": 694,
               "slug": "number-of-distinct-islands",
               "difficulty": "MEDIUM",
               "sourceDifficulty": "core",
@@ -3455,7 +3461,7 @@
                 "practiceUrl": "https://leetcode.com/problems/number-of-distinct-islands/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/number-of-distinct-islands",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/number-of-distinct-islands",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=muncqlKJrH0"
               }
             },
             {
@@ -3571,7 +3577,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/topological-sort-or-kahns-algorithm",
                 "tufUrl": "https://takeuforward.org/practice/dsa/topological-sort-or-kahns-algorithm",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/data-structure/topological-sort-algorithm-dfs-g-21/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=5lZ0iJMrUMk"
               }
             },
@@ -3864,7 +3870,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm",
                 "tufUrl": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/data-structure/floyd-warshall-algorithm-g-42/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=YbY8cVwWAvw"
               }
             },
@@ -3993,7 +3999,7 @@
               "kind": "problem",
               "title": "Number of islands II",
               "platform": "LEETCODE",
-              "problemNumber": 559568,
+              "problemNumber": 305,
               "slug": "number-of-islands-ii",
               "difficulty": "HARD",
               "sourceDifficulty": "pro",
@@ -4028,7 +4034,8 @@
                 "practiceUrl": "https://leetcode.com/problems/making-a-large-island/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/making-a-large-island",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/making-a-large-island",
-                "youtubeUrl": "https://www.youtube.com/watch?v=lgiz0Oup6gM"
+                "youtubeUrl": "https://www.youtube.com/watch?v=lgiz0Oup6gM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=pq61VNqXGvA"
               }
             }
           ]
@@ -4255,7 +4262,7 @@
                 "tufUrl": "https://takeuforward.org/practice/dsa/target-sum",
                 "editorialUrl": "https://takeuforward.org/data-structure/target-sum-dp-21/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=b3GD8263-PQ",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=g0npyaQtAQM"
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=dwMOrl85Xes"
               },
               "companies": [
                 "Pinterest",
@@ -4340,7 +4347,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/longest-common-substring",
                 "tufUrl": "https://takeuforward.org/practice/dsa/longest-common-substring",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/data-structure/longest-common-substring-dp-27/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=_wP9mWNPL5w"
               }
             },
@@ -4494,7 +4501,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication",
                 "tufUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/dynamic-programming/matrix-chain-multiplication-dp-48/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=vRVfmbCFW7Y"
               }
             },
@@ -4672,8 +4679,8 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/repeated-string-match/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm",
-                "editorialUrl": null,
-                "youtubeUrl": null
+                "editorialUrl": "https://www.geeksforgeeks.org/rabin-karp-algorithm-for-pattern-searching/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=BQ9E-2umSWc"
               }
             },
             {
@@ -4716,7 +4723,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/implement-strstr/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/strings/z-function",
                 "youtubeUrl": "https://www.youtube.com/watch?v=cx4MEJZu9kk"
               }
             },
@@ -4739,7 +4746,7 @@
                 "practiceUrl": "https://leetcode.com/problems/shortest-palindrome/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/shortest-palindrome",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/strings/shortest-palindrome",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=niOT-FK1RH8"
               }
             }
           ]
@@ -4826,7 +4833,8 @@
                 "practiceUrl": "https://leetcode.com/problems/single-number-iii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/single-number---iii",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/single-number-iii",
-                "youtubeUrl": "https://www.youtube.com/watch?v=UA5JnV1J2sI"
+                "youtubeUrl": "https://www.youtube.com/watch?v=UA5JnV1J2sI",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=faoVORjd-T8"
               }
             },
             {

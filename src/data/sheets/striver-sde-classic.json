@@ -9,7 +9,7 @@
   "pairedVersionLabel": "New 180 (179)",
   "description": "The classic 191-question Striver SDE Sheet across 27 focused sections with direct LeetCode/GFG links and video solutions.",
   "sourceUrl": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
-  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
+  "lastSyncedAt": "2026-12-15T13:45:13.223Z",
   "stats": {
     "totalItems": 191,
     "problemCount": 191,
@@ -18,7 +18,7 @@
     "mediumCount": 116,
     "hardCount": 31,
     "youtubeCount": 189,
-    "editorialCount": 170,
+    "editorialCount": 171,
     "leetcodeCount": 127
   },
   "sections": [
@@ -1527,7 +1527,7 @@
                 "tufUrl": "https://takeuforward.org/practice/dsa/combination-sum-ii",
                 "editorialUrl": "https://takeuforward.org/data-structure/combination-sum-ii-find-all-unique-combinations/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=G1fRTGRxXU8",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=rSA3t6BDDwg"
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=FOyRpNUSFeA"
               },
               "companies": [
                 "Amazon",
@@ -1620,7 +1620,7 @@
                 "tufUrl": null,
                 "editorialUrl": null,
                 "youtubeUrl": "https://www.youtube.com/watch?v=f2ic2Rsc9pU",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=s7AvT7cGdSo"
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=FZe0UqISmUw"
               },
               "companies": [
                 "Microsoft",
@@ -2789,7 +2789,8 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/search-pattern0205/1/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array",
                 "editorialUrl": "https://www.geeksforgeeks.org/kmp-algorithm-for-pattern-searching/",
-                "youtubeUrl": "https://www.youtube.com/watch?v=V5-7GzOfADQ"
+                "youtubeUrl": "https://www.youtube.com/watch?v=V5-7GzOfADQ",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=cx4MEJZu9kk"
               },
               "companies": [
                 "Microsoft",
@@ -3281,7 +3282,7 @@
                 "tufUrl": "https://takeuforward.org/practice/dsa/diameter-of-binary-tree",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/diameter-of-a-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Rezetez59Nk",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=bkxqA8Rfv04"
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=K81C31ytOZE"
               }
             },
             {
@@ -5116,7 +5117,8 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
                 "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/job-sequencing-problem-using-disjoint-set/",
-                "youtubeUrl": "https://www.youtube.com/watch?v=ZOP43iB_E_8"
+                "youtubeUrl": "https://www.youtube.com/watch?v=ZOP43iB_E_8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=JLoWc3v0SiE"
               },
               "companies": [
                 "Flipkart",
@@ -5205,7 +5207,7 @@
               "links": {
                 "practiceUrl": "https://www.codingninjas.com/codestudio/problems/complete-string_2687860",
                 "tufUrl": "https://takeuforward.org/practice/dsa/longest-word-with-all-prefixes",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/longest-word-with-all-prefixes",
                 "youtubeUrl": "https://www.youtube.com/watch?v=AWnBa91lThI"
               }
             },

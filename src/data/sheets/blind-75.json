@@ -7,7 +7,7 @@
   "categoryGroup": "interview",
   "description": "The iconic 75 LeetCode interview questions grouped by pattern, enriched with both NeetCode and Striver walkthroughs.",
   "sourceUrl": "https://neetcode.io/practice?tab=blind75",
-  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
+  "lastSyncedAt": "2026-12-15T13:45:13.223Z",
   "stats": {
     "totalItems": 75,
     "problemCount": 75,
@@ -45,7 +45,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/contains-duplicate/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/contains-duplicate",
-                "editorialUrl": "https://neetcode.io/problems/contains-duplicate",
+                "editorialUrl": "https://neetcode.io/problems/duplicate-integer",
                 "youtubeUrl": "https://www.youtube.com/watch?v=3OamzN90kPg"
               },
               "companies": [
@@ -75,7 +75,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/valid-anagram/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/valid-anagram",
-                "editorialUrl": "https://neetcode.io/problems/valid-anagram",
+                "editorialUrl": "https://neetcode.io/problems/is-anagram",
                 "youtubeUrl": "https://www.youtube.com/watch?v=9UtInBqnCgA"
               },
               "companies": [
@@ -106,7 +106,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/two-sum/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/two-sum",
-                "editorialUrl": "https://neetcode.io/problems/two-sum",
+                "editorialUrl": "https://neetcode.io/problems/two-integer-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=KLlXCFG5TnA",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=UXDSeD9mN-k"
               },
@@ -138,7 +138,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/group-anagrams/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/group-words-by-anagrams",
-                "editorialUrl": "https://neetcode.io/problems/group-anagrams",
+                "editorialUrl": "https://neetcode.io/problems/anagram-groups",
                 "youtubeUrl": "https://www.youtube.com/watch?v=vzdNOK2oB2E"
               },
               "companies": [
@@ -169,7 +169,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/top-k-frequent-elements/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/top-k-frequent-elements",
-                "editorialUrl": "https://neetcode.io/problems/top-k-frequent-elements",
+                "editorialUrl": "https://neetcode.io/problems/top-k-elements-in-list",
                 "youtubeUrl": "https://www.youtube.com/watch?v=YPTqKIgVk-k",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Wh3A29psE_Y"
               },
@@ -182,35 +182,6 @@
                 "Walmart Labs",
                 "tcs",
                 "Apple"
-              ]
-            },
-            {
-              "id": "blind-75:product-of-array-except-self",
-              "canonicalKey": "leetcode:product-of-array-except-self",
-              "kind": "problem",
-              "title": "Product of Array Except Self",
-              "platform": "LEETCODE",
-              "problemNumber": 238,
-              "slug": "product-of-array-except-self",
-              "difficulty": "MEDIUM",
-              "topic": "Arrays & Hashing",
-              "patterns": [
-                "Arrays & Hashing"
-              ],
-              "isPremiumOnSource": false,
-              "links": {
-                "practiceUrl": "https://leetcode.com/problems/product-of-array-except-self/",
-                "tufUrl": "https://takeuforward.org/learning/dsa/product-of-array-except-self",
-                "editorialUrl": "https://neetcode.io/problems/product-of-array-except-self",
-                "youtubeUrl": "https://www.youtube.com/watch?v=bNvIQI2wAjk"
-              },
-              "companies": [
-                "Meta",
-                "Amazon",
-                "Microsoft",
-                "Google",
-                "Bloomberg",
-                "Asana"
               ]
             },
             {
@@ -230,9 +201,38 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/encode-and-decode-strings/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/encode-and-decode-strings",
-                "editorialUrl": "https://neetcode.io/problems/encode-and-decode-strings",
+                "editorialUrl": "https://neetcode.io/problems/string-encode-and-decode",
                 "youtubeUrl": "https://www.youtube.com/watch?v=B1k_sxOSgv8"
               }
+            },
+            {
+              "id": "blind-75:product-of-array-except-self",
+              "canonicalKey": "leetcode:product-of-array-except-self",
+              "kind": "problem",
+              "title": "Product of Array Except Self",
+              "platform": "LEETCODE",
+              "problemNumber": 238,
+              "slug": "product-of-array-except-self",
+              "difficulty": "MEDIUM",
+              "topic": "Arrays & Hashing",
+              "patterns": [
+                "Arrays & Hashing"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/product-of-array-except-self/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/product-of-array-except-self",
+                "editorialUrl": "https://neetcode.io/problems/products-of-array-discluding-self",
+                "youtubeUrl": "https://www.youtube.com/watch?v=bNvIQI2wAjk"
+              },
+              "companies": [
+                "Meta",
+                "Amazon",
+                "Microsoft",
+                "Google",
+                "Bloomberg",
+                "Asana"
+              ]
             },
             {
               "id": "blind-75:longest-consecutive-sequence",
@@ -295,7 +295,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/valid-palindrome/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/palindrome-check",
-                "editorialUrl": "https://neetcode.io/problems/valid-palindrome",
+                "editorialUrl": "https://neetcode.io/problems/is-palindrome",
                 "youtubeUrl": "https://www.youtube.com/watch?v=jJXJ16kPFWg",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=twuC1F6gLI8"
               },
@@ -327,7 +327,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/3sum/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/3-sum",
-                "editorialUrl": "https://neetcode.io/problems/3sum",
+                "editorialUrl": "https://neetcode.io/problems/three-integer-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=jzZsG8n2R9A",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=DhFh8Kw7ymk"
               },
@@ -359,7 +359,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/container-with-most-water/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/container-with-most-water",
-                "editorialUrl": "https://neetcode.io/problems/container-with-most-water",
+                "editorialUrl": "https://neetcode.io/problems/max-water-container",
                 "youtubeUrl": "https://www.youtube.com/watch?v=UuiTKBwPgAo"
               },
               "companies": [
@@ -402,7 +402,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock",
-                "editorialUrl": "https://neetcode.io/problems/best-time-to-buy-and-sell-stock",
+                "editorialUrl": "https://neetcode.io/problems/buy-and-sell-crypto",
                 "youtubeUrl": "https://www.youtube.com/watch?v=1pkOgXD63yU",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=excAOvwF_Wk"
               },
@@ -434,7 +434,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/longest-substring-without-repeating-characters",
-                "editorialUrl": "https://neetcode.io/problems/longest-substring-without-repeating-characters",
+                "editorialUrl": "https://neetcode.io/problems/longest-substring-without-duplicates",
                 "youtubeUrl": "https://www.youtube.com/watch?v=wiGpQwVHdE0",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=-zSxTJkcdAo"
               },
@@ -466,7 +466,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/longest-repeating-character-replacement/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/longest-repeating-character-replacement",
-                "editorialUrl": "https://neetcode.io/problems/longest-repeating-character-replacement",
+                "editorialUrl": "https://neetcode.io/problems/longest-repeating-substring-with-replacement",
                 "youtubeUrl": "https://www.youtube.com/watch?v=gqXU1UyA8pk",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=_eNhaDCr6P0"
               },
@@ -498,7 +498,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/minimum-window-substring/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-window-substring-",
-                "editorialUrl": "https://neetcode.io/problems/minimum-window-substring",
+                "editorialUrl": "https://neetcode.io/problems/minimum-window-with-characters",
                 "youtubeUrl": "https://www.youtube.com/watch?v=jSto0O4AJbM",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=WJaij9ffOIY"
               },
@@ -542,7 +542,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/valid-parentheses/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/balanced-paranthesis",
-                "editorialUrl": "https://neetcode.io/problems/valid-parentheses",
+                "editorialUrl": "https://neetcode.io/problems/validate-parentheses",
                 "youtubeUrl": "https://www.youtube.com/watch?v=WTzjTskDFMg",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=xwjS0iZhw4I"
               },
@@ -614,7 +614,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/search-in-rotated-sorted-array-i",
-                "editorialUrl": "https://neetcode.io/problems/search-in-rotated-sorted-array",
+                "editorialUrl": "https://neetcode.io/problems/find-target-in-rotated-sorted-array",
                 "youtubeUrl": "https://www.youtube.com/watch?v=U8XENwh8Oy8",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=r3pMQ8-Ad5s"
               },
@@ -658,7 +658,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/reverse-linked-list/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/reverse-a-doubly-linked-list",
-                "editorialUrl": "https://neetcode.io/problems/reverse-linked-list",
+                "editorialUrl": "https://neetcode.io/problems/reverse-a-linked-list",
                 "youtubeUrl": "https://www.youtube.com/watch?v=G0_I-ZF0S38",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=u3WUW2qe6ww"
               },
@@ -690,7 +690,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/merge-two-sorted-lists/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/merge-sorted-lists-",
-                "editorialUrl": "https://neetcode.io/problems/merge-two-sorted-lists",
+                "editorialUrl": "https://neetcode.io/problems/merge-two-sorted-linked-lists",
                 "youtubeUrl": "https://www.youtube.com/watch?v=XIdigk956u0",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Xb4slcp1U38"
               },
@@ -702,6 +702,37 @@
                 "Microsoft",
                 "tcs",
                 "Adobe"
+              ]
+            },
+            {
+              "id": "blind-75:linked-list-cycle",
+              "canonicalKey": "leetcode:linked-list-cycle",
+              "kind": "problem",
+              "title": "Linked List Cycle",
+              "platform": "LEETCODE",
+              "problemNumber": 141,
+              "slug": "linked-list-cycle",
+              "difficulty": "EASY",
+              "topic": "Linked List",
+              "patterns": [
+                "Linked List"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/linked-list-cycle/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/detect-a-loop-in-ll",
+                "editorialUrl": "https://neetcode.io/problems/linked-list-cycle-detection",
+                "youtubeUrl": "https://www.youtube.com/watch?v=gBTe7lFR3vc",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=wiOo4DC5GGA"
+              },
+              "companies": [
+                "Microsoft",
+                "Amazon",
+                "Infosys",
+                "Google",
+                "Meta",
+                "EPAM Systems",
+                "Nvidia"
               ]
             },
             {
@@ -721,7 +752,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/reorder-list/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/reorder-list",
-                "editorialUrl": "https://neetcode.io/problems/reorder-list",
+                "editorialUrl": "https://neetcode.io/problems/reorder-linked-list",
                 "youtubeUrl": "https://www.youtube.com/watch?v=S5bfdUTrKLM"
               },
               "companies": [
@@ -750,7 +781,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/remove-nth-node-from-the-back-of-the-ll",
-                "editorialUrl": "https://neetcode.io/problems/remove-nth-node-from-end-of-list",
+                "editorialUrl": "https://neetcode.io/problems/remove-node-from-end-of-linked-list",
                 "youtubeUrl": "https://www.youtube.com/watch?v=XVuQxVej6y8",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=3kMKYQ2wNIU"
               },
@@ -760,37 +791,6 @@
                 "Microsoft",
                 "Amazon",
                 "Bloomberg"
-              ]
-            },
-            {
-              "id": "blind-75:linked-list-cycle",
-              "canonicalKey": "leetcode:linked-list-cycle",
-              "kind": "problem",
-              "title": "Linked List Cycle",
-              "platform": "LEETCODE",
-              "problemNumber": 141,
-              "slug": "linked-list-cycle",
-              "difficulty": "EASY",
-              "topic": "Linked List",
-              "patterns": [
-                "Linked List"
-              ],
-              "isPremiumOnSource": false,
-              "links": {
-                "practiceUrl": "https://leetcode.com/problems/linked-list-cycle/",
-                "tufUrl": "https://takeuforward.org/practice/dsa/detect-a-loop-in-ll",
-                "editorialUrl": "https://neetcode.io/problems/linked-list-cycle",
-                "youtubeUrl": "https://www.youtube.com/watch?v=gBTe7lFR3vc",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=wiOo4DC5GGA"
-              },
-              "companies": [
-                "Microsoft",
-                "Amazon",
-                "Infosys",
-                "Google",
-                "Meta",
-                "EPAM Systems",
-                "Nvidia"
               ]
             },
             {
@@ -810,7 +810,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/flattening-of-ll",
-                "editorialUrl": "https://neetcode.io/problems/merge-k-sorted-lists",
+                "editorialUrl": "https://neetcode.io/problems/merge-k-sorted-linked-lists",
                 "youtubeUrl": "https://www.youtube.com/watch?v=q5a5OiGbT6Q",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=ykelywHJWLg"
               },
@@ -854,7 +854,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/invert-binary-tree/",
                 "tufUrl": null,
-                "editorialUrl": "https://neetcode.io/problems/invert-binary-tree",
+                "editorialUrl": "https://neetcode.io/problems/invert-a-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=OnSn2XEQ4MY"
               },
               "companies": [
@@ -881,7 +881,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/maximum-depth-in-bt",
-                "editorialUrl": "https://neetcode.io/problems/maximum-depth-of-binary-tree",
+                "editorialUrl": "https://neetcode.io/problems/depth-of-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=hTM3phVI6YQ",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=eD3tmO66aBA"
               },
@@ -910,7 +910,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/same-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-if-two-trees-are-identical-or-not",
-                "editorialUrl": "https://neetcode.io/problems/same-tree",
+                "editorialUrl": "https://neetcode.io/problems/same-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=vRbbcKXCxOw",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=BhuvF_-PWS0"
               },
@@ -940,7 +940,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/subtree-of-another-tree/",
                 "tufUrl": "https://takeuforward.org/learning/dsa/subtree-of-another-tree",
-                "editorialUrl": "https://neetcode.io/problems/subtree-of-another-tree",
+                "editorialUrl": "https://neetcode.io/problems/subtree-of-a-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=E36O5SWp-LE"
               },
               "companies": [
@@ -966,7 +966,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/lca-in-bst",
-                "editorialUrl": "https://neetcode.io/problems/lowest-common-ancestor-of-a-binary-search-tree",
+                "editorialUrl": "https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=gs2LMfuOR9k",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=cX_kPV_foZc"
               },
@@ -993,7 +993,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/level-order-traversal",
-                "editorialUrl": "https://neetcode.io/problems/binary-tree-level-order-traversal",
+                "editorialUrl": "https://neetcode.io/problems/level-order-traversal-of-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=6ZnyEApgFYg",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=EoAsWbO7sqg"
               },
@@ -1020,7 +1020,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/validate-binary-search-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/check-if-a-tree-is-a-bst-or-not",
-                "editorialUrl": "https://neetcode.io/problems/validate-binary-search-tree",
+                "editorialUrl": "https://neetcode.io/problems/valid-binary-search-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=s6ATEkipzow",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=f-sj7I5oXEI"
               },
@@ -1051,7 +1051,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/kth-smallest-and-largest-element-in-bst",
-                "editorialUrl": "https://neetcode.io/problems/kth-smallest-element-in-a-bst",
+                "editorialUrl": "https://neetcode.io/problems/kth-smallest-integer-in-bst",
                 "youtubeUrl": "https://www.youtube.com/watch?v=5LUXSvjmGCw",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=9TJYWh0adfk"
               },
@@ -1080,7 +1080,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/construct-a-bt-from-preorder-and-inorder",
-                "editorialUrl": "https://neetcode.io/problems/construct-binary-tree-from-preorder-and-inorder-traversal",
+                "editorialUrl": "https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal",
                 "youtubeUrl": "https://www.youtube.com/watch?v=ihj4IQGZ2zc",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=aZNaLrVebKQ"
               },
@@ -1155,97 +1155,6 @@
       ]
     },
     {
-      "id": "tries",
-      "title": "Tries",
-      "subSections": [
-        {
-          "id": "tries:__flat__",
-          "title": "__flat__",
-          "items": [
-            {
-              "id": "blind-75:implement-trie-prefix-tree",
-              "canonicalKey": "leetcode:implement-trie-prefix-tree",
-              "kind": "problem",
-              "title": "Implement Trie Prefix Tree",
-              "platform": "LEETCODE",
-              "problemNumber": 208,
-              "slug": "implement-trie-prefix-tree",
-              "difficulty": "MEDIUM",
-              "topic": "Tries",
-              "patterns": [
-                "Tries"
-              ],
-              "isPremiumOnSource": false,
-              "links": {
-                "practiceUrl": "https://leetcode.com/problems/implement-trie-prefix-tree/",
-                "tufUrl": "https://takeuforward.org/practice/dsa/trie-implementation-and-operations",
-                "editorialUrl": "https://neetcode.io/problems/implement-trie-prefix-tree",
-                "youtubeUrl": "https://www.youtube.com/watch?v=oobqoCJlHA0",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=dBGUmUQhjaM"
-              },
-              "companies": [
-                "Amazon",
-                "Oracle",
-                "General Motors",
-                "Google",
-                "Meta",
-                "Microsoft"
-              ]
-            },
-            {
-              "id": "blind-75:design-add-and-search-words-data-structure",
-              "canonicalKey": "leetcode:design-add-and-search-words-data-structure",
-              "kind": "problem",
-              "title": "Design Add and Search Words Data Structure",
-              "platform": "LEETCODE",
-              "problemNumber": 211,
-              "slug": "design-add-and-search-words-data-structure",
-              "difficulty": "MEDIUM",
-              "topic": "Tries",
-              "patterns": [
-                "Tries"
-              ],
-              "isPremiumOnSource": false,
-              "links": {
-                "practiceUrl": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
-                "tufUrl": null,
-                "editorialUrl": "https://neetcode.io/problems/design-add-and-search-words-data-structure",
-                "youtubeUrl": "https://www.youtube.com/watch?v=BTf05gs_8iU"
-              },
-              "companies": [
-                "Amazon",
-                "Google"
-              ]
-            },
-            {
-              "id": "blind-75:word-search-ii",
-              "canonicalKey": "leetcode:word-search-ii",
-              "kind": "problem",
-              "title": "Word Search II",
-              "platform": "LEETCODE",
-              "problemNumber": 212,
-              "slug": "word-search-ii",
-              "difficulty": "HARD",
-              "topic": "Tries",
-              "patterns": [
-                "Tries"
-              ],
-              "isPremiumOnSource": false,
-              "links": {
-                "practiceUrl": "https://leetcode.com/problems/word-search-ii/",
-                "tufUrl": null,
-                "editorialUrl": "https://neetcode.io/problems/word-search-ii",
-                "youtubeUrl": "https://www.youtube.com/watch?v=asbcE9mZz_U"
-              },
-              "companies": [
-                "Amazon"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "heap-priority-queue",
       "title": "Heap / Priority Queue",
       "subSections": [
@@ -1270,7 +1179,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/find-median-from-data-stream/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/find-median-from-data-stream",
-                "editorialUrl": "https://neetcode.io/problems/find-median-from-data-stream",
+                "editorialUrl": "https://neetcode.io/problems/find-median-in-a-data-stream",
                 "youtubeUrl": "https://www.youtube.com/watch?v=itmhHWaHupI",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=1LkOrc-Le-Y"
               },
@@ -1314,7 +1223,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/combination-sum/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/combination-sum",
-                "editorialUrl": "https://neetcode.io/problems/combination-sum",
+                "editorialUrl": "https://neetcode.io/problems/combination-target-sum",
                 "youtubeUrl": "https://www.youtube.com/watch?v=GBKI9VSKdGg",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=OyZFFqQtu98"
               },
@@ -1342,7 +1251,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/word-search/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/word-search",
-                "editorialUrl": "https://neetcode.io/problems/word-search",
+                "editorialUrl": "https://neetcode.io/problems/search-for-word",
                 "youtubeUrl": "https://www.youtube.com/watch?v=pfiQ_PS1g8E"
               },
               "companies": [
@@ -1353,6 +1262,97 @@
                 "Grammarly",
                 "Uber",
                 "Faire"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tries",
+      "title": "Tries",
+      "subSections": [
+        {
+          "id": "tries:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:implement-trie-prefix-tree",
+              "canonicalKey": "leetcode:implement-trie-prefix-tree",
+              "kind": "problem",
+              "title": "Implement Trie Prefix Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 208,
+              "slug": "implement-trie-prefix-tree",
+              "difficulty": "MEDIUM",
+              "topic": "Tries",
+              "patterns": [
+                "Tries"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/trie-implementation-and-operations",
+                "editorialUrl": "https://neetcode.io/problems/implement-prefix-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=oobqoCJlHA0",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=dBGUmUQhjaM"
+              },
+              "companies": [
+                "Amazon",
+                "Oracle",
+                "General Motors",
+                "Google",
+                "Meta",
+                "Microsoft"
+              ]
+            },
+            {
+              "id": "blind-75:design-add-and-search-words-data-structure",
+              "canonicalKey": "leetcode:design-add-and-search-words-data-structure",
+              "kind": "problem",
+              "title": "Design Add and Search Words Data Structure",
+              "platform": "LEETCODE",
+              "problemNumber": 211,
+              "slug": "design-add-and-search-words-data-structure",
+              "difficulty": "MEDIUM",
+              "topic": "Tries",
+              "patterns": [
+                "Tries"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+                "tufUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/design-word-search-data-structure",
+                "youtubeUrl": "https://www.youtube.com/watch?v=BTf05gs_8iU"
+              },
+              "companies": [
+                "Amazon",
+                "Google"
+              ]
+            },
+            {
+              "id": "blind-75:word-search-ii",
+              "canonicalKey": "leetcode:word-search-ii",
+              "kind": "problem",
+              "title": "Word Search II",
+              "platform": "LEETCODE",
+              "problemNumber": 212,
+              "slug": "word-search-ii",
+              "difficulty": "HARD",
+              "topic": "Tries",
+              "patterns": [
+                "Tries"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/word-search-ii/",
+                "tufUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/search-for-word-ii",
+                "youtubeUrl": "https://www.youtube.com/watch?v=asbcE9mZz_U"
+              },
+              "companies": [
+                "Amazon"
               ]
             }
           ]
@@ -1384,7 +1384,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/number-of-islands/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/number-of-islands",
-                "editorialUrl": "https://neetcode.io/problems/number-of-islands",
+                "editorialUrl": "https://neetcode.io/problems/count-number-of-islands",
                 "youtubeUrl": "https://www.youtube.com/watch?v=pV2kpPD66nE",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=muncqlKJrH0"
               },
@@ -1483,31 +1483,6 @@
               ]
             },
             {
-              "id": "blind-75:number-of-connected-components-in-an-undirected-graph",
-              "canonicalKey": "leetcode:number-of-connected-components-in-an-undirected-graph",
-              "kind": "problem",
-              "title": "Number of Connected Components in an Undirected Graph",
-              "platform": "LEETCODE",
-              "problemNumber": 323,
-              "slug": "number-of-connected-components-in-an-undirected-graph",
-              "difficulty": "MEDIUM",
-              "topic": "Graphs",
-              "patterns": [
-                "Graphs"
-              ],
-              "isPremiumOnSource": false,
-              "links": {
-                "practiceUrl": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
-                "tufUrl": "https://takeuforward.org/practice/dsa/connected-components",
-                "editorialUrl": "https://neetcode.io/problems/number-of-connected-components-in-an-undirected-graph",
-                "youtubeUrl": "https://www.youtube.com/watch?v=8f1XPm4WOUc",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=lea-Wl_uWXY"
-              },
-              "companies": [
-                "Amazon"
-              ]
-            },
-            {
               "id": "blind-75:graph-valid-tree",
               "canonicalKey": "leetcode:graph-valid-tree",
               "kind": "problem",
@@ -1524,11 +1499,36 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/graph-valid-tree/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/graph-valid-tree",
-                "editorialUrl": "https://neetcode.io/problems/graph-valid-tree",
+                "editorialUrl": "https://neetcode.io/problems/valid-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=bXsUuownnoQ"
               },
               "companies": [
                 "Google"
+              ]
+            },
+            {
+              "id": "blind-75:number-of-connected-components-in-an-undirected-graph",
+              "canonicalKey": "leetcode:number-of-connected-components-in-an-undirected-graph",
+              "kind": "problem",
+              "title": "Number of Connected Components in an Undirected Graph",
+              "platform": "LEETCODE",
+              "problemNumber": 323,
+              "slug": "number-of-connected-components-in-an-undirected-graph",
+              "difficulty": "MEDIUM",
+              "topic": "Graphs",
+              "patterns": [
+                "Graphs"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/connected-components",
+                "editorialUrl": "https://neetcode.io/problems/count-connected-components",
+                "youtubeUrl": "https://www.youtube.com/watch?v=8f1XPm4WOUc",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=lea-Wl_uWXY"
+              },
+              "companies": [
+                "Amazon"
               ]
             }
           ]
@@ -1560,7 +1560,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/alien-dictionary/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/alient-dictionary",
-                "editorialUrl": "https://neetcode.io/problems/alien-dictionary",
+                "editorialUrl": "https://neetcode.io/problems/foreign-dictionary",
                 "youtubeUrl": "https://www.youtube.com/watch?v=6kTZYvNNyps",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=U3N_je7tWAs"
               },
@@ -1918,7 +1918,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/unique-paths/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/grid-unique-paths",
-                "editorialUrl": "https://neetcode.io/problems/unique-paths",
+                "editorialUrl": "https://neetcode.io/problems/count-paths",
                 "youtubeUrl": "https://www.youtube.com/watch?v=IlEsdxuD4lY",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=sdE0A2Oxofw"
               },
@@ -2063,7 +2063,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/insert-interval/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/insert-interval",
-                "editorialUrl": "https://neetcode.io/problems/insert-interval",
+                "editorialUrl": "https://neetcode.io/problems/insert-new-interval",
                 "youtubeUrl": "https://www.youtube.com/watch?v=A8NUOmlwOlM",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=xxRE-46OCC8"
               },
@@ -2151,7 +2151,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/meeting-rooms/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/meeting-rooms",
-                "editorialUrl": "https://neetcode.io/problems/meeting-rooms",
+                "editorialUrl": "https://neetcode.io/problems/meeting-schedule",
                 "youtubeUrl": "https://www.youtube.com/watch?v=PaJxqZVPhbg"
               },
               "companies": [
@@ -2175,7 +2175,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/meeting-rooms-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/meeting-rooms-ii",
-                "editorialUrl": "https://neetcode.io/problems/meeting-rooms-ii",
+                "editorialUrl": "https://neetcode.io/problems/meeting-schedule-ii",
                 "youtubeUrl": "https://www.youtube.com/watch?v=FdzJmTCVyJU"
               },
               "companies": [
@@ -2218,7 +2218,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/rotate-image/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/rotate-matrix-by-90-degrees",
-                "editorialUrl": "https://neetcode.io/problems/rotate-image",
+                "editorialUrl": "https://neetcode.io/problems/rotate-matrix",
                 "youtubeUrl": "https://www.youtube.com/watch?v=fMSJSS7eO1w",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=Z0R2u6gd3GU"
               },
@@ -2280,7 +2280,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/set-matrix-zeroes/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/set-matrix-zeroes",
-                "editorialUrl": "https://neetcode.io/problems/set-matrix-zeroes",
+                "editorialUrl": "https://neetcode.io/problems/set-zeroes-in-matrix",
                 "youtubeUrl": "https://www.youtube.com/watch?v=T41rL0L3Pnw",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=N0MgLvceX7M"
               },
@@ -2319,7 +2319,7 @@
               "links": {
                 "practiceUrl": "https://leetcode.com/problems/number-of-1-bits/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/count-the-number-of-set-bits",
-                "editorialUrl": "https://neetcode.io/problems/number-of-1-bits",
+                "editorialUrl": "https://neetcode.io/problems/number-of-one-bits",
                 "youtubeUrl": "https://www.youtube.com/watch?v=5Km3utixwZs",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=nttpF8kwgd4"
               },

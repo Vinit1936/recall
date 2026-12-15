@@ -7,7 +7,7 @@
   "categoryGroup": "interview",
   "description": "150 pattern-focused DSA problems bridging Blind 75 and Striver 180 for mid-to-senior interview prep.",
   "sourceUrl": "https://takeuforward.org/prep-hub/strivers-150-master-patterns-in-dsa",
-  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
+  "lastSyncedAt": "2026-12-15T13:45:13.223Z",
   "stats": {
     "totalItems": 150,
     "problemCount": 150,
@@ -15,7 +15,7 @@
     "easyCount": 27,
     "mediumCount": 98,
     "hardCount": 25,
-    "youtubeCount": 139,
+    "youtubeCount": 142,
     "editorialCount": 140,
     "leetcodeCount": 141
   },
@@ -303,7 +303,8 @@
                 "practiceUrl": "https://leetcode.com/problems/rearrange-array-elements-by-sign/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/rearrange-array-elements-by-sign",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/rearrange-array-elements-by-sign",
-                "youtubeUrl": "https://www.youtube.com/watch?v=h4aBagy4Uok"
+                "youtubeUrl": "https://www.youtube.com/watch?v=h4aBagy4Uok",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=SoPmcGzz9-E"
               }
             },
             {
@@ -583,7 +584,7 @@
                 "practiceUrl": "https://leetcode.com/problems/sort-characters-by-frequency/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sort-characters-by-frequency",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing/sort-characters-by-frequency",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=OXdXc9HTrIg"
               },
               "companies": [
                 "Meta",
@@ -702,7 +703,8 @@
                 "practiceUrl": "https://leetcode.com/problems/binary-subarrays-with-sum/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/binary-subarrays-with-sum",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/binary-subarrays-with-sum",
-                "youtubeUrl": "https://www.youtube.com/watch?v=XnMdNUkX6VM"
+                "youtubeUrl": "https://www.youtube.com/watch?v=XnMdNUkX6VM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=j4JDr4-jvo4"
               }
             }
           ]
@@ -860,7 +862,7 @@
               "kind": "problem",
               "title": "Longest Substring With At Most K Distinct Characters",
               "platform": "LEETCODE",
-              "problemNumber": 590898,
+              "problemNumber": 340,
               "slug": "longest-substring-with-at-most-k-distinct-characters",
               "difficulty": "HARD",
               "sourceDifficulty": "pro",
@@ -1327,7 +1329,7 @@
                 "practiceUrl": "https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-number-of-bracket-reversals-to-make-an-expression-balanced",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=UizI7R6ND9Q"
               }
             }
           ]
@@ -1355,7 +1357,7 @@
                 "practiceUrl": "https://leetcode.com/problems/shortest-palindrome/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/shortest-palindrome",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/strings/shortest-palindrome",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=niOT-FK1RH8"
               }
             }
           ]
@@ -1422,7 +1424,8 @@
                 "practiceUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-queue-using-stack",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/implement-a-queue-using-stacks",
-                "youtubeUrl": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
+                "youtubeUrl": "https://www.youtube.com/watch?v=tqQ5fTamIN4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=eanwa3ht3YQ"
               }
             },
             {
@@ -1855,7 +1858,7 @@
               "kind": "problem",
               "title": "Add one to a number represented by LL",
               "platform": "LEETCODE",
-              "problemNumber": 133095,
+              "problemNumber": 369,
               "slug": "plus-one-linked-list",
               "difficulty": "MEDIUM",
               "sourceDifficulty": "core",
@@ -2063,7 +2066,7 @@
                 "tufUrl": "https://takeuforward.org/practice/dsa/diameter-of-binary-tree",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/diameter-of-a-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Rezetez59Nk",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=bkxqA8Rfv04"
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=K81C31ytOZE"
               }
             },
             {
@@ -3530,7 +3533,8 @@
                 "practiceUrl": "https://leetcode.com/problems/making-a-large-island/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/making-a-large-island",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/making-a-large-island",
-                "youtubeUrl": "https://www.youtube.com/watch?v=lgiz0Oup6gM"
+                "youtubeUrl": "https://www.youtube.com/watch?v=lgiz0Oup6gM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=pq61VNqXGvA"
               }
             }
           ]
@@ -3851,7 +3855,8 @@
                 "practiceUrl": "https://leetcode.com/problems/minimum-falling-path-sum/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-falling-path-sum",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/minimum-falling-path-sum",
-                "youtubeUrl": "https://www.youtube.com/watch?v=_rgTlyky1uQ"
+                "youtubeUrl": "https://www.youtube.com/watch?v=_rgTlyky1uQ",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=b_F3mz9l-uQ"
               }
             },
             {
@@ -3955,7 +3960,7 @@
                 "tufUrl": "https://takeuforward.org/practice/dsa/target-sum",
                 "editorialUrl": "https://takeuforward.org/data-structure/target-sum-dp-21/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=b3GD8263-PQ",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=g0npyaQtAQM"
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=dwMOrl85Xes"
               },
               "companies": [
                 "Pinterest",
@@ -4268,7 +4273,8 @@
                 "practiceUrl": "https://leetcode.com/problems/minimum-bit-flips-to-convert-number/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-bit-flips-to-convert-number",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/minimum-bit-flips-to-convert-number",
-                "youtubeUrl": "https://www.youtube.com/watch?v=OOdrmcfZXd8"
+                "youtubeUrl": "https://www.youtube.com/watch?v=OOdrmcfZXd8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=yz48myznqQY"
               }
             },
             {

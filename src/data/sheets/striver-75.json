@@ -7,7 +7,7 @@
   "categoryGroup": "interview",
   "description": "High-yield 75-problem rapid interview revision list curated by Striver for final-week prep.",
   "sourceUrl": "https://takeuforward.org/prep-hub/strivers-75-sheet",
-  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
+  "lastSyncedAt": "2026-12-15T13:45:13.223Z",
   "stats": {
     "totalItems": 75,
     "problemCount": 75,
@@ -15,7 +15,7 @@
     "easyCount": 1,
     "mediumCount": 46,
     "hardCount": 28,
-    "youtubeCount": 72,
+    "youtubeCount": 74,
     "editorialCount": 73,
     "leetcodeCount": 69
   },
@@ -170,7 +170,8 @@
                 "practiceUrl": "https://leetcode.com/problems/majority-element-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/majority-element-ii",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing/majority-element-ii-n-by-3",
-                "youtubeUrl": "https://www.youtube.com/watch?v=vwZj1K0e9U8"
+                "youtubeUrl": "https://www.youtube.com/watch?v=vwZj1K0e9U8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Eua-UrQ_ANo"
               }
             },
             {
@@ -468,7 +469,7 @@
               "kind": "problem",
               "title": "Longest Substring With At Most K Distinct Characters",
               "platform": "LEETCODE",
-              "problemNumber": 590898,
+              "problemNumber": 340,
               "slug": "longest-substring-with-at-most-k-distinct-characters",
               "difficulty": "HARD",
               "sourceDifficulty": "pro",
@@ -536,7 +537,8 @@
                 "practiceUrl": "https://leetcode.com/problems/binary-subarrays-with-sum/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/binary-subarrays-with-sum",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/binary-subarrays-with-sum",
-                "youtubeUrl": "https://www.youtube.com/watch?v=XnMdNUkX6VM"
+                "youtubeUrl": "https://www.youtube.com/watch?v=XnMdNUkX6VM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=j4JDr4-jvo4"
               }
             },
             {
@@ -849,7 +851,8 @@
                 "practiceUrl": "https://leetcode.com/problems/sum-of-subarray-minimums/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/sum-of-subarray-minimums",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/sum-of-subarray-minimums",
-                "youtubeUrl": "https://www.youtube.com/watch?v=v0e8p9JCgRc"
+                "youtubeUrl": "https://www.youtube.com/watch?v=v0e8p9JCgRc",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=aX1F2-DrBkQ"
               }
             },
             {
@@ -1085,7 +1088,7 @@
                 "tufUrl": "https://takeuforward.org/practice/dsa/diameter-of-binary-tree",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/diameter-of-a-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Rezetez59Nk",
-                "altYoutubeUrl": "https://www.youtube.com/watch?v=bkxqA8Rfv04"
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=K81C31ytOZE"
               }
             },
             {
@@ -1770,7 +1773,8 @@
                 "practiceUrl": "https://leetcode.com/problems/making-a-large-island/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/making-a-large-island",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/making-a-large-island",
-                "youtubeUrl": "https://www.youtube.com/watch?v=lgiz0Oup6gM"
+                "youtubeUrl": "https://www.youtube.com/watch?v=lgiz0Oup6gM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=pq61VNqXGvA"
               }
             },
             {
@@ -2062,7 +2066,7 @@
                 "practiceUrl": "https://leetcode.com/problems/cherry-pickup-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/cherry-pickup-ii",
                 "editorialUrl": null,
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=c1stwk2TbNk"
               }
             },
             {
@@ -2119,7 +2123,7 @@
                 "practiceUrl": "https://leetcode.com/problems/shortest-palindrome/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/shortest-palindrome",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/strings/shortest-palindrome",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=niOT-FK1RH8"
               }
             }
           ]

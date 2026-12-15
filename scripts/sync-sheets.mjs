@@ -99,6 +99,58 @@ async function fetchTufSyllabus(pageUrl) {
   return syllabus;
 }
 
+async function fetchNeetCodeLiveList() {
+  try {
+    const html = await fetchText('https://neetcode.io/practice?tab=neetcode250');
+    const scriptMatch = html.match(/src="(main\.[^"]+\.js)"/);
+    if (!scriptMatch?.[1]) return null;
+    const js = await fetchText(`https://neetcode.io/${scriptMatch[1]}`);
+    const anchor = js.indexOf('"contains-duplicate/"');
+    if (anchor === -1) return null;
+    const arrStart = js.lastIndexOf('[{problem:', anchor);
+    if (arrStart === -1) return null;
+
+    let depth = 0;
+    let inStr = false;
+    let strCh = '';
+    let esc = false;
+    let arrEnd = -1;
+    for (let i = arrStart; i < js.length; i++) {
+      const c = js[i];
+      if (esc) {
+        esc = false;
+        continue;
+      }
+      if (c === '\\') {
+        esc = true;
+        continue;
+      }
+      if (inStr) {
+        if (c === strCh) inStr = false;
+        continue;
+      }
+      if (c === '"' || c === "'") {
+        inStr = true;
+        strCh = c;
+        continue;
+      }
+      if (c === '[') depth++;
+      else if (c === ']') {
+        depth--;
+        if (depth === 0) {
+          arrEnd = i + 1;
+          break;
+        }
+      }
+    }
+    if (arrEnd === -1) return null;
+    const list = vm.runInNewContext(js.slice(arrStart, arrEnd), {}, { timeout: 2000 });
+    return Array.isArray(list) && list.length > 250 ? list : null;
+  } catch {
+    return null;
+  }
+}
+
 async function runPool(items, concurrency, worker) {
   const results = new Array(items.length);
   let cursor = 0;
@@ -151,37 +203,47 @@ async function fetchGfgMetadataMap(slugs) {
   const uniqueSlugs = [...new Set(slugs.filter(Boolean))];
   if (uniqueSlugs.length === 0) return map;
 
-  await runPool(uniqueSlugs, 16, async (slug) => {
-    try {
-      const res = await fetch(`https://practiceapi.geeksforgeeks.org/api/latest/problems/${slug}/`, {
-        signal: AbortSignal.timeout(8000),
-        headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
-      });
-      if (!res.ok) return;
-      const json = await res.json();
-      const d = json?.results;
-      if (!d || typeof d !== 'object') return;
+  await runPool(uniqueSlugs, 8, async (slug) => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(`https://practiceapi.geeksforgeeks.org/api/latest/problems/${slug}/`, {
+          signal: AbortSignal.timeout(15000),
+          headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+        });
+        if (!res.ok) {
+          if (res.status === 429 || res.status >= 500) {
+            await new Promise((r) => setTimeout(r, 400));
+            continue;
+          }
+          return;
+        }
+        const json = await res.json();
+        const d = json?.results;
+        if (!d || typeof d !== 'object') return;
 
-      const difficulty = normalizeDifficulty(d.difficulty, null);
-      const topicTags = Array.isArray(d.tags?.topic_tags) ? d.tags.topic_tags.filter(Boolean) : [];
-      const companyTags = Array.isArray(d.tags?.company_tags)
-        ? d.tags.company_tags.filter(Boolean).slice(0, 8)
-        : [];
-      const articleUrl =
-        Array.isArray(d.article_list) && typeof d.article_list[0] === 'string'
-          ? normalizeExternalUrl(d.article_list[0], 'https://www.geeksforgeeks.org')
-          : null;
+        const difficulty = normalizeDifficulty(d.difficulty, null);
+        const topicTags = Array.isArray(d.tags?.topic_tags) ? d.tags.topic_tags.filter(Boolean) : [];
+        const companyTags = Array.isArray(d.tags?.company_tags)
+          ? d.tags.company_tags.filter(Boolean).slice(0, 8)
+          : [];
+        const articleUrl =
+          Array.isArray(d.article_list) && typeof d.article_list[0] === 'string'
+            ? normalizeExternalUrl(d.article_list[0], 'https://www.geeksforgeeks.org')
+            : null;
 
-      map.set(slug, {
-        id: typeof d.id === 'number' && d.id > 0 ? d.id : null,
-        canonicalSlug: typeof d.slug === 'string' ? d.slug.toLowerCase() : slug,
-        difficulty,
-        topic: topicTags[0] || null,
-        companies: companyTags,
-        articleUrl,
-      });
-    } catch {
-      // Ignore single-item API failures gracefully
+        map.set(slug, {
+          id: typeof d.id === 'number' && d.id > 0 ? d.id : null,
+          canonicalSlug: typeof d.slug === 'string' ? d.slug.toLowerCase() : slug,
+          problemName: typeof d.problem_name === 'string' ? d.problem_name.trim() : null,
+          difficulty,
+          topic: topicTags[0] || null,
+          companies: companyTags,
+          articleUrl,
+        });
+        return;
+      } catch {
+        if (attempt === 0) await new Promise((r) => setTimeout(r, 400));
+      }
     }
   });
 
@@ -230,9 +292,10 @@ function makeUniqueItemIdFactory(sheetSlug) {
 function looseTitleKey(title) {
   return String(title || '')
     .toLowerCase()
+    .replace(/\[[^\]]*\]/g, ' ')
     .replace(/\bminimum\b/g, 'min')
     .replace(/\bmaximum\b/g, 'max')
-    .replace(/\b(a|an|the|in|of|to|for|using|and|from|given|find)\b/g, ' ')
+    .replace(/\b(a|an|the|in|of|to|for|using|and|from|given|find|write|program|check|whether|algorithm)\b/g, ' ')
     .replace(/[^a-z0-9]/g, '');
 }
 
@@ -419,6 +482,7 @@ function parseNeetCodeSubset(rawList, sheetSlug, filterFn) {
     const lcUrl = `https://leetcode.com/problems/${lcSlug}/`;
     const ytUrl = normalizeYouTubeUrl(item.video);
     const explicitNum = extractLeadingLeetCodeId(item.code);
+    const ncSlug = item.ncLink ? String(item.ncLink).replace(/\/+$/, '') : lcSlug;
 
     grouped.get(pattern).push({
       id: nextId(lcSlug),
@@ -435,7 +499,7 @@ function parseNeetCodeSubset(rawList, sheetSlug, filterFn) {
       links: {
         practiceUrl: lcUrl,
         tufUrl: null,
-        editorialUrl: `https://neetcode.io/problems/${lcSlug}`,
+        editorialUrl: `https://neetcode.io/problems/${ncSlug}`,
         youtubeUrl: ytUrl,
       },
     });
@@ -733,7 +797,7 @@ function buildKnowledgeGraph(rawSheetsForGraph, neetcodeRaw, seanRaw, localIndex
         for (const item of sub.items) {
           const lcSlug = extractLeetCodeSlug(item.links.practiceUrl);
           const tufSlugMatch = item.links.tufUrl?.match(/\/(?:practice|learning)\/dsa\/([^/?#]+)/i);
-          const tufSlug = tufSlugMatch?.[1]?.toLowerCase() || null;
+          const tufSlug = tufSlugMatch?.[1]?.toLowerCase() || item._hintedTufSlug || null;
 
           const patch = {
             difficulty: item._needsDifficultyEnrich ? null : item.difficulty,
@@ -755,24 +819,62 @@ function buildKnowledgeGraph(rawSheetsForGraph, neetcodeRaw, seanRaw, localIndex
   return { bySlug, byTitle, tufBySlug, striverByLooseTitle };
 }
 
-function enrichSections(sections, graph, localIndexes, gfgMetadataMap) {
+function enrichSections(sections, graph, localIndexes, gfgMetadataMap, clearScratch = false) {
   for (const sec of sections) {
     for (const sub of sec.subSections) {
       for (const item of sub.items) {
         const lcSlug =
           extractLeetCodeSlug(item.links.practiceUrl) || (item.platform === 'LEETCODE' ? item.slug : null);
         const titleKey = normalizeTitleKey(item.title);
-        const hintedTufSlug = item._hintedTufSlug || null;
+        const tufUrlSlugMatch = item.links.tufUrl?.match(/\/(?:practice|learning)\/dsa\/([^/?#]+)/i);
+        const hintedTufSlug = item._hintedTufSlug || tufUrlSlugMatch?.[1]?.toLowerCase() || null;
         const needsDiffEnrich = Boolean(item._needsDifficultyEnrich);
 
-        delete item._hintedTufSlug;
-        delete item._needsDifficultyEnrich;
+        if (clearScratch) {
+          delete item._hintedTufSlug;
+          delete item._needsDifficultyEnrich;
+        }
+
+        let gfgProblemName = null;
+        if (item.platform === 'GFG') {
+          const gfgSlug = extractGfgSlug(item.links.practiceUrl);
+          const gfgApi = gfgSlug ? gfgMetadataMap.get(gfgSlug) : null;
+          const gfgLocal =
+            (gfgSlug && localIndexes.gfgBySlug.get(gfgSlug)) || localIndexes.gfgByTitle.get(titleKey);
+
+          if (gfgApi) {
+            gfgProblemName = gfgApi.problemName || null;
+            if (gfgApi.canonicalSlug) {
+              item.slug = gfgApi.canonicalSlug;
+              item.canonicalKey = `gfg:${gfgApi.canonicalSlug}`;
+            }
+            if (gfgApi.id) item.problemNumber = gfgApi.id;
+            if (gfgApi.difficulty) item.difficulty = gfgApi.difficulty;
+            if (gfgApi.topic) item.topic = normalizeTopicLabel(gfgApi.topic, item.topic);
+            if (gfgApi.companies?.length && (!item.companies || item.companies.length === 0)) {
+              item.companies = gfgApi.companies;
+            }
+            if (!item.links.editorialUrl && gfgApi.articleUrl) {
+              item.links.editorialUrl = gfgApi.articleUrl;
+            }
+          } else if (gfgLocal) {
+            gfgProblemName = gfgLocal.title || null;
+            item.problemNumber = gfgLocal.numericId || item.problemNumber;
+            item.difficulty = gfgLocal.difficulty || item.difficulty;
+          }
+        }
+
+        const gfgTitleKey = gfgProblemName ? normalizeTitleKey(gfgProblemName) : null;
+        const gfgLooseKey = gfgProblemName ? looseTitleKey(gfgProblemName) : null;
 
         const exactMatch =
           (lcSlug && graph.bySlug.get(lcSlug)) ||
           (hintedTufSlug && graph.tufBySlug.get(hintedTufSlug)) ||
-          graph.byTitle.get(titleKey);
-        const looseMatch = graph.striverByLooseTitle.get(looseTitleKey(item.title));
+          graph.byTitle.get(titleKey) ||
+          (gfgTitleKey && graph.byTitle.get(gfgTitleKey));
+        const looseMatch =
+          graph.striverByLooseTitle.get(looseTitleKey(item.title)) ||
+          (gfgLooseKey && graph.striverByLooseTitle.get(gfgLooseKey));
         const known =
           exactMatch || looseMatch
             ? {
@@ -800,32 +902,6 @@ function enrichSections(sections, graph, localIndexes, gfgMetadataMap) {
             item.difficulty = lcLocal.difficulty;
           } else if (known?.problemNumber) {
             item.problemNumber = known.problemNumber;
-          }
-        }
-
-        if (item.platform === 'GFG') {
-          const gfgSlug = extractGfgSlug(item.links.practiceUrl);
-          const gfgApi = gfgSlug ? gfgMetadataMap.get(gfgSlug) : null;
-          const gfgLocal =
-            (gfgSlug && localIndexes.gfgBySlug.get(gfgSlug)) || localIndexes.gfgByTitle.get(titleKey);
-
-          if (gfgApi) {
-            if (gfgApi.canonicalSlug) {
-              item.slug = gfgApi.canonicalSlug;
-              item.canonicalKey = `gfg:${gfgApi.canonicalSlug}`;
-            }
-            if (gfgApi.id) item.problemNumber = gfgApi.id;
-            if (gfgApi.difficulty) item.difficulty = gfgApi.difficulty;
-            if (gfgApi.topic) item.topic = normalizeTopicLabel(gfgApi.topic, item.topic);
-            if (gfgApi.companies?.length && (!item.companies || item.companies.length === 0)) {
-              item.companies = gfgApi.companies;
-            }
-            if (!item.links.editorialUrl && gfgApi.articleUrl) {
-              item.links.editorialUrl = gfgApi.articleUrl;
-            }
-          } else if (gfgLocal) {
-            item.problemNumber = gfgLocal.numericId || item.problemNumber;
-            item.difficulty = gfgLocal.difficulty || item.difficulty;
           }
         }
 
@@ -942,7 +1018,8 @@ async function main() {
     tufBlind75Syl,
     classicA2zRaw,
     classicSdeRaw,
-    neetcodeRaw,
+    neetcodeGhRaw,
+    neetcodeLiveRaw,
     neetcode250Raw,
     seanRaw,
     babbarJs,
@@ -955,10 +1032,16 @@ async function main() {
     fetchText('https://raw.githubusercontent.com/hitarth-gg/CP/main/striver-a2z.json').then(JSON.parse),
     fetchText('https://raw.githubusercontent.com/abhiiishek07/180DSA/main/src/Data/AllQuestionsList.json').then(JSON.parse),
     fetchText('https://raw.githubusercontent.com/neetcode-gh/leetcode/main/.problemSiteData.json').then(JSON.parse),
+    fetchNeetCodeLiveList(),
     fetchText('https://raw.githubusercontent.com/ascherj/neetcode-250-guide/main/neetcode_250_complete.json').then(JSON.parse),
     fetchText('https://raw.githubusercontent.com/seanprashad/leetcode-patterns/main/src/data/questions.json').then(JSON.parse),
     fetchText('https://raw.githubusercontent.com/AsishRaju/450-DSA/master/src/450DSAFinal.js'),
   ]);
+
+  const neetcodeCombined = neetcodeLiveRaw || neetcodeGhRaw;
+  if (neetcodeLiveRaw) {
+    console.log(`Loaded ${neetcodeLiveRaw.length} live problems from neetcode.io bundle.`);
+  }
 
   console.log('Parsing raw sheet trees & resolving bit.ly shortlinks...');
   const striverA2zSections = parseTufSyllabusTree(tufA2zSyl, 'striver-a2z');
@@ -969,9 +1052,12 @@ async function main() {
 
   const classicA2zSections = parseClassicA2z(classicA2zRaw);
   const classicSdeSections = await parseClassicSde(classicSdeRaw);
-  const blind75Sections = parseNeetCodeSubset(neetcodeRaw, 'blind-75', (x) => Boolean(x.blind75));
-  const neetcode150Sections = parseNeetCodeSubset(neetcodeRaw, 'neetcode-150', (x) => Boolean(x.neetcode150));
-  const neetcode250Sections = parseNeetCode250(neetcode250Raw);
+  const blind75Sections = parseNeetCodeSubset(neetcodeCombined, 'blind-75', (x) => Boolean(x.blind75));
+  const neetcode150Sections = parseNeetCodeSubset(neetcodeCombined, 'neetcode-150', (x) => Boolean(x.neetcode150));
+  const neetcode250Sections =
+    neetcodeLiveRaw && neetcodeLiveRaw.filter((x) => x.neetcode250).length === 250
+      ? parseNeetCodeSubset(neetcodeLiveRaw, 'neetcode-250', (x) => Boolean(x.neetcode250))
+      : parseNeetCode250(neetcode250Raw);
   const seanSections = parseSeanPrashad(seanRaw);
   const babbarSections = parseLoveBabbar(parseLoveBabbarJs(babbarJs));
 
@@ -993,21 +1079,18 @@ async function main() {
   const gfgMetadataMap = await fetchGfgMetadataMap(gfgSlugs);
   console.log(`Resolved ${gfgMetadataMap.size} GFG problems with exact difficulties & tags.`);
 
-  console.log('Building cross-sheet Problem Knowledge Graph...');
-  const graph = buildKnowledgeGraph(
-    [
-      striverA2zSections,
-      striver180Sections,
-      striver75Sections,
-      striver150Sections,
-      tufBlind75Sections,
-      classicA2zSections,
-      classicSdeSections,
-    ],
-    neetcodeRaw,
-    seanRaw,
-    localIndexes
-  );
+  console.log('Building cross-sheet Problem Knowledge Graph (2-pass enrichment)...');
+  const rawGraphSources = [
+    striverA2zSections,
+    striver180Sections,
+    striver75Sections,
+    striver150Sections,
+    tufBlind75Sections,
+    classicA2zSections,
+    classicSdeSections,
+  ];
+  const graphSourcesMerged = neetcodeCombined;
+  let graph = buildKnowledgeGraph(rawGraphSources, graphSourcesMerged, seanRaw, localIndexes);
 
   const nowIso = new Date().toISOString();
 
@@ -1156,11 +1239,17 @@ async function main() {
 
   await fs.mkdir(OUT_DIR, { recursive: true });
 
+  // Pass 1: enrich without clearing scratch hints so pass 2 can propagate cross-linked YT/blogs
+  for (const spec of sheetSpecs) {
+    enrichSections(spec.sections, graph, localIndexes, gfgMetadataMap, false);
+  }
+  graph = buildKnowledgeGraph(rawGraphSources, graphSourcesMerged, seanRaw, localIndexes);
+
   const builtSheets = [];
   const manifestEntries = [];
 
   for (const spec of sheetSpecs) {
-    enrichSections(spec.sections, graph, localIndexes, gfgMetadataMap);
+    enrichSections(spec.sections, graph, localIndexes, gfgMetadataMap, true);
     const stats = computeSheetStats(spec.sections);
     const sheetObj = {
       slug: spec.slug,

@@ -7,16 +7,16 @@
   "categoryGroup": "roadmaps",
   "description": "Classic 15-topic Indian placement & DSA mastery checklist covering Arrays, Matrix, Strings, Trees, Graphs, and DP.",
   "sourceUrl": "https://450dsa.com/",
-  "lastSyncedAt": "2026-12-15T13:34:07.044Z",
+  "lastSyncedAt": "2026-12-15T13:45:13.223Z",
   "stats": {
     "totalItems": 448,
     "problemCount": 448,
     "learningCount": 0,
-    "easyCount": 75,
-    "mediumCount": 338,
+    "easyCount": 74,
+    "mediumCount": 339,
     "hardCount": 35,
-    "youtubeCount": 64,
-    "editorialCount": 408,
+    "youtubeCount": 101,
+    "editorialCount": 409,
     "leetcodeCount": 28
   },
   "sections": [
@@ -218,9 +218,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/kadanes-algorithm/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/kadane's-algorithm",
                 "editorialUrl": "https://www.geeksforgeeks.org/largest-sum-contiguous-subarray/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=AHZpyENo7k4"
               },
               "companies": [
                 "Zoho",
@@ -307,7 +307,8 @@
                 "practiceUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
                 "tufUrl": null,
                 "editorialUrl": null,
-                "youtubeUrl": "https://www.youtube.com/watch?v=wjYnzkAhcNk"
+                "youtubeUrl": "https://www.youtube.com/watch?v=wjYnzkAhcNk",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=32Ll35mhWg0"
               },
               "companies": [
                 "Amazon",
@@ -364,9 +365,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/kadanes-algorithm/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/kadane's-algorithm",
                 "editorialUrl": "https://www.geeksforgeeks.org/largest-sum-contiguous-subarray/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=AHZpyENo7k4"
               },
               "companies": [
                 "Zoho",
@@ -397,7 +398,8 @@
                 "practiceUrl": "https://leetcode.com/problems/merge-intervals/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/merge-intervals",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/merge-overlapping-intervals",
-                "youtubeUrl": "https://www.youtube.com/watch?v=44H3cEC2fFM"
+                "youtubeUrl": "https://www.youtube.com/watch?v=44H3cEC2fFM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=2JzRBPFYbKE"
               },
               "companies": [
                 "Bloomberg",
@@ -447,9 +449,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/inversion-of-array/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/count-inversions",
                 "editorialUrl": "https://www.geeksforgeeks.org/inversion-count-in-array-using-merge-sort/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=AseUmwVNaoY"
               },
               "companies": [
                 "Flipkart",
@@ -479,7 +481,8 @@
                 "practiceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/best-time-to-buy-and-sell-stock",
-                "youtubeUrl": "https://www.youtube.com/watch?v=1pkOgXD63yU"
+                "youtubeUrl": "https://www.youtube.com/watch?v=1pkOgXD63yU",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=excAOvwF_Wk"
               },
               "companies": [
                 "Google",
@@ -651,7 +654,8 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/maximum-product-subarray3604/1",
                 "tufUrl": "https://takeuforward.org/data-structure/maximum-product-subarray-in-an-array/",
                 "editorialUrl": "https://www.geeksforgeeks.org/maximum-product-subarray/",
-                "youtubeUrl": "https://www.youtube.com/watch?v=hnswaLJvr6g"
+                "youtubeUrl": "https://www.youtube.com/watch?v=lXVy6YWFcRM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=hnswaLJvr6g"
               },
               "companies": [
                 "Morgan Stanley",
@@ -707,7 +711,8 @@
                 "practiceUrl": "https://leetcode.com/problems/majority-element-ii/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/majority-element-ii",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing/majority-element-ii-n-by-3",
-                "youtubeUrl": "https://www.youtube.com/watch?v=vwZj1K0e9U8"
+                "youtubeUrl": "https://www.youtube.com/watch?v=Eua-UrQ_ANo",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=vwZj1K0e9U8"
               }
             },
             {
@@ -802,9 +807,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/trapping-rain-water/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/trapping-rainwater",
                 "editorialUrl": "https://www.geeksforgeeks.org/trapping-rain-water/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=ZI2z5pq0TqA",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=1_5VuquLbXg"
               },
               "companies": [
                 "Flipkart",
@@ -972,7 +978,8 @@
                 "practiceUrl": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/median-of-2-sorted-arrays",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/median-of-2-sorted-arrays",
-                "youtubeUrl": "https://www.youtube.com/watch?v=q6IEA26hvXc"
+                "youtubeUrl": "https://www.youtube.com/watch?v=q6IEA26hvXc",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=NTop3VTjmxk"
               },
               "companies": [
                 "Google",
@@ -1046,7 +1053,8 @@
                 "practiceUrl": "https://leetcode.com/problems/search-a-2d-matrix/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/search-in-a-2d-matrix",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/multi-dimensional-arrays/search-in-sorted-2d-matrix",
-                "youtubeUrl": "https://www.youtube.com/watch?v=Ber2pi2C0j0"
+                "youtubeUrl": "https://www.youtube.com/watch?v=Ber2pi2C0j0",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=ZYpYur0znng"
               },
               "companies": [
                 "Google",
@@ -1436,9 +1444,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/longest-palindrome-in-a-string/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-palindromic-substring",
                 "editorialUrl": "https://www.geeksforgeeks.org/longest-palindromic-substring-using-dynamic-programming-2/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=UflHuQj6MVA"
               },
               "companies": [
                 "Zoho",
@@ -1590,9 +1598,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/edit-distance3702/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/edit-distance",
                 "editorialUrl": "https://www.geeksforgeeks.org/edit-distance-dp-5/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=XYi2-LPrwm4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=fJaKO8FbDdo"
               },
               "companies": [
                 "Amazon",
@@ -1617,9 +1626,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/next-permutation/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/next-permutation",
                 "editorialUrl": "https://www.geeksforgeeks.org/next-permutation/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=JDOXKqF60RQ"
               },
               "companies": [
                 "Infosys",
@@ -1679,9 +1688,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/word-break/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/word-break",
                 "editorialUrl": "https://www.geeksforgeeks.org/word-break-problem-dp-32/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=th4OnoGasMU",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Sx9NNgInc3A"
               },
               "companies": [
                 "Zoho",
@@ -1782,7 +1792,7 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/count-the-reversals/0",
                 "tufUrl": "https://takeuforward.org/practice/dsa/minimum-number-of-bracket-reversals-to-make-an-expression-balanced",
                 "editorialUrl": "https://www.geeksforgeeks.org/minimum-number-of-bracket-reversals-needed-to-make-an-expression-balanced/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=UizI7R6ND9Q"
               },
               "companies": [
                 "Amazon"
@@ -1804,7 +1814,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/count-palindromic-subsequences/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/count-palindromic-subsequences",
                 "editorialUrl": "https://www.geeksforgeeks.org/count-palindromic-subsequence-given-string/",
                 "youtubeUrl": null
               }
@@ -1896,9 +1906,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/roman-number-to-integer/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/roman-to-integer",
                 "editorialUrl": "https://www.geeksforgeeks.org/roman-number-to-integer/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=3jdxYj3DD98"
               },
               "companies": [
                 "Zoho",
@@ -2013,9 +2023,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/longest-common-subsequence/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-common-subsequence",
                 "editorialUrl": "https://www.geeksforgeeks.org/longest-common-subsequence-dp-4/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=Ua0GhsJSlWM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=-zI4mrF2Pb4"
               },
               "companies": [
                 "Paytm",
@@ -2278,9 +2289,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/isomorphic-strings/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/isomorphic-string",
                 "editorialUrl": "https://www.geeksforgeeks.org/check-if-two-given-strings-are-isomorphic-to-each-other/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=7yF-U1hLEqQ"
               },
               "companies": [
                 "Google"
@@ -2390,7 +2401,8 @@
                 "practiceUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/search-in-rotated-sorted-array-i",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/search-in-rotated-sorted-array",
-                "youtubeUrl": "https://www.youtube.com/watch?v=U8XENwh8Oy8"
+                "youtubeUrl": "https://www.youtube.com/watch?v=U8XENwh8Oy8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=r3pMQ8-Ad5s"
               },
               "companies": [
                 "Google",
@@ -2510,7 +2522,7 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/majority-element/0",
                 "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/majority-element/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=7pnhv842keE"
               },
               "companies": [
                 "Flipkart",
@@ -3117,7 +3129,7 @@
               "links": {
                 "practiceUrl": "https://www.codingninjas.com/codestudio/problems/city-of-happy-people_1199336",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/print-sums-subsets-given-set/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=rYkfBRtMJr8"
               }
             },
@@ -3137,9 +3149,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/inversion-of-array/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/count-inversions",
                 "editorialUrl": "https://www.geeksforgeeks.org/inversion-count-in-array-using-merge-sort/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=AseUmwVNaoY"
               },
               "companies": [
                 "Flipkart",
@@ -3601,7 +3613,8 @@
                 "practiceUrl": "https://leetcode.com/problems/middle-of-the-linked-list/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/find-middle-of-linked-list",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/find-middle-of-linked-list",
-                "youtubeUrl": "https://www.youtube.com/watch?v=A2_ldqM4QcY"
+                "youtubeUrl": "https://www.youtube.com/watch?v=A2_ldqM4QcY",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=7LjQ57RqgEc"
               },
               "companies": [
                 "Google",
@@ -3678,7 +3691,7 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/check-if-linked-list-is-pallindrome/1",
                 "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/function-to-check-if-a-singly-linked-list-is-palindrome/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=yOzXms1J6Nk"
               },
               "companies": [
                 "Accolite",
@@ -3962,7 +3975,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/clone-a-linked-list-with-next-and-random-pointer/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/clone-a-ll-with-random-and-next-pointer",
                 "editorialUrl": "https://www.geeksforgeeks.org/a-linked-list-with-next-and-arbit-pointer/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=VNf6VynfpdM"
               },
@@ -4223,9 +4236,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/height-of-binary-tree/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/data-structure/maximum-depth-of-a-binary-tree/",
                 "editorialUrl": "https://www.geeksforgeeks.org/find-the-maximum-depth-or-height-of-a-tree/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=eD3tmO66aBA"
               },
               "companies": [
                 "VMWare",
@@ -4254,9 +4267,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/diameter-of-binary-tree/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/diameter-of-binary-tree",
                 "editorialUrl": "https://www.geeksforgeeks.org/diameter-of-a-binary-tree/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=K81C31ytOZE",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Rezetez59Nk"
               },
               "companies": [
                 "Amazon",
@@ -4373,7 +4387,7 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/left-view-of-binary-tree/1",
                 "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/print-left-view-binary-tree/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=KV4mRzTjlAk"
               },
               "companies": [
                 "Paytm",
@@ -4430,9 +4444,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/data-structure/top-view-of-a-binary-tree/",
                 "editorialUrl": "https://www.geeksforgeeks.org/print-nodes-top-view-binary-tree/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=Et9OCDNvJ78"
               },
               "companies": [
                 "Paytm",
@@ -4457,9 +4471,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/data-structure/bottom-view-of-a-binary-tree/",
                 "editorialUrl": "https://www.geeksforgeeks.org/bottom-view-binary-tree/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=0FtVY6I4pB8"
               },
               "companies": [
                 "Paytm",
@@ -5073,9 +5087,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/search-a-node-in-bst/1/",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/search-in-bst",
                 "editorialUrl": "https://www.geeksforgeeks.org/binary-search-tree-set-1-search-and-insertion/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=KcNt6v_56cc"
               },
               "companies": [
                 "Linkedin"
@@ -5099,7 +5113,8 @@
                 "practiceUrl": "https://leetcode.com/problems/delete-node-in-a-bst/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/delete-a-node-in-bst",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-trees/delete-node-in-a-bst",
-                "youtubeUrl": "https://www.youtube.com/watch?v=LFzAoJJt92M"
+                "youtubeUrl": "https://www.youtube.com/watch?v=LFzAoJJt92M",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=kouxiP_H5WE"
               }
             },
             {
@@ -5367,7 +5382,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/find-k-th-smallest-element-in-bst/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/kth-smallest-and-largest-element-in-bst",
                 "editorialUrl": "https://www.geeksforgeeks.org/find-k-th-smallest-element-in-bst-order-statistics-in-bst/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=9TJYWh0adfk"
               },
@@ -5549,9 +5564,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/largest-bst/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/largest-bst-in-binary-tree",
                 "editorialUrl": "https://www.geeksforgeeks.org/largest-bst-binary-tree-set-2/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=X0oXMdtUDwo"
               },
               "companies": [
                 "Flipkart",
@@ -6092,7 +6107,7 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/page-faults-in-lru/0",
                 "tufUrl": "https://takeuforward.org/practice/dsa/lru-cache",
                 "editorialUrl": "https://www.geeksforgeeks.org/page-faults-in-lru-implementation/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=z9bJUPxzFOw"
               }
             },
             {
@@ -6413,9 +6428,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/rat-in-a-maze",
                 "editorialUrl": "https://www.geeksforgeeks.org/rat-in-a-maze/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=bLGZhJlt4y0"
               },
               "companies": [
                 "Amazon",
@@ -6581,9 +6596,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/subset-sum-problem2014/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/partition-equal-subset-sum",
                 "editorialUrl": "https://www.geeksforgeeks.org/partition-problem-dp-18/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=IsvocB5BJhw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=7win3dcgo3k"
               },
               "companies": [
                 "Accolite",
@@ -7022,7 +7038,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/reverse-a-string-using-stack/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/reverse-a-stack",
                 "editorialUrl": "https://www.geeksforgeeks.org/stack-set-3-reverse-string-using-stack/",
                 "youtubeUrl": null
               }
@@ -7178,7 +7194,7 @@
               "platform": "CODINGNINJAS",
               "problemNumber": 709170,
               "slug": "reverse-stack-using-recursion_631875",
-              "difficulty": "EASY",
+              "difficulty": "MEDIUM",
               "topic": "Stacks & Queues",
               "patterns": [
                 "Stacks & Queues"
@@ -7459,9 +7475,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/lru-cache/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/lru-cache",
                 "editorialUrl": "https://www.geeksforgeeks.org/design-a-data-structure-for-lru-cache/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=7ABFKPK2hD4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=z9bJUPxzFOw"
               },
               "companies": [
                 "Paytm",
@@ -7561,7 +7578,7 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/circular-tour/1",
                 "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/find-a-tour-that-visits-all-stations/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=lJwbPZGo05A"
               },
               "companies": [
                 "Zoho",
@@ -7589,9 +7606,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/rotten-oranges/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/rotten-oranges",
                 "editorialUrl": "https://www.geeksforgeeks.org/minimum-time-required-so-that-all-oranges-become-rotten/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=yf3oUhkvqA0"
               },
               "companies": [
                 "Flipkart",
@@ -7916,9 +7933,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/merge-k-sorted-arrays/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/merge-k-sorted-arrays",
                 "editorialUrl": "https://www.geeksforgeeks.org/merge-k-sorted-arrays/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=VV19JFP6-0c"
               },
               "companies": [
                 "VMWare",
@@ -8412,9 +8429,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/rat-in-a-maze",
                 "editorialUrl": "https://www.geeksforgeeks.org/rat-in-a-maze/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=bLGZhJlt4y0"
               },
               "companies": [
                 "Amazon",
@@ -8538,7 +8555,8 @@
                 "practiceUrl": "https://leetcode.com/problems/word-ladder/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/word-ladder-i",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/word-ladder",
-                "youtubeUrl": "https://www.youtube.com/watch?v=h9iTnkgv05E"
+                "youtubeUrl": "https://www.youtube.com/watch?v=h9iTnkgv05E",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=tRPda0rcf8E"
               }
             },
             {
@@ -8686,9 +8704,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/alien-dictionary/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/alient-dictionary",
                 "editorialUrl": "https://www.geeksforgeeks.org/given-sorted-dictionary-find-precedence-characters/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=6kTZYvNNyps",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=U3N_je7tWAs"
               },
               "companies": [
                 "Flipkart",
@@ -8802,9 +8821,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/implementing-floyd-warshall/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm",
                 "editorialUrl": "https://www.geeksforgeeks.org/floyd-warshall-algorithm-dp-16/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=YbY8cVwWAvw"
               },
               "companies": [
                 "Samsung"
@@ -9017,7 +9036,8 @@
                 "practiceUrl": "https://leetcode.com/problems/cheapest-flights-within-k-stops/description/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/cheapest-flight-within-k-stops",
                 "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/cheapest-flights-within-k-stops",
-                "youtubeUrl": "https://www.youtube.com/watch?v=5eIK3zUdYmE"
+                "youtubeUrl": "https://www.youtube.com/watch?v=5eIK3zUdYmE",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=9XybHVqTHcQ"
               }
             },
             {
@@ -9099,9 +9119,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/m-coloring-problem/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/m-coloring-problem",
                 "editorialUrl": "https://www.geeksforgeeks.org/m-coloring-problem/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=wuVwUK25Rfc"
               },
               "companies": [
                 "Amazon"
@@ -9590,7 +9610,8 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/edit-distance3702/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/edit-distance",
                 "editorialUrl": "https://www.geeksforgeeks.org/edit-distance-dp-5/",
-                "youtubeUrl": "https://www.youtube.com/watch?v=XYi2-LPrwm4"
+                "youtubeUrl": "https://www.youtube.com/watch?v=XYi2-LPrwm4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=fJaKO8FbDdo"
               },
               "companies": [
                 "Amazon",
@@ -9615,9 +9636,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/subset-sum-problem2014/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/partition-equal-subset-sum",
                 "editorialUrl": "https://www.geeksforgeeks.org/partition-problem-dp-18/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=IsvocB5BJhw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=7win3dcgo3k"
               },
               "companies": [
                 "Accolite",
@@ -9761,7 +9783,8 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/longest-common-subsequence/0",
                 "tufUrl": "https://takeuforward.org/practice/dsa/longest-common-subsequence",
                 "editorialUrl": "https://www.geeksforgeeks.org/longest-common-subsequence-dp-4/",
-                "youtubeUrl": "https://www.youtube.com/watch?v=Ua0GhsJSlWM"
+                "youtubeUrl": "https://www.youtube.com/watch?v=Ua0GhsJSlWM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=-zI4mrF2Pb4"
               },
               "companies": [
                 "Paytm",
@@ -9815,7 +9838,8 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/longest-increasing-subsequence/0",
                 "tufUrl": "https://takeuforward.org/practice/dsa/longest-increasing-subsequence",
                 "editorialUrl": "https://www.geeksforgeeks.org/longest-increasing-subsequence-dp-3/",
-                "youtubeUrl": "https://www.youtube.com/watch?v=cjWnW0hdF1Y"
+                "youtubeUrl": "https://www.youtube.com/watch?v=cjWnW0hdF1Y",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=on2hvxBXJH4"
               },
               "companies": [
                 "Paytm",
@@ -10270,9 +10294,9 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/kadanes-algorithm/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/kadane's-algorithm",
                 "editorialUrl": "https://www.geeksforgeeks.org/largest-sum-contiguous-subarray/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=AHZpyENo7k4"
               },
               "companies": [
                 "Zoho",
@@ -10347,9 +10371,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/word-break/0",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/word-break",
                 "editorialUrl": "https://www.geeksforgeeks.org/word-break-problem-dp-32/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=th4OnoGasMU",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Sx9NNgInc3A"
               },
               "companies": [
                 "Zoho",
@@ -10399,9 +10424,10 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/subset-sum-problem2014/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/partition-equal-subset-sum",
                 "editorialUrl": "https://www.geeksforgeeks.org/partition-problem-dp-18/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=IsvocB5BJhw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=7win3dcgo3k"
               },
               "companies": [
                 "Accolite",
@@ -10430,7 +10456,8 @@
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/longest-palindromic-subsequence-1612327878/1/",
                 "tufUrl": "https://takeuforward.org/practice/dsa/longest-palindromic-subsequence",
                 "editorialUrl": "https://www.geeksforgeeks.org/longest-palindromic-subsequence-dp-12/",
-                "youtubeUrl": "https://www.youtube.com/watch?v=bUr8cNWI09Q"
+                "youtubeUrl": "https://www.youtube.com/watch?v=bUr8cNWI09Q",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=6i_T5kkfv4A"
               },
               "companies": [
                 "Amazon",
@@ -10453,7 +10480,7 @@
               "isPremiumOnSource": false,
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/count-palindromic-subsequences/1",
-                "tufUrl": null,
+                "tufUrl": "https://takeuforward.org/practice/dsa/count-palindromic-subsequences",
                 "editorialUrl": "https://www.geeksforgeeks.org/count-palindromic-subsequence-given-string/",
                 "youtubeUrl": null
               }
