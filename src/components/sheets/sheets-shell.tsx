@@ -30,7 +30,6 @@ export function SheetsShell({ authenticated, children }: SheetsShellProps) {
               background: 'var(--background)',
               color: 'var(--foreground)',
               padding: '32px 40px',
-              overflowY: 'auto',
             }}
           >
             {children}

@@ -132,6 +132,26 @@ export function HookSidebar({
     };
   }, [items]);
 
+  useEffect(() => {
+    const activeEl = itemRefs.current[activeIndex];
+    const scrollParent = listRef.current?.parentElement;
+    if (!activeEl || !scrollParent) return;
+    if (scrollParent.scrollHeight <= scrollParent.clientHeight) return;
+
+    const elTop = activeEl.offsetTop;
+    const elBottom = elTop + activeEl.offsetHeight;
+    const viewTop = scrollParent.scrollTop;
+    const viewBottom = viewTop + scrollParent.clientHeight;
+    if (elTop < viewTop + 16) {
+      scrollParent.scrollTo({ top: Math.max(0, elTop - 16), behavior: 'smooth' });
+    } else if (elBottom > viewBottom - 16) {
+      scrollParent.scrollTo({
+        top: elBottom - scrollParent.clientHeight + 16,
+        behavior: 'smooth',
+      });
+    }
+  }, [activeIndex]);
+
   const activeY = activeIndex < 0 ? null : (centers[activeIndex] ?? null);
   const hoverY = hoverIndex === null ? null : (centers[hoverIndex] ?? null);
 
@@ -165,7 +185,7 @@ export function HookSidebar({
       <div
         ref={listRef}
         onMouseLeave={() => setPointerInside(false)}
-        className="relative flex flex-col gap-0.5"
+        className="relative flex flex-col gap-0"
       >
         <Rail
           from={hoverFrom}
@@ -203,7 +223,7 @@ export function HookSidebar({
             onBlur: () => setFocusInside(false),
             onClick: () => select(index),
             className: cn(
-              "block w-full truncate rounded-lg py-1.5 pl-5 pr-2 text-left text-[12.5px] leading-5 transition-colors duration-200 motion-reduce:transition-none",
+              "block w-full truncate rounded-lg py-1 pl-5 pr-2 text-left text-[12px] leading-[18px] transition-colors duration-200 motion-reduce:transition-none",
               isActive
                 ? "font-medium text-foreground"
                 : "text-foreground/50 hover:text-foreground/80",
