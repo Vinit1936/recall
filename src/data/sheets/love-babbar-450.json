@@ -15,8 +15,8 @@
     "easyCount": 74,
     "mediumCount": 339,
     "hardCount": 35,
-    "youtubeCount": 447,
-    "editorialCount": 428,
+    "youtubeCount": 448,
+    "editorialCount": 429,
     "leetcodeCount": 28
   },
   "sections": [
@@ -7350,7 +7350,7 @@
               "links": {
                 "practiceUrl": "https://practice.geeksforgeeks.org/problems/stack-using-two-queues/1",
                 "tufUrl": "https://takeuforward.org/practice/dsa/implement-stack-using-queue",
-                "editorialUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/implement-stack-using-queues",
                 "youtubeUrl": "https://www.youtube.com/watch?v=tqQ5fTamIN4"
               }
             },
@@ -9325,7 +9325,7 @@
                 "practiceUrl": "https://www.codingninjas.com/codestudio/problems/shortest-unique-prefix_1094887",
                 "tufUrl": null,
                 "editorialUrl": "https://www.geeksforgeeks.org/find-all-shortest-unique-prefixes-to-represent-each-word-in-a-given-list/",
-                "youtubeUrl": null
+                "youtubeUrl": "https://www.youtube.com/watch?v=fV-VJKV9fKQ"
               }
             },
             {

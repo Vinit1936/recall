@@ -18,7 +18,7 @@
     "mediumCount": 220,
     "hardCount": 96,
     "youtubeCount": 455,
-    "editorialCount": 418,
+    "editorialCount": 428,
     "leetcodeCount": 269
   },
   "sections": [
@@ -131,7 +131,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/blogs/database-management-system/sql-data-types",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/database-management-system/sql-data-types",
                 "youtubeUrl": "https://www.youtube.com/watch?v=EAR7De6Goz4&t=2415s",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=EAR7De6Goz4&t=755s"
               }
@@ -582,7 +582,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/factorial-of-a-number-using-recursion",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/factorial-of-a-number-using-recursion",
                 "youtubeUrl": "https://www.youtube.com/watch?v=69ZCDFy-OUo"
               }
             },
@@ -1250,7 +1250,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/longest-subarray-with-sum-k",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/longest-subarray-with-sum-k",
                 "youtubeUrl": "https://www.youtube.com/watch?v=frf7qxiN2qU"
               }
             }
@@ -1405,7 +1405,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/kadanes-algorithm",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/kadanes-algorithm",
                 "youtubeUrl": "https://www.youtube.com/watch?v=AHZpyENo7k4"
               }
             },
@@ -3170,7 +3170,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/find-the-length-of-the-linked-list",
                 "tufUrl": "https://takeuforward.org/practice/dsa/find-the-length-of-the-linked-list",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/length-of-cycle-linked-list",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Nq7ok-OyEpg&t=2240s"
               }
             },
@@ -8355,7 +8355,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/detect-a-cycle-in-an-undirected-graph",
                 "tufUrl": null,
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/detect-a-cycle-in-an-undirected-graph",
                 "youtubeUrl": "https://www.youtube.com/watch?v=BPlrALf1LDU",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=zQ3zgFypzX4"
               }
@@ -9009,7 +9009,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm",
                 "tufUrl": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/floyd-warshall-algorithm-dp-16/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=YbY8cVwWAvw"
               }
             },
@@ -10019,7 +10019,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/longest-common-substring",
                 "tufUrl": "https://takeuforward.org/practice/dsa/longest-common-substring",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/longest-common-substring-dp-29/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=_wP9mWNPL5w"
               }
             },
@@ -10514,7 +10514,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication",
                 "tufUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=vRVfmbCFW7Y"
               }
             },
@@ -10535,7 +10535,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication",
                 "tufUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=pDCXsbAw5Cg",
                 "altYoutubeUrl": "https://www.youtube.com/watch?v=vRVfmbCFW7Y"
               }

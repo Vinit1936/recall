@@ -18,7 +18,7 @@
     "mediumCount": 116,
     "hardCount": 31,
     "youtubeCount": 191,
-    "editorialCount": 187,
+    "editorialCount": 188,
     "leetcodeCount": 127
   },
   "sections": [
@@ -3609,7 +3609,7 @@
               "links": {
                 "practiceUrl": "https://www.codingninjas.com/codestudio/problems/childrensumproperty_790723",
                 "tufUrl": "https://takeuforward.org/practice/dsa/children-sum-property-in-binary-tree",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/practice/dsa/children-sum-property-in-binary-tree",
                 "youtubeUrl": "https://www.youtube.com/watch?v=fnmisPM6cVo"
               }
             }

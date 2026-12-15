@@ -18,7 +18,7 @@
     "mediumCount": 292,
     "hardCount": 71,
     "youtubeCount": 495,
-    "editorialCount": 446,
+    "editorialCount": 448,
     "leetcodeCount": 289
   },
   "sections": [
@@ -6462,7 +6462,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/fractional-knapsack",
                 "tufUrl": "https://takeuforward.org/practice/dsa/fractional-knapsack",
-                "editorialUrl": null,
+                "editorialUrl": "https://www.geeksforgeeks.org/fractional-knapsack-problem/",
                 "youtubeUrl": "https://www.youtube.com/watch?v=1ibsQrnuEEg"
               }
             },
@@ -9670,7 +9670,7 @@
               "links": {
                 "practiceUrl": "https://takeuforward.org/practice/dsa/traversal-techniques",
                 "tufUrl": "https://takeuforward.org/practice/dsa/traversal-techniques",
-                "editorialUrl": null,
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/shortest-path-in-an-unweighted-undirected-graph-using-bfs",
                 "youtubeUrl": "https://www.youtube.com/watch?v=Qzf1a--rhp8"
               }
             },
