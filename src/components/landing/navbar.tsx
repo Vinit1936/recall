@@ -1,14 +1,18 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 import { Play } from 'lucide-react';
 import { GitHubStarButton } from './github-star-button';
 import { ThemeToggle } from '@/components/theme-toggle';
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.startsWith('#')) {
+    if (isHome && href.startsWith('#')) {
       e.preventDefault();
       const targetId = href.substring(1);
       const targetEl = document.getElementById(targetId);
@@ -78,31 +82,53 @@ export function Navbar() {
         </Link>
 
         {/* Center — nav links */}
-        <div data-nav-center style={{ display: 'flex', alignItems: 'center', gap: '40px' }}>
+        <div data-nav-center style={{ display: 'flex', alignItems: 'center', gap: '36px' }}>
           {[
-            { label: 'How it works', href: '#how-it-works' },
-            { label: 'Science', href: '#science' },
-            { label: 'FAQ', href: '#faq' },
-          ].map(({ label, href }) => (
-            <a
-              key={label}
-              href={href}
-              onClick={(e) => handleNavClick(e, href)}
-              style={{
-                fontFamily: 'var(--font-geist-sans), sans-serif',
-                fontSize: '13px',
-                color: 'var(--landing-nav-link)',
-                letterSpacing: '0.02em',
-                textDecoration: 'none',
-                transition: 'color 0.12s ease',
-                cursor: 'pointer',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--landing-nav-link-hover)')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--landing-nav-link)')}
-            >
-              {label}
-            </a>
-          ))}
+            { label: 'DSA Sheets', href: '/sheets', isRoute: true },
+            { label: 'How it works', href: isHome ? '#how-it-works' : '/#how-it-works', isRoute: false },
+            { label: 'Science', href: isHome ? '#science' : '/#science', isRoute: false },
+            { label: 'FAQ', href: isHome ? '#faq' : '/#faq', isRoute: false },
+          ].map(({ label, href, isRoute }) =>
+            isRoute ? (
+              <Link
+                key={label}
+                href={href}
+                style={{
+                  fontFamily: 'var(--font-geist-sans), sans-serif',
+                  fontSize: '13px',
+                  color: pathname?.startsWith('/sheets')
+                    ? 'var(--foreground)'
+                    : 'var(--landing-nav-link)',
+                  fontWeight: pathname?.startsWith('/sheets') ? 500 : 400,
+                  letterSpacing: '0.02em',
+                  textDecoration: 'none',
+                  transition: 'color 0.12s ease',
+                  cursor: 'pointer',
+                }}
+              >
+                {label}
+              </Link>
+            ) : (
+              <a
+                key={label}
+                href={href}
+                onClick={(e) => handleNavClick(e, href)}
+                style={{
+                  fontFamily: 'var(--font-geist-sans), sans-serif',
+                  fontSize: '13px',
+                  color: 'var(--landing-nav-link)',
+                  letterSpacing: '0.02em',
+                  textDecoration: 'none',
+                  transition: 'color 0.12s ease',
+                  cursor: 'pointer',
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--landing-nav-link-hover)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--landing-nav-link)')}
+              >
+                {label}
+              </a>
+            )
+          )}
         </div>
 
         {/* Right — How to use + GitHub + ThemeToggle + Sign in */}

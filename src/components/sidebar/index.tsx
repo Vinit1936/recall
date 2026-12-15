@@ -7,6 +7,7 @@ import { signOut, useSession } from 'next-auth/react';
 import {
   LayoutGrid,
   CalendarDays,
+  Layers,
   Settings,
   MessageSquare,
   HelpCircle,
@@ -40,6 +41,11 @@ const navItems = [
     label: 'Daily Revision',
     href: '/daily',
     icon: <CalendarDays size={15} strokeWidth={1.65} />,
+  },
+  {
+    label: 'DSA Sheets',
+    href: '/sheets',
+    icon: <Layers size={15} strokeWidth={1.65} />,
   },
   {
     label: 'Settings',
@@ -160,7 +166,9 @@ export function SidebarView({
         {/* Nav */}
         <nav style={{ display: 'flex', flexDirection: 'column', gap: 2, flex: 1 }}>
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive =
+              pathname === item.href ||
+              (item.href === '/sheets' && pathname.startsWith('/sheets/'));
             const isDaily = item.href === '/daily';
             const hasPendingDue = isDaily && dueCount > 0;
             const linkAriaLabel =

@@ -138,6 +138,7 @@ describe('Sidebar & sidebar-state', () => {
     expect(html).toContain('aria-expanded="true"');
     expect(html).toContain('All Problems');
     expect(html).toContain('Daily Revision');
+    expect(html).toContain('DSA Sheets');
     expect(html).toContain('Settings');
     expect(html).toContain('How it works');
     expect(html).toContain('Feedback');
@@ -197,6 +198,7 @@ describe('Sidebar & sidebar-state', () => {
     expect(collapsedHtml).toContain('data-sidebar-signout-collapsed');
     expect(collapsedHtml).toContain('href="/dashboard"');
     expect(collapsedHtml).toContain('href="/daily"');
+    expect(collapsedHtml).toContain('href="/sheets"');
     expect(collapsedHtml).toContain('href="/settings"');
     expect(collapsedHtml).toContain('aria-label="How it works"');
     expect(collapsedHtml).toContain('aria-label="Feedback"');
