@@ -76,14 +76,13 @@ const Rail = ({
       />
       <motion.svg
         initial={false}
-        style={{ top: 0 }}
-        animate={{ y: (y ?? 0) - CORNER }}
+        animate={{ top: (y ?? 0) - CORNER }}
         transition={travel}
         width="12"
         height="7"
         viewBox="0 0 12 7"
         fill="none"
-        className="absolute left-0.5 will-change-transform"
+        className="absolute left-0.5"
       >
         <path
           d="M0.5 0a6 6 0 0 0 6 6H12"
@@ -173,7 +172,7 @@ export function HookSidebar({
 
   const activeY = activeIndex < 0 ? null : (centers[activeIndex] ?? null);
   const hoverY = hoverIndex === null ? null : (centers[hoverIndex] ?? null);
-  const hoverFrom = activeY !== null ? Math.max(0, activeY - CORNER) : 0;
+  const hoverFrom = activeY ?? 0;
 
   const select = (index: number) => {
     if (value === undefined) setInternalValue(index);
@@ -190,7 +189,7 @@ export function HookSidebar({
       {label && (
         <span
           data-slot="hook-sidebar-label"
-          className="pb-2.5 pl-0.5 pr-2 font-sans text-[11px] font-medium uppercase tracking-wider text-[var(--text-faint)]"
+          className="pb-3 pl-0.5 pr-2 font-sans text-[13px] font-medium uppercase tracking-wide text-foreground"
         >
           {label}
         </span>
@@ -199,7 +198,7 @@ export function HookSidebar({
       <div
         ref={listRef}
         onMouseLeave={() => setPointerInside(false)}
-        className="relative flex flex-col gap-0"
+        className="relative flex flex-col gap-0.5"
       >
         <AnimatePresence initial={false}>
           {hoverBandActive && hoverY !== null && (
@@ -210,7 +209,7 @@ export function HookSidebar({
               visible={hoverVisible}
               dashed={dashed}
               fadeOnMount
-              className="text-foreground/45"
+              className="text-foreground/30"
             />
           )}
         </AnimatePresence>
@@ -244,12 +243,12 @@ export function HookSidebar({
             onBlur: () => setFocusInside(false),
             onClick: () => select(index),
             className: cn(
-              "block w-full truncate rounded-lg py-1 pl-5 pr-2 text-left text-[12px] leading-[18px] transition-colors duration-200 motion-reduce:transition-none",
+              "block w-full truncate rounded-lg py-1.5 pl-5 pr-2 text-left text-[13px] leading-5 transition-colors duration-200 motion-reduce:transition-none",
               isActive
-                ? "font-medium text-foreground"
+                ? "text-foreground"
                 : isHovered
-                  ? "text-foreground/90"
-                  : "text-foreground/50 hover:text-foreground/85",
+                  ? "text-foreground/85"
+                  : "text-foreground/50 hover:text-foreground/80",
             ),
           };
 
