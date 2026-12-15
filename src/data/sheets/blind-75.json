@@ -1,0 +1,2441 @@
+{
+  "slug": "blind-75",
+  "title": "Blind 75 Must-Do List",
+  "shortTitle": "Blind 75",
+  "author": "Yangshun Tay / NeetCode",
+  "era": "official",
+  "categoryGroup": "interview",
+  "description": "The iconic 75 LeetCode interview questions grouped by pattern, enriched with both NeetCode and Striver walkthroughs.",
+  "sourceUrl": "https://neetcode.io/practice?tab=blind75",
+  "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+  "stats": {
+    "totalItems": 75,
+    "problemCount": 75,
+    "learningCount": 0,
+    "easyCount": 19,
+    "mediumCount": 49,
+    "hardCount": 7,
+    "youtubeCount": 75,
+    "editorialCount": 75,
+    "leetcodeCount": 75
+  },
+  "sections": [
+    {
+      "id": "arrays-hashing",
+      "title": "Arrays & Hashing",
+      "subSections": [
+        {
+          "id": "arrays-hashing:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:contains-duplicate",
+              "canonicalKey": "leetcode:contains-duplicate",
+              "kind": "problem",
+              "title": "Contains Duplicate",
+              "platform": "LEETCODE",
+              "problemNumber": 217,
+              "slug": "contains-duplicate",
+              "difficulty": "EASY",
+              "topic": "Arrays & Hashing",
+              "patterns": [
+                "Arrays & Hashing"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/contains-duplicate/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/contains-duplicate",
+                "editorialUrl": "https://neetcode.io/problems/contains-duplicate",
+                "youtubeUrl": "https://www.youtube.com/watch?v=3OamzN90kPg"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Microsoft",
+                "Bloomberg",
+                "Meta",
+                "Capgemini",
+                "tcs"
+              ]
+            },
+            {
+              "id": "blind-75:valid-anagram",
+              "canonicalKey": "leetcode:valid-anagram",
+              "kind": "problem",
+              "title": "Valid Anagram",
+              "platform": "LEETCODE",
+              "problemNumber": 242,
+              "slug": "valid-anagram",
+              "difficulty": "EASY",
+              "topic": "Arrays & Hashing",
+              "patterns": [
+                "Arrays & Hashing"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/valid-anagram/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/valid-anagram",
+                "editorialUrl": "https://neetcode.io/problems/valid-anagram",
+                "youtubeUrl": "https://www.youtube.com/watch?v=9UtInBqnCgA"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Bloomberg",
+                "Microsoft",
+                "Meta",
+                "tcs",
+                "IBM",
+                "EPAM Systems"
+              ]
+            },
+            {
+              "id": "blind-75:two-sum",
+              "canonicalKey": "leetcode:two-sum",
+              "kind": "problem",
+              "title": "Two Sum",
+              "platform": "LEETCODE",
+              "problemNumber": 1,
+              "slug": "two-sum",
+              "difficulty": "EASY",
+              "topic": "Arrays & Hashing",
+              "patterns": [
+                "Arrays & Hashing"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/two-sum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/two-sum",
+                "editorialUrl": "https://neetcode.io/problems/two-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=KLlXCFG5TnA",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=UXDSeD9mN-k"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Microsoft",
+                "Meta",
+                "Bloomberg",
+                "Infosys",
+                "Oracle",
+                "Sigmoid"
+              ]
+            },
+            {
+              "id": "blind-75:group-anagrams",
+              "canonicalKey": "leetcode:group-anagrams",
+              "kind": "problem",
+              "title": "Group Anagrams",
+              "platform": "LEETCODE",
+              "problemNumber": 49,
+              "slug": "group-anagrams",
+              "difficulty": "MEDIUM",
+              "topic": "Arrays & Hashing",
+              "patterns": [
+                "Arrays & Hashing"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/group-anagrams/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/group-words-by-anagrams",
+                "editorialUrl": "https://neetcode.io/problems/group-anagrams",
+                "youtubeUrl": "https://www.youtube.com/watch?v=vzdNOK2oB2E"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Bloomberg",
+                "Microsoft",
+                "Apple",
+                "tcs",
+                "EPAM Systems",
+                "JPMorgan Chase"
+              ]
+            },
+            {
+              "id": "blind-75:top-k-frequent-elements",
+              "canonicalKey": "leetcode:top-k-frequent-elements",
+              "kind": "problem",
+              "title": "Top K Frequent Elements",
+              "platform": "LEETCODE",
+              "problemNumber": 347,
+              "slug": "top-k-frequent-elements",
+              "difficulty": "MEDIUM",
+              "topic": "Arrays & Hashing",
+              "patterns": [
+                "Arrays & Hashing"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/top-k-frequent-elements/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/top-k-frequent-elements",
+                "editorialUrl": "https://neetcode.io/problems/top-k-frequent-elements",
+                "youtubeUrl": "https://www.youtube.com/watch?v=YPTqKIgVk-k",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Wh3A29psE_Y"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Microsoft",
+                "Meta",
+                "Bloomberg",
+                "Walmart Labs",
+                "tcs",
+                "Apple"
+              ]
+            },
+            {
+              "id": "blind-75:product-of-array-except-self",
+              "canonicalKey": "leetcode:product-of-array-except-self",
+              "kind": "problem",
+              "title": "Product of Array Except Self",
+              "platform": "LEETCODE",
+              "problemNumber": 238,
+              "slug": "product-of-array-except-self",
+              "difficulty": "MEDIUM",
+              "topic": "Arrays & Hashing",
+              "patterns": [
+                "Arrays & Hashing"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/product-of-array-except-self/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/product-of-array-except-self",
+                "editorialUrl": "https://neetcode.io/problems/product-of-array-except-self",
+                "youtubeUrl": "https://www.youtube.com/watch?v=bNvIQI2wAjk"
+              },
+              "companies": [
+                "Meta",
+                "Amazon",
+                "Microsoft",
+                "Google",
+                "Bloomberg",
+                "Asana"
+              ]
+            },
+            {
+              "id": "blind-75:encode-and-decode-strings",
+              "canonicalKey": "leetcode:encode-and-decode-strings",
+              "kind": "problem",
+              "title": "Encode and Decode Strings",
+              "platform": "LEETCODE",
+              "problemNumber": 271,
+              "slug": "encode-and-decode-strings",
+              "difficulty": "MEDIUM",
+              "topic": "Arrays & Hashing",
+              "patterns": [
+                "Arrays & Hashing"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/encode-and-decode-strings/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/encode-and-decode-strings",
+                "editorialUrl": "https://neetcode.io/problems/encode-and-decode-strings",
+                "youtubeUrl": "https://www.youtube.com/watch?v=B1k_sxOSgv8"
+              }
+            },
+            {
+              "id": "blind-75:longest-consecutive-sequence",
+              "canonicalKey": "leetcode:longest-consecutive-sequence",
+              "kind": "problem",
+              "title": "Longest Consecutive Sequence",
+              "platform": "LEETCODE",
+              "problemNumber": 128,
+              "slug": "longest-consecutive-sequence",
+              "difficulty": "MEDIUM",
+              "topic": "Arrays & Hashing",
+              "patterns": [
+                "Arrays & Hashing"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-consecutive-sequence/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-consecutive-sequence-in-an-array",
+                "editorialUrl": "https://neetcode.io/problems/longest-consecutive-sequence",
+                "youtubeUrl": "https://www.youtube.com/watch?v=P6RZZMu_maU",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=oO5uLE7EUlM"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "tcs",
+                "Meta",
+                "Microsoft",
+                "Bloomberg",
+                "Infosys",
+                "Apple"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-pointers",
+      "title": "Two Pointers",
+      "subSections": [
+        {
+          "id": "two-pointers:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:valid-palindrome",
+              "canonicalKey": "leetcode:valid-palindrome",
+              "kind": "problem",
+              "title": "Valid Palindrome",
+              "platform": "LEETCODE",
+              "problemNumber": 125,
+              "slug": "valid-palindrome",
+              "difficulty": "EASY",
+              "topic": "Two Pointers",
+              "patterns": [
+                "Two Pointers"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/valid-palindrome/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/palindrome-check",
+                "editorialUrl": "https://neetcode.io/problems/valid-palindrome",
+                "youtubeUrl": "https://www.youtube.com/watch?v=jJXJ16kPFWg",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=twuC1F6gLI8"
+              },
+              "companies": [
+                "Google",
+                "Meta",
+                "Bloomberg",
+                "Microsoft",
+                "Amazon",
+                "tcs",
+                "Altimetrik",
+                "Kotak Mahindra Bank"
+              ]
+            },
+            {
+              "id": "blind-75:3sum",
+              "canonicalKey": "leetcode:3sum",
+              "kind": "problem",
+              "title": "3Sum",
+              "platform": "LEETCODE",
+              "problemNumber": 15,
+              "slug": "3sum",
+              "difficulty": "MEDIUM",
+              "topic": "Two Pointers",
+              "patterns": [
+                "Two Pointers"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/3sum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/3-sum",
+                "editorialUrl": "https://neetcode.io/problems/3sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=jzZsG8n2R9A",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=DhFh8Kw7ymk"
+              },
+              "companies": [
+                "Google",
+                "Bloomberg",
+                "Amazon",
+                "Meta",
+                "Microsoft",
+                "Apple",
+                "Infosys",
+                "tcs"
+              ]
+            },
+            {
+              "id": "blind-75:container-with-most-water",
+              "canonicalKey": "leetcode:container-with-most-water",
+              "kind": "problem",
+              "title": "Container With Most Water",
+              "platform": "LEETCODE",
+              "problemNumber": 11,
+              "slug": "container-with-most-water",
+              "difficulty": "MEDIUM",
+              "topic": "Two Pointers",
+              "patterns": [
+                "Two Pointers"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/container-with-most-water/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/container-with-most-water",
+                "editorialUrl": "https://neetcode.io/problems/container-with-most-water",
+                "youtubeUrl": "https://www.youtube.com/watch?v=UuiTKBwPgAo"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Microsoft",
+                "Meta",
+                "Bloomberg",
+                "Infosys",
+                "tcs",
+                "Flipkart"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sliding-window",
+      "title": "Sliding Window",
+      "subSections": [
+        {
+          "id": "sliding-window:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:best-time-to-buy-and-sell-stock",
+              "canonicalKey": "leetcode:best-time-to-buy-and-sell-stock",
+              "kind": "problem",
+              "title": "Best Time to Buy and Sell Stock",
+              "platform": "LEETCODE",
+              "problemNumber": 121,
+              "slug": "best-time-to-buy-and-sell-stock",
+              "difficulty": "EASY",
+              "topic": "Sliding Window",
+              "patterns": [
+                "Sliding Window"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock",
+                "editorialUrl": "https://neetcode.io/problems/best-time-to-buy-and-sell-stock",
+                "youtubeUrl": "https://www.youtube.com/watch?v=1pkOgXD63yU",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=excAOvwF_Wk"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Microsoft",
+                "Meta",
+                "tcs",
+                "Apple",
+                "JPMorgan Chase",
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "blind-75:longest-substring-without-repeating-characters",
+              "canonicalKey": "leetcode:longest-substring-without-repeating-characters",
+              "kind": "problem",
+              "title": "Longest Substring Without Repeating Characters",
+              "platform": "LEETCODE",
+              "problemNumber": 3,
+              "slug": "longest-substring-without-repeating-characters",
+              "difficulty": "MEDIUM",
+              "topic": "Sliding Window",
+              "patterns": [
+                "Sliding Window"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-substring-without-repeating-characters",
+                "editorialUrl": "https://neetcode.io/problems/longest-substring-without-repeating-characters",
+                "youtubeUrl": "https://www.youtube.com/watch?v=wiGpQwVHdE0",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=-zSxTJkcdAo"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Bloomberg",
+                "Microsoft",
+                "Infosys",
+                "tcs",
+                "Oracle",
+                "Deloitte"
+              ]
+            },
+            {
+              "id": "blind-75:longest-repeating-character-replacement",
+              "canonicalKey": "leetcode:longest-repeating-character-replacement",
+              "kind": "problem",
+              "title": "Longest Repeating Character Replacement",
+              "platform": "LEETCODE",
+              "problemNumber": 424,
+              "slug": "longest-repeating-character-replacement",
+              "difficulty": "MEDIUM",
+              "topic": "Sliding Window",
+              "patterns": [
+                "Sliding Window"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-repeating-character-replacement",
+                "editorialUrl": "https://neetcode.io/problems/longest-repeating-character-replacement",
+                "youtubeUrl": "https://www.youtube.com/watch?v=gqXU1UyA8pk",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=_eNhaDCr6P0"
+              },
+              "companies": [
+                "Microsoft",
+                "Google",
+                "Amazon",
+                "Bloomberg",
+                "Meta",
+                "Infosys",
+                "Zoho",
+                "DE Shaw"
+              ]
+            },
+            {
+              "id": "blind-75:minimum-window-substring",
+              "canonicalKey": "leetcode:minimum-window-substring",
+              "kind": "problem",
+              "title": "Minimum Window Substring",
+              "platform": "LEETCODE",
+              "problemNumber": 76,
+              "slug": "minimum-window-substring",
+              "difficulty": "HARD",
+              "topic": "Sliding Window",
+              "patterns": [
+                "Sliding Window"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/minimum-window-substring/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/minimum-window-substring-",
+                "editorialUrl": "https://neetcode.io/problems/minimum-window-substring",
+                "youtubeUrl": "https://www.youtube.com/watch?v=jSto0O4AJbM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=WJaij9ffOIY"
+              },
+              "companies": [
+                "Lyft",
+                "Microsoft",
+                "Amazon",
+                "Google",
+                "IBM",
+                "Snowflake",
+                "Meta",
+                "Salesforce"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "Stack",
+      "subSections": [
+        {
+          "id": "stack:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:valid-parentheses",
+              "canonicalKey": "leetcode:valid-parentheses",
+              "kind": "problem",
+              "title": "Valid Parentheses",
+              "platform": "LEETCODE",
+              "problemNumber": 20,
+              "slug": "valid-parentheses",
+              "difficulty": "EASY",
+              "topic": "Stack",
+              "patterns": [
+                "Stack"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/valid-parentheses/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/balanced-paranthesis",
+                "editorialUrl": "https://neetcode.io/problems/valid-parentheses",
+                "youtubeUrl": "https://www.youtube.com/watch?v=WTzjTskDFMg",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=xwjS0iZhw4I"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "BlackRock",
+                "Meta",
+                "Microsoft",
+                "Tripadvisor",
+                "tcs",
+                "LinkedIn"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary Search",
+      "subSections": [
+        {
+          "id": "binary-search:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:find-minimum-in-rotated-sorted-array",
+              "canonicalKey": "leetcode:find-minimum-in-rotated-sorted-array",
+              "kind": "problem",
+              "title": "Find Minimum in Rotated Sorted Array",
+              "platform": "LEETCODE",
+              "problemNumber": 153,
+              "slug": "find-minimum-in-rotated-sorted-array",
+              "difficulty": "MEDIUM",
+              "topic": "Binary Search",
+              "patterns": [
+                "Binary Search"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/find-minimum-in-rotated-sorted-array",
+                "editorialUrl": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array",
+                "youtubeUrl": "https://www.youtube.com/watch?v=nIVW4P8b1VA",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=nhEMDKMB44g"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "blind-75:search-in-rotated-sorted-array",
+              "canonicalKey": "leetcode:search-in-rotated-sorted-array",
+              "kind": "problem",
+              "title": "Search in Rotated Sorted Array",
+              "platform": "LEETCODE",
+              "problemNumber": 33,
+              "slug": "search-in-rotated-sorted-array",
+              "difficulty": "MEDIUM",
+              "topic": "Binary Search",
+              "patterns": [
+                "Binary Search"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/search-in-rotated-sorted-array-i",
+                "editorialUrl": "https://neetcode.io/problems/search-in-rotated-sorted-array",
+                "youtubeUrl": "https://www.youtube.com/watch?v=U8XENwh8Oy8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=r3pMQ8-Ad5s"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Bloomberg",
+                "Microsoft",
+                "Meta",
+                "tcs",
+                "Oracle",
+                "Kotak Mahindra Bank"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linked-list",
+      "title": "Linked List",
+      "subSections": [
+        {
+          "id": "linked-list:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:reverse-linked-list",
+              "canonicalKey": "leetcode:reverse-linked-list",
+              "kind": "problem",
+              "title": "Reverse Linked List",
+              "platform": "LEETCODE",
+              "problemNumber": 206,
+              "slug": "reverse-linked-list",
+              "difficulty": "EASY",
+              "topic": "Linked List",
+              "patterns": [
+                "Linked List"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/reverse-linked-list/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/reverse-a-doubly-linked-list",
+                "editorialUrl": "https://neetcode.io/problems/reverse-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=G0_I-ZF0S38",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=u3WUW2qe6ww"
+              },
+              "companies": [
+                "Microsoft",
+                "Amazon",
+                "tcs",
+                "Google",
+                "Meta",
+                "Bloomberg",
+                "IBM",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "blind-75:merge-two-sorted-lists",
+              "canonicalKey": "leetcode:merge-two-sorted-lists",
+              "kind": "problem",
+              "title": "Merge Two Sorted Lists",
+              "platform": "LEETCODE",
+              "problemNumber": 21,
+              "slug": "merge-two-sorted-lists",
+              "difficulty": "EASY",
+              "topic": "Linked List",
+              "patterns": [
+                "Linked List"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/merge-two-sorted-lists/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/merge-sorted-lists-",
+                "editorialUrl": "https://neetcode.io/problems/merge-two-sorted-lists",
+                "youtubeUrl": "https://www.youtube.com/watch?v=XIdigk956u0",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Xb4slcp1U38"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Bloomberg",
+                "Meta",
+                "Microsoft",
+                "tcs",
+                "Adobe"
+              ]
+            },
+            {
+              "id": "blind-75:reorder-list",
+              "canonicalKey": "leetcode:reorder-list",
+              "kind": "problem",
+              "title": "Reorder List",
+              "platform": "LEETCODE",
+              "problemNumber": 143,
+              "slug": "reorder-list",
+              "difficulty": "MEDIUM",
+              "topic": "Linked List",
+              "patterns": [
+                "Linked List"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/reorder-list/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/reorder-list",
+                "editorialUrl": "https://neetcode.io/problems/reorder-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=S5bfdUTrKLM"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Bloomberg",
+                "Microsoft",
+                "tcs",
+                "Apple"
+              ]
+            },
+            {
+              "id": "blind-75:remove-nth-node-from-end-of-list",
+              "canonicalKey": "leetcode:remove-nth-node-from-end-of-list",
+              "kind": "problem",
+              "title": "Remove Nth Node From End of List",
+              "platform": "LEETCODE",
+              "problemNumber": 19,
+              "slug": "remove-nth-node-from-end-of-list",
+              "difficulty": "MEDIUM",
+              "topic": "Linked List",
+              "patterns": [
+                "Linked List"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/remove-nth-node-from-the-back-of-the-ll",
+                "editorialUrl": "https://neetcode.io/problems/remove-nth-node-from-end-of-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=XVuQxVej6y8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=3kMKYQ2wNIU"
+              },
+              "companies": [
+                "Google",
+                "Meta",
+                "Microsoft",
+                "Amazon",
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "blind-75:linked-list-cycle",
+              "canonicalKey": "leetcode:linked-list-cycle",
+              "kind": "problem",
+              "title": "Linked List Cycle",
+              "platform": "LEETCODE",
+              "problemNumber": 141,
+              "slug": "linked-list-cycle",
+              "difficulty": "EASY",
+              "topic": "Linked List",
+              "patterns": [
+                "Linked List"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/linked-list-cycle/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/detect-a-loop-in-ll",
+                "editorialUrl": "https://neetcode.io/problems/linked-list-cycle",
+                "youtubeUrl": "https://www.youtube.com/watch?v=gBTe7lFR3vc",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=wiOo4DC5GGA"
+              },
+              "companies": [
+                "Microsoft",
+                "Amazon",
+                "Infosys",
+                "Google",
+                "Meta",
+                "EPAM Systems",
+                "Nvidia"
+              ]
+            },
+            {
+              "id": "blind-75:merge-k-sorted-lists",
+              "canonicalKey": "leetcode:merge-k-sorted-lists",
+              "kind": "problem",
+              "title": "Merge K Sorted Lists",
+              "platform": "LEETCODE",
+              "problemNumber": 23,
+              "slug": "merge-k-sorted-lists",
+              "difficulty": "HARD",
+              "topic": "Linked List",
+              "patterns": [
+                "Linked List"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/flattening-of-ll",
+                "editorialUrl": "https://neetcode.io/problems/merge-k-sorted-lists",
+                "youtubeUrl": "https://www.youtube.com/watch?v=q5a5OiGbT6Q",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=ykelywHJWLg"
+              },
+              "companies": [
+                "Amazon",
+                "Microsoft",
+                "Google",
+                "Oracle",
+                "Bloomberg",
+                "Apple",
+                "Meta",
+                "IBM"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees",
+      "subSections": [
+        {
+          "id": "trees:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:invert-binary-tree",
+              "canonicalKey": "leetcode:invert-binary-tree",
+              "kind": "problem",
+              "title": "Invert Binary Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 226,
+              "slug": "invert-binary-tree",
+              "difficulty": "EASY",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/invert-binary-tree/",
+                "tufUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/invert-binary-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=OnSn2XEQ4MY"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "tcs",
+                "Microsoft"
+              ]
+            },
+            {
+              "id": "blind-75:maximum-depth-of-binary-tree",
+              "canonicalKey": "leetcode:maximum-depth-of-binary-tree",
+              "kind": "problem",
+              "title": "Maximum Depth of Binary Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 104,
+              "slug": "maximum-depth-of-binary-tree",
+              "difficulty": "EASY",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/maximum-depth-in-bt",
+                "editorialUrl": "https://neetcode.io/problems/maximum-depth-of-binary-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=hTM3phVI6YQ",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=eD3tmO66aBA"
+              },
+              "companies": [
+                "Bloomberg",
+                "Microsoft",
+                "LinkedIn",
+                "Google",
+                "Amazon"
+              ]
+            },
+            {
+              "id": "blind-75:same-tree",
+              "canonicalKey": "leetcode:same-tree",
+              "kind": "problem",
+              "title": "Same Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 100,
+              "slug": "same-tree",
+              "difficulty": "EASY",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/same-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/check-if-two-trees-are-identical-or-not",
+                "editorialUrl": "https://neetcode.io/problems/same-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=vRbbcKXCxOw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=BhuvF_-PWS0"
+              },
+              "companies": [
+                "Microsoft",
+                "Google",
+                "Amazon",
+                "Meta",
+                "tcs",
+                "Odoo"
+              ]
+            },
+            {
+              "id": "blind-75:subtree-of-another-tree",
+              "canonicalKey": "leetcode:subtree-of-another-tree",
+              "kind": "problem",
+              "title": "Subtree of Another Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 572,
+              "slug": "subtree-of-another-tree",
+              "difficulty": "EASY",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/subtree-of-another-tree/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/subtree-of-another-tree",
+                "editorialUrl": "https://neetcode.io/problems/subtree-of-another-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=E36O5SWp-LE"
+              },
+              "companies": [
+                "Google",
+                "Microsoft",
+                "Amazon"
+              ]
+            },
+            {
+              "id": "blind-75:lowest-common-ancestor-of-a-binary-search-tree",
+              "canonicalKey": "leetcode:lowest-common-ancestor-of-a-binary-search-tree",
+              "kind": "problem",
+              "title": "Lowest Common Ancestor of a Binary Search Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 235,
+              "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+              "difficulty": "MEDIUM",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/lca-in-bst",
+                "editorialUrl": "https://neetcode.io/problems/lowest-common-ancestor-of-a-binary-search-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=gs2LMfuOR9k",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=cX_kPV_foZc"
+              },
+              "companies": [
+                "BlackRock",
+                "Google",
+                "Amazon"
+              ]
+            },
+            {
+              "id": "blind-75:binary-tree-level-order-traversal",
+              "canonicalKey": "leetcode:binary-tree-level-order-traversal",
+              "kind": "problem",
+              "title": "Binary Tree Level Order Traversal",
+              "platform": "LEETCODE",
+              "problemNumber": 102,
+              "slug": "binary-tree-level-order-traversal",
+              "difficulty": "MEDIUM",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/level-order-traversal",
+                "editorialUrl": "https://neetcode.io/problems/binary-tree-level-order-traversal",
+                "youtubeUrl": "https://www.youtube.com/watch?v=6ZnyEApgFYg",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=EoAsWbO7sqg"
+              },
+              "companies": [
+                "Amazon",
+                "Meta",
+                "Google"
+              ]
+            },
+            {
+              "id": "blind-75:validate-binary-search-tree",
+              "canonicalKey": "leetcode:validate-binary-search-tree",
+              "kind": "problem",
+              "title": "Validate Binary Search Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 98,
+              "slug": "validate-binary-search-tree",
+              "difficulty": "MEDIUM",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/validate-binary-search-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/check-if-a-tree-is-a-bst-or-not",
+                "editorialUrl": "https://neetcode.io/problems/validate-binary-search-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=s6ATEkipzow",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=f-sj7I5oXEI"
+              },
+              "companies": [
+                "Microsoft",
+                "Google",
+                "Lyft",
+                "Meta",
+                "Amazon",
+                "Bloomberg",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "blind-75:kth-smallest-element-in-a-bst",
+              "canonicalKey": "leetcode:kth-smallest-element-in-a-bst",
+              "kind": "problem",
+              "title": "Kth Smallest Element in a BST",
+              "platform": "LEETCODE",
+              "problemNumber": 230,
+              "slug": "kth-smallest-element-in-a-bst",
+              "difficulty": "MEDIUM",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/kth-smallest-and-largest-element-in-bst",
+                "editorialUrl": "https://neetcode.io/problems/kth-smallest-element-in-a-bst",
+                "youtubeUrl": "https://www.youtube.com/watch?v=5LUXSvjmGCw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=9TJYWh0adfk"
+              },
+              "companies": [
+                "tcs",
+                "Microsoft",
+                "Bloomberg",
+                "Amazon",
+                "Google"
+              ]
+            },
+            {
+              "id": "blind-75:construct-binary-tree-from-preorder-and-inorder-traversal",
+              "canonicalKey": "leetcode:construct-binary-tree-from-preorder-and-inorder-traversal",
+              "kind": "problem",
+              "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+              "platform": "LEETCODE",
+              "problemNumber": 105,
+              "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+              "difficulty": "MEDIUM",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/construct-a-bt-from-preorder-and-inorder",
+                "editorialUrl": "https://neetcode.io/problems/construct-binary-tree-from-preorder-and-inorder-traversal",
+                "youtubeUrl": "https://www.youtube.com/watch?v=ihj4IQGZ2zc",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=aZNaLrVebKQ"
+              },
+              "companies": [
+                "Google",
+                "Microsoft",
+                "Bloomberg",
+                "Media.net"
+              ]
+            },
+            {
+              "id": "blind-75:binary-tree-maximum-path-sum",
+              "canonicalKey": "leetcode:binary-tree-maximum-path-sum",
+              "kind": "problem",
+              "title": "Binary Tree Maximum Path Sum",
+              "platform": "LEETCODE",
+              "problemNumber": 124,
+              "slug": "binary-tree-maximum-path-sum",
+              "difficulty": "HARD",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/maximum-path-sum-",
+                "editorialUrl": "https://neetcode.io/problems/binary-tree-maximum-path-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Hr5cWUld4vU",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=WszrfSwMz58"
+              },
+              "companies": [
+                "Bloomberg",
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Goldman Sachs"
+              ]
+            },
+            {
+              "id": "blind-75:serialize-and-deserialize-binary-tree",
+              "canonicalKey": "leetcode:serialize-and-deserialize-binary-tree",
+              "kind": "problem",
+              "title": "Serialize and Deserialize Binary Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 297,
+              "slug": "serialize-and-deserialize-binary-tree",
+              "difficulty": "HARD",
+              "topic": "Trees",
+              "patterns": [
+                "Trees"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/serialize-and-de-serialize-bt",
+                "editorialUrl": "https://neetcode.io/problems/serialize-and-deserialize-binary-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=u4JAi2JJhI8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=-YbXySKJsX8"
+              },
+              "companies": [
+                "Amazon",
+                "Meta",
+                "Google",
+                "Microsoft",
+                "Bloomberg",
+                "PhonePe"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tries",
+      "title": "Tries",
+      "subSections": [
+        {
+          "id": "tries:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:implement-trie-prefix-tree",
+              "canonicalKey": "leetcode:implement-trie-prefix-tree",
+              "kind": "problem",
+              "title": "Implement Trie Prefix Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 208,
+              "slug": "implement-trie-prefix-tree",
+              "difficulty": "MEDIUM",
+              "topic": "Tries",
+              "patterns": [
+                "Tries"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/trie-implementation-and-operations",
+                "editorialUrl": "https://neetcode.io/problems/implement-trie-prefix-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=oobqoCJlHA0",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=dBGUmUQhjaM"
+              },
+              "companies": [
+                "Amazon",
+                "Oracle",
+                "General Motors",
+                "Google",
+                "Meta",
+                "Microsoft"
+              ]
+            },
+            {
+              "id": "blind-75:design-add-and-search-words-data-structure",
+              "canonicalKey": "leetcode:design-add-and-search-words-data-structure",
+              "kind": "problem",
+              "title": "Design Add and Search Words Data Structure",
+              "platform": "LEETCODE",
+              "problemNumber": 211,
+              "slug": "design-add-and-search-words-data-structure",
+              "difficulty": "MEDIUM",
+              "topic": "Tries",
+              "patterns": [
+                "Tries"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+                "tufUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/design-add-and-search-words-data-structure",
+                "youtubeUrl": "https://www.youtube.com/watch?v=BTf05gs_8iU"
+              },
+              "companies": [
+                "Amazon",
+                "Google"
+              ]
+            },
+            {
+              "id": "blind-75:word-search-ii",
+              "canonicalKey": "leetcode:word-search-ii",
+              "kind": "problem",
+              "title": "Word Search II",
+              "platform": "LEETCODE",
+              "problemNumber": 212,
+              "slug": "word-search-ii",
+              "difficulty": "HARD",
+              "topic": "Tries",
+              "patterns": [
+                "Tries"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/word-search-ii/",
+                "tufUrl": null,
+                "editorialUrl": "https://neetcode.io/problems/word-search-ii",
+                "youtubeUrl": "https://www.youtube.com/watch?v=asbcE9mZz_U"
+              },
+              "companies": [
+                "Amazon"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heap-priority-queue",
+      "title": "Heap / Priority Queue",
+      "subSections": [
+        {
+          "id": "heap-priority-queue:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:find-median-from-data-stream",
+              "canonicalKey": "leetcode:find-median-from-data-stream",
+              "kind": "problem",
+              "title": "Find Median From Data Stream",
+              "platform": "LEETCODE",
+              "problemNumber": 295,
+              "slug": "find-median-from-data-stream",
+              "difficulty": "HARD",
+              "topic": "Heap / Priority Queue",
+              "patterns": [
+                "Heap / Priority Queue"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/find-median-from-data-stream/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/find-median-from-data-stream",
+                "editorialUrl": "https://neetcode.io/problems/find-median-from-data-stream",
+                "youtubeUrl": "https://www.youtube.com/watch?v=itmhHWaHupI",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=1LkOrc-Le-Y"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Intuit",
+                "IXL",
+                "Adobe",
+                "Meta",
+                "Apple",
+                "TikTok"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backtracking",
+      "title": "Backtracking",
+      "subSections": [
+        {
+          "id": "backtracking:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:combination-sum",
+              "canonicalKey": "leetcode:combination-sum",
+              "kind": "problem",
+              "title": "Combination Sum",
+              "platform": "LEETCODE",
+              "problemNumber": 39,
+              "slug": "combination-sum",
+              "difficulty": "MEDIUM",
+              "topic": "Backtracking",
+              "patterns": [
+                "Backtracking"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/combination-sum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/combination-sum",
+                "editorialUrl": "https://neetcode.io/problems/combination-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=GBKI9VSKdGg",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=OyZFFqQtu98"
+              },
+              "companies": [
+                "Google",
+                "Meta",
+                "Bloomberg",
+                "Amazon"
+              ]
+            },
+            {
+              "id": "blind-75:word-search",
+              "canonicalKey": "leetcode:word-search",
+              "kind": "problem",
+              "title": "Word Search",
+              "platform": "LEETCODE",
+              "problemNumber": 79,
+              "slug": "word-search",
+              "difficulty": "MEDIUM",
+              "topic": "Backtracking",
+              "patterns": [
+                "Backtracking"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/word-search/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/word-search",
+                "editorialUrl": "https://neetcode.io/problems/word-search",
+                "youtubeUrl": "https://www.youtube.com/watch?v=pfiQ_PS1g8E"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Bloomberg",
+                "Grammarly",
+                "Uber",
+                "Faire"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs",
+      "subSections": [
+        {
+          "id": "graphs:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:number-of-islands",
+              "canonicalKey": "leetcode:number-of-islands",
+              "kind": "problem",
+              "title": "Number of Islands",
+              "platform": "LEETCODE",
+              "problemNumber": 200,
+              "slug": "number-of-islands",
+              "difficulty": "MEDIUM",
+              "topic": "Graphs",
+              "patterns": [
+                "Graphs"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/number-of-islands/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/number-of-islands",
+                "editorialUrl": "https://neetcode.io/problems/number-of-islands",
+                "youtubeUrl": "https://www.youtube.com/watch?v=pV2kpPD66nE",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=muncqlKJrH0"
+              },
+              "companies": [
+                "Amazon",
+                "Bloomberg",
+                "TikTok",
+                "Google",
+                "Microsoft",
+                "Meta",
+                "Nvidia",
+                "Anduril"
+              ]
+            },
+            {
+              "id": "blind-75:clone-graph",
+              "canonicalKey": "leetcode:clone-graph",
+              "kind": "problem",
+              "title": "Clone Graph",
+              "platform": "LEETCODE",
+              "problemNumber": 133,
+              "slug": "clone-graph",
+              "difficulty": "MEDIUM",
+              "topic": "Graphs",
+              "patterns": [
+                "Graphs"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/clone-graph/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/clone-graph",
+                "editorialUrl": "https://neetcode.io/problems/clone-graph",
+                "youtubeUrl": "https://www.youtube.com/watch?v=mQeF6bN8hMk"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "blind-75:pacific-atlantic-water-flow",
+              "canonicalKey": "leetcode:pacific-atlantic-water-flow",
+              "kind": "problem",
+              "title": "Pacific Atlantic Water Flow",
+              "platform": "LEETCODE",
+              "problemNumber": 417,
+              "slug": "pacific-atlantic-water-flow",
+              "difficulty": "MEDIUM",
+              "topic": "Graphs",
+              "patterns": [
+                "Graphs"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/pacific-atlantic-water-flow",
+                "editorialUrl": "https://neetcode.io/problems/pacific-atlantic-water-flow",
+                "youtubeUrl": "https://www.youtube.com/watch?v=s-VkcjHqkGI"
+              },
+              "companies": [
+                "Google",
+                "Amazon"
+              ]
+            },
+            {
+              "id": "blind-75:course-schedule",
+              "canonicalKey": "leetcode:course-schedule",
+              "kind": "problem",
+              "title": "Course Schedule",
+              "platform": "LEETCODE",
+              "problemNumber": 207,
+              "slug": "course-schedule",
+              "difficulty": "MEDIUM",
+              "topic": "Graphs",
+              "patterns": [
+                "Graphs"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/course-schedule/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/detect-a-cycle-in-an-undirected-graph",
+                "editorialUrl": "https://neetcode.io/problems/course-schedule",
+                "youtubeUrl": "https://www.youtube.com/watch?v=EgI5nU9etnU",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=zQ3zgFypzX4"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Meta",
+                "Bloomberg",
+                "TikTok",
+                "Microsoft",
+                "Anduril",
+                "Salesforce"
+              ]
+            },
+            {
+              "id": "blind-75:number-of-connected-components-in-an-undirected-graph",
+              "canonicalKey": "leetcode:number-of-connected-components-in-an-undirected-graph",
+              "kind": "problem",
+              "title": "Number of Connected Components in an Undirected Graph",
+              "platform": "LEETCODE",
+              "problemNumber": 323,
+              "slug": "number-of-connected-components-in-an-undirected-graph",
+              "difficulty": "MEDIUM",
+              "topic": "Graphs",
+              "patterns": [
+                "Graphs"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/connected-components",
+                "editorialUrl": "https://neetcode.io/problems/number-of-connected-components-in-an-undirected-graph",
+                "youtubeUrl": "https://www.youtube.com/watch?v=8f1XPm4WOUc",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=lea-Wl_uWXY"
+              },
+              "companies": [
+                "Amazon"
+              ]
+            },
+            {
+              "id": "blind-75:graph-valid-tree",
+              "canonicalKey": "leetcode:graph-valid-tree",
+              "kind": "problem",
+              "title": "Graph Valid Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 261,
+              "slug": "graph-valid-tree",
+              "difficulty": "MEDIUM",
+              "topic": "Graphs",
+              "patterns": [
+                "Graphs"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/graph-valid-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/graph-valid-tree",
+                "editorialUrl": "https://neetcode.io/problems/graph-valid-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=bXsUuownnoQ"
+              },
+              "companies": [
+                "Google"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced-graphs",
+      "title": "Advanced Graphs",
+      "subSections": [
+        {
+          "id": "advanced-graphs:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:alien-dictionary",
+              "canonicalKey": "leetcode:alien-dictionary",
+              "kind": "problem",
+              "title": "Alien Dictionary",
+              "platform": "LEETCODE",
+              "problemNumber": 269,
+              "slug": "alien-dictionary",
+              "difficulty": "HARD",
+              "topic": "Advanced Graphs",
+              "patterns": [
+                "Advanced Graphs"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/alien-dictionary/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/alient-dictionary",
+                "editorialUrl": "https://neetcode.io/problems/alien-dictionary",
+                "youtubeUrl": "https://www.youtube.com/watch?v=6kTZYvNNyps",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=U3N_je7tWAs"
+              },
+              "companies": [
+                "Microsoft",
+                "Google",
+                "Amazon",
+                "Intuit",
+                "Uber",
+                "Okta"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1-d-dynamic-programming",
+      "title": "1-D Dynamic Programming",
+      "subSections": [
+        {
+          "id": "1-d-dynamic-programming:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:climbing-stairs",
+              "canonicalKey": "leetcode:climbing-stairs",
+              "kind": "problem",
+              "title": "Climbing Stairs",
+              "platform": "LEETCODE",
+              "problemNumber": 70,
+              "slug": "climbing-stairs",
+              "difficulty": "EASY",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/climbing-stairs/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/climbing-stairs",
+                "editorialUrl": "https://neetcode.io/problems/climbing-stairs",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Y0lT9Fck7qI",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=mLfjzJsN8us"
+              },
+              "companies": [
+                "Google",
+                "Meta",
+                "Intuit",
+                "Amazon",
+                "Microsoft",
+                "tcs",
+                "Bloomberg",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "blind-75:house-robber",
+              "canonicalKey": "leetcode:house-robber",
+              "kind": "problem",
+              "title": "House Robber",
+              "platform": "LEETCODE",
+              "problemNumber": 198,
+              "slug": "house-robber",
+              "difficulty": "MEDIUM",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/house-robber/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/maximum-sum-of-non-adjacent-elements",
+                "editorialUrl": "https://neetcode.io/problems/house-robber",
+                "youtubeUrl": "https://www.youtube.com/watch?v=73r3KWiEvyk",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=GrMBfJNk_NY"
+              },
+              "companies": [
+                "Amazon",
+                "Bloomberg",
+                "Google",
+                "Apple",
+                "Meta",
+                "Microsoft",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "blind-75:house-robber-ii",
+              "canonicalKey": "leetcode:house-robber-ii",
+              "kind": "problem",
+              "title": "House Robber II",
+              "platform": "LEETCODE",
+              "problemNumber": 213,
+              "slug": "house-robber-ii",
+              "difficulty": "MEDIUM",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/house-robber-ii/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/house-robber",
+                "editorialUrl": "https://neetcode.io/problems/house-robber-ii",
+                "youtubeUrl": "https://www.youtube.com/watch?v=rWAJCfYYOvM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=3WaxQMELSkw"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Bloomberg",
+                "Meta",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "blind-75:longest-palindromic-substring",
+              "canonicalKey": "leetcode:longest-palindromic-substring",
+              "kind": "problem",
+              "title": "Longest Palindromic Substring",
+              "platform": "LEETCODE",
+              "problemNumber": 5,
+              "slug": "longest-palindromic-substring",
+              "difficulty": "MEDIUM",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-palindromic-substring",
+                "editorialUrl": "https://neetcode.io/problems/longest-palindromic-substring",
+                "youtubeUrl": "https://www.youtube.com/watch?v=XYQecbcd6_c",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=UflHuQj6MVA"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "tcs",
+                "Bloomberg",
+                "IBM",
+                "Meta",
+                "Microsoft",
+                "JPMorgan Chase"
+              ]
+            },
+            {
+              "id": "blind-75:palindromic-substrings",
+              "canonicalKey": "leetcode:palindromic-substrings",
+              "kind": "problem",
+              "title": "Palindromic Substrings",
+              "platform": "LEETCODE",
+              "problemNumber": 647,
+              "slug": "palindromic-substrings",
+              "difficulty": "MEDIUM",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/palindromic-substrings/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/palindromic-substrings",
+                "editorialUrl": "https://neetcode.io/problems/palindromic-substrings",
+                "youtubeUrl": "https://www.youtube.com/watch?v=4RACzI5-du8"
+              },
+              "companies": [
+                "IBM",
+                "Goldman Sachs",
+                "Amazon"
+              ]
+            },
+            {
+              "id": "blind-75:decode-ways",
+              "canonicalKey": "leetcode:decode-ways",
+              "kind": "problem",
+              "title": "Decode Ways",
+              "platform": "LEETCODE",
+              "problemNumber": 91,
+              "slug": "decode-ways",
+              "difficulty": "MEDIUM",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/decode-ways/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/decode-ways",
+                "editorialUrl": "https://neetcode.io/problems/decode-ways",
+                "youtubeUrl": "https://www.youtube.com/watch?v=6aEyTjOwlJU"
+              },
+              "companies": [
+                "EPAM Systems",
+                "Microsoft",
+                "Amazon",
+                "Infosys",
+                "Google",
+                "Meta",
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "blind-75:coin-change",
+              "canonicalKey": "leetcode:coin-change",
+              "kind": "problem",
+              "title": "Coin Change",
+              "platform": "LEETCODE",
+              "problemNumber": 322,
+              "slug": "coin-change",
+              "difficulty": "MEDIUM",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/coin-change/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/minimum-coins",
+                "editorialUrl": "https://neetcode.io/problems/coin-change",
+                "youtubeUrl": "https://www.youtube.com/watch?v=H9bfqozjoqs",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=myPeWb3Y68A"
+              },
+              "companies": [
+                "Amazon",
+                "Bloomberg",
+                "Microsoft",
+                "Google",
+                "Meta",
+                "Pinterest",
+                "Goldman Sachs"
+              ]
+            },
+            {
+              "id": "blind-75:maximum-product-subarray",
+              "canonicalKey": "leetcode:maximum-product-subarray",
+              "kind": "problem",
+              "title": "Maximum Product Subarray",
+              "platform": "LEETCODE",
+              "problemNumber": 152,
+              "slug": "maximum-product-subarray",
+              "difficulty": "MEDIUM",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/maximum-product-subarray/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/maximum-product-subarray-in-an-array",
+                "editorialUrl": "https://neetcode.io/problems/maximum-product-subarray",
+                "youtubeUrl": "https://www.youtube.com/watch?v=lXVy6YWFcRM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=hnswaLJvr6g"
+              },
+              "companies": [
+                "Amazon",
+                "Infosys",
+                "LinkedIn",
+                "Meta",
+                "Google",
+                "Microsoft",
+                "Bloomberg",
+                "ByteDance"
+              ]
+            },
+            {
+              "id": "blind-75:word-break",
+              "canonicalKey": "leetcode:word-break",
+              "kind": "problem",
+              "title": "Word Break",
+              "platform": "LEETCODE",
+              "problemNumber": 139,
+              "slug": "word-break",
+              "difficulty": "MEDIUM",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/word-break/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/word-break",
+                "editorialUrl": "https://neetcode.io/problems/word-break",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Sx9NNgInc3A"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Walmart Labs",
+                "Grammarly",
+                "Sonatus",
+                "Etsy"
+              ]
+            },
+            {
+              "id": "blind-75:longest-increasing-subsequence",
+              "canonicalKey": "leetcode:longest-increasing-subsequence",
+              "kind": "problem",
+              "title": "Longest Increasing Subsequence",
+              "platform": "LEETCODE",
+              "problemNumber": 300,
+              "slug": "longest-increasing-subsequence",
+              "difficulty": "MEDIUM",
+              "topic": "1-D Dynamic Programming",
+              "patterns": [
+                "1-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-increasing-subsequence/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-increasing-subsequence",
+                "editorialUrl": "https://neetcode.io/problems/longest-increasing-subsequence",
+                "youtubeUrl": "https://www.youtube.com/watch?v=cjWnW0hdF1Y",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=on2hvxBXJH4"
+              },
+              "companies": [
+                "Meta",
+                "Revolut",
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Infosys"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-d-dynamic-programming",
+      "title": "2-D Dynamic Programming",
+      "subSections": [
+        {
+          "id": "2-d-dynamic-programming:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:unique-paths",
+              "canonicalKey": "leetcode:unique-paths",
+              "kind": "problem",
+              "title": "Unique Paths",
+              "platform": "LEETCODE",
+              "problemNumber": 62,
+              "slug": "unique-paths",
+              "difficulty": "MEDIUM",
+              "topic": "2-D Dynamic Programming",
+              "patterns": [
+                "2-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/unique-paths/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/grid-unique-paths",
+                "editorialUrl": "https://neetcode.io/problems/unique-paths",
+                "youtubeUrl": "https://www.youtube.com/watch?v=IlEsdxuD4lY",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=sdE0A2Oxofw"
+              },
+              "companies": [
+                "Amazon",
+                "Bloomberg",
+                "Google",
+                "Microsoft",
+                "Meta"
+              ]
+            },
+            {
+              "id": "blind-75:longest-common-subsequence",
+              "canonicalKey": "leetcode:longest-common-subsequence",
+              "kind": "problem",
+              "title": "Longest Common Subsequence",
+              "platform": "LEETCODE",
+              "problemNumber": 1143,
+              "slug": "longest-common-subsequence",
+              "difficulty": "MEDIUM",
+              "topic": "2-D Dynamic Programming",
+              "patterns": [
+                "2-D Dynamic Programming"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-common-subsequence/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-common-subsequence",
+                "editorialUrl": "https://neetcode.io/problems/longest-common-subsequence",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Ua0GhsJSlWM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=-zI4mrF2Pb4"
+              },
+              "companies": [
+                "Apple",
+                "Google",
+                "Amazon",
+                "Microsoft",
+                "Meta"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greedy",
+      "title": "Greedy",
+      "subSections": [
+        {
+          "id": "greedy:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:maximum-subarray",
+              "canonicalKey": "leetcode:maximum-subarray",
+              "kind": "problem",
+              "title": "Maximum Subarray",
+              "platform": "LEETCODE",
+              "problemNumber": 53,
+              "slug": "maximum-subarray",
+              "difficulty": "MEDIUM",
+              "topic": "Greedy",
+              "patterns": [
+                "Greedy"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/maximum-subarray/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/kadane's-algorithm",
+                "editorialUrl": "https://neetcode.io/problems/maximum-subarray",
+                "youtubeUrl": "https://www.youtube.com/watch?v=5WZl3MMT0Eg",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=AHZpyENo7k4"
+              },
+              "companies": [
+                "Microsoft",
+                "Google",
+                "Amazon",
+                "Meta",
+                "Bloomberg",
+                "tcs",
+                "Upstart",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "blind-75:jump-game",
+              "canonicalKey": "leetcode:jump-game",
+              "kind": "problem",
+              "title": "Jump Game",
+              "platform": "LEETCODE",
+              "problemNumber": 55,
+              "slug": "jump-game",
+              "difficulty": "MEDIUM",
+              "topic": "Greedy",
+              "patterns": [
+                "Greedy"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/jump-game/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/jump-game---i",
+                "editorialUrl": "https://neetcode.io/problems/jump-game",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Yan0cv2cLy8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=tZAa_jJ3SwQ"
+              },
+              "companies": [
+                "Google",
+                "Microsoft",
+                "Bloomberg",
+                "Amazon",
+                "Infosys",
+                "TomTom",
+                "Meta"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intervals",
+      "title": "Intervals",
+      "subSections": [
+        {
+          "id": "intervals:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:insert-interval",
+              "canonicalKey": "leetcode:insert-interval",
+              "kind": "problem",
+              "title": "Insert Interval",
+              "platform": "LEETCODE",
+              "problemNumber": 57,
+              "slug": "insert-interval",
+              "difficulty": "MEDIUM",
+              "topic": "Intervals",
+              "patterns": [
+                "Intervals"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/insert-interval/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/insert-interval",
+                "editorialUrl": "https://neetcode.io/problems/insert-interval",
+                "youtubeUrl": "https://www.youtube.com/watch?v=A8NUOmlwOlM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=xxRE-46OCC8"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "blind-75:merge-intervals",
+              "canonicalKey": "leetcode:merge-intervals",
+              "kind": "problem",
+              "title": "Merge Intervals",
+              "platform": "LEETCODE",
+              "problemNumber": 56,
+              "slug": "merge-intervals",
+              "difficulty": "MEDIUM",
+              "topic": "Intervals",
+              "patterns": [
+                "Intervals"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/merge-intervals/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/merge-intervals",
+                "editorialUrl": "https://neetcode.io/problems/merge-intervals",
+                "youtubeUrl": "https://www.youtube.com/watch?v=44H3cEC2fFM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=2JzRBPFYbKE"
+              },
+              "companies": [
+                "Bloomberg",
+                "Amazon",
+                "Google",
+                "Salesforce",
+                "Meta",
+                "Microsoft",
+                "Apple",
+                "Ozon"
+              ]
+            },
+            {
+              "id": "blind-75:non-overlapping-intervals",
+              "canonicalKey": "leetcode:non-overlapping-intervals",
+              "kind": "problem",
+              "title": "Non Overlapping Intervals",
+              "platform": "LEETCODE",
+              "problemNumber": 435,
+              "slug": "non-overlapping-intervals",
+              "difficulty": "MEDIUM",
+              "topic": "Intervals",
+              "patterns": [
+                "Intervals"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/non-overlapping-intervals/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/non-overlapping-intervals",
+                "editorialUrl": "https://neetcode.io/problems/non-overlapping-intervals",
+                "youtubeUrl": "https://www.youtube.com/watch?v=nONCGxWoUfM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=HDHQ8lAWakY"
+              },
+              "companies": [
+                "Amazon",
+                "Grammarly",
+                "Google",
+                "Microsoft",
+                "Meta"
+              ]
+            },
+            {
+              "id": "blind-75:meeting-rooms",
+              "canonicalKey": "leetcode:meeting-rooms",
+              "kind": "problem",
+              "title": "Meeting Rooms",
+              "platform": "LEETCODE",
+              "problemNumber": 252,
+              "slug": "meeting-rooms",
+              "difficulty": "EASY",
+              "topic": "Intervals",
+              "patterns": [
+                "Intervals"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/meeting-rooms/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/meeting-rooms",
+                "editorialUrl": "https://neetcode.io/problems/meeting-rooms",
+                "youtubeUrl": "https://www.youtube.com/watch?v=PaJxqZVPhbg"
+              },
+              "companies": [
+                "Amazon"
+              ]
+            },
+            {
+              "id": "blind-75:meeting-rooms-ii",
+              "canonicalKey": "leetcode:meeting-rooms-ii",
+              "kind": "problem",
+              "title": "Meeting Rooms II",
+              "platform": "LEETCODE",
+              "problemNumber": 253,
+              "slug": "meeting-rooms-ii",
+              "difficulty": "MEDIUM",
+              "topic": "Intervals",
+              "patterns": [
+                "Intervals"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/meeting-rooms-ii/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/meeting-rooms-ii",
+                "editorialUrl": "https://neetcode.io/problems/meeting-rooms-ii",
+                "youtubeUrl": "https://www.youtube.com/watch?v=FdzJmTCVyJU"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Oracle",
+                "JPMorgan Chase",
+                "Bloomberg",
+                "TikTok",
+                "Salesforce",
+                "Snap"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math-geometry",
+      "title": "Math & Geometry",
+      "subSections": [
+        {
+          "id": "math-geometry:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:rotate-image",
+              "canonicalKey": "leetcode:rotate-image",
+              "kind": "problem",
+              "title": "Rotate Image",
+              "platform": "LEETCODE",
+              "problemNumber": 48,
+              "slug": "rotate-image",
+              "difficulty": "MEDIUM",
+              "topic": "Math & Geometry",
+              "patterns": [
+                "Math & Geometry"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/rotate-image/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/rotate-matrix-by-90-degrees",
+                "editorialUrl": "https://neetcode.io/problems/rotate-image",
+                "youtubeUrl": "https://www.youtube.com/watch?v=fMSJSS7eO1w",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Z0R2u6gd3GU"
+              },
+              "companies": [
+                "Bloomberg",
+                "Amazon",
+                "Google",
+                "Meta",
+                "Microsoft",
+                "ByteDance"
+              ]
+            },
+            {
+              "id": "blind-75:spiral-matrix",
+              "canonicalKey": "leetcode:spiral-matrix",
+              "kind": "problem",
+              "title": "Spiral Matrix",
+              "platform": "LEETCODE",
+              "problemNumber": 54,
+              "slug": "spiral-matrix",
+              "difficulty": "MEDIUM",
+              "topic": "Math & Geometry",
+              "patterns": [
+                "Math & Geometry"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/spiral-matrix/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/print-the-matrix-in-spiral-manner",
+                "editorialUrl": "https://neetcode.io/problems/spiral-matrix",
+                "youtubeUrl": "https://www.youtube.com/watch?v=BJnMZNwUk1M",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=3Zv-s9UUrFM"
+              },
+              "companies": [
+                "Google",
+                "Bloomberg",
+                "Meta",
+                "Amazon",
+                "tcs",
+                "Microsoft",
+                "Apple",
+                "TikTok"
+              ]
+            },
+            {
+              "id": "blind-75:set-matrix-zeroes",
+              "canonicalKey": "leetcode:set-matrix-zeroes",
+              "kind": "problem",
+              "title": "Set Matrix Zeroes",
+              "platform": "LEETCODE",
+              "problemNumber": 73,
+              "slug": "set-matrix-zeroes",
+              "difficulty": "MEDIUM",
+              "topic": "Math & Geometry",
+              "patterns": [
+                "Math & Geometry"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/set-matrix-zeroes/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/set-matrix-zeroes",
+                "editorialUrl": "https://neetcode.io/problems/set-matrix-zeroes",
+                "youtubeUrl": "https://www.youtube.com/watch?v=T41rL0L3Pnw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=N0MgLvceX7M"
+              },
+              "companies": [
+                "Amazon",
+                "Microsoft",
+                "Google"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bit-manipulation",
+      "title": "Bit Manipulation",
+      "subSections": [
+        {
+          "id": "bit-manipulation:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "blind-75:number-of-1-bits",
+              "canonicalKey": "leetcode:number-of-1-bits",
+              "kind": "problem",
+              "title": "Number of 1 Bits",
+              "platform": "LEETCODE",
+              "problemNumber": 191,
+              "slug": "number-of-1-bits",
+              "difficulty": "EASY",
+              "topic": "Bit Manipulation",
+              "patterns": [
+                "Bit Manipulation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/number-of-1-bits/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/count-the-number-of-set-bits",
+                "editorialUrl": "https://neetcode.io/problems/number-of-1-bits",
+                "youtubeUrl": "https://www.youtube.com/watch?v=5Km3utixwZs",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=nttpF8kwgd4"
+              },
+              "companies": [
+                "Amazon",
+                "Google"
+              ]
+            },
+            {
+              "id": "blind-75:counting-bits",
+              "canonicalKey": "leetcode:counting-bits",
+              "kind": "problem",
+              "title": "Counting Bits",
+              "platform": "LEETCODE",
+              "problemNumber": 338,
+              "slug": "counting-bits",
+              "difficulty": "EASY",
+              "topic": "Bit Manipulation",
+              "patterns": [
+                "Bit Manipulation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/counting-bits/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/counting-bits",
+                "editorialUrl": "https://neetcode.io/problems/counting-bits",
+                "youtubeUrl": "https://www.youtube.com/watch?v=RyBM56RIWrM"
+              },
+              "companies": [
+                "Google",
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "blind-75:reverse-bits",
+              "canonicalKey": "leetcode:reverse-bits",
+              "kind": "problem",
+              "title": "Reverse Bits",
+              "platform": "LEETCODE",
+              "problemNumber": 190,
+              "slug": "reverse-bits",
+              "difficulty": "EASY",
+              "topic": "Bit Manipulation",
+              "patterns": [
+                "Bit Manipulation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/reverse-bits/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/reverse-bit",
+                "editorialUrl": "https://neetcode.io/problems/reverse-bits",
+                "youtubeUrl": "https://www.youtube.com/watch?v=UcoN6UjAI64"
+              },
+              "companies": [
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "blind-75:missing-number",
+              "canonicalKey": "leetcode:missing-number",
+              "kind": "problem",
+              "title": "Missing Number",
+              "platform": "LEETCODE",
+              "problemNumber": 268,
+              "slug": "missing-number",
+              "difficulty": "EASY",
+              "topic": "Bit Manipulation",
+              "patterns": [
+                "Bit Manipulation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/missing-number/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/find-missing-number",
+                "editorialUrl": "https://neetcode.io/problems/missing-number",
+                "youtubeUrl": "https://www.youtube.com/watch?v=WnPLSRLSANE",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=bYWLJb3vCWY&t=57s"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Meta",
+                "Microsoft",
+                "Bloomberg",
+                "tcs",
+                "Apple"
+              ]
+            },
+            {
+              "id": "blind-75:sum-of-two-integers",
+              "canonicalKey": "leetcode:sum-of-two-integers",
+              "kind": "problem",
+              "title": "Sum of Two Integers",
+              "platform": "LEETCODE",
+              "problemNumber": 371,
+              "slug": "sum-of-two-integers",
+              "difficulty": "MEDIUM",
+              "topic": "Bit Manipulation",
+              "patterns": [
+                "Bit Manipulation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/sum-of-two-integers/",
+                "tufUrl": "https://takeuforward.org/learning/dsa/sum-of-two-integers",
+                "editorialUrl": "https://neetcode.io/problems/sum-of-two-integers",
+                "youtubeUrl": "https://www.youtube.com/watch?v=gVUrDV4tZfY"
+              },
+              "companies": [
+                "Google",
+                "Bloomberg",
+                "Amazon"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

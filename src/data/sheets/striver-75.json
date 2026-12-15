@@ -1,0 +1,2164 @@
+{
+  "slug": "striver-75",
+  "title": "Striver's 75 Last-Minute Sheet",
+  "shortTitle": "Striver 75",
+  "author": "Striver (takeUforward)",
+  "era": "new",
+  "categoryGroup": "interview",
+  "description": "High-yield 75-problem rapid interview revision list curated by Striver for final-week prep.",
+  "sourceUrl": "https://takeuforward.org/prep-hub/strivers-75-sheet",
+  "lastSyncedAt": "2026-12-15T13:20:45.810Z",
+  "stats": {
+    "totalItems": 75,
+    "problemCount": 75,
+    "learningCount": 0,
+    "easyCount": 1,
+    "mediumCount": 46,
+    "hardCount": 28,
+    "youtubeCount": 72,
+    "editorialCount": 73,
+    "leetcodeCount": 69
+  },
+  "sections": [
+    {
+      "id": "arrays-and-hashing",
+      "title": "Arrays and Hashing",
+      "subSections": [
+        {
+          "id": "arrays-and-hashing:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:kadanes-algorithm",
+              "canonicalKey": "leetcode:maximum-subarray",
+              "kind": "problem",
+              "title": "Kadane's Algorithm",
+              "platform": "LEETCODE",
+              "problemNumber": 53,
+              "slug": "maximum-subarray",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Arrays",
+              "patterns": [
+                "Basic Traversal / Scan"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/maximum-subarray/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/kadane's-algorithm",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/kadanes-algorithm",
+                "youtubeUrl": "https://www.youtube.com/watch?v=AHZpyENo7k4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=5WZl3MMT0Eg"
+              },
+              "companies": [
+                "Microsoft",
+                "Google",
+                "Amazon",
+                "Meta",
+                "Bloomberg",
+                "tcs",
+                "Upstart",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "striver-75:3-sum",
+              "canonicalKey": "leetcode:3sum",
+              "kind": "problem",
+              "title": "3 Sum",
+              "platform": "LEETCODE",
+              "problemNumber": 15,
+              "slug": "3sum",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Arrays",
+              "patterns": [
+                "Two Pointer",
+                "Sort and Scan"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/3sum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/3-sum",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/3sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=DhFh8Kw7ymk",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=jzZsG8n2R9A"
+              },
+              "companies": [
+                "Google",
+                "Bloomberg",
+                "Amazon",
+                "Meta",
+                "Microsoft",
+                "Apple",
+                "Infosys",
+                "tcs"
+              ]
+            },
+            {
+              "id": "striver-75:longest-consecutive-sequence-in-an-array",
+              "canonicalKey": "leetcode:longest-consecutive-sequence",
+              "kind": "problem",
+              "title": "Longest Consecutive Sequence in an Array",
+              "platform": "LEETCODE",
+              "problemNumber": 128,
+              "slug": "longest-consecutive-sequence",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Hashing",
+              "patterns": [
+                "Basic Traversal / Scan"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-consecutive-sequence/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-consecutive-sequence-in-an-array",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing/longest-consecutive-sequence-in-an-array",
+                "youtubeUrl": "https://www.youtube.com/watch?v=oO5uLE7EUlM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=P6RZZMu_maU"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "tcs",
+                "Meta",
+                "Microsoft",
+                "Bloomberg",
+                "Infosys",
+                "Apple"
+              ]
+            },
+            {
+              "id": "striver-75:count-subarrays-with-given-sum",
+              "canonicalKey": "leetcode:subarray-sum-equals-k",
+              "kind": "problem",
+              "title": "Count subarrays with given sum",
+              "platform": "LEETCODE",
+              "problemNumber": 560,
+              "slug": "subarray-sum-equals-k",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Hashing",
+              "patterns": [
+                "Prefix / Precomputation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/subarray-sum-equals-k/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/count-subarrays-with-given-sum",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/count-subarrays-with-given-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=xvNwoz-ufXA",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=fFVZt-6sgyo"
+              }
+            },
+            {
+              "id": "striver-75:majority-element-ii",
+              "canonicalKey": "leetcode:majority-element-ii",
+              "kind": "problem",
+              "title": "Majority Element-II",
+              "platform": "LEETCODE",
+              "problemNumber": 229,
+              "slug": "majority-element-ii",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Arrays",
+              "patterns": [
+                "Frequency Counting"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/majority-element-ii/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/majority-element-ii",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing/majority-element-ii-n-by-3",
+                "youtubeUrl": "https://www.youtube.com/watch?v=vwZj1K0e9U8"
+              }
+            },
+            {
+              "id": "striver-75:next-permutation",
+              "canonicalKey": "leetcode:next-permutation",
+              "kind": "problem",
+              "title": "Next Permutation",
+              "platform": "LEETCODE",
+              "problemNumber": 31,
+              "slug": "next-permutation",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Arrays",
+              "patterns": [
+                "Two Pointer"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/next-permutation/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/next-permutation",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/next-permutation",
+                "youtubeUrl": "https://www.youtube.com/watch?v=JDOXKqF60RQ"
+              }
+            },
+            {
+              "id": "striver-75:maximum-product-subarray-in-an-array",
+              "canonicalKey": "leetcode:maximum-product-subarray",
+              "kind": "problem",
+              "title": "Maximum Product Subarray in an Array",
+              "platform": "LEETCODE",
+              "problemNumber": 152,
+              "slug": "maximum-product-subarray",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Arrays",
+              "patterns": [
+                "Basic Traversal / Scan"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/maximum-product-subarray/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/maximum-product-subarray-in-an-array",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/maximum-product-subarray",
+                "youtubeUrl": "https://www.youtube.com/watch?v=lXVy6YWFcRM"
+              },
+              "companies": [
+                "Amazon",
+                "Infosys",
+                "LinkedIn",
+                "Meta",
+                "Google",
+                "Microsoft",
+                "Bloomberg",
+                "ByteDance"
+              ]
+            },
+            {
+              "id": "striver-75:count-subarrays-with-given-xor-k",
+              "canonicalKey": "tuf:count-subarrays-with-given-xor-k",
+              "kind": "problem",
+              "title": "Count subarrays with given xor K",
+              "platform": "TUF",
+              "problemNumber": 198002,
+              "slug": "count-subarrays-with-given-xor-k",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Hashing",
+              "patterns": [
+                "Bitwise XOR"
+              ],
+              "isPremiumOnSource": true,
+              "links": {
+                "practiceUrl": "https://takeuforward.org/practice/dsa/count-subarrays-with-given-xor-k",
+                "tufUrl": "https://takeuforward.org/practice/dsa/count-subarrays-with-given-xor-k",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/count-subarrays-with-a-given-xor-k",
+                "youtubeUrl": "https://www.youtube.com/watch?v=eZr-6p0B7ME"
+              }
+            },
+            {
+              "id": "striver-75:count-inversions",
+              "canonicalKey": "tuf:count-inversions",
+              "kind": "problem",
+              "title": "Count Inversions",
+              "platform": "TUF",
+              "problemNumber": 806144,
+              "slug": "count-inversions",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Arrays",
+              "patterns": [
+                "Divide and Conquer"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://takeuforward.org/practice/dsa/count-inversions",
+                "tufUrl": "https://takeuforward.org/practice/dsa/count-inversions",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sorting/count-inversions-in-an-array-using-merge-sort",
+                "youtubeUrl": "https://www.youtube.com/watch?v=AseUmwVNaoY"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binary-search-and-search-on-answer",
+      "title": "Binary Search and Search on Answer",
+      "subSections": [
+        {
+          "id": "binary-search-and-search-on-answer:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:search-in-rotated-sorted-array-i",
+              "canonicalKey": "leetcode:search-in-rotated-sorted-array",
+              "kind": "problem",
+              "title": "Search in rotated sorted array-I",
+              "platform": "LEETCODE",
+              "problemNumber": 33,
+              "slug": "search-in-rotated-sorted-array",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Binary Search",
+              "patterns": [
+                "Rotated Array Search"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/search-in-rotated-sorted-array-i",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/search-in-rotated-sorted-array",
+                "youtubeUrl": "https://www.youtube.com/watch?v=r3pMQ8-Ad5s",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=U8XENwh8Oy8"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Bloomberg",
+                "Microsoft",
+                "Meta",
+                "tcs",
+                "Oracle",
+                "Kotak Mahindra Bank"
+              ]
+            },
+            {
+              "id": "striver-75:koko-eating-bananas",
+              "canonicalKey": "leetcode:koko-eating-bananas",
+              "kind": "problem",
+              "title": "Koko eating bananas",
+              "platform": "LEETCODE",
+              "problemNumber": 875,
+              "slug": "koko-eating-bananas",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Search",
+              "patterns": [
+                "Search on Answer"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/koko-eating-bananas/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/koko-eating-bananas",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/koko-eating-bananas",
+                "youtubeUrl": "https://www.youtube.com/watch?v=qyfekrNni90",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=U2SozAs9RzA"
+              }
+            },
+            {
+              "id": "striver-75:aggressive-cows",
+              "canonicalKey": "tuf:aggressive-cows",
+              "kind": "problem",
+              "title": "Aggressive Cows",
+              "platform": "TUF",
+              "problemNumber": 733317,
+              "slug": "aggressive-cows",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Search",
+              "patterns": [
+                "Search on Answer"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://takeuforward.org/practice/dsa/aggressive-cows",
+                "tufUrl": "https://takeuforward.org/practice/dsa/aggressive-cows",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/aggressive-cows",
+                "youtubeUrl": "https://www.youtube.com/watch?v=R_Mfw4ew-Vo"
+              }
+            },
+            {
+              "id": "striver-75:split-array-largest-sum",
+              "canonicalKey": "leetcode:split-array-largest-sum",
+              "kind": "problem",
+              "title": "Split array - largest sum",
+              "platform": "LEETCODE",
+              "problemNumber": 410,
+              "slug": "split-array-largest-sum",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Search",
+              "patterns": [
+                "Search on Answer"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/split-array-largest-sum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/split-array---largest-sum",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/split-array-largest-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=thUd_WJn6wk",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=YUF3_eBdzsk"
+              }
+            },
+            {
+              "id": "striver-75:median-of-2-sorted-arrays",
+              "canonicalKey": "leetcode:median-of-two-sorted-arrays",
+              "kind": "problem",
+              "title": "Median of 2 sorted arrays",
+              "platform": "LEETCODE",
+              "problemNumber": 4,
+              "slug": "median-of-two-sorted-arrays",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Search",
+              "patterns": [
+                "Lower Bound / Upper Bound"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/median-of-2-sorted-arrays",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/median-of-2-sorted-arrays",
+                "youtubeUrl": "https://www.youtube.com/watch?v=NTop3VTjmxk",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=q6IEA26hvXc"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Meta",
+                "Microsoft",
+                "Bloomberg",
+                "Infosys",
+                "Goldman Sachs",
+                "Rippling"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sliding-window-and-two-pointers",
+      "title": "Sliding Window and Two Pointers",
+      "subSections": [
+        {
+          "id": "sliding-window-and-two-pointers:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:longest-substring-without-repeating-characters",
+              "canonicalKey": "leetcode:longest-substring-without-repeating-characters",
+              "kind": "problem",
+              "title": "Longest Substring Without Repeating Characters",
+              "platform": "LEETCODE",
+              "problemNumber": 3,
+              "slug": "longest-substring-without-repeating-characters",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Strings",
+              "patterns": [
+                "Sliding Window"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-substring-without-repeating-characters",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/longest-substring-without-repeating-characters",
+                "youtubeUrl": "https://www.youtube.com/watch?v=-zSxTJkcdAo",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=wiGpQwVHdE0"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Bloomberg",
+                "Microsoft",
+                "Infosys",
+                "tcs",
+                "Oracle",
+                "Deloitte"
+              ]
+            },
+            {
+              "id": "striver-75:longest-substring-with-at-most-k-distinct-characters",
+              "canonicalKey": "leetcode:longest-substring-with-at-most-k-distinct-characters",
+              "kind": "problem",
+              "title": "Longest Substring With At Most K Distinct Characters",
+              "platform": "LEETCODE",
+              "problemNumber": 590898,
+              "slug": "longest-substring-with-at-most-k-distinct-characters",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Strings",
+              "patterns": [
+                "Sliding Window"
+              ],
+              "isPremiumOnSource": true,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-substring-with-at-most-k-distinct-characters",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/longest-substring-with-at-most-k-distinct-characters",
+                "youtubeUrl": "https://www.youtube.com/watch?v=teM9ZsVRQyc"
+              }
+            },
+            {
+              "id": "striver-75:longest-repeating-character-replacement",
+              "canonicalKey": "leetcode:longest-repeating-character-replacement",
+              "kind": "problem",
+              "title": "Longest Repeating Character Replacement",
+              "platform": "LEETCODE",
+              "problemNumber": 424,
+              "slug": "longest-repeating-character-replacement",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Strings",
+              "patterns": [
+                "Sliding Window"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-repeating-character-replacement",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/strings/longest-repeating-character-replacement",
+                "youtubeUrl": "https://www.youtube.com/watch?v=_eNhaDCr6P0",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=gqXU1UyA8pk"
+              },
+              "companies": [
+                "Microsoft",
+                "Google",
+                "Amazon",
+                "Bloomberg",
+                "Meta",
+                "Infosys",
+                "Zoho",
+                "DE Shaw"
+              ]
+            },
+            {
+              "id": "striver-75:binary-subarrays-with-sum",
+              "canonicalKey": "leetcode:binary-subarrays-with-sum",
+              "kind": "problem",
+              "title": "Binary Subarrays With Sum",
+              "platform": "LEETCODE",
+              "problemNumber": 930,
+              "slug": "binary-subarrays-with-sum",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Arrays",
+              "patterns": [
+                "Sliding Window"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/binary-subarrays-with-sum",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/binary-subarrays-with-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=XnMdNUkX6VM"
+              }
+            },
+            {
+              "id": "striver-75:minimum-window-substring",
+              "canonicalKey": "leetcode:minimum-window-substring",
+              "kind": "problem",
+              "title": "Minimum Window Substring",
+              "platform": "LEETCODE",
+              "problemNumber": 76,
+              "slug": "minimum-window-substring",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Strings",
+              "patterns": [
+                "Sliding Window"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/minimum-window-substring/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/minimum-window-substring-",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/minimum-window-substring",
+                "youtubeUrl": "https://www.youtube.com/watch?v=WJaij9ffOIY",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=jSto0O4AJbM"
+              },
+              "companies": [
+                "Lyft",
+                "Microsoft",
+                "Amazon",
+                "Google",
+                "IBM",
+                "Snowflake",
+                "Meta",
+                "Salesforce"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linked-lists",
+      "title": "Linked Lists",
+      "subSections": [
+        {
+          "id": "linked-lists:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:remove-nth-node-from-the-back-of-the-ll",
+              "canonicalKey": "leetcode:remove-nth-node-from-end-of-list",
+              "kind": "problem",
+              "title": "Remove Nth node from the back of the LL",
+              "platform": "LEETCODE",
+              "problemNumber": 19,
+              "slug": "remove-nth-node-from-end-of-list",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Linked List",
+              "patterns": [
+                "Two Pointer"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/remove-nth-node-from-the-back-of-the-ll",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/remove-the-nth-node-from-the-end-of-a-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=3kMKYQ2wNIU",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=XVuQxVej6y8"
+              },
+              "companies": [
+                "Google",
+                "Meta",
+                "Microsoft",
+                "Amazon",
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "striver-75:find-the-starting-point-in-ll",
+              "canonicalKey": "leetcode:linked-list-cycle-ii",
+              "kind": "problem",
+              "title": "Find the starting point in LL",
+              "platform": "LEETCODE",
+              "problemNumber": 142,
+              "slug": "linked-list-cycle-ii",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Linked List",
+              "patterns": [
+                "Fast & Slow Pointers"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/linked-list-cycle-ii/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/find-the-starting-point-in-ll",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/find-start-of-cycle-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=2Kd0KKmmHFc"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Meta",
+                "IBM",
+                "Cisco"
+              ]
+            },
+            {
+              "id": "striver-75:add-two-numbers-in-ll",
+              "canonicalKey": "leetcode:add-two-numbers",
+              "kind": "problem",
+              "title": "Add two numbers in Linked List",
+              "platform": "LEETCODE",
+              "problemNumber": 2,
+              "slug": "add-two-numbers",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Linked List",
+              "patterns": [
+                "Simulation / Implementation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/add-two-numbers/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/add-two-numbers-in-ll",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/add-two-numbers-linked-lists-reverse-order",
+                "youtubeUrl": "https://www.youtube.com/watch?v=LBVsXSMOIk4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=wgFPrzTjm7s"
+              },
+              "companies": [
+                "Google",
+                "Amazon",
+                "Microsoft",
+                "Bloomberg",
+                "Meta"
+              ]
+            },
+            {
+              "id": "striver-75:clone-a-ll-with-random-and-next-pointer",
+              "canonicalKey": "leetcode:copy-list-with-random-pointer",
+              "kind": "problem",
+              "title": "Clone a LL with random and next pointer",
+              "platform": "LEETCODE",
+              "problemNumber": 138,
+              "slug": "copy-list-with-random-pointer",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Linked List",
+              "patterns": [
+                "Simulation / Implementation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/clone-a-ll-with-random-and-next-pointer",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/clone-linked-list-random-pointer",
+                "youtubeUrl": "https://www.youtube.com/watch?v=q570bKdrnlw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=5Y2EiZST97Y"
+              }
+            },
+            {
+              "id": "striver-75:flattening-of-ll",
+              "canonicalKey": "leetcode:merge-k-sorted-lists",
+              "kind": "problem",
+              "title": "Flattening of LL",
+              "platform": "LEETCODE",
+              "problemNumber": 23,
+              "slug": "merge-k-sorted-lists",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Linked List",
+              "patterns": [
+                "K-way Merge"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/flattening-of-ll",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/flatten-linked-list",
+                "youtubeUrl": "https://www.youtube.com/watch?v=ykelywHJWLg",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=q5a5OiGbT6Q"
+              },
+              "companies": [
+                "Amazon",
+                "Microsoft",
+                "Google",
+                "Oracle",
+                "Bloomberg",
+                "Apple",
+                "Meta",
+                "IBM"
+              ]
+            },
+            {
+              "id": "striver-75:reverse-ll-in-group-of-given-size-k",
+              "canonicalKey": "leetcode:reverse-nodes-in-k-group",
+              "kind": "problem",
+              "title": "Reverse LL in group of given size K",
+              "platform": "LEETCODE",
+              "problemNumber": 25,
+              "slug": "reverse-nodes-in-k-group",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Linked List",
+              "patterns": [
+                "In-place Reversal"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/reverse-ll-in-group-of-given-size-k",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/reverse-linked-list-k-groups",
+                "youtubeUrl": "https://www.youtube.com/watch?v=lIar1skcQYI",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=1UOPsfP85V4"
+              },
+              "companies": [
+                "Amazon",
+                "Bloomberg",
+                "Google",
+                "Microsoft",
+                "Meta",
+                "TikTok",
+                "Zopsmart",
+                "Palo Alto Networks"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stacks-queues-heaps-and-caches",
+      "title": "Stacks, Queues, Heaps and Caches",
+      "subSections": [
+        {
+          "id": "stacks-queues-heaps-and-caches:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:k-th-largest-element-in-an-array",
+              "canonicalKey": "leetcode:kth-largest-element-in-an-array",
+              "kind": "problem",
+              "title": "K-th Largest element in an array",
+              "platform": "LEETCODE",
+              "problemNumber": 215,
+              "slug": "kth-largest-element-in-an-array",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Heaps",
+              "patterns": [
+                "Top K Elements",
+                "Priority Queue"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/k-th-largest-element-in-an-array",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/k-th-largest-element-in-an-array",
+                "youtubeUrl": "https://www.youtube.com/watch?v=XEmy13g1Qxc"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Meta",
+                "TikTok",
+                "tcs",
+                "Bloomberg",
+                "Uber"
+              ]
+            },
+            {
+              "id": "striver-75:asteroid-collision",
+              "canonicalKey": "leetcode:asteroid-collision",
+              "kind": "problem",
+              "title": "Asteroid Collision",
+              "platform": "LEETCODE",
+              "problemNumber": 735,
+              "slug": "asteroid-collision",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Stack & Queues",
+              "patterns": [
+                "Simulation / Implementation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/asteroid-collision/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/asteroid-collision",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/asteroid-collision",
+                "youtubeUrl": "https://www.youtube.com/watch?v=_eYGqw_VDR4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=LN7KjRszjk4"
+              }
+            },
+            {
+              "id": "striver-75:sum-of-subarray-minimums",
+              "canonicalKey": "leetcode:sum-of-subarray-minimums",
+              "kind": "problem",
+              "title": "Sum of Subarray Minimums",
+              "platform": "LEETCODE",
+              "problemNumber": 907,
+              "slug": "sum-of-subarray-minimums",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Stack & Queues",
+              "patterns": [
+                "Monotonic Stack / Queue"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/sum-of-subarray-minimums",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/sum-of-subarray-minimums",
+                "youtubeUrl": "https://www.youtube.com/watch?v=v0e8p9JCgRc"
+              }
+            },
+            {
+              "id": "striver-75:lru-cache",
+              "canonicalKey": "leetcode:lru-cache",
+              "kind": "problem",
+              "title": "LRU Cache",
+              "platform": "LEETCODE",
+              "problemNumber": 146,
+              "slug": "lru-cache",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Stack & Queues",
+              "patterns": [
+                "Simulation / Implementation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/lru-cache/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/lru-cache",
+                "editorialUrl": "https://takeuforward.org/data-structure/implement-lru-cache/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=z9bJUPxzFOw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=7ABFKPK2hD4"
+              }
+            },
+            {
+              "id": "striver-75:sliding-window-maximum",
+              "canonicalKey": "leetcode:sliding-window-maximum",
+              "kind": "problem",
+              "title": "Sliding Window Maximum",
+              "platform": "LEETCODE",
+              "problemNumber": 239,
+              "slug": "sliding-window-maximum",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Stack & Queues",
+              "patterns": [
+                "Monotonic Stack / Queue"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/sliding-window-maximum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/sliding-window-maximum",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/sliding-window-maximum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=NwBvene4Imo",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=DfljaUwZsOk"
+              },
+              "companies": [
+                "Google",
+                "Microsoft",
+                "Amazon",
+                "Bloomberg",
+                "DE Shaw",
+                "Meta",
+                "Infosys",
+                "tcs"
+              ]
+            },
+            {
+              "id": "striver-75:trapping-rainwater",
+              "canonicalKey": "leetcode:trapping-rain-water",
+              "kind": "problem",
+              "title": "Trapping Rainwater",
+              "platform": "LEETCODE",
+              "problemNumber": 42,
+              "slug": "trapping-rain-water",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Stack & Queues",
+              "patterns": [
+                "Monotonic Stack / Queue"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/trapping-rain-water/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/trapping-rainwater",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/trapping-rain-water",
+                "youtubeUrl": "https://www.youtube.com/watch?v=1_5VuquLbXg",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=ZI2z5pq0TqA"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Goldman Sachs",
+                "Infosys",
+                "Meta",
+                "tcs",
+                "Snowflake"
+              ]
+            },
+            {
+              "id": "striver-75:largest-rectangle-in-a-histogram",
+              "canonicalKey": "leetcode:largest-rectangle-in-histogram",
+              "kind": "problem",
+              "title": "Largest rectangle in a histogram",
+              "platform": "LEETCODE",
+              "problemNumber": 84,
+              "slug": "largest-rectangle-in-histogram",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Stack & Queues",
+              "patterns": [
+                "Monotonic Stack / Queue"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/largest-rectangle-in-a-histogram",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/largest-rectangle-in-histogram",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Bzat9vgD0fs",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=zx5Sw9130L0"
+              }
+            },
+            {
+              "id": "striver-75:lfu-cache",
+              "canonicalKey": "leetcode:lfu-cache",
+              "kind": "problem",
+              "title": "LFU Cache",
+              "platform": "LEETCODE",
+              "problemNumber": 460,
+              "slug": "lfu-cache",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Stack & Queues",
+              "patterns": [
+                "Simulation / Implementation"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/lfu-cache/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/lfu-cache",
+                "editorialUrl": null,
+                "youtubeUrl": "https://www.youtube.com/watch?v=0PSB9y8ehbk",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=bLEIHn-DgoA"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greedy-and-intervals",
+      "title": "Greedy and Intervals",
+      "subSections": [
+        {
+          "id": "greedy-and-intervals:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:non-overlapping-intervals",
+              "canonicalKey": "leetcode:non-overlapping-intervals",
+              "kind": "problem",
+              "title": "Non-overlapping Intervals",
+              "platform": "LEETCODE",
+              "problemNumber": 435,
+              "slug": "non-overlapping-intervals",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Greedy Algorithms",
+              "patterns": [
+                "Intervals / Scheduling",
+                "Sort and Scan"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/non-overlapping-intervals/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/non-overlapping-intervals",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/non-overlapping-intervals",
+                "youtubeUrl": "https://www.youtube.com/watch?v=HDHQ8lAWakY",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=nONCGxWoUfM"
+              },
+              "companies": [
+                "Amazon",
+                "Grammarly",
+                "Google",
+                "Microsoft",
+                "Meta"
+              ]
+            },
+            {
+              "id": "striver-75:candy",
+              "canonicalKey": "leetcode:candy",
+              "kind": "problem",
+              "title": "Candy",
+              "platform": "LEETCODE",
+              "problemNumber": 135,
+              "slug": "candy",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Greedy Algorithms",
+              "patterns": [
+                "Greedy Choice"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/candy/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/candy",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/candy-distribution-problem",
+                "youtubeUrl": "https://www.youtube.com/watch?v=IIqVFvKE6RY",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=1IzCRCcK17A"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binary-trees-and-bst",
+      "title": "Binary Trees and BST",
+      "subSections": [
+        {
+          "id": "binary-trees-and-bst:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:diameter-of-binary-tree",
+              "canonicalKey": "leetcode:diameter-of-binary-tree",
+              "kind": "problem",
+              "title": "Diameter of Binary Tree",
+              "platform": "LEETCODE",
+              "problemNumber": 543,
+              "slug": "diameter-of-binary-tree",
+              "difficulty": "EASY",
+              "sourceDifficulty": "core",
+              "topic": "Binary Trees",
+              "patterns": [
+                "Tree DFS / Recursive Decomposition"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/diameter-of-binary-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/diameter-of-binary-tree",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/diameter-of-a-binary-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Rezetez59Nk",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=bkxqA8Rfv04"
+              }
+            },
+            {
+              "id": "striver-75:lca-in-bt",
+              "canonicalKey": "leetcode:lowest-common-ancestor-of-a-binary-tree",
+              "kind": "problem",
+              "title": "Lowest Common Ancestor in BT",
+              "platform": "LEETCODE",
+              "problemNumber": 236,
+              "slug": "lowest-common-ancestor-of-a-binary-tree",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Trees",
+              "patterns": [
+                "Tree DFS / Recursive Decomposition"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/lca-in-bt",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/lowest-common-ancestor-in-a-binary-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=_-QHfMDde90"
+              },
+              "companies": [
+                "Amazon",
+                "BlackRock",
+                "Google",
+                "Meta",
+                "Microsoft",
+                "Bloomberg"
+              ]
+            },
+            {
+              "id": "striver-75:check-if-a-tree-is-a-bst-or-not",
+              "canonicalKey": "leetcode:validate-binary-search-tree",
+              "kind": "problem",
+              "title": "Check if a tree is a BST or not",
+              "platform": "LEETCODE",
+              "problemNumber": 98,
+              "slug": "validate-binary-search-tree",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Binary Search Trees",
+              "patterns": [
+                "Tree DFS / Recursive Decomposition"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/validate-binary-search-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/check-if-a-tree-is-a-bst-or-not",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-trees/validate-binary-search-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=f-sj7I5oXEI",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=s6ATEkipzow"
+              },
+              "companies": [
+                "Microsoft",
+                "Google",
+                "Lyft",
+                "Meta",
+                "Amazon",
+                "Bloomberg",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "striver-75:construct-a-bt-from-preorder-and-inorder",
+              "canonicalKey": "leetcode:construct-binary-tree-from-preorder-and-inorder-traversal",
+              "kind": "problem",
+              "title": "Construct a BT from Preorder and Inorder",
+              "platform": "LEETCODE",
+              "problemNumber": 105,
+              "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Binary Trees",
+              "patterns": [
+                "Tree DFS / Recursive Decomposition"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/construct-a-bt-from-preorder-and-inorder",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/construct-a-binary-tree-from-preorder-and-inorder",
+                "youtubeUrl": "https://www.youtube.com/watch?v=aZNaLrVebKQ",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=ihj4IQGZ2zc"
+              },
+              "companies": [
+                "Google",
+                "Microsoft",
+                "Bloomberg",
+                "Media.net"
+              ]
+            },
+            {
+              "id": "striver-75:correct-bst-with-two-nodes-swapped",
+              "canonicalKey": "leetcode:recover-binary-search-tree",
+              "kind": "problem",
+              "title": "Correct BST with two nodes swapped",
+              "platform": "LEETCODE",
+              "problemNumber": 99,
+              "slug": "recover-binary-search-tree",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Search Trees",
+              "patterns": [
+                "Tree DFS / Recursive Decomposition"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/recover-binary-search-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/correct-bst-with-two-nodes-swapped",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-trees/recover-binary-search-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=ZWGW7FminDM"
+              }
+            },
+            {
+              "id": "striver-75:maximum-path-sum",
+              "canonicalKey": "leetcode:binary-tree-maximum-path-sum",
+              "kind": "problem",
+              "title": "Maximum path sum",
+              "platform": "LEETCODE",
+              "problemNumber": 124,
+              "slug": "binary-tree-maximum-path-sum",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Trees",
+              "patterns": [
+                "Tree DFS / Recursive Decomposition"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/maximum-path-sum-",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/binary-tree-maximum-path-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=WszrfSwMz58",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Hr5cWUld4vU"
+              },
+              "companies": [
+                "Bloomberg",
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Goldman Sachs"
+              ]
+            },
+            {
+              "id": "striver-75:vertical-order-traversal",
+              "canonicalKey": "leetcode:vertical-order-traversal-of-a-binary-tree",
+              "kind": "problem",
+              "title": "Vertical Order Traversal",
+              "platform": "LEETCODE",
+              "problemNumber": 987,
+              "slug": "vertical-order-traversal-of-a-binary-tree",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Trees",
+              "patterns": [
+                "BFS / Level Order"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/vertical-order-traversal",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/vertical-order-traversal-of-a-binary-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=q_a6lpbKJdw"
+              }
+            },
+            {
+              "id": "striver-75:minimum-time-taken-to-burn-the-bt-from-a-given-node",
+              "canonicalKey": "tuf:minimum-time-taken-to-burn-the-bt-from-a-given-node",
+              "kind": "problem",
+              "title": "Minimum time taken to burn the BT from a given Node",
+              "platform": "TUF",
+              "problemNumber": 204255,
+              "slug": "minimum-time-taken-to-burn-the-bt-from-a-given-node",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Trees",
+              "patterns": [
+                "Tree DFS / Recursive Decomposition"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://takeuforward.org/practice/dsa/minimum-time-taken-to-burn-the-bt-from-a-given-node",
+                "tufUrl": "https://takeuforward.org/practice/dsa/minimum-time-taken-to-burn-the-bt-from-a-given-node",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/minimum-time-burn-binary-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=2r5wLmQfD6g"
+              }
+            },
+            {
+              "id": "striver-75:serialize-and-de-serialize-bt",
+              "canonicalKey": "leetcode:serialize-and-deserialize-binary-tree",
+              "kind": "problem",
+              "title": "Serialize and De-serialize BT",
+              "platform": "LEETCODE",
+              "problemNumber": 297,
+              "slug": "serialize-and-deserialize-binary-tree",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Binary Trees",
+              "patterns": [
+                "Tree DFS / Recursive Decomposition"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/serialize-and-de-serialize-bt",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/serialize-and-deserialize-a-binary-tree",
+                "youtubeUrl": "https://www.youtube.com/watch?v=-YbXySKJsX8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=u4JAi2JJhI8"
+              },
+              "companies": [
+                "Amazon",
+                "Meta",
+                "Google",
+                "Microsoft",
+                "Bloomberg",
+                "PhonePe"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recursion-backtracking-and-tries",
+      "title": "Recursion, Backtracking and Tries",
+      "subSections": [
+        {
+          "id": "recursion-backtracking-and-tries:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:combination-sum",
+              "canonicalKey": "leetcode:combination-sum",
+              "kind": "problem",
+              "title": "Combination Sum",
+              "platform": "LEETCODE",
+              "problemNumber": 39,
+              "slug": "combination-sum",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Recursion & Backtracking",
+              "patterns": [
+                "Permutations & Combinations"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/combination-sum/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/combination-sum",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/combination-sum",
+                "youtubeUrl": "https://www.youtube.com/watch?v=OyZFFqQtu98",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=GBKI9VSKdGg"
+              },
+              "companies": [
+                "Google",
+                "Meta",
+                "Bloomberg",
+                "Amazon"
+              ]
+            },
+            {
+              "id": "striver-75:palindrome-partitioning",
+              "canonicalKey": "leetcode:palindrome-partitioning",
+              "kind": "problem",
+              "title": "Palindrome partitioning",
+              "platform": "LEETCODE",
+              "problemNumber": 131,
+              "slug": "palindrome-partitioning",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Recursion & Backtracking",
+              "patterns": [
+                "Permutations & Combinations"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/palindrome-partitioning/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/palindrome-partitioning",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/palindromic-partitioning",
+                "youtubeUrl": "https://www.youtube.com/watch?v=_H8V5hJUGd0",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=3jvWodd7ht0"
+              },
+              "companies": [
+                "Amazon",
+                "Bloomberg",
+                "Google",
+                "Meta",
+                "Infosys",
+                "Microsoft",
+                "Goldman Sachs",
+                "Salesforce"
+              ]
+            },
+            {
+              "id": "striver-75:word-search",
+              "canonicalKey": "leetcode:word-search",
+              "kind": "problem",
+              "title": "Word Search",
+              "platform": "LEETCODE",
+              "problemNumber": 79,
+              "slug": "word-search",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Recursion & Backtracking",
+              "patterns": [
+                "Constraint Satisfaction"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/word-search/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/word-search",
+                "editorialUrl": "https://takeuforward.org/data-structure/word-search-leetcode/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=pfiQ_PS1g8E"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Bloomberg",
+                "Grammarly",
+                "Uber",
+                "Faire"
+              ]
+            },
+            {
+              "id": "striver-75:maximum-xor-of-two-numbers-in-an-array",
+              "canonicalKey": "leetcode:maximum-xor-of-two-numbers-in-an-array",
+              "kind": "problem",
+              "title": "Maximum XOR of two numbers in an array",
+              "platform": "LEETCODE",
+              "problemNumber": 421,
+              "slug": "maximum-xor-of-two-numbers-in-an-array",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Tries",
+              "patterns": [
+                "Bitwise XOR"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/maximum-xor-of-two-numbers-in-an-array",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/tries/maximum-xor-of-two-numbers-in-an-array",
+                "youtubeUrl": "https://www.youtube.com/watch?v=EIhAwfHubE8"
+              }
+            },
+            {
+              "id": "striver-75:trie-implementation-and-advanced-operations",
+              "canonicalKey": "leetcode:implement-trie-ii-prefix-tree",
+              "kind": "problem",
+              "title": "Trie Implementation and Advanced Operations",
+              "platform": "LEETCODE",
+              "problemNumber": 432674,
+              "slug": "implement-trie-ii-prefix-tree",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Tries",
+              "patterns": [
+                "Prefix Matching"
+              ],
+              "isPremiumOnSource": true,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/implement-trie-ii-prefix-tree/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/trie-implementation-and-advanced-operations",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/tries/trie-ii-count-words-erase",
+                "youtubeUrl": null
+              }
+            },
+            {
+              "id": "striver-75:n-queen",
+              "canonicalKey": "leetcode:n-queens",
+              "kind": "problem",
+              "title": "N Queen",
+              "platform": "LEETCODE",
+              "problemNumber": 51,
+              "slug": "n-queens",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Recursion & Backtracking",
+              "patterns": [
+                "Constraint Satisfaction"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/n-queens/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/n-queen",
+                "editorialUrl": "https://takeuforward.org/data-structure/n-queen-problem-return-all-distinct-solutions-to-the-n-queens-puzzle/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=i05Ju7AftcM",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Ph95IHmRp5M"
+              },
+              "companies": [
+                "Amazon",
+                "Meta",
+                "Bloomberg",
+                "Google",
+                "Microsoft"
+              ]
+            },
+            {
+              "id": "striver-75:sudoko-solver",
+              "canonicalKey": "leetcode:sudoku-solver",
+              "kind": "problem",
+              "title": "Sudoku Solver",
+              "platform": "LEETCODE",
+              "problemNumber": 37,
+              "slug": "sudoku-solver",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Recursion & Backtracking",
+              "patterns": [
+                "Constraint Satisfaction"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/sudoku-solver/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/sudoko-solver",
+                "editorialUrl": "https://takeuforward.org/data-structure/sudoku-solver/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=FWAIf_EVUKE"
+              },
+              "companies": [
+                "Confluent",
+                "Amazon",
+                "Google"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graphs-shortest-paths-and-dsu",
+      "title": "Graphs, Shortest Paths and DSU",
+      "subSections": [
+        {
+          "id": "graphs-shortest-paths-and-dsu:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:number-of-islands",
+              "canonicalKey": "leetcode:number-of-islands",
+              "kind": "problem",
+              "title": "Number of islands",
+              "platform": "LEETCODE",
+              "problemNumber": 200,
+              "slug": "number-of-islands",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Graphs",
+              "patterns": [
+                "Graph DFS / Connected Components"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/number-of-islands/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/number-of-islands",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/number-of-islands-8-directions",
+                "youtubeUrl": "https://www.youtube.com/watch?v=muncqlKJrH0",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=pV2kpPD66nE"
+              },
+              "companies": [
+                "Amazon",
+                "Bloomberg",
+                "TikTok",
+                "Google",
+                "Microsoft",
+                "Meta",
+                "Nvidia",
+                "Anduril"
+              ]
+            },
+            {
+              "id": "striver-75:rotten-oranges",
+              "canonicalKey": "leetcode:rotting-oranges",
+              "kind": "problem",
+              "title": "Rotten Oranges",
+              "platform": "LEETCODE",
+              "problemNumber": 994,
+              "slug": "rotting-oranges",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Graphs",
+              "patterns": [
+                "BFS / Level Order"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/rotting-oranges/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/rotten-oranges",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/rotting-oranges",
+                "youtubeUrl": "https://www.youtube.com/watch?v=yf3oUhkvqA0",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=y704fEOx0s0"
+              }
+            },
+            {
+              "id": "striver-75:bipartite-graph",
+              "canonicalKey": "leetcode:is-graph-bipartite",
+              "kind": "problem",
+              "title": "Bipartite graph",
+              "platform": "LEETCODE",
+              "problemNumber": 785,
+              "slug": "is-graph-bipartite",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Graphs",
+              "patterns": [
+                "Graph DFS / Connected Components"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/is-graph-bipartite/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/bipartite-graph",
+                "editorialUrl": "https://takeuforward.org/graph/bipartite-graph-dfs-implementation/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=KG5YFfR0j8A",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=mev55LTubBY"
+              }
+            },
+            {
+              "id": "striver-75:course-schedule-ii",
+              "canonicalKey": "leetcode:course-schedule-ii",
+              "kind": "problem",
+              "title": "Course Schedule II",
+              "platform": "LEETCODE",
+              "problemNumber": 210,
+              "slug": "course-schedule-ii",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Graphs",
+              "patterns": [
+                "Topological Ordering"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/course-schedule-ii/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/course-schedule-ii",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/course-schedule-ii",
+                "youtubeUrl": "https://www.youtube.com/watch?v=WAOfKpxYHR8",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Akt3glAwyfY"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Salesforce",
+                "Anduril",
+                "Bloomberg",
+                "Apple",
+                "Uber",
+                "Citadel"
+              ]
+            },
+            {
+              "id": "striver-75:dijkstras-algorithm",
+              "canonicalKey": "tuf:dijkstras-algorithm",
+              "kind": "problem",
+              "title": "Dijkstra's algorithm",
+              "platform": "TUF",
+              "problemNumber": 146307,
+              "slug": "dijkstras-algorithm",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Graphs",
+              "patterns": [
+                "Shortest Path",
+                "Priority Queue"
+              ],
+              "isPremiumOnSource": true,
+              "links": {
+                "practiceUrl": "https://takeuforward.org/practice/dsa/dijkstra's-algorithm",
+                "tufUrl": "https://takeuforward.org/practice/dsa/dijkstra's-algorithm",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/dijkstras-algorithm",
+                "youtubeUrl": "https://www.youtube.com/watch?v=rp1SMw7HSO8"
+              }
+            },
+            {
+              "id": "striver-75:accounts-merge",
+              "canonicalKey": "leetcode:accounts-merge",
+              "kind": "problem",
+              "title": "Accounts merge",
+              "platform": "LEETCODE",
+              "problemNumber": 721,
+              "slug": "accounts-merge",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Graphs",
+              "patterns": [
+                "Disjoint Set Union"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/accounts-merge/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/accounts-merge",
+                "editorialUrl": "https://takeuforward.org/data-structure/accounts-merge-dsu-g-50/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=FMwpt_aQOGw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=6st4IxEF-90"
+              }
+            },
+            {
+              "id": "striver-75:shortest-path-with-minimum-effort",
+              "canonicalKey": "leetcode:shortest-path-in-binary-matrix",
+              "kind": "problem",
+              "title": "Shortest Distance in a Binary Maze",
+              "platform": "LEETCODE",
+              "problemNumber": 1091,
+              "slug": "shortest-path-in-binary-matrix",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Graphs",
+              "patterns": [
+                "Shortest Path"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/shortest-path-with-minimum-effort",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/shortest-distance-binary-maze",
+                "youtubeUrl": "https://www.youtube.com/watch?v=U5Mw4eyUmw4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=YnxUdAO7TAo"
+              }
+            },
+            {
+              "id": "striver-75:cheapest-flight-within-k-stops",
+              "canonicalKey": "leetcode:cheapest-flights-within-k-stops",
+              "kind": "problem",
+              "title": "Cheapest flight within K stops",
+              "platform": "LEETCODE",
+              "problemNumber": 787,
+              "slug": "cheapest-flights-within-k-stops",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Graphs",
+              "patterns": [
+                "Shortest Path"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/cheapest-flight-within-k-stops",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/cheapest-flights-within-k-stops",
+                "youtubeUrl": "https://www.youtube.com/watch?v=9XybHVqTHcQ",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=5eIK3zUdYmE"
+              }
+            },
+            {
+              "id": "striver-75:find-the-mst-weight",
+              "canonicalKey": "leetcode:connecting-cities-with-minimum-cost",
+              "kind": "problem",
+              "title": "Find the MST weight",
+              "platform": "LEETCODE",
+              "problemNumber": 200432,
+              "slug": "connecting-cities-with-minimum-cost",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Graphs",
+              "patterns": [
+                "Disjoint Set Union",
+                "Greedy Choice"
+              ],
+              "isPremiumOnSource": true,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/connecting-cities-with-minimum-cost/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/find-the-mst-weight",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/find-the-mst-weight",
+                "youtubeUrl": "https://www.youtube.com/watch?v=mJcZjjKzeqk"
+              }
+            },
+            {
+              "id": "striver-75:making-a-large-island",
+              "canonicalKey": "leetcode:making-a-large-island",
+              "kind": "problem",
+              "title": "Making a large island",
+              "platform": "LEETCODE",
+              "problemNumber": 827,
+              "slug": "making-a-large-island",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Graphs",
+              "patterns": [
+                "Disjoint Set Union"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/making-a-large-island/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/making-a-large-island",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/making-a-large-island",
+                "youtubeUrl": "https://www.youtube.com/watch?v=lgiz0Oup6gM"
+              }
+            },
+            {
+              "id": "striver-75:bridges-in-graph",
+              "canonicalKey": "leetcode:critical-connections-in-a-network",
+              "kind": "problem",
+              "title": "Bridges in graph",
+              "platform": "LEETCODE",
+              "problemNumber": 1192,
+              "slug": "critical-connections-in-a-network",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Graphs",
+              "patterns": [
+                "Graph DFS / Connected Components"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/critical-connections-in-a-network/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/bridges-in-graph",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/bridges-in-graph-tarjan-algorithm",
+                "youtubeUrl": "https://www.youtube.com/watch?v=qrAub5z8FeA"
+              }
+            },
+            {
+              "id": "striver-75:word-ladder-ii",
+              "canonicalKey": "leetcode:word-ladder-ii",
+              "kind": "problem",
+              "title": "Word ladder II",
+              "platform": "LEETCODE",
+              "problemNumber": 126,
+              "slug": "word-ladder-ii",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Graphs",
+              "patterns": [
+                "BFS / Level Order"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/word-ladder-ii/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/word-ladder-ii",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/word-ladder-ii",
+                "youtubeUrl": "https://www.youtube.com/watch?v=AD4SFl7tu7I"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynamic-programming",
+      "title": "Dynamic Programming",
+      "subSections": [
+        {
+          "id": "dynamic-programming:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:house-robber",
+              "canonicalKey": "leetcode:house-robber-ii",
+              "kind": "problem",
+              "title": "House robber",
+              "platform": "LEETCODE",
+              "problemNumber": 213,
+              "slug": "house-robber-ii",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "Linear DP"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/house-robber-ii/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/house-robber",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/house-robber-ii",
+                "youtubeUrl": "https://www.youtube.com/watch?v=3WaxQMELSkw",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=rWAJCfYYOvM"
+              },
+              "companies": [
+                "Amazon",
+                "Google",
+                "Bloomberg",
+                "Meta",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "striver-75:longest-increasing-subsequence",
+              "canonicalKey": "leetcode:longest-increasing-subsequence",
+              "kind": "problem",
+              "title": "Longest Increasing Subsequence",
+              "platform": "LEETCODE",
+              "problemNumber": 300,
+              "slug": "longest-increasing-subsequence",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "LIS / Sequence DP",
+                "Lower Bound / Upper Bound"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-increasing-subsequence/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-increasing-subsequence",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/longest-increasing-subsequence",
+                "youtubeUrl": "https://www.youtube.com/watch?v=on2hvxBXJH4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=cjWnW0hdF1Y"
+              },
+              "companies": [
+                "Meta",
+                "Revolut",
+                "Amazon",
+                "Google",
+                "Microsoft",
+                "Infosys"
+              ]
+            },
+            {
+              "id": "striver-75:0-and-1-knapsack",
+              "canonicalKey": "tuf:0-and-1-knapsack",
+              "kind": "problem",
+              "title": "0 and 1 Knapsack",
+              "platform": "TUF",
+              "problemNumber": 936021,
+              "slug": "0-and-1-knapsack",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "Knapsack / Subset DP"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://takeuforward.org/practice/dsa/0-and-1-knapsack",
+                "tufUrl": "https://takeuforward.org/practice/dsa/0-and-1-knapsack",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/01-knapsack",
+                "youtubeUrl": "https://www.youtube.com/watch?v=GqOmJHQZivw"
+              }
+            },
+            {
+              "id": "striver-75:minimum-coins",
+              "canonicalKey": "leetcode:coin-change",
+              "kind": "problem",
+              "title": "Minimum coins",
+              "platform": "LEETCODE",
+              "problemNumber": 322,
+              "slug": "coin-change",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "Greedy Choice"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/coin-change/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/minimum-coins",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/minimum-coins",
+                "youtubeUrl": "https://www.youtube.com/watch?v=myPeWb3Y68A",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=H9bfqozjoqs"
+              },
+              "companies": [
+                "Amazon",
+                "Bloomberg",
+                "Microsoft",
+                "Google",
+                "Meta",
+                "Pinterest",
+                "Goldman Sachs"
+              ]
+            },
+            {
+              "id": "striver-75:longest-common-subsequence",
+              "canonicalKey": "leetcode:longest-common-subsequence",
+              "kind": "problem",
+              "title": "Longest common subsequence",
+              "platform": "LEETCODE",
+              "problemNumber": 1143,
+              "slug": "longest-common-subsequence",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "core",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "String DP"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/longest-common-subsequence/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/longest-common-subsequence",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/longest-common-subsequence",
+                "youtubeUrl": "https://www.youtube.com/watch?v=-zI4mrF2Pb4",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=Ua0GhsJSlWM"
+              },
+              "companies": [
+                "Apple",
+                "Google",
+                "Amazon",
+                "Microsoft",
+                "Meta"
+              ]
+            },
+            {
+              "id": "striver-75:edit-distance",
+              "canonicalKey": "leetcode:edit-distance",
+              "kind": "problem",
+              "title": "Edit distance",
+              "platform": "LEETCODE",
+              "problemNumber": 72,
+              "slug": "edit-distance",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "String DP"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/edit-distance/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/edit-distance",
+                "editorialUrl": "https://takeuforward.org/data-structure/edit-distance-dp-33/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=fJaKO8FbDdo",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=XYi2-LPrwm4"
+              }
+            },
+            {
+              "id": "striver-75:best-time-to-buy-and-sell-stock-iii",
+              "canonicalKey": "leetcode:best-time-to-buy-and-sell-stock-iii",
+              "kind": "problem",
+              "title": "Best time to buy and sell stock III",
+              "platform": "LEETCODE",
+              "problemNumber": 123,
+              "slug": "best-time-to-buy-and-sell-stock-iii",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "Stock Trading DP"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/best-time-to-buy-and-sell-stock-iii",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/best-time-to-buy-and-sell-stock-iii",
+                "youtubeUrl": "https://www.youtube.com/watch?v=-uQGzhYj8BQ"
+              }
+            },
+            {
+              "id": "striver-75:distinct-subsequences",
+              "canonicalKey": "leetcode:distinct-subsequences",
+              "kind": "problem",
+              "title": "Distinct subsequences",
+              "platform": "LEETCODE",
+              "problemNumber": 115,
+              "slug": "distinct-subsequences",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "String DP"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/distinct-subsequences/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/distinct-subsequences",
+                "editorialUrl": "https://takeuforward.org/data-structure/distinct-subsequences-dp-32/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=nVG7eTiD2bY",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=-RDzMJ33nx8"
+              }
+            },
+            {
+              "id": "striver-75:cherry-pickup-ii",
+              "canonicalKey": "leetcode:cherry-pickup-ii",
+              "kind": "problem",
+              "title": "Cherry pickup II",
+              "platform": "LEETCODE",
+              "problemNumber": 1463,
+              "slug": "cherry-pickup-ii",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "Grid DP"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/cherry-pickup-ii/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/cherry-pickup-ii",
+                "editorialUrl": null,
+                "youtubeUrl": null
+              }
+            },
+            {
+              "id": "striver-75:burst-balloons",
+              "canonicalKey": "leetcode:burst-balloons",
+              "kind": "problem",
+              "title": "Burst balloons",
+              "platform": "LEETCODE",
+              "problemNumber": 312,
+              "slug": "burst-balloons",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Dynamic Programming",
+              "patterns": [
+                "Interval / Partition DP"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/burst-balloons/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/burst-balloons",
+                "editorialUrl": "https://takeuforward.org/data-structure/burst-balloons-partition-dp-dp-51/",
+                "youtubeUrl": "https://www.youtube.com/watch?v=Yz4LlDSlkns",
+                "altYoutubeUrl": "https://www.youtube.com/watch?v=VFskby7lUbw"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "string-matching",
+      "title": "String Matching",
+      "subSections": [
+        {
+          "id": "string-matching:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:shortest-palindrome",
+              "canonicalKey": "leetcode:shortest-palindrome",
+              "kind": "problem",
+              "title": "Shortest Palindrome",
+              "platform": "LEETCODE",
+              "problemNumber": 214,
+              "slug": "shortest-palindrome",
+              "difficulty": "HARD",
+              "sourceDifficulty": "pro",
+              "topic": "Strings",
+              "patterns": [
+                "String Matching / Rolling Hash"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/shortest-palindrome/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/shortest-palindrome",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/strings/shortest-palindrome",
+                "youtubeUrl": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-theory",
+      "title": "Number Theory",
+      "subSections": [
+        {
+          "id": "number-theory:__flat__",
+          "title": "__flat__",
+          "items": [
+            {
+              "id": "striver-75:count-primes-in-range-l-to-r",
+              "canonicalKey": "leetcode:count-primes",
+              "kind": "problem",
+              "title": "Count primes in range L to R",
+              "platform": "LEETCODE",
+              "problemNumber": 204,
+              "slug": "count-primes",
+              "difficulty": "MEDIUM",
+              "sourceDifficulty": "pro",
+              "topic": "Mathematics",
+              "patterns": [
+                "Number Theory"
+              ],
+              "isPremiumOnSource": false,
+              "links": {
+                "practiceUrl": "https://leetcode.com/problems/count-primes/",
+                "tufUrl": "https://takeuforward.org/practice/dsa/count-primes-in-range-l-to-r",
+                "editorialUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-primes-in-range-l-to-r",
+                "youtubeUrl": "https://www.youtube.com/watch?v=g5Fuxn_AvSk"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
