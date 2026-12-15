@@ -69,6 +69,7 @@ model SheetItemProgress {
   // e.g. "leetcode:two-sum", "tuf:pattern-1", "gfg:reverse-a-string"
   canonicalKey String
   completed    Boolean  @default(true)
+  bookmarked   Boolean  @default(false)
   completedAt  DateTime @default(now())
 
   @@unique([userId, canonicalKey])

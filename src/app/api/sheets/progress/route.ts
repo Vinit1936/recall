@@ -43,6 +43,7 @@ export async function POST(request: NextRequest) {
       itemId,
       canonicalKey: rawCanonicalKey,
       completed: rawCompleted,
+      bookmarked: rawBookmarked,
       trackInRecall = false,
       solvedPreset,
       dateSolved: rawDateSolved,
@@ -53,6 +54,7 @@ export async function POST(request: NextRequest) {
       itemId?: string;
       canonicalKey?: string;
       completed?: boolean;
+      bookmarked?: boolean;
       trackInRecall?: boolean;
       solvedPreset?: 'today' | '3d_ago' | '7d_ago';
       dateSolved?: string;
@@ -81,19 +83,22 @@ export async function POST(request: NextRequest) {
       return Response.json({ error: 'canonicalKey or valid sheetSlug + itemId is required' }, { status: 400 });
     }
 
+    const hasCompletedPatch = typeof rawCompleted === 'boolean' || Boolean(trackInRecall);
+    const hasBookmarkPatch = typeof rawBookmarked === 'boolean';
     const shouldSetCompleted = typeof rawCompleted === 'boolean' ? rawCompleted : Boolean(trackInRecall);
 
-    // 1. Update SheetItemProgress
+    // 1. Update SheetItemProgress without clobbering untouched fields
     const progressRecord = await prisma.sheetItemProgress.upsert({
       where: { userId_canonicalKey: { userId, canonicalKey } },
       update: {
-        completed: shouldSetCompleted,
-        completedAt: new Date(),
+        ...(hasCompletedPatch ? { completed: shouldSetCompleted, completedAt: new Date() } : {}),
+        ...(hasBookmarkPatch ? { bookmarked: rawBookmarked } : {}),
       },
       create: {
         userId,
         canonicalKey,
-        completed: shouldSetCompleted,
+        completed: hasCompletedPatch ? shouldSetCompleted : false,
+        bookmarked: hasBookmarkPatch ? rawBookmarked : false,
       },
     });
 
@@ -243,12 +248,14 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const state = buildItemUserState(problemRecord, progressRecord.completed);
+    const isBookmarked = Boolean(progressRecord.bookmarked);
+    const state = buildItemUserState(problemRecord, progressRecord.completed, new Date(), isBookmarked);
 
     return Response.json({
       canonicalKey,
       completed: state.completed,
       sheetDone: progressRecord.completed,
+      bookmarked: isBookmarked,
       tracked: state.tracked,
       state,
     });

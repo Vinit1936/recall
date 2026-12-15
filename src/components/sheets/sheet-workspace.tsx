@@ -30,10 +30,12 @@ import { fetcher } from '@/lib/fetcher';
 import { reviseProblemWithToast } from '@/lib/problem-actions';
 import {
   readAutoTrackPref,
+  readGuestBookmarkedKeys,
   readGuestCompletedKeys,
   readOpenSections,
   readOpenSubSections,
   writeAutoTrackPref,
+  writeGuestBookmarkedKeys,
   writeGuestCompletedKeys,
   writeOpenSections,
   writeOpenSubSections,
@@ -61,7 +63,23 @@ type ApiSheetResponse = {
 };
 
 type DifficultyFilter = 'ALL' | 'EASY' | 'MEDIUM' | 'HARD';
-type StatusFilter = 'ALL' | 'TODO' | 'UNTRACKED' | 'DUE' | 'MASTERED';
+type StatusFilter = 'ALL' | 'TODO' | 'BOOKMARKED' | 'UNTRACKED' | 'DUE' | 'MASTERED';
+
+function mergePreserveTracked(
+  prevSt: SheetItemUserState | undefined,
+  nextState: SheetItemUserState
+): SheetItemUserState {
+  if (!nextState.tracked && prevSt?.tracked) {
+    return {
+      ...prevSt,
+      completed:
+        nextState.completed || prevSt.revisionCount > 0 || prevSt.status === 'MASTERED',
+      sheetDone: nextState.sheetDone,
+      bookmarked: nextState.bookmarked,
+    };
+  }
+  return nextState;
+}
 
 const emptySubscribe = () => () => {};
 const EMPTY_GUEST_ARRAY: string[] = [];
@@ -175,8 +193,9 @@ export function SheetWorkspace({
   const isPinned = data?.isPinned ?? initialIsPinned;
 
   const hydrated = useHydrated();
-  // Guest localStorage checkbox state (synced after hydration without useEffect setState)
+  // Guest localStorage checkbox & bookmark state (synced after hydration without useEffect setState)
   const [guestOverride, setGuestOverride] = useState<Set<string> | null>(null);
+  const [guestBookmarkOverride, setGuestBookmarkOverride] = useState<Set<string> | null>(null);
   const [autoTrackOverride, setAutoTrackOverride] = useState<boolean | null>(null);
 
   const guestKeys = useMemo(() => {
@@ -184,6 +203,12 @@ export function SheetWorkspace({
     if (!hydrated || authenticated) return new Set<string>(EMPTY_GUEST_ARRAY);
     return readGuestCompletedKeys();
   }, [guestOverride, hydrated, authenticated]);
+
+  const guestBookmarkKeys = useMemo(() => {
+    if (guestBookmarkOverride !== null) return guestBookmarkOverride;
+    if (!hydrated || authenticated) return new Set<string>(EMPTY_GUEST_ARRAY);
+    return readGuestBookmarkedKeys();
+  }, [guestBookmarkOverride, hydrated, authenticated]);
 
   const autoTrackChecked = useMemo(() => {
     if (autoTrackOverride !== null) return autoTrackOverride;
@@ -197,10 +222,13 @@ export function SheetWorkspace({
       return data?.userStateByKey ?? initialUserStateByKey;
     }
     const guestMap: Record<string, SheetItemUserState> = {};
-    for (const key of guestKeys) {
+    const allKeys = new Set([...guestKeys, ...guestBookmarkKeys]);
+    for (const key of allKeys) {
+      const done = guestKeys.has(key);
       guestMap[key] = {
-        completed: true,
-        sheetDone: true,
+        completed: done,
+        sheetDone: done,
+        bookmarked: guestBookmarkKeys.has(key),
         tracked: false,
         problemId: null,
         status: null,
@@ -214,11 +242,12 @@ export function SheetWorkspace({
       };
     }
     return guestMap;
-  }, [authenticated, data?.userStateByKey, guestKeys, initialUserStateByKey]);
+  }, [authenticated, data?.userStateByKey, guestKeys, guestBookmarkKeys, initialUserStateByKey]);
 
   // Live computed summary counters
   const liveStats = useMemo(() => {
     let completed = 0;
+    let bookmarked = 0;
     let tracked = 0;
     let mastered = 0;
     let due = 0;
@@ -228,6 +257,7 @@ export function SheetWorkspace({
         for (const item of sub.items) {
           const st = effectiveUserStateByKey[item.canonicalKey];
           if (st?.completed) completed++;
+          if (st?.bookmarked) bookmarked++;
           if (st?.tracked) tracked++;
           if (st?.status === 'MASTERED') mastered++;
           if (st?.isDue) due++;
@@ -238,6 +268,7 @@ export function SheetWorkspace({
     return {
       total: sheet.stats.totalItems,
       completed,
+      bookmarked,
       tracked,
       mastered,
       due,
@@ -272,6 +303,7 @@ export function SheetWorkspace({
           if (statusFilterState) {
             const st = statusFilterState[item.canonicalKey];
             if (statusFilter === 'TODO' && st?.completed) return false;
+            if (statusFilter === 'BOOKMARKED' && !st?.bookmarked) return false;
             if (statusFilter === 'UNTRACKED' && (st?.tracked || item.kind === 'learning')) return false;
             if (statusFilter === 'DUE' && !st?.isDue) return false;
             if (statusFilter === 'MASTERED' && st?.status !== 'MASTERED') return false;
@@ -427,6 +459,7 @@ export function SheetWorkspace({
               [item.canonicalKey]: {
                 completed: nextChecked,
                 sheetDone: nextChecked,
+                bookmarked: prevSt?.bookmarked ?? false,
                 tracked: prevSt?.tracked ?? false,
                 problemId: prevSt?.problemId ?? null,
                 status: prevSt?.status ?? null,
@@ -463,11 +496,12 @@ export function SheetWorkspace({
           void mutate(
             (current) => {
               if (!current) return current;
+              const prevSt = current.userStateByKey[item.canonicalKey];
               return {
                 ...current,
                 userStateByKey: {
                   ...current.userStateByKey,
-                  [item.canonicalKey]: json.state,
+                  [item.canonicalKey]: mergePreserveTracked(prevSt, json.state),
                 },
               };
             },
@@ -485,6 +519,85 @@ export function SheetWorkspace({
       }
     },
     [authenticated, autoTrackChecked, effectiveUserStateByKey, guestKeys, mutate, revalidateRecallCaches, sheet.slug]
+  );
+
+  // Actions: Toggle bookmark (works for both signed-in and guest users)
+  const handleToggleBookmark = useCallback(
+    async (item: NormalizedSheetItem, nextBookmarked: boolean) => {
+      if (!authenticated) {
+        const next = new Set(guestBookmarkKeys);
+        if (nextBookmarked) next.add(item.canonicalKey);
+        else next.delete(item.canonicalKey);
+        writeGuestBookmarkedKeys(next);
+        setGuestBookmarkOverride(next);
+        return;
+      }
+
+      await mutate(
+        (current) => {
+          if (!current) return current;
+          const prevSt = current.userStateByKey[item.canonicalKey];
+          return {
+            ...current,
+            userStateByKey: {
+              ...current.userStateByKey,
+              [item.canonicalKey]: {
+                completed: prevSt?.completed ?? false,
+                sheetDone: prevSt?.sheetDone ?? false,
+                bookmarked: nextBookmarked,
+                tracked: prevSt?.tracked ?? false,
+                problemId: prevSt?.problemId ?? null,
+                status: prevSt?.status ?? null,
+                currentStep: prevSt?.currentStep ?? null,
+                nextRevisionAt: prevSt?.nextRevisionAt ?? null,
+                revisionCount: prevSt?.revisionCount ?? 0,
+                lastConfidence: prevSt?.lastConfidence ?? null,
+                notes: prevSt?.notes ?? null,
+                isDue: prevSt?.isDue ?? false,
+                overdueDays: prevSt?.overdueDays ?? 0,
+              },
+            },
+          };
+        },
+        { revalidate: false }
+      );
+
+      try {
+        const res = await fetch('/api/sheets/progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sheetSlug: sheet.slug,
+            itemId: item.id,
+            canonicalKey: item.canonicalKey,
+            bookmarked: nextBookmarked,
+          }),
+        });
+        if (!res.ok) throw new Error('Failed to save bookmark');
+        const json = await res.json();
+
+        startTransition(() => {
+          void mutate(
+            (current) => {
+              if (!current) return current;
+              const prevSt = current.userStateByKey[item.canonicalKey];
+              return {
+                ...current,
+                userStateByKey: {
+                  ...current.userStateByKey,
+                  [item.canonicalKey]: mergePreserveTracked(prevSt, json.state),
+                },
+              };
+            },
+            { revalidate: false }
+          );
+        });
+      } catch {
+        toast.error('Could not save bookmark. Please try again.');
+        mutate();
+      }
+    },
+    [authenticated, guestBookmarkKeys, mutate, sheet.slug]
   );
 
   // Actions: Track 1 problem directly into user's Recall list
@@ -514,11 +627,12 @@ export function SheetWorkspace({
           void mutate(
             (current) => {
               if (!current) return current;
+              const prevSt = current.userStateByKey[item.canonicalKey];
               return {
                 ...current,
                 userStateByKey: {
                   ...current.userStateByKey,
-                  [item.canonicalKey]: json.state,
+                  [item.canonicalKey]: mergePreserveTracked(prevSt, json.state),
                 },
               };
             },
@@ -864,6 +978,11 @@ export function SheetWorkspace({
               [
                 { id: 'ALL', label: 'All items' },
                 { id: 'TODO', label: 'Todo' },
+                {
+                  id: 'BOOKMARKED',
+                  label:
+                    liveStats.bookmarked > 0 ? `Bookmarked (${liveStats.bookmarked})` : 'Bookmarked',
+                },
                 ...(authenticated
                   ? [
                       { id: 'UNTRACKED', label: 'Untracked' },
@@ -967,6 +1086,7 @@ export function SheetWorkspace({
             userStateByKey={effectiveUserStateByKey}
             authenticated={authenticated}
             onToggleDone={handleToggleDone}
+            onToggleBookmark={handleToggleBookmark}
             onTrack={handleTrackItem}
             onRevise={handleReviseItem}
             onOpenDrawer={setDrawerItem}

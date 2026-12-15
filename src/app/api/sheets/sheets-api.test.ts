@@ -167,6 +167,37 @@ describe('POST /api/sheets/progress', () => {
     expect(prisma.problem.create).not.toHaveBeenCalled();
   });
 
+  it('toggles bookmarked on SheetItemProgress without altering completion when completed is omitted', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'u1' } });
+    vi.mocked(prisma.sheetItemProgress.upsert).mockResolvedValue({
+      canonicalKey: 'leetcode:two-sum',
+      completed: false,
+      bookmarked: true,
+    } as never);
+
+    const req = new NextRequest('http://localhost/api/sheets/progress', {
+      method: 'POST',
+      body: JSON.stringify({
+        sheetSlug: 'blind-75',
+        canonicalKey: 'leetcode:two-sum',
+        bookmarked: true,
+      }),
+    });
+    const res = await postProgressHandler(req);
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.bookmarked).toBe(true);
+    expect(json.completed).toBe(false);
+    expect(json.state.bookmarked).toBe(true);
+    expect(prisma.sheetItemProgress.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        update: { bookmarked: true },
+        create: expect.objectContaining({ completed: false, bookmarked: true }),
+      })
+    );
+  });
+
   it('tracks a TUF-only problem in Recall with deterministic problemNumber and backdated dueNow when 3d_ago', async () => {
     mockAuth.mockResolvedValue({ user: { id: 'u1' } });
     vi.mocked(prisma.sheetItemProgress.upsert).mockResolvedValue({

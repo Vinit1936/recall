@@ -23,11 +23,13 @@ export type UserProblemSnapshot = {
 export type SheetProgressRow = {
   canonicalKey: string;
   completed: boolean;
+  bookmarked?: boolean;
 };
 
 export type SheetItemUserState = {
   completed: boolean;
   sheetDone: boolean;
+  bookmarked: boolean;
   tracked: boolean;
   problemId: string | null;
   status: 'ACTIVE' | 'MASTERED' | 'RETIRED' | null;
@@ -45,6 +47,7 @@ export type SheetUserSummary = {
   problemCount: number;
   completedCount: number;
   completedProblemCount: number;
+  bookmarkedCount: number;
   trackedCount: number;
   masteredCount: number;
   dueCount: number;
@@ -124,7 +127,8 @@ export function computeDueStatus(
 export function buildItemUserState(
   problem: UserProblemSnapshot | null,
   sheetDone: boolean,
-  now: Date = new Date()
+  now: Date = new Date(),
+  bookmarked: boolean = false
 ): SheetItemUserState {
   const completed =
     sheetDone || (problem !== null && (problem.revisionCount > 0 || problem.status === 'MASTERED'));
@@ -133,6 +137,7 @@ export function buildItemUserState(
     return {
       completed,
       sheetDone,
+      bookmarked,
       tracked: false,
       problemId: null,
       status: null,
@@ -150,6 +155,7 @@ export function buildItemUserState(
   return {
     completed,
     sheetDone,
+    bookmarked,
     tracked: true,
     problemId: problem.id,
     status: problem.status,
@@ -176,14 +182,18 @@ export function mergeSheetWithUserState(
   summary: SheetUserSummary;
 } {
   const maps = buildProblemLookupMaps(problems);
-  const progressMap = new Map<string, boolean>();
+  const progressMap = new Map<string, { completed: boolean; bookmarked: boolean }>();
   for (const row of progressRows) {
-    progressMap.set(row.canonicalKey, Boolean(row.completed));
+    progressMap.set(row.canonicalKey, {
+      completed: Boolean(row.completed),
+      bookmarked: Boolean(row.bookmarked),
+    });
   }
 
   const userStateByKey: Record<string, SheetItemUserState> = {};
   let completedCount = 0;
   let completedProblemCount = 0;
+  let bookmarkedCount = 0;
   let trackedCount = 0;
   let masteredCount = 0;
   let dueCount = 0;
@@ -192,8 +202,10 @@ export function mergeSheetWithUserState(
     for (const sub of sec.subSections) {
       for (const item of sub.items) {
         const problem = matchSheetItemProblem(item, maps);
-        const sheetDone = progressMap.get(item.canonicalKey) ?? false;
-        const state = buildItemUserState(problem, sheetDone, now);
+        const prog = progressMap.get(item.canonicalKey);
+        const sheetDone = prog?.completed ?? false;
+        const bookmarked = prog?.bookmarked ?? false;
+        const state = buildItemUserState(problem, sheetDone, now, bookmarked);
 
         userStateByKey[item.canonicalKey] = state;
 
@@ -201,6 +213,7 @@ export function mergeSheetWithUserState(
           completedCount++;
           if (item.kind === 'problem') completedProblemCount++;
         }
+        if (state.bookmarked) bookmarkedCount++;
         if (state.tracked) trackedCount++;
         if (state.status === 'MASTERED') masteredCount++;
         if (state.isDue) dueCount++;
@@ -215,6 +228,7 @@ export function mergeSheetWithUserState(
       problemCount: sheet.stats.problemCount,
       completedCount,
       completedProblemCount,
+      bookmarkedCount,
       trackedCount,
       masteredCount,
       dueCount,
@@ -365,8 +379,8 @@ export async function getUserSheetPayload(slug: string, userId: string | null) {
           },
         }),
         prisma.sheetItemProgress.findMany({
-          where: { userId, completed: true },
-          select: { canonicalKey: true, completed: true },
+          where: { userId, OR: [{ completed: true }, { bookmarked: true }] },
+          select: { canonicalKey: true, completed: true, bookmarked: true },
         }),
         prisma.userSheetPin.findUnique({
           where: { userId_sheetSlug: { userId, sheetSlug: slug } },

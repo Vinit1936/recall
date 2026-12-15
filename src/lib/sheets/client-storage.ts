@@ -1,4 +1,5 @@
 export const GUEST_SHEET_PROGRESS_KEY = 'recall_guest_sheet_progress';
+export const GUEST_SHEET_BOOKMARKS_KEY = 'recall_guest_sheet_bookmarks';
 export const SHEET_AUTOTRACK_KEY = 'recall_sheet_autotrack';
 const SHEET_OPEN_SECTIONS_PREFIX = 'recall_sheet_open_sections:';
 const SHEET_OPEN_SUBS_PREFIX = 'recall_sheet_open_subs:';
@@ -30,6 +31,27 @@ export function clearGuestCompletedKeys(): void {
     window.localStorage.removeItem(GUEST_SHEET_PROGRESS_KEY);
   } catch {
     // Ignore
+  }
+}
+
+export function readGuestBookmarkedKeys(): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = window.localStorage.getItem(GUEST_SHEET_BOOKMARKS_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? new Set(parsed.filter((x) => typeof x === 'string')) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+export function writeGuestBookmarkedKeys(keys: Set<string>): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(GUEST_SHEET_BOOKMARKS_KEY, JSON.stringify([...keys]));
+  } catch {
+    // Ignore storage quota errors
   }
 }
 

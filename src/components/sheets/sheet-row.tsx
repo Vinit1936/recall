@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { BookOpen, NotebookPen } from 'lucide-react';
+import { BookOpen, Bookmark, NotebookPen } from 'lucide-react';
 import {
   TASK_FLICK,
   TASK_NUDGE_TRANSITION,
@@ -22,6 +22,7 @@ type SheetProblemRowProps = {
   state?: SheetItemUserState;
   authenticated: boolean;
   onToggleDone: (item: NormalizedSheetItem, nextChecked: boolean) => void;
+  onToggleBookmark: (item: NormalizedSheetItem, nextBookmarked: boolean) => void;
   onTrack: (item: NormalizedSheetItem) => Promise<void>;
   onRevise: (
     item: NormalizedSheetItem,
@@ -45,12 +46,14 @@ export const SheetProblemRow = memo(function SheetProblemRow({
   state,
   authenticated,
   onToggleDone,
+  onToggleBookmark,
   onTrack,
   onRevise,
   onOpenDrawer,
 }: SheetProblemRowProps) {
   const reducedMotion = useReducedMotion() ?? false;
   const isCompleted = Boolean(state?.completed);
+  const isBookmarked = Boolean(state?.bookmarked);
   const { filled, struck, nudging, onDrawn, onStruck, onFlicked } =
     useTaskCheckStage(isCompleted);
   const hasNotes = Boolean(state?.notes && state.notes.trim().length > 0);
@@ -144,9 +147,9 @@ export const SheetProblemRow = memo(function SheetProblemRow({
         </motion.div>
       </div>
 
-      {/* Right: Fixed-Column Resource Rail (YouTube | Platform | Editorial | Notes | Recall) */}
+      {/* Right: Fixed-Column Resource Rail (YouTube | Platform | Editorial | Notes | Bookmark | Recall) */}
       <div className="flex w-full shrink-0 items-center justify-end gap-1.5 pl-7 sm:w-auto sm:pl-0">
-        <div className="grid grid-cols-4 items-center gap-0.5">
+        <div className="grid grid-cols-5 items-center gap-0.5">
           {item.links.youtubeUrl ? (
             <button
               type="button"
@@ -212,6 +215,23 @@ export const SheetProblemRow = memo(function SheetProblemRow({
             }}
           >
             <NotebookPen size={14} strokeWidth={1.75} />
+          </button>
+
+          <button
+            type="button"
+            data-sheet-compact
+            onClick={() => onToggleBookmark(item, !isBookmarked)}
+            title={isBookmarked ? 'Remove bookmark' : 'Bookmark problem'}
+            aria-label={isBookmarked ? `Remove bookmark for ${item.title}` : `Bookmark ${item.title}`}
+            aria-pressed={isBookmarked}
+            className={`inline-flex size-7 cursor-pointer items-center justify-center rounded-md border border-transparent transition-all active:scale-90 hover:border-[var(--table-border)] hover:bg-[var(--daily-card-bg)] ${
+              isBookmarked ? 'opacity-100' : 'opacity-65 group-hover:opacity-100'
+            }`}
+            style={{
+              color: isBookmarked ? '#F7981E' : 'var(--text-muted)',
+            }}
+          >
+            <Bookmark size={14} strokeWidth={1.75} className={isBookmarked ? 'fill-current' : undefined} />
           </button>
         </div>
 

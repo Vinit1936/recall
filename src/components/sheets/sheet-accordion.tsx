@@ -15,6 +15,7 @@ type SheetAccordionTreeProps = {
   userStateByKey: Record<string, SheetItemUserState>;
   authenticated: boolean;
   onToggleDone: (item: NormalizedSheetItem, nextChecked: boolean) => void;
+  onToggleBookmark: (item: NormalizedSheetItem, nextBookmarked: boolean) => void;
   onTrack: (item: NormalizedSheetItem) => Promise<void>;
   onRevise: (
     item: NormalizedSheetItem,
@@ -77,6 +78,7 @@ export const SheetAccordionTree = memo(function SheetAccordionTree({
   userStateByKey,
   authenticated,
   onToggleDone,
+  onToggleBookmark,
   onTrack,
   onRevise,
   onOpenDrawer,
@@ -144,6 +146,7 @@ export const SheetAccordionTree = memo(function SheetAccordionTree({
                       state={userStateByKey[item.canonicalKey]}
                       authenticated={authenticated}
                       onToggleDone={onToggleDone}
+                      onToggleBookmark={onToggleBookmark}
                       onTrack={onTrack}
                       onRevise={onRevise}
                       onOpenDrawer={onOpenDrawer}
@@ -181,6 +184,7 @@ export const SheetAccordionTree = memo(function SheetAccordionTree({
                               state={userStateByKey[item.canonicalKey]}
                               authenticated={authenticated}
                               onToggleDone={onToggleDone}
+                              onToggleBookmark={onToggleBookmark}
                               onTrack={onTrack}
                               onRevise={onRevise}
                               onOpenDrawer={onOpenDrawer}
