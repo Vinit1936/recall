@@ -1101,7 +1101,7 @@ async function main() {
       shortTitle: 'Striver A2Z',
       author: 'Striver (takeUforward)',
       era: 'new',
-      categoryGroup: 'roadmaps',
+      categoryGroup: 'complete',
       pairedVersionSlug: 'striver-a2z-classic',
       pairedVersionLabel: `Old (${computeSheetStats(classicA2zSections).totalItems})`,
       description:
@@ -1115,7 +1115,7 @@ async function main() {
       shortTitle: 'A2Z Old',
       author: 'Striver (takeUforward)',
       era: 'classic',
-      categoryGroup: 'roadmaps',
+      categoryGroup: 'complete',
       pairedVersionSlug: 'striver-a2z',
       pairedVersionLabel: `New 2026 (${computeSheetStats(striverA2zSections).totalItems})`,
       description:
@@ -1157,7 +1157,7 @@ async function main() {
       shortTitle: 'Striver 75',
       author: 'Striver (takeUforward)',
       era: 'new',
-      categoryGroup: 'interview',
+      categoryGroup: 'quick',
       description:
         'High-yield 75-problem rapid interview revision list curated by Striver for final-week prep.',
       sourceUrl: 'https://takeuforward.org/prep-hub/strivers-75-sheet',
@@ -1181,7 +1181,7 @@ async function main() {
       shortTitle: 'Blind 75',
       author: 'Yangshun Tay / NeetCode',
       era: 'official',
-      categoryGroup: 'interview',
+      categoryGroup: 'quick',
       description:
         'The iconic 75 LeetCode interview questions grouped by pattern, enriched with both NeetCode and Striver walkthroughs.',
       sourceUrl: 'https://neetcode.io/practice?tab=blind75',
@@ -1205,7 +1205,7 @@ async function main() {
       shortTitle: 'NeetCode 250',
       author: 'NeetCode',
       era: 'official',
-      categoryGroup: 'patterns',
+      categoryGroup: 'complete',
       description:
         'Expanded 250-problem NeetCode curriculum covering additional medium/hard variations across 18 DSA categories.',
       sourceUrl: 'https://neetcode.io/practice?tab=neetcode250',
@@ -1217,7 +1217,7 @@ async function main() {
       shortTitle: 'Sean Prashad',
       author: 'Sean Prashad',
       era: 'official',
-      categoryGroup: 'patterns',
+      categoryGroup: 'interview',
       description:
         '179 pattern-tagged LeetCode questions with real company frequency tags (Google, Amazon, Meta, Microsoft) and video enrichments.',
       sourceUrl: 'https://seanprashad.com/leetcode-patterns/',
@@ -1229,7 +1229,7 @@ async function main() {
       shortTitle: 'Babbar 450',
       author: 'Love Babbar',
       era: 'classic',
-      categoryGroup: 'roadmaps',
+      categoryGroup: 'complete',
       description:
         'Classic 15-topic Indian placement & DSA mastery checklist covering Arrays, Matrix, Strings, Trees, Graphs, and DP.',
       sourceUrl: 'https://450dsa.com/',

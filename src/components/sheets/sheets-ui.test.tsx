@@ -25,9 +25,9 @@ describe('DSA Sheets UI SSR Rendering', () => {
     );
 
     expect(html).toContain('DSA Sheets');
-    expect(html).toContain('Complete Roadmaps');
-    expect(html).toContain('Interview Essentials');
-    expect(html).toContain('Pattern Lists');
+    expect(html).toContain('Complete Prep');
+    expect(html).toContain('Interview Prep');
+    expect(html).toContain('Quick Revision');
     expect(html).toContain('data-slot="segmented-control"');
     expect(html).toContain('Striver&#x27;s A2Z');
     expect(html).toContain('Blind 75');

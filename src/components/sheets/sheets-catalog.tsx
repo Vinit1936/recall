@@ -18,9 +18,9 @@ type SheetsCatalogProps = {
 type CategoryTab = 'all' | SheetCategoryGroup;
 
 const GROUP_SECTIONS: Array<{ key: SheetCategoryGroup; heading: string }> = [
-  { key: 'roadmaps', heading: 'Complete Roadmaps' },
-  { key: 'interview', heading: 'Interview Essentials' },
-  { key: 'patterns', heading: 'Pattern Lists' },
+  { key: 'complete', heading: 'Complete Prep' },
+  { key: 'interview', heading: 'Interview Prep' },
+  { key: 'quick', heading: 'Quick Revision' },
 ];
 
 function getCuratorShortLabel(author: string): string {
@@ -235,11 +235,11 @@ export function SheetsCatalog({
             All ({sheets.length})
           </SegmentedControlItem>
           <SegmentedControlItem
-            data-checked={tab === 'roadmaps' ? '' : undefined}
-            onClick={() => setTab('roadmaps')}
+            data-checked={tab === 'complete' ? '' : undefined}
+            onClick={() => setTab('complete')}
             className="text-xs"
           >
-            Roadmaps
+            Complete Prep
           </SegmentedControlItem>
           <SegmentedControlItem
             data-checked={tab === 'interview' ? '' : undefined}
@@ -249,11 +249,11 @@ export function SheetsCatalog({
             Interview Prep
           </SegmentedControlItem>
           <SegmentedControlItem
-            data-checked={tab === 'patterns' ? '' : undefined}
-            onClick={() => setTab('patterns')}
+            data-checked={tab === 'quick' ? '' : undefined}
+            onClick={() => setTab('quick')}
             className="text-xs"
           >
-            Patterns
+            Quick Revision
           </SegmentedControlItem>
         </SegmentedControl>
 

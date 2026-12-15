@@ -14,7 +14,7 @@ export type SheetItemKind = 'problem' | 'learning';
 
 export type SheetEra = 'new' | 'classic' | 'official';
 
-export type SheetCategoryGroup = 'roadmaps' | 'interview' | 'patterns';
+export type SheetCategoryGroup = 'complete' | 'interview' | 'quick';
 
 export type SheetExternalLinks = {
   practiceUrl: string | null;
