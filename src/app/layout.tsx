@@ -320,42 +320,50 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'Which curated DSA sheets are included in Recall?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "Recall includes 15 curated DSA sheets with cross-sheet progress sync, bookmarks, YouTube walkthroughs, and editorials: Striver's A2Z (2026 and Old), Striver 180, Striver SDE (Old), Striver 150, Striver 75, Blind 75, NeetCode 150, NeetCode 250, Grind 75, Grind 169, LeetCode Top 150, LeetCode 75, Sean Prashad Patterns, and Love Babbar 450.",
-            },
-          },
-          {
-            '@type': 'Question',
             name: 'How does Recall calculate when a problem is due for revision?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Recall uses an adaptive spaced repetition algorithm inspired by the Ebbinghaus Forgetting Curve, scheduling reviews at 3, 7, 14, and 30 day intervals based on your recall confidence (Clean, Shaky, Struggled).',
+              text: 'Recall uses a spaced repetition ladder with increasing intervals: 3, 7, 14, and 30 days. Clean advances to the next step, Struggled resets to day 3, and Shaky repeats the current step.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Which coding platforms are supported for automatic problem syncing?',
+            name: 'Which curated DSA sheets are included in Recall?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Recall supports automated metadata and problem extraction for LeetCode, Codeforces, GeeksForGeeks, HackerRank, and CodeChef.',
+              text: "Recall includes 15 curated DSA sheets with cross-sheet progress sync: Striver's A2Z (2026 & Old), Striver 180, Striver SDE (Old), Striver 150, Striver 75, Blind 75, NeetCode 150, NeetCode 250, Grind 75, Grind 169, LeetCode Top 150, LeetCode 75, Sean Prashad Patterns, and Love Babbar 450.",
             },
           },
           {
             '@type': 'Question',
-            name: 'Is Recall free to use?',
+            name: 'Which coding platforms does Recall support?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes, Recall is 100% free and open-source for developers preparing for software engineering technical interviews.',
+              text: 'Recall supports LeetCode (3,400+ problems indexed for instant auto-fill), Codeforces, GeeksForGeeks, HackerRank, and CodeChef.',
             },
           },
           {
             '@type': 'Question',
-            name: 'How is Recall different from Notion or Excel spreadsheets for LeetCode revision?',
+            name: 'What is spaced repetition and why does it work for DSA?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Spreadsheets require manual tracking and date math. Recall automatically queues due problems each morning, recalibrates future intervals when you struggle, and tracks your daily streak effortlessly.',
+              text: 'Based on the Ebbinghaus forgetting curve, memory decays rapidly after solving a problem once. Reviewing at 3, 7, 14, and 30 days turns short-term memorization into durable interview pattern recall.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How is this different from just using a Notion database or spreadsheet?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Notion templates and spreadsheets require manual date math and separate tracking per sheet. Recall deduplicates shared problems across sheets, opens walkthrough videos in-app, and builds your daily revision queue automatically.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Is Recall free, and can I use it without creating an account?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes—Recall is 100% free with no credit card required. You can browse and check off all 15 DSA sheets without signing in, preview Dashboard and Daily Revision, and create a free account anytime to sync to the cloud.',
             },
           },
         ],

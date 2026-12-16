@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   },
   description:
     'Automated spaced repetition queue for LeetCode, Codeforces, and 15 curated DSA sheets (Striver A2Z, NeetCode 150, Grind 169, Blind 75). Revisit questions right before you forget them.',
+  alternates: {
+    canonical: '/',
+  },
   keywords: [
     'DSA sheets',
     'DSA revision',
