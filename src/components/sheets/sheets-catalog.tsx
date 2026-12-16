@@ -54,7 +54,16 @@ export function SheetsCatalog({
     e.preventDefault();
     e.stopPropagation();
     if (!authenticated) {
-      toast.info('Sign in to pin sheets to your workspace.');
+      toast.info('Sign in to save pinned sheets', {
+        id: 'sheets-guest-pin',
+        description: 'Keep your pinned roadmaps and progress synced.',
+        action: {
+          label: 'Sign in →',
+          onClick: () => {
+            window.location.href = '/auth/login?callbackUrl=%2Fsheets';
+          },
+        },
+      });
       return;
     }
 
@@ -244,6 +253,21 @@ export function SheetsCatalog({
           )}
         </div>
       </div>
+
+      {/* Guest Login-to-Save Strip */}
+      {!authenticated && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--table-border)] bg-[var(--daily-header-bg)] px-4 py-2.5">
+          <span className="text-xs text-[var(--text-dim)]">
+            Browse freely without an account. Sign in to save progress, pin sheets, and schedule Daily Revisions.
+          </span>
+          <Link
+            href="/auth/login?callbackUrl=%2Fsheets"
+            className="inline-flex h-7 shrink-0 items-center rounded-md bg-[var(--new-problem-btn-bg)] px-3 text-xs font-medium text-[var(--new-problem-btn-color)] transition-opacity hover:opacity-90"
+          >
+            Sign in to save →
+          </Link>
+        </div>
+      )}
 
       {/* Category Filter Strip */}
       <div className="mb-7 flex items-center justify-between gap-3">

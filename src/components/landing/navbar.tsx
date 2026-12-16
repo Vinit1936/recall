@@ -54,9 +54,9 @@ export function Navbar() {
       <div
         data-nav-container
         style={{
-          maxWidth: '1120px',
+          maxWidth: 'clamp(1280px, 92vw, 1800px)',
           margin: '0 auto',
-          padding: '0 24px',
+          padding: '0 40px',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
@@ -84,7 +84,7 @@ export function Navbar() {
         <div data-nav-center style={{ display: 'flex', alignItems: 'center', gap: '36px' }}>
           {[
             { label: 'DSA Sheets', href: '/sheets', isRoute: true },
-            { label: 'Features', href: isHome ? '#features' : '/#features', isRoute: false },
+            { label: 'How it works', href: isHome ? '#how-it-works' : '/#how-it-works', isRoute: false },
             { label: 'Science', href: isHome ? '#science' : '/#science', isRoute: false },
             { label: 'FAQ', href: isHome ? '#faq' : '/#faq', isRoute: false },
           ].map(({ label, href, isRoute }) =>

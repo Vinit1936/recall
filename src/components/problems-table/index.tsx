@@ -3,7 +3,9 @@
 import useSWR, { useSWRConfig } from 'swr';
 import Link from 'next/link';
 import { useState, useCallback, useRef, useEffect } from 'react';
+import { useSession } from 'next-auth/react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { GuestLoginGate } from '@/components/app/guest-login-gate';
 import { TabBar, type TabKey } from './tab-bar';
 import { Toolbar, type SortOrder } from './toolbar';
 import { ProblemRow } from './row';
@@ -347,10 +349,14 @@ const DUE_BANNER_DISMISS_STORAGE_KEY = 'recall_due_banner_dismissed_until';
 const DUE_BANNER_DISMISS_MS = 24 * 60 * 60 * 1000;
 
 export function ProblemsTable() {
-  const { data: allProblems, isLoading, mutate } = useSWR<any[]>('/api/problems', fetcher);
+  const { data: session, status: sessionStatus } = useSession();
+  const isAuthenticated = Boolean(session?.user);
+  const isGuest = sessionStatus === 'unauthenticated' || (sessionStatus !== 'loading' && !session?.user);
+
+  const { data: allProblems, isLoading, mutate } = useSWR<any[]>(isAuthenticated ? '/api/problems' : null, fetcher);
   const { mutate: globalMutate } = useSWRConfig();
   const [showImportModal, setShowImportModal] = useState(false);
-  const { data: rawColumns, mutate: mutateColumns } = useSWR('/api/columns', fetcher);
+  const { data: rawColumns, mutate: mutateColumns } = useSWR(isAuthenticated ? '/api/columns' : null, fetcher);
   const rawColumnsList: any[] = Array.isArray(rawColumns) ? rawColumns : [];
 
   const [mounted, setMounted] = useState(false);
@@ -1009,6 +1015,26 @@ export function ProblemsTable() {
     document.body.removeChild(link);
     toast.success('Exported recall-problems.csv');
   }, [allProblems]);
+
+  if (isGuest) {
+    return (
+      <div data-dashboard-container style={{ padding: '24px 32px' }}>
+        <div data-page-header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+          <div data-breadcrumb style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 14 }}>
+            <span style={{ color: 'var(--text-subtle)' }}>recall</span>
+            <span style={{ color: 'var(--text-faint)', margin: '0 8px' }}>/</span>
+            <span style={{ color: 'var(--foreground)', fontWeight: 500 }}>All Problems</span>
+          </div>
+        </div>
+
+        <GuestLoginGate
+          title="Sign in to track your problems"
+          description="Log solved problems from LeetCode, Codeforces, and GFG—and let Recall schedule every spaced-repetition review automatically."
+          callbackUrl="/dashboard"
+        />
+      </div>
+    );
+  }
 
   return (
     <div data-dashboard-container style={{ padding: '24px 32px' }}>

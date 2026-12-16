@@ -1,26 +1,34 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import useSWR from 'swr';
+import { useSession } from 'next-auth/react';
 import { fetcher } from '@/lib/fetcher';
 import { useRevisionHold } from '@/hooks/use-revision-hold';
 
-export function useDueSummary() {
-  const [mounted, setMounted] = useState(false);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+export function useDueSummary() {
+  const { data: session } = useSession();
+  const isAuthenticated = Boolean(session?.user);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const now = new Date();
   const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
-  const dueUrl = mounted ? `/api/problems/due?before=${endOfToday.toISOString()}` : null;
+  const dueUrl =
+    mounted && isAuthenticated
+      ? `/api/problems/due?before=${endOfToday.toISOString()}`
+      : null;
 
   const { data: dueProblems } = useSWR(dueUrl, fetcher);
   const { isOnHold } = useRevisionHold();
 
   const dueList = Array.isArray(dueProblems) ? dueProblems : [];
-  const dueCount = mounted && !isOnHold ? dueList.length : 0;
+  const dueCount = mounted && isAuthenticated && !isOnHold ? dueList.length : 0;
 
   return { dueCount, isOnHold };
 }

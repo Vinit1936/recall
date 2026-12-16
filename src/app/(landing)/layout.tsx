@@ -11,10 +11,10 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
+    absolute: 'Recall | Turn Solved Problems Into Lasting Intuition',
   },
   description:
-    'All 15 famous DSA sheets (Striver A2Z, NeetCode 150, Grind 169, Blind 75, LeetCode Top 150, Love Babbar 450) in one synced workspace with adaptive spaced repetition.',
+    'Automated spaced repetition queue for LeetCode, Codeforces, and 15 curated DSA sheets (Striver A2Z, NeetCode 150, Grind 169, Blind 75). Revisit questions right before you forget them.',
   keywords: [
     'DSA sheets',
     'DSA revision',
@@ -49,24 +49,24 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://recallx.tech',
     siteName: 'Recall',
-    title: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
+    title: 'Recall | Turn Solved Problems Into Lasting Intuition',
     description:
-      'Practice 15 famous DSA sheets with YouTube walkthroughs, cross-sheet progress sync, bookmarks, and adaptive spaced repetition.',
+      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, HackerRank, CodeChef, and 15 curated DSA sheets.',
     images: [
       {
         url: 'https://recallx.tech/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
+        alt: 'Recall | Turn Solved Problems Into Lasting Intuition',
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
+    title: 'Recall | Turn Solved Problems Into Lasting Intuition',
     description:
-      '15 curated DSA sheets with cross-sheet sync, YouTube walkthroughs, and 3, 7, 14, 30-day spaced repetition.',
+      'Automated spaced repetition queue for LeetCode, Codeforces, and 15 curated DSA sheets.',
     images: ['https://recallx.tech/og-image.png'],
     creator: '@vinitpatil193',
     site: '@vinitpatil193',

@@ -2,9 +2,11 @@
 
 import useSWR, { useSWRConfig } from 'swr';
 import { useState, useEffect, useCallback } from 'react';
+import { useSession } from 'next-auth/react';
 import { format } from 'date-fns';
 import { motion, AnimatePresence } from 'motion/react';
 import { Pause } from 'lucide-react';
+import { GuestLoginGate } from '@/components/app/guest-login-gate';
 import { StatsStrip } from '@/components/daily/stats-strip';
 import { NotionTableHeader } from '@/components/daily/table-header';
 import { ProblemRevisionRow } from '@/components/daily/problem-row';
@@ -23,6 +25,10 @@ import { toast } from '@/components/ui/toast';
 import { fetcher } from '@/lib/fetcher';
 
 export default function DailyRevisionPage() {
+  const { data: session, status: sessionStatus } = useSession();
+  const isAuthenticated = Boolean(session?.user);
+  const isGuest = sessionStatus === 'unauthenticated' || (sessionStatus !== 'loading' && !session?.user);
+
   const { mutate } = useSWRConfig();
   const [mounted, setMounted] = useState(false);
 
@@ -34,14 +40,14 @@ export default function DailyRevisionPage() {
   const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const endOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 23, 59, 59, 999);
 
-  const dueUrl = mounted ? `/api/problems/due?before=${endOfToday.toISOString()}` : '/api/problems/due';
-  const revisedUrl = mounted ? `/api/problems/revised-today?before=${endOfToday.toISOString()}` : '/api/problems/revised-today';
+  const dueUrl = mounted && isAuthenticated ? `/api/problems/due?before=${endOfToday.toISOString()}` : null;
+  const revisedUrl = mounted && isAuthenticated ? `/api/problems/revised-today?before=${endOfToday.toISOString()}` : null;
 
   const { data: dueProblems, isLoading: dueLoading } = useSWR(dueUrl, fetcher);
   const { data: revisedProblems } = useSWR(revisedUrl, fetcher);
-  const { data: allProblems } = useSWR('/api/problems', fetcher);
-  const { data: streakData } = useSWR('/api/streak', fetcher);
-  const { data: activity } = useSWR('/api/activity', fetcher);
+  const { data: allProblems } = useSWR(isAuthenticated ? '/api/problems' : null, fetcher);
+  const { data: streakData } = useSWR(isAuthenticated ? '/api/streak' : null, fetcher);
+  const { data: activity } = useSWR(isAuthenticated ? '/api/activity' : null, fetcher);
   const {
     activeHold,
     isOnHold,
@@ -54,16 +60,6 @@ export default function DailyRevisionPage() {
 
   const [revisedIds, setRevisedIds] = useState<Set<string>>(new Set());
   const [showHoldModal, setShowHoldModal] = useState(false);
-  const [dailyTarget, setDailyTarget] = useState(5);
-
-  useEffect(() => {
-    try {
-      const savedTarget = parseInt(localStorage.getItem('recall_daily_target') || '', 10);
-      if (!isNaN(savedTarget) && savedTarget > 0) {
-        setDailyTarget(savedTarget);
-      }
-    } catch {}
-  }, []);
 
   const isDailyLoading = !mounted || holdLoading || (dueLoading && !dueProblems);
 
@@ -252,7 +248,7 @@ export default function DailyRevisionPage() {
           <span suppressHydrationWarning style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 13, color: 'var(--text-muted)' }}>
             {dateLabel}
           </span>
-          {mounted && !isOnHold && (
+          {mounted && !isGuest && !isOnHold && (
             <button
               type="button"
               data-hold-revisions-btn
@@ -306,128 +302,136 @@ export default function DailyRevisionPage() {
         overdueCount={overdue.length}
         todayCompleted={streakData?.todayCompleted || completedList.length > 0}
         isOnHold={isOnHold}
-        dailyTarget={dailyTarget}
-        completedTodayCount={completedList.length}
       />
 
       {/* Hero Questions Table Area */}
-      <AnimatePresence mode="wait">
-        {isDailyLoading ? (
-          <div style={{ border: '1px solid var(--daily-card-border)', borderRadius: 8, background: 'var(--daily-card-bg)', overflow: 'hidden' }}>
-            <NotionTableHeader />
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} style={{ height: 48, borderBottom: '1px solid var(--table-border)', background: 'var(--daily-row-skeleton)', opacity: 0.5 }} />
-              ))}
-            </div>
-          </div>
-        ) : activeHold ? (
-          <RevisionHoldCard
-            key="hold"
-            hold={activeHold}
-            activeCount={activeProblems.length}
-            dueTomorrowCount={dueTomorrowCount}
-            dueDayAfterCount={dueDayAfterCount}
-            resuming={holdMutating}
-            onResume={handleResumeHold}
-          />
-        ) : activeDueList.length === 0 && completedList.length === 0 ? (
-          <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <EmptyState
-              totalProblems={totalProblems}
-              dueTomorrowCount={dueTomorrowCount}
-              dueDayAfterCount={dueDayAfterCount}
-              upcomingLaterCount={upcomingLaterCount}
-              upcomingPreview={upcomingPreview}
-            />
-          </motion.div>
-        ) : hasFinishedAll ? (
-          <AllDone key="done" streak={streak} dueTomorrowCount={dueTomorrowCount} />
-        ) : (
-          <motion.div
-            data-daily-table
-            key="table-view"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            style={{
-              border: '1px solid var(--daily-card-border)',
-              borderRadius: 8,
-              background: 'var(--daily-card-bg)',
-              overflow: 'hidden',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
-            }}
-          >
-            <NotionTableHeader topicWidth={dueTopicWidth} />
-
-            {/* Overdue Section */}
-            {overdue.length > 0 && (
-              <div>
-                <div
-                  style={{
-                    padding: '7px 16px',
-                    background: 'var(--daily-header-bg)',
-                    borderBottom: '1px solid var(--table-border)',
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: 'var(--text-normal)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 6,
-                  }}
-                >
-                  <span style={{ display: 'inline-block', width: 6, height: 6, borderRadius: '50%', background: '#f87171', opacity: 0.8 }} />
-                  Overdue ({overdue.length})
+      {isGuest ? (
+        <GuestLoginGate
+          title="Sign in to continue to Daily Revision"
+          description="Your daily due queue, confidence ratings (Clean, Shaky, Struggled), and revision streak sync across your account."
+          callbackUrl="/daily"
+        />
+      ) : (
+        <>
+          <AnimatePresence mode="wait">
+            {isDailyLoading ? (
+              <div style={{ border: '1px solid var(--daily-card-border)', borderRadius: 8, background: 'var(--daily-card-bg)', overflow: 'hidden' }}>
+                <NotionTableHeader />
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div key={i} style={{ height: 48, borderBottom: '1px solid var(--table-border)', background: 'var(--daily-row-skeleton)', opacity: 0.5 }} />
+                  ))}
                 </div>
-
-                {overdue.map((p: any) => (
-                  <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
-                ))}
               </div>
-            )}
+            ) : activeHold ? (
+              <RevisionHoldCard
+                key="hold"
+                hold={activeHold}
+                activeCount={activeProblems.length}
+                dueTomorrowCount={dueTomorrowCount}
+                dueDayAfterCount={dueDayAfterCount}
+                resuming={holdMutating}
+                onResume={handleResumeHold}
+              />
+            ) : activeDueList.length === 0 && completedList.length === 0 ? (
+              <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                <EmptyState
+                  totalProblems={totalProblems}
+                  dueTomorrowCount={dueTomorrowCount}
+                  dueDayAfterCount={dueDayAfterCount}
+                  upcomingLaterCount={upcomingLaterCount}
+                  upcomingPreview={upcomingPreview}
+                />
+              </motion.div>
+            ) : hasFinishedAll ? (
+              <AllDone key="done" streak={streak} dueTomorrowCount={dueTomorrowCount} />
+            ) : (
+              <motion.div
+                data-daily-table
+                key="table-view"
+                initial={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                style={{
+                  border: '1px solid var(--daily-card-border)',
+                  borderRadius: 8,
+                  background: 'var(--daily-card-bg)',
+                  overflow: 'hidden',
+                  boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
+                }}
+              >
+                <NotionTableHeader topicWidth={dueTopicWidth} />
 
-            {/* Due Today Section */}
-            {dueToday.length > 0 && (
-              <div>
+                {/* Overdue Section */}
                 {overdue.length > 0 && (
-                  <div
-                    style={{
-                      padding: '8px 16px',
-                      background: 'var(--daily-section-bg)',
-                      borderBottom: '1px solid var(--table-border)',
-                      fontSize: 11,
-                      fontWeight: 600,
-                      color: 'var(--text-dim)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em',
-                    }}
-                  >
-                    Due Today ({dueToday.length})
+                  <div>
+                    <div
+                      style={{
+                        padding: '7px 16px',
+                        background: 'var(--daily-header-bg)',
+                        borderBottom: '1px solid var(--table-border)',
+                        fontSize: 11,
+                        fontWeight: 600,
+                        color: 'var(--text-normal)',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.05em',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                      }}
+                    >
+                      <span style={{ display: 'inline-block', width: 6, height: 6, borderRadius: '50%', background: '#f87171', opacity: 0.8 }} />
+                      Overdue ({overdue.length})
+                    </div>
+
+                    {overdue.map((p: any) => (
+                      <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
+                    ))}
                   </div>
                 )}
-                {dueToday.map((p: any) => (
-                  <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
-                ))}
-              </div>
+
+                {/* Due Today Section */}
+                {dueToday.length > 0 && (
+                  <div>
+                    {overdue.length > 0 && (
+                      <div
+                        style={{
+                          padding: '8px 16px',
+                          background: 'var(--daily-section-bg)',
+                          borderBottom: '1px solid var(--table-border)',
+                          fontSize: 11,
+                          fontWeight: 600,
+                          color: 'var(--text-dim)',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.05em',
+                        }}
+                      >
+                        Due Today ({dueToday.length})
+                      </div>
+                    )}
+                    {dueToday.map((p: any) => (
+                      <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
+                    ))}
+                  </div>
+                )}
+              </motion.div>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </AnimatePresence>
 
-      {/* Completed Today Section */}
-      {mounted && (
-        <CompletedSection
-          problems={completedList}
-          onUndo={handleUndo}
-          onChangeConfidence={handleChangeConfidence}
-        />
+          {/* Completed Today Section */}
+          {mounted && (
+            <CompletedSection
+              problems={completedList}
+              onUndo={handleUndo}
+              onChangeConfidence={handleChangeConfidence}
+            />
+          )}
+
+          {/* Heatmap Section */}
+          <div style={{ marginTop: 40 }}>
+            <ContributionHeatmap activity={Array.isArray(activity) ? activity : []} />
+          </div>
+        </>
       )}
-
-      {/* Heatmap Section */}
-      <div style={{ marginTop: 40 }}>
-        <ContributionHeatmap activity={Array.isArray(activity) ? activity : []} />
-      </div>
 
       {/* Hold Confirmation Modal */}
       <HoldConfirmModal

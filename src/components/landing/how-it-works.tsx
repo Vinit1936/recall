@@ -6,18 +6,18 @@ import { motion, useInView } from 'motion/react';
 const STEPS = [
   {
     num: '01',
-    title: 'Pick a sheet or add any problem',
-    desc: "Start with any of the 15 curated DSA sheets—Striver's A2Z, NeetCode 150, Grind 169, or Blind 75—or log problems directly from LeetCode, Codeforces, GFG, HackerRank, and CodeChef.",
+    title: 'Solve & add',
+    desc: 'Add any problem from LeetCode, Codeforces, GFG, HackerRank, or CodeChef. Title, difficulty, and topic fill in automatically.',
   },
   {
     num: '02',
-    title: 'Schedule in 1 click',
-    desc: 'Toggle Auto-track or hit + Track on any problem. Recall schedules your first revision in 3 days, then adapts through 7, 14, and 30 days as your retention locks in.',
+    title: 'Get scheduled',
+    desc: 'Recall assigns your first revision in 3 days. After that: 7, 14, 30. The interval adapts to your recall confidence.',
   },
   {
     num: '03',
     title: 'Show up daily',
-    desc: 'Open Daily Revision. Mark each problem Clean, Shaky, or Struggled. Overlaps stay synced across every sheet and your recall streak builds naturally.',
+    desc: 'Open Daily Revision. Mark each problem Clean, Shaky, or Struggled. The algorithm adjusts. Your streak builds.',
   },
 ];
 

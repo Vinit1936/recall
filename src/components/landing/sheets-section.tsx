@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, type ComponentType } from 'react';
+import { useRef, useState } from 'react';
+import Link from 'next/link';
 import { BookOpen, Bookmark, Check, ChevronDown } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
 import { SheetCuratorLogo, YouTubeIcon } from '@/components/sheets/sheet-icons';
 import { HookSidebar } from '@/components/ui/hook-sidebar';
 import {
@@ -15,10 +16,6 @@ import {
 } from '@/components/ui/task-list';
 import { PlatformLogo } from '@/lib/platforms/logos';
 import { useMediaQuery } from '@/hooks/use-media-query';
-import { TableDemoMobile } from './table-demo-mobile';
-import { RevisionDemoMobile } from './revision-demo-mobile';
-
-type StageMode = 'sheets' | 'revision' | 'tracker';
 
 type DemoProblem = {
   canonicalKey: string;
@@ -357,7 +354,7 @@ function StageRow({
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
         <span
-          className="stage-resource-icons"
+          className="sheets-stage-resource-icons"
           style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', opacity: 0.78 }}
         >
           <YouTubeIcon size={13.5} />
@@ -423,21 +420,11 @@ function StageRow({
   );
 }
 
-const MODES: Array<{ id: StageMode; label: string }> = [
-  { id: 'sheets', label: 'DSA Sheets' },
-  { id: 'revision', label: 'Daily Queue' },
-  { id: 'tracker', label: 'Problem Log' },
-];
-
-export function HeroStage({
-  TableDemo,
-  RevisionDemo,
-}: {
-  TableDemo: ComponentType;
-  RevisionDemo: ComponentType;
-}) {
+export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
   const isCompact = useMediaQuery('(max-width: 820px)');
-  const [mode, setMode] = useState<StageMode>('sheets');
+
   const [activeSheetIdx, setActiveSheetIdx] = useState(0);
   const [sectionOverrides, setSectionOverrides] = useState<Record<string, number>>({});
   const [hoveredSecIdx, setHoveredSecIdx] = useState<number | null>(null);
@@ -471,135 +458,170 @@ export function HeroStage({
   const pct = Math.min(100, Math.round((totalDone / activeSheet.totalCount) * 100));
 
   return (
-    <div style={{ position: 'relative', width: '100%', maxWidth: '1120px', margin: '0 auto' }}>
-      {/* Soft studio ambient glow behind product stage */}
+    <section
+      id="dsa-sheets"
+      style={{
+        position: 'relative',
+        width: '100%',
+        padding: isCompact ? '48px 20px 56px' : '72px 40px 80px',
+        scrollMarginTop: '60px',
+      }}
+    >
       <div
-        aria-hidden
+        ref={ref}
         style={{
-          position: 'absolute',
-          top: '-48px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          width: '78%',
-          height: '180px',
-          background:
-            'radial-gradient(ellipse 65% 60% at 50% 45%, rgba(247, 152, 30, 0.12), transparent 72%)',
-          pointerEvents: 'none',
-          filter: 'blur(24px)',
-          zIndex: 0,
-        }}
-      />
-
-      {/* Unified Framed App Window */}
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          borderRadius: '14px',
-          border: '1px solid var(--border)',
-          background: 'var(--demo-bg)',
-          boxShadow: 'var(--chrome-shadow)',
-          overflow: 'hidden',
+          maxWidth: '1120px',
+          margin: '0 auto',
         }}
       >
-        {/* Clean Minimal Workspace Bar (No fake macOS traffic dots) */}
-        <div
+        {/* Concise Header Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           style={{
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-end',
             justifyContent: 'space-between',
-            gap: '12px',
-            padding: '10px 18px',
-            borderBottom: '1px solid var(--demo-border)',
-            background: 'var(--demo-surface)',
+            gap: '24px',
             flexWrap: 'wrap',
+            marginBottom: '28px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <span
-              style={{
-                fontFamily: 'var(--font-geist-mono), monospace',
-                fontSize: '13px',
-                fontWeight: 500,
-                color: 'var(--demo-text)',
-                letterSpacing: '-0.01em',
-              }}
-            >
-              recall<span style={{ color: '#ff6b00' }}>.</span>
-            </span>
-
-            {/* Mode Switcher */}
+          <div>
             <div
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '2px',
-                padding: '3px',
-                borderRadius: '8px',
-                background: 'var(--demo-bg)',
-                border: '1px solid var(--demo-border-subtle)',
+                fontFamily: 'var(--font-geist-mono), monospace',
+                fontSize: '11px',
+                color: 'var(--text-secondary)',
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                marginBottom: '10px',
               }}
             >
-              {MODES.map((m) => {
-                const active = mode === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setMode(m.id)}
-                    style={{
-                      position: 'relative',
-                      padding: '4px 11px',
-                      borderRadius: '6px',
-                      border: 'none',
-                      background: 'transparent',
-                      fontFamily: 'var(--font-geist-sans), sans-serif',
-                      fontSize: '12px',
-                      fontWeight: active ? 500 : 400,
-                      color: active ? 'var(--demo-text)' : 'var(--demo-text-muted)',
-                      cursor: 'pointer',
-                      zIndex: 1,
-                      transition: 'color 0.15s ease',
-                    }}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="hero-stage-mode-pill"
-                        transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-                        style={{
-                          position: 'absolute',
-                          inset: 0,
-                          borderRadius: '6px',
-                          background: 'var(--demo-surface-raised)',
-                          border: '1px solid var(--demo-border)',
-                          zIndex: -1,
-                        }}
-                      />
-                    )}
-                    {m.label}
-                  </button>
-                );
-              })}
+              DSA Sheets · {sheetsCount} curated roadmaps
             </div>
+            <h2
+              style={{
+                margin: 0,
+                fontFamily: 'var(--font-geist-sans), sans-serif',
+                fontWeight: 300,
+                fontSize: 'clamp(28px, 2.8vw, 38px)',
+                lineHeight: 1.15,
+                letterSpacing: '-0.025em',
+                color: 'var(--text-primary)',
+              }}
+            >
+              Follow famous sheets.{' '}
+              <span style={{ color: 'var(--hero-muted-text, #71717a)' }}>
+                Track &amp; schedule in one place.
+              </span>
+            </h2>
           </div>
 
-          <span
-            className="stage-context-hint"
+          <Link
+            href="/sheets"
             style={{
-              fontFamily: 'var(--font-geist-mono), monospace',
-              fontSize: '11px',
-              color: 'var(--demo-text-faint)',
+              background: 'var(--surface)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border)',
+              fontSize: '13px',
+              fontWeight: 500,
+              height: '38px',
+              padding: '0 16px',
+              borderRadius: '8px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              textDecoration: 'none',
+              fontFamily: 'var(--font-geist-sans), sans-serif',
+              transition: 'border-color 0.15s ease, transform 0.15s ease',
+              whiteSpace: 'nowrap',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--text-secondary)';
+              e.currentTarget.style.transform = 'translateY(-1px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--border)';
+              e.currentTarget.style.transform = 'translateY(0)';
             }}
           >
-            {mode === 'sheets' && '15 sheets · canonical sync'}
-            {mode === 'revision' && 'Adaptive ladder · 3d → 7d → 14d → 30d'}
-            {mode === 'tracker' && '3,400+ problems · multi-platform'}
-          </span>
-        </div>
+            Browse all {sheetsCount} sheets →
+          </Link>
+        </motion.div>
 
-        {/* Mode Content */}
-        {mode === 'sheets' && (
-          <div style={{ background: 'var(--demo-bg)', color: 'var(--demo-text)' }}>
+        {/* Sleek Dark / Adaptive Sheets Workspace Window */}
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.99 }}
+          animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.99 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
+          style={{ position: 'relative' }}
+        >
+          {/* Ambient spotlight */}
+          <div
+            aria-hidden
+            style={{
+              position: 'absolute',
+              top: '-36px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '72%',
+              height: '140px',
+              background:
+                'radial-gradient(ellipse 65% 60% at 50% 45%, rgba(247, 152, 30, 0.09), transparent 72%)',
+              pointerEvents: 'none',
+              filter: 'blur(24px)',
+              zIndex: 0,
+            }}
+          />
+
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 1,
+              borderRadius: '14px',
+              border: '1px solid var(--border)',
+              background: 'var(--demo-bg)',
+              color: 'var(--demo-text)',
+              boxShadow: 'var(--chrome-shadow)',
+              overflow: 'hidden',
+            }}
+          >
+            {/* Workspace Top Bar */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
+                padding: '10px 18px',
+                borderBottom: '1px solid var(--demo-border)',
+                background: 'var(--demo-surface)',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: 'var(--font-geist-mono), monospace',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  color: 'var(--demo-text)',
+                  letterSpacing: '-0.01em',
+                }}
+              >
+                recall<span style={{ color: '#ff6b00' }}>.</span>
+              </span>
+
+              <span
+                style={{
+                  fontFamily: 'var(--font-geist-mono), monospace',
+                  fontSize: '11px',
+                  color: 'var(--demo-text-faint)',
+                }}
+              >
+                {sheetsCount} sheets · canonical sync
+              </span>
+            </div>
+
             {/* Underline Sheet Tabs */}
             <div
               style={{
@@ -643,7 +665,7 @@ export function HeroStage({
                     <span>{s.label}</span>
                     {active && (
                       <motion.span
-                        layoutId="hero-stage-sheet-tab"
+                        layoutId="landing-sheets-section-tab"
                         transition={{ type: 'spring', stiffness: 460, damping: 36 }}
                         style={{
                           position: 'absolute',
@@ -872,29 +894,16 @@ export function HeroStage({
               </div>
             </div>
           </div>
-        )}
-
-        {mode === 'revision' && (
-          <div style={{ minHeight: isCompact ? 'auto' : '420px', overflow: 'hidden', padding: isCompact ? '16px' : 0 }}>
-            {isCompact ? <RevisionDemoMobile /> : <RevisionDemo />}
-          </div>
-        )}
-
-        {mode === 'tracker' && (
-          <div style={{ minHeight: isCompact ? 'auto' : '420px', overflow: 'hidden', padding: isCompact ? '16px' : 0 }}>
-            {isCompact ? <TableDemoMobile /> : <TableDemo />}
-          </div>
-        )}
+        </motion.div>
       </div>
 
       <style>{`
         @media (max-width: 640px) {
-          .stage-resource-icons,
-          .stage-context-hint {
+          .sheets-stage-resource-icons {
             display: none !important;
           }
         }
       `}</style>
-    </div>
+    </section>
   );
 }

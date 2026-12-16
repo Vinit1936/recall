@@ -16,9 +16,9 @@ export function Footer() {
       <div
         data-footer-container
         style={{
-          maxWidth: '1120px',
+          maxWidth: 'clamp(1200px, 90vw, 1600px)',
           margin: '0 auto',
-          padding: '0 24px',
+          padding: '0 40px',
         }}
       >
         {/* 4-Column Main Grid */}
@@ -80,7 +80,7 @@ export function Footer() {
               {[
                 { label: 'Home', href: '/' },
                 { label: 'DSA Sheets', href: '/sheets' },
-                { label: 'Features', href: '/#features' },
+                { label: 'Features', href: '/#capabilities' },
                 { label: 'About Us', href: '/about' },
                 { label: 'Contact Us', href: '/contact' },
                 { label: 'Dashboard', href: '/dashboard' },
@@ -122,8 +122,8 @@ export function Footer() {
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {[
-                { label: '15 DSA Roadmaps', href: '/#dsa-sheets' },
                 { label: 'The Science', href: '/#science' },
+                { label: 'How It Works', href: '/#how-it-works' },
                 { label: 'FAQ', href: '/#faq' },
                 { label: 'Privacy Policy', href: '/privacy' },
                 { label: 'Terms and Conditions', href: '/terms' },

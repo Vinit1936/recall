@@ -28,6 +28,7 @@ import { isAdminEmail } from '@/lib/admin';
 import { setSoundMuted, useSoundMuted } from '@/lib/sound';
 import { fetcher } from '@/lib/fetcher';
 import { toast } from '@/components/ui/toast';
+import { GuestLoginGate } from '@/components/app/guest-login-gate';
 import '@/components/settings/settings.css';
 
 const ImportModal = dynamic(
@@ -43,7 +44,6 @@ const PLATFORMS = [
   { id: 'CODECHEF', label: 'CodeChef' },
 ] as const;
 
-const DAILY_TARGETS = ['3', '5', '10', '15'] as const;
 const emptySubscribe = () => () => {};
 
 function subscribeStorage(callback: () => void) {
@@ -73,14 +73,16 @@ type SettingsResponse = {
 };
 
 export default function SettingsPage() {
-  const { data: session, update: updateSession } = useSession();
+  const { data: session, status: sessionStatus, update: updateSession } = useSession();
+  const isAuthenticated = Boolean(session?.user);
+  const isGuest = sessionStatus === 'unauthenticated' || (sessionStatus !== 'loading' && !session?.user);
   const { resolvedTheme, setTheme } = useTheme();
   const soundMuted = useSoundMuted();
   const { activeHold, pausedDays, mutating: holdMutating, startHold, resumeHold } = useRevisionHold();
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   const { data: settingsData, mutate: mutateSettings } = useSWR<SettingsResponse>(
-    '/api/settings',
+    isAuthenticated ? '/api/settings' : null,
     fetcher,
     { revalidateOnFocus: false, dedupingInterval: 30_000 }
   );
@@ -94,11 +96,6 @@ export default function SettingsPage() {
     subscribeStorage,
     () => (mounted ? readLocalPref('recall_default_platform', 'LEETCODE') : 'LEETCODE'),
     () => 'LEETCODE'
-  );
-  const dailyTarget = useSyncExternalStore(
-    subscribeStorage,
-    () => (mounted ? readLocalPref('recall_daily_target', '5') : '5'),
-    () => '5'
   );
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
@@ -162,13 +159,6 @@ export default function SettingsPage() {
     setDropdownOpen(false);
   };
 
-  const handleTargetChange = (val: string) => {
-    try {
-      localStorage.setItem('recall_daily_target', val);
-      window.dispatchEvent(new Event('recall:pref-change'));
-    } catch {}
-  };
-
   const handleToggleHold = async () => {
     try {
       if (activeHold) {
@@ -209,7 +199,14 @@ export default function SettingsPage() {
         )}
       </div>
 
-      <div data-settings-cards className="settings-sections">
+      {isGuest ? (
+        <GuestLoginGate
+          title="Sign in to manage account settings"
+          description="Update your display name, pause upcoming revisions, and import or export your problem history."
+          callbackUrl="/settings"
+        />
+      ) : (
+        <div data-settings-cards className="settings-sections">
         {/* Account */}
         <section>
           <h2 className="settings-section-label">Account</h2>
@@ -307,28 +304,6 @@ export default function SettingsPage() {
                       })}
                     </div>
                   )}
-                </div>
-              </div>
-            </div>
-
-            <div className="settings-row">
-              <div className="settings-row-info">
-                <div className="settings-row-title">Daily goal</div>
-                <div className="settings-row-desc">Target count for Daily Revision and imports.</div>
-              </div>
-              <div className="settings-row-control">
-                <div data-daily-target-grid className="settings-seg-group">
-                  {DAILY_TARGETS.map((val) => (
-                    <button
-                      key={val}
-                      type="button"
-                      data-active={dailyTarget === val ? 'true' : 'false'}
-                      onClick={() => handleTargetChange(val)}
-                      className="settings-seg-btn settings-seg-btn--mono"
-                    >
-                      {val}
-                    </button>
-                  ))}
                 </div>
               </div>
             </div>
@@ -484,7 +459,8 @@ export default function SettingsPage() {
           <LogOut size={13} strokeWidth={1.7} />
           <span>Sign out</span>
         </button>
-      </div>
+        </div>
+      )}
 
       {showImportModal && (
         <ImportModal

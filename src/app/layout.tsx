@@ -55,11 +55,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
+    default: 'Recall | Turn Solved Problems Into Lasting Intuition',
     template: '%s | Recall',
   },
   description:
-    'Master coding interviews with 15 curated DSA sheets (Striver A2Z, NeetCode 150, Grind 169, Blind 75, LeetCode Top 150, Love Babbar 450) paired with adaptive 3, 7, 14, 30-day spaced repetition.',
+    'Never forget what you solved. Recall pairs cognitive spaced repetition (3, 7, 14, 30-day intervals) with LeetCode, Codeforces, HackerRank, GFG, CodeChef, and 15 curated DSA sheets for coding interviews.',
   applicationName: 'Recall',
   keywords: [
     // Core Brand & Intent
@@ -203,9 +203,9 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'Recall',
-    title: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
+    title: 'Recall | Turn Solved Problems Into Lasting Intuition',
     description:
-      'Practice 15 famous DSA sheets with YouTube walkthroughs, cross-sheet progress sync, bookmarks, and adaptive spaced repetition (3, 7, 14, 30-day intervals).',
+      'Never forget what you solved. Automated spaced repetition (+3, +7, +14, +30 days) for LeetCode, Codeforces, GFG, and 15 curated DSA sheets.',
     images: [
       {
         url: `${siteUrl}/og-image.png`,
@@ -218,9 +218,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Recall | 15 DSA Sheets & Spaced Repetition Tracker',
+    title: 'Recall | Turn Solved Problems Into Lasting Intuition',
     description:
-      'All 15 famous DSA sheets synced in one place with YouTube walkthroughs and adaptive 3, 7, 14, 30-day spaced repetition.',
+      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, and 15 curated DSA sheets.',
     creator: '@vinitpatil193',
     site: '@vinitpatil193',
     images: [`${siteUrl}/og-image.png`],

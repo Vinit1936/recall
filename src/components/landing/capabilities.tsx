@@ -6,27 +6,27 @@ import { motion, useInView } from 'motion/react';
 const CARDS = [
   {
     num: '01',
-    category: 'Roadmaps',
-    title: '15 Curated DSA Sheets',
-    desc: "Striver's A2Z (2026 & Old), NeetCode 150 & 250, Grind 75 & 169, Blind 75, LeetCode Top 150, and Love Babbar 450. Shared problems sync checkmarks, bookmarks, and notes automatically.",
+    category: 'Spaced Repetition',
+    title: 'Adaptive Intervals',
+    desc: 'Automated 3 → 7 → 14 → 30 day revision queue that adapts dynamically based on your confidence rating. Clean advances the interval, Struggled resets it, and Shaky repeats.',
   },
   {
     num: '02',
-    category: 'Spaced Repetition',
-    title: 'Adaptive Intervals',
-    desc: 'Automated 3 → 7 → 14 → 30 day revision queue calibrated by your recall confidence. Clean advances the step, Struggled resets it, and Shaky repeats.',
+    category: 'Automation',
+    title: 'Multi-Platform Sync',
+    desc: 'Instant title, difficulty, and topic extraction for LeetCode (3,400+ problems indexed), Codeforces, HackerRank, GFG, and CodeChef. Type the ID, and everything fills in.',
   },
   {
     num: '03',
-    category: 'Automation',
-    title: 'Multi-Platform Autofill',
-    desc: 'Instant title, difficulty, and topic extraction for 3,400+ indexed LeetCode problems, Codeforces, HackerRank, GeeksForGeeks, and CodeChef—plus verified YouTube walkthroughs.',
+    category: 'Flexibility',
+    title: 'Custom Columns',
+    desc: 'Add custom columns to your tracker (Approach Summary, Time Complexity, Companies Asked, Pattern) or anything you need. Stored per-problem, visible everywhere.',
   },
   {
     num: '04',
     category: 'Ownership',
-    title: 'Guest Start & Portability',
-    desc: 'Open any DSA sheet without creating an account, customize tracker columns for patterns or company tags, and export your full revision history anytime.',
+    title: 'Your Data',
+    desc: 'Every problem you track is yours. No algorithmic feed, no gamification dark patterns, no daily streak pressure. Just your problems, your schedule, your pace.',
   },
 ];
 

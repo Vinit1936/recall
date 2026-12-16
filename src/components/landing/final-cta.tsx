@@ -163,17 +163,7 @@ export function FinalCTA() {
             marginTop: '20px',
           }}
         >
-          <Link
-            href="/sheets"
-            style={{
-              color: 'var(--text-secondary)',
-              textDecoration: 'underline',
-              textUnderlineOffset: '3px',
-            }}
-          >
-            Explore 15 DSA sheets
-          </Link>
-          <span style={{ color: 'var(--text-tertiary)' }}> · Already have an account? </span>
+          <span style={{ color: 'var(--text-tertiary)' }}>Already have an account? </span>
           <Link
             href="/auth/login"
             style={{
