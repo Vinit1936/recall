@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'Privacy Policy | How We Protect Your Data',
   description:
     'Read the Recall Privacy Policy. Learn how we handle your problem tracking data, authentication, platform handles, and guarantee your data privacy.',
+  alternates: {
+    canonical: '/privacy',
+  },
   keywords: ['Recall privacy policy', 'data security', 'spaced repetition privacy', 'LeetCode tracker privacy'],
 };
 

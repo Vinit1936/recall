@@ -1,7 +1,6 @@
 import { Sidebar } from '@/components/sidebar';
 import { Providers } from '@/components/providers';
 import { MobileNav } from '@/components/app/mobile-nav';
-import { Navbar } from '@/components/landing/navbar';
 import '@/app/mobile.css';
 
 type SheetsShellProps = {
@@ -10,47 +9,30 @@ type SheetsShellProps = {
 };
 
 /**
- * Dual-surface shell for /sheets and /sheets/[slug]:
- * - Authenticated users get Recall's full App Shell (Sidebar + MobileNav).
- * - Public visitors get Recall's clean public Navbar without auth walls.
+ * Shared App Shell for /sheets and /sheets/[slug] so both signed-in users
+ * and guests share consistent Sidebar + MobileNav navigation across the app.
  */
-export function SheetsShell({ authenticated, children }: SheetsShellProps) {
-  if (authenticated) {
-    return (
-      <Providers>
-        <div style={{ display: 'flex', minHeight: '100vh' }}>
-          <Sidebar />
-          <main
-            data-main-content
-            style={{
-              marginLeft: 'var(--sidebar-width, 240px)',
-              flex: 1,
-              minWidth: 0,
-              minHeight: '100vh',
-              background: 'var(--background)',
-              color: 'var(--foreground)',
-              padding: '32px 40px',
-            }}
-          >
-            {children}
-          </main>
-          <MobileNav />
-        </div>
-      </Providers>
-    );
-  }
-
+export function SheetsShell({ children }: SheetsShellProps) {
   return (
     <Providers>
-      <div
-        style={{
-          minHeight: '100vh',
-          background: 'var(--background)',
-          color: 'var(--foreground)',
-        }}
-      >
-        <Navbar />
-        <main className="px-4 pb-16 pt-20 sm:px-8">{children}</main>
+      <div style={{ display: 'flex', minHeight: '100vh' }}>
+        <Sidebar />
+        <main
+          data-main-content
+          style={{
+            marginLeft: 'var(--sidebar-width, 240px)',
+            flex: 1,
+            minWidth: 0,
+            minHeight: '100vh',
+            background: 'var(--background)',
+            color: 'var(--foreground)',
+            padding: '32px 40px',
+            overflowY: 'auto',
+          }}
+        >
+          {children}
+        </main>
+        <MobileNav />
       </div>
     </Providers>
   );

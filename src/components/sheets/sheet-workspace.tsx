@@ -17,7 +17,6 @@ import {
   ExternalLink,
   Pin,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
@@ -432,15 +431,36 @@ export function SheetWorkspace({
     globalMutate((k: unknown) => typeof k === 'string' && k.startsWith('/api/problems/due'));
   }, [globalMutate]);
 
+  // Prompt guest users to sign in so progress persists across devices
+  const promptGuestLogin = useCallback(
+    (title: string, description: string) => {
+      toast.info(title, {
+        id: 'sheet-guest-login',
+        description,
+        action: {
+          label: 'Sign in →',
+          onClick: () => {
+            window.location.href = `/auth/login?callbackUrl=${encodeURIComponent(`/sheets/${sheet.slug}`)}`;
+          },
+        },
+      });
+    },
+    [sheet.slug]
+  );
+
   // Actions: Toggle checkbox
   const handleToggleDone = useCallback(
     async (item: NormalizedSheetItem, nextChecked: boolean) => {
-      if (!authenticated) {
+        if (!authenticated) {
         const next = new Set(guestKeys);
         if (nextChecked) next.add(item.canonicalKey);
         else next.delete(item.canonicalKey);
         writeGuestCompletedKeys(next);
         setGuestOverride(next);
+        promptGuestLogin(
+          nextChecked ? 'Checked locally — login to save' : 'Login to save progress',
+          'Keep your checkmarks synced across all sheets and Daily Revision.'
+        );
         return;
       }
 
@@ -518,7 +538,7 @@ export function SheetWorkspace({
         mutate();
       }
     },
-    [authenticated, autoTrackChecked, effectiveUserStateByKey, guestKeys, mutate, revalidateRecallCaches, sheet.slug]
+    [authenticated, autoTrackChecked, effectiveUserStateByKey, guestKeys, mutate, promptGuestLogin, revalidateRecallCaches, sheet.slug]
   );
 
   // Actions: Toggle bookmark (works for both signed-in and guest users)
@@ -530,6 +550,12 @@ export function SheetWorkspace({
         else next.delete(item.canonicalKey);
         writeGuestBookmarkedKeys(next);
         setGuestBookmarkOverride(next);
+        if (nextBookmarked) {
+          promptGuestLogin(
+            'Bookmarked locally — sign in to save',
+            'Keep your bookmarks synced across devices.'
+          );
+        }
         return;
       }
 
@@ -597,14 +623,17 @@ export function SheetWorkspace({
         mutate();
       }
     },
-    [authenticated, guestBookmarkKeys, mutate, sheet.slug]
+    [authenticated, guestBookmarkKeys, mutate, promptGuestLogin, sheet.slug]
   );
 
   // Actions: Track 1 problem directly into user's Recall list
   const handleTrackItem = useCallback(
     async (item: NormalizedSheetItem) => {
       if (!authenticated) {
-        toast.info('Sign in to add problems to your list.');
+        promptGuestLogin(
+          'Sign in to add to your list',
+          'Track problems in Recall and schedule 3, 7, 14, 30-day reviews.'
+        );
         return;
       }
 
@@ -646,7 +675,7 @@ export function SheetWorkspace({
         toast.error('Failed to add problem to Recall');
       }
     },
-    [authenticated, mutate, revalidateRecallCaches, sheet.slug]
+    [authenticated, mutate, promptGuestLogin, revalidateRecallCaches, sheet.slug]
   );
 
   // Actions: Inline confidence quick-revise
@@ -692,7 +721,10 @@ export function SheetWorkspace({
   // Actions: Pin/Unpin sheet
   const handleTogglePin = async () => {
     if (!authenticated) {
-      toast.info('Sign in to pin sheets to your workspace.');
+      promptGuestLogin(
+        'Sign in to pin sheets',
+        'Save pinned sheets across your workspace.'
+      );
       return;
     }
     const nextPinned = !isPinned;
@@ -894,13 +926,10 @@ export function SheetWorkspace({
 
       {/* Guest Callout Banner */}
       {!authenticated && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--table-border)] bg-[var(--daily-header-bg)] px-4 py-3">
-          <div className="flex items-center gap-2.5 text-xs text-[var(--text-dim)]">
-            <Sparkles size={14} className="shrink-0 text-[#F7981E]" />
-            <span>
-              Checkmarks are saved locally in your browser. Sign in to sync across all sheets and schedule spaced-repetition reviews.
-            </span>
-          </div>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--table-border)] bg-[var(--daily-header-bg)] px-4 py-2.5">
+          <span className="text-xs text-[var(--text-dim)]">
+            Checkmarks save locally in this browser. Login to save across devices and unlock Daily Revision.
+          </span>
           <div className="flex flex-wrap items-center gap-2">
             <RecallGuidePopover
               triggerLabel="What is Recall?"
@@ -908,9 +937,9 @@ export function SheetWorkspace({
             />
             <Link
               href={`/auth/login?callbackUrl=${encodeURIComponent(`/sheets/${sheet.slug}`)}`}
-              className="inline-flex h-7 shrink-0 items-center rounded-md bg-[var(--new-problem-btn-bg)] px-3 text-xs font-medium text-[var(--new-problem-btn-color)] transition-opacity hover:opacity-90"
+              className="inline-flex h-7 shrink-0 items-center rounded-md bg-[var(--new-problem-btn-bg)] px-3 text-xs font-semibold text-[var(--new-problem-btn-color)] transition-opacity hover:opacity-90"
             >
-              Save progress & schedule
+              Login to save →
             </Link>
           </div>
         </div>

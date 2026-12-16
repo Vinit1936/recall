@@ -79,6 +79,7 @@ export function Footer() {
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {[
                 { label: 'Home', href: '/' },
+                { label: 'DSA Sheets', href: '/sheets' },
                 { label: 'Features', href: '/#capabilities' },
                 { label: 'About Us', href: '/about' },
                 { label: 'Contact Us', href: '/contact' },

@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useSyncExternalStore } from 'react';
 import useSWR, { useSWRConfig } from 'swr';
+import { useSession } from 'next-auth/react';
 import { fetcher } from '@/lib/fetcher';
 
 export type ActiveHold = {
@@ -18,6 +19,8 @@ type HoldResponse = {
 const emptySubscribe = () => () => {};
 
 export function useRevisionHold() {
+  const { data: session } = useSession();
+  const isAuthenticated = Boolean(session?.user);
   const { mutate: globalMutate } = useSWRConfig();
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -27,7 +30,7 @@ export function useRevisionHold() {
   const [mutating, setMutating] = useState(false);
 
   const tzOffset = mounted ? new Date().getTimezoneOffset() : 0;
-  const key = mounted ? `/api/revisions/hold?tzOffset=${tzOffset}` : null;
+  const key = mounted && isAuthenticated ? `/api/revisions/hold?tzOffset=${tzOffset}` : null;
 
   const { data, isLoading, mutate } = useSWR<HoldResponse>(key, fetcher);
 

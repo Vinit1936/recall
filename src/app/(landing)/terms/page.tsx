@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'Terms and Conditions | User Agreement',
   description:
     'Review the Terms and Conditions of Recall. Read our user agreement, acceptable use guidelines, and platform service terms.',
+  alternates: {
+    canonical: '/terms',
+  },
   keywords: ['Recall terms of service', 'Recall terms and conditions', 'user agreement'],
 };
 

@@ -3,7 +3,10 @@
 import useSWR, { useSWRConfig } from 'swr';
 import Link from 'next/link';
 import { useState, useCallback, useRef, useEffect } from 'react';
+import { useSession } from 'next-auth/react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { GuestLoginBar } from '@/components/app/guest-login-bar';
+import { getGuestPreviewProblems } from '@/lib/guest-preview';
 import { TabBar, type TabKey } from './tab-bar';
 import { Toolbar, type SortOrder } from './toolbar';
 import { ProblemRow } from './row';
@@ -347,10 +350,14 @@ const DUE_BANNER_DISMISS_STORAGE_KEY = 'recall_due_banner_dismissed_until';
 const DUE_BANNER_DISMISS_MS = 24 * 60 * 60 * 1000;
 
 export function ProblemsTable() {
-  const { data: allProblems, isLoading, mutate } = useSWR<any[]>('/api/problems', fetcher);
+  const { data: session, status: sessionStatus } = useSession();
+  const isAuthenticated = Boolean(session?.user);
+  const isGuest = sessionStatus === 'unauthenticated' || (sessionStatus !== 'loading' && !session?.user);
+
+  const { data: allProblems, isLoading, mutate } = useSWR<any[]>(isAuthenticated ? '/api/problems' : null, fetcher);
   const { mutate: globalMutate } = useSWRConfig();
   const [showImportModal, setShowImportModal] = useState(false);
-  const { data: rawColumns, mutate: mutateColumns } = useSWR('/api/columns', fetcher);
+  const { data: rawColumns, mutate: mutateColumns } = useSWR(isAuthenticated ? '/api/columns' : null, fetcher);
   const rawColumnsList: any[] = Array.isArray(rawColumns) ? rawColumns : [];
 
   const [mounted, setMounted] = useState(false);
@@ -377,10 +384,36 @@ export function ProblemsTable() {
   const { activeHold, isOnHold, pausedDays, mutating: holdMutating, resumeHold } = useRevisionHold();
 
   const openNewRow = useCallback(() => {
+    if (isGuest) {
+      toast.info('Login to continue', {
+        id: 'dashboard-guest-login',
+        description: 'Sign in to add problems and schedule revisions.',
+        action: {
+          label: 'Login →',
+          onClick: () => {
+            window.location.href = '/auth/login?callbackUrl=%2Fdashboard';
+          },
+        },
+      });
+      return;
+    }
     if (tableContainerRef.current && tableContainerRef.current.scrollLeft > 0) {
       tableContainerRef.current.scrollLeft = 0;
     }
     setShowNewRow(true);
+  }, [isGuest]);
+
+  const promptDashboardLogin = useCallback(() => {
+    toast.info('Login to continue', {
+      id: 'dashboard-guest-login',
+      description: 'Sign in to edit problems, save notes, and track revisions.',
+      action: {
+        label: 'Login →',
+        onClick: () => {
+          window.location.href = '/auth/login?callbackUrl=%2Fdashboard';
+        },
+      },
+    });
   }, []);
 
   // Set mounted on client to prevent SSR hydration mismatch with SWR client cache
@@ -435,7 +468,7 @@ export function ProblemsTable() {
     } catch {}
   };
 
-  const showSkeleton = !mounted || (isLoading && !allProblems);
+  const showSkeleton = isGuest ? !mounted : !mounted || (isLoading && !allProblems);
 
   // Restore user sort preferences and active tab from URL on mount
   useEffect(() => {
@@ -474,8 +507,13 @@ export function ProblemsTable() {
     saveSortPreference(sort, nextOrder);
   };
 
+  const guestPreviewList = isGuest && mounted
+    ? getGuestPreviewProblems(new Date().setHours(0, 0, 0, 0))
+    : [];
+  const effectiveProblems = isGuest ? guestPreviewList : (Array.isArray(allProblems) ? allProblems : []);
+
   // Filter + sort
-  const filtered = (Array.isArray(allProblems) ? allProblems : []).filter((p) => {
+  const filtered = effectiveProblems.filter((p) => {
     const q = search.toLowerCase();
     if (q && !p.title.toLowerCase().includes(q) && !String(p.problemNumber).includes(q)) return false;
     if (difficultyFilter.length && !difficultyFilter.includes(p.difficulty)) return false;
@@ -800,7 +838,7 @@ export function ProblemsTable() {
           </th>
         ))}
         <th data-col="custom" data-cell="custom" style={{ width: 100, padding: '0 8px' }}>
-          <AddColumnPopover onSave={handleAddColumn} columns={columns} />
+          <AddColumnPopover onSave={isGuest ? async () => { promptDashboardLogin(); } : handleAddColumn} columns={columns} />
         </th>
       </tr>
     </thead>
@@ -889,14 +927,14 @@ export function ProblemsTable() {
         isOnHold={isOnHold}
         pausedDays={pausedDays}
         topicWidth={topicColWidth}
-        onToggleSelect={handleToggleSelect}
-        onStarToggle={handleStarToggle}
-        onDifficultySave={handleDifficultySave}
-        onTopicSave={handleTopicSave}
-        onNotesSave={handleNotesSave}
-        onCustomFieldSave={handleCustomFieldSave}
-        onQuickRevise={handleQuickRevise}
-        onReviseAgain={handleReviseAgain}
+        onToggleSelect={isGuest ? promptDashboardLogin : handleToggleSelect}
+        onStarToggle={isGuest ? promptDashboardLogin : handleStarToggle}
+        onDifficultySave={isGuest ? async () => { promptDashboardLogin(); } : handleDifficultySave}
+        onTopicSave={isGuest ? async () => { promptDashboardLogin(); } : handleTopicSave}
+        onNotesSave={isGuest ? async () => { promptDashboardLogin(); } : handleNotesSave}
+        onCustomFieldSave={isGuest ? async () => { promptDashboardLogin(); } : handleCustomFieldSave}
+        onQuickRevise={isGuest ? async () => { promptDashboardLogin(); } : handleQuickRevise}
+        onReviseAgain={isGuest ? async () => { promptDashboardLogin(); } : handleReviseAgain}
       />
     ));
 
@@ -1128,17 +1166,34 @@ export function ProblemsTable() {
 
       {/* Page header */}
       <div data-page-header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-        <div data-breadcrumb style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 14 }}>
+        <div data-breadcrumb style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 14, display: 'flex', alignItems: 'center' }}>
           <span style={{ color: 'var(--text-subtle)' }}>recall</span>
           <span style={{ color: 'var(--text-faint)', margin: '0 8px' }}>/</span>
           <span style={{ color: 'var(--foreground)', fontWeight: 500 }}>All Problems</span>
+          {isGuest && (
+            <span
+              style={{
+                marginLeft: 10,
+                fontSize: 10.5,
+                fontWeight: 600,
+                color: '#F7981E',
+                background: 'rgba(247, 152, 30, 0.1)',
+                border: '1px solid rgba(247, 152, 30, 0.25)',
+                borderRadius: 4,
+                padding: '1px 6px',
+                letterSpacing: '0.02em',
+              }}
+            >
+              Sample Data
+            </span>
+          )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             data-import-button
             className="tactile-btn"
-            onClick={() => setShowImportModal(true)}
+            onClick={() => (isGuest ? promptDashboardLogin() : setShowImportModal(true))}
             title="Import problems from CSV / Excel"
             style={{
               background: 'var(--icon-btn-bg)',
@@ -1175,7 +1230,7 @@ export function ProblemsTable() {
           <button
             data-download-button
             className="tactile-btn"
-            onClick={handleExportCSV}
+            onClick={() => (isGuest ? promptDashboardLogin() : handleExportCSV())}
             title="Export problems to CSV"
             style={{
               background: 'var(--icon-btn-bg)',
@@ -1243,6 +1298,15 @@ export function ProblemsTable() {
         </div>
       </div>
 
+      {/* Guest Login Bar */}
+      {isGuest && (
+        <GuestLoginBar
+          title="Showing demo problems"
+          message="These sample rows aren't saved. Sign in to track your own problems."
+          callbackUrl="/dashboard"
+        />
+      )}
+
       {/* Tab bar */}
       <TabBar activeTab={activeTab} onChange={setActiveTab} />
 
@@ -1259,7 +1323,7 @@ export function ProblemsTable() {
       </div>
 
       {/* Day-1 Onboarding Banner (shown until dismissed or >= 3 problems added) */}
-      {mounted && !showSkeleton && !onboardingDismissed && (Array.isArray(allProblems) ? allProblems.length : 0) < 3 && (
+      {mounted && !isGuest && !showSkeleton && !onboardingDismissed && (Array.isArray(allProblems) ? allProblems.length : 0) < 3 && (
         <div
           data-onboarding-banner
           style={{

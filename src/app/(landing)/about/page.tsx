@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   title: 'About Us | The Science of Retaining Every Algorithm',
   description:
     'Discover how Recall solves the algorithmic forgetting curve with intelligent spaced repetition for LeetCode and DSA problems.',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    title: 'About Recall | The Science of Retaining Every Algorithm',
+    description:
+      'Discover how Recall solves the algorithmic forgetting curve with spaced repetition for LeetCode and 15 curated DSA sheets.',
+    url: '/about',
+  },
   keywords: [
     'About Recall',
     'LeetCode spaced repetition',

@@ -14,12 +14,18 @@ export const metadata: Metadata = {
     absolute: 'Recall | Turn Solved Problems Into Lasting Intuition',
   },
   description:
-    'Automated spaced repetition queue for LeetCode, Codeforces, and DSA. Revisit questions right before you forget them, so you remember patterns in your interviews.',
+    'Automated spaced repetition queue for LeetCode, Codeforces, and 15 curated DSA sheets (Striver A2Z, NeetCode 150, Grind 169, Blind 75). Revisit questions right before you forget them.',
+  alternates: {
+    canonical: '/',
+  },
   keywords: [
+    'DSA sheets',
     'DSA revision',
     'spaced repetition',
     'LeetCode tracker',
     'LeetCode spaced repetition',
+    'LeetCode Top 150',
+    'LeetCode 75',
     'Codeforces tracker',
     'GeeksforGeeks tracker',
     'HackerRank tracker',
@@ -32,7 +38,11 @@ export const metadata: Metadata = {
     'NeetCode 250',
     'Striver SDE sheet',
     'Striver A2Z DSA',
+    'Striver 180',
     'Grind 75',
+    'Grind 169',
+    'Love Babbar 450',
+    'Sean Prashad Patterns',
     'active recall coding',
     'Ebbinghaus forgetting curve',
     'dynamic programming practice',
@@ -44,7 +54,7 @@ export const metadata: Metadata = {
     siteName: 'Recall',
     title: 'Recall | Turn Solved Problems Into Lasting Intuition',
     description:
-      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, HackerRank, and CodeChef.',
+      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, HackerRank, CodeChef, and 15 curated DSA sheets.',
     images: [
       {
         url: 'https://recallx.tech/og-image.png',
@@ -59,7 +69,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Recall | Turn Solved Problems Into Lasting Intuition',
     description:
-      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, HackerRank, and CodeChef.',
+      'Automated spaced repetition queue for LeetCode, Codeforces, and 15 curated DSA sheets.',
     images: ['https://recallx.tech/og-image.png'],
     creator: '@vinitpatil193',
     site: '@vinitpatil193',

@@ -130,7 +130,7 @@ export function Hero({ TableDemo }: HeroProps) {
           >
             <Link
               data-hero-cta-btn
-              href="/auth/login"
+              href="/dashboard"
               style={{
                 background: 'var(--text-primary)',
                 color: 'var(--bg)',
@@ -156,7 +156,7 @@ export function Hero({ TableDemo }: HeroProps) {
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
-              Start tracking free →
+              Open dashboard →
             </Link>
 
             <a
@@ -249,7 +249,7 @@ export function Hero({ TableDemo }: HeroProps) {
                 flexShrink: 0,
               }}
             >
-              <Chrome url="recallx.tech" height={530}>
+              <Chrome url="recallx.tech" height={580}>
                 <TableDemo />
               </Chrome>
             </motion.div>

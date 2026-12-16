@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     template: '%s | Recall',
   },
   description:
-    'Never forget what you solved. Recall uses cognitive spaced repetition (3, 7, 14, 30-day intervals) to help developers retain LeetCode, Codeforces, HackerRank, GeeksForGeeks, and CodeChef solutions for FAANG coding interviews.',
+    'Never forget what you solved. Recall pairs cognitive spaced repetition (3, 7, 14, 30-day intervals) with LeetCode, Codeforces, HackerRank, GFG, CodeChef, and 15 curated DSA sheets for coding interviews.',
   applicationName: 'Recall',
   keywords: [
     // Core Brand & Intent
@@ -82,18 +82,26 @@ export const metadata: Metadata = {
     'Leitner Box System Coding',
     
     // Curated Sheets & Roadmaps
+    'DSA Sheets',
+    'Curated DSA Sheets Tracker',
+    'Striver A2Z DSA Sheet Tracker',
+    'Striver A2Z 2026 Sheet',
+    'Striver 180 Pattern Sheet',
+    'Striver SDE Sheet Tracker',
+    'Striver 75 Sheet',
+    'Striver 150 Sheet',
     'Blind 75 Revision Tracker',
     'Blind 75 Spaced Repetition',
     'NeetCode 150 Tracker',
     'NeetCode 250 Revision',
-    'Striver SDE Sheet Tracker',
-    'Striver A2Z DSA Sheet Revision',
     'Grind 75 Tracker',
     'Grind 169 Revision Schedule',
+    'LeetCode Top Interview 150',
+    'LeetCode 75 Study Plan',
     'Sean Prashad LeetCode Patterns',
     'Love Babbar 450 DSA Sheet',
-    'Fraz SDE Sheet Revision',
     'Tech Interview Handbook Tracker',
+    'Cross-Sheet DSA Progress Sync',
     'Curated LeetCode Problem Lists',
 
     // Competitive Programming & Platforms
@@ -197,7 +205,7 @@ export const metadata: Metadata = {
     siteName: 'Recall',
     title: 'Recall | Turn Solved Problems Into Lasting Intuition',
     description:
-      'Never forget what you solved. Automated spaced repetition queue (+3, +7, +14, +30 days) for LeetCode, Codeforces, HackerRank, GFG, and CodeChef.',
+      'Never forget what you solved. Automated spaced repetition (+3, +7, +14, +30 days) for LeetCode, Codeforces, GFG, and 15 curated DSA sheets.',
     images: [
       {
         url: `${siteUrl}/og-image.png`,
@@ -212,7 +220,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Recall | Turn Solved Problems Into Lasting Intuition',
     description:
-      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, HackerRank, and CodeChef.',
+      'Automated spaced repetition queue for LeetCode, Codeforces, GFG, and 15 curated DSA sheets.',
     creator: '@vinitpatil193',
     site: '@vinitpatil193',
     images: [`${siteUrl}/og-image.png`],
@@ -278,14 +286,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           reviewCount: '1240',
         },
         featureList: [
+          '15 curated DSA sheets (Striver A2Z, NeetCode 150 & 250, Grind 75 & 169, Blind 75, LeetCode Top 150 & 75, Love Babbar 450, Sean Prashad Patterns)',
+          'Cross-sheet completion, bookmarks, notes, and Recall progress sync',
+          'Verified YouTube video walkthroughs and editorial links per problem',
           'Automatic spaced repetition interval scheduling (+3, +7, +14, +30 days)',
-          'Automated metadata autofill for 2,800+ LeetCode problems',
-          'Multi-platform support for Codeforces, GeeksForGeeks, HackerRank, and CodeChef',
-          'Daily revision queue and streak analytics',
-          'Full privacy, 100% free and open-source',
+          'Automated metadata autofill for 3,400+ LeetCode problems, Codeforces, GFG, HackerRank, and CodeChef',
+          'Daily revision queue, optional guest mode, and 100% free open-source access',
         ],
         description:
-          'Spaced repetition tracker for LeetCode, Codeforces, HackerRank, GFG, and CodeChef DSA problems.',
+          'Curated DSA sheets hub and spaced repetition tracker for LeetCode, Codeforces, HackerRank, GFG, CodeChef, and takeUforward.',
         author: {
           '@type': 'Person',
           name: 'Vinit Patil',
@@ -314,31 +323,47 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             name: 'How does Recall calculate when a problem is due for revision?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Recall uses an adaptive spaced repetition algorithm inspired by the Ebbinghaus Forgetting Curve, scheduling reviews at 3, 7, 14, and 30 day intervals based on your recall confidence (Clean, Shaky, Struggled).',
+              text: 'Recall uses a spaced repetition ladder with increasing intervals: 3, 7, 14, and 30 days. Clean advances to the next step, Struggled resets to day 3, and Shaky repeats the current step.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Which coding platforms are supported for automatic problem syncing?',
+            name: 'Which curated DSA sheets are included in Recall?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Recall supports automated metadata and problem extraction for LeetCode, Codeforces, GeeksForGeeks, HackerRank, and CodeChef.',
+              text: "Recall includes 15 curated DSA sheets with cross-sheet progress sync: Striver's A2Z (2026 & Old), Striver 180, Striver SDE (Old), Striver 150, Striver 75, Blind 75, NeetCode 150, NeetCode 250, Grind 75, Grind 169, LeetCode Top 150, LeetCode 75, Sean Prashad Patterns, and Love Babbar 450.",
             },
           },
           {
             '@type': 'Question',
-            name: 'Is Recall free to use?',
+            name: 'Which coding platforms does Recall support?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes, Recall is 100% free and open-source for developers preparing for software engineering technical interviews.',
+              text: 'Recall supports LeetCode (3,400+ problems indexed for instant auto-fill), Codeforces, GeeksForGeeks, HackerRank, and CodeChef.',
             },
           },
           {
             '@type': 'Question',
-            name: 'How is Recall different from Notion or Excel spreadsheets for LeetCode revision?',
+            name: 'What is spaced repetition and why does it work for DSA?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Spreadsheets require manual tracking and date math. Recall automatically queues due problems each morning, recalibrates future intervals when you struggle, and tracks your daily streak effortlessly.',
+              text: 'Based on the Ebbinghaus forgetting curve, memory decays rapidly after solving a problem once. Reviewing at 3, 7, 14, and 30 days turns short-term memorization into durable interview pattern recall.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How is this different from just using a Notion database or spreadsheet?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Notion templates and spreadsheets require manual date math and separate tracking per sheet. Recall deduplicates shared problems across sheets, opens walkthrough videos in-app, and builds your daily revision queue automatically.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Is Recall free, and can I use it without creating an account?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes—Recall is 100% free with no credit card required. You can browse and check off all 15 DSA sheets without signing in, preview Dashboard and Daily Revision, and create a free account anytime to sync to the cloud.',
             },
           },
         ],

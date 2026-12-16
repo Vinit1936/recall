@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
-import { Play } from 'lucide-react';
 import { GitHubStarButton } from './github-star-button';
 import { ThemeToggle } from '@/components/theme-toggle';
 

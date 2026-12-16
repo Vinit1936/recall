@@ -12,6 +12,7 @@ import {
   HelpCircle,
   PanelLeftClose,
   PanelLeftOpen,
+  LogIn,
   LogOut,
 } from 'lucide-react';
 import { SheetRoadmapIcon } from '@/components/ui/sheet-roadmap-icon';
@@ -325,7 +326,7 @@ export function SidebarView({
               tabIndex={collapsed ? -1 : undefined}
             />
 
-            {userLabel && (
+            {userLabel ? (
               <div className="sidebar-footer-user" style={{ marginBottom: 10 }}>
                 <div
                   style={{
@@ -347,6 +348,29 @@ export function SidebarView({
                 >
                   Sign out
                 </button>
+              </div>
+            ) : (
+              <div className="sidebar-footer-user" style={{ marginBottom: 10 }}>
+                <Link
+                  href={`/auth/login?callbackUrl=${encodeURIComponent(pathname || '/dashboard')}`}
+                  tabIndex={collapsed ? -1 : undefined}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    textDecoration: 'none',
+                    width: '100%',
+                    height: 32,
+                    borderRadius: 7,
+                    background: 'var(--new-problem-btn-bg)',
+                    color: 'var(--new-problem-btn-color)',
+                    fontSize: 12.5,
+                    fontWeight: 600,
+                    transition: 'opacity 0.15s ease',
+                  }}
+                >
+                  Login to continue →
+                </Link>
               </div>
             )}
           </div>
@@ -390,7 +414,7 @@ export function SidebarView({
               </TooltipContent>
             </Tooltip>
 
-            {userLabel && (
+            {userLabel ? (
               <Tooltip disabled={!collapsed}>
                 <TooltipTrigger
                   delay={100}
@@ -411,6 +435,28 @@ export function SidebarView({
                 />
                 <TooltipContent side="right" sideOffset={16} className="sidebar-tooltip-popup">
                   Sign out
+                </TooltipContent>
+              </Tooltip>
+            ) : (
+              <Tooltip disabled={!collapsed}>
+                <TooltipTrigger
+                  delay={100}
+                  render={
+                    <Link
+                      href={`/auth/login?callbackUrl=${encodeURIComponent(pathname || '/dashboard')}`}
+                      data-sidebar-signin-collapsed
+                      tabIndex={!collapsed ? -1 : undefined}
+                      aria-label="Sign in"
+                      className="sidebar-nav-item"
+                    >
+                      <span className="sidebar-nav-icon">
+                        <LogIn size={16} />
+                      </span>
+                    </Link>
+                  }
+                />
+                <TooltipContent side="right" sideOffset={16} className="sidebar-tooltip-popup">
+                  Sign in
                 </TooltipContent>
               </Tooltip>
             )}

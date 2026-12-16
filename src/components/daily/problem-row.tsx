@@ -15,6 +15,7 @@ type ProblemRowProps = {
   topicWidth?: number;
   onRevised: (problem: any, conf: Confidence) => void;
   onToast: (msg: string) => void;
+  onRequireAuth?: () => void;
 };
 
 
@@ -59,7 +60,7 @@ const CONF_BUTTONS: Record<
   },
 };
 
-export function ProblemRevisionRow({ problem, topicWidth = 175, onRevised, onToast }: ProblemRowProps) {
+export function ProblemRevisionRow({ problem, topicWidth = 175, onRevised, onToast, onRequireAuth }: ProblemRowProps) {
   const [done, setDone] = useState(false);
   const [chosenConf, setChosenConf] = useState<Confidence | null>(null);
   const [loadingConf, setLoadingConf] = useState<Confidence | null>(null);
@@ -69,6 +70,10 @@ export function ProblemRevisionRow({ problem, topicWidth = 175, onRevised, onToa
   const previews = getConfidenceIntervalPreviews(currentStep);
 
   const handleConfidence = async (conf: Confidence) => {
+    if (onRequireAuth) {
+      onRequireAuth();
+      return;
+    }
     setLoadingConf(conf);
     try {
       await reviseProblemWithToast(problem, conf, {

@@ -12,11 +12,7 @@ export default auth((req) => {
     nextUrl.pathname.startsWith('/api/github') ||
     (nextUrl.pathname.startsWith('/api/sheets/') && req.method === 'GET');
   const isApiRoute = nextUrl.pathname.startsWith('/api/');
-  const isProtectedRoute =
-    nextUrl.pathname.startsWith('/dashboard') ||
-    nextUrl.pathname.startsWith('/daily') ||
-    nextUrl.pathname.startsWith('/settings') ||
-    nextUrl.pathname.startsWith('/admin');
+  const isProtectedRoute = nextUrl.pathname.startsWith('/admin');
 
   // If user has an explicit auth error (e.g. SessionRequired), do not redirect back to dashboard
   const hasAuthError = isAuthRoute && nextUrl.searchParams.has('error');
