@@ -212,7 +212,7 @@ export function TableDemo() {
     <div
       ref={containerRef}
       style={{
-        height: '480px',
+        height: '100%',
         width: '100%',
         background: 'var(--demo-bg)',
         position: 'relative',
@@ -221,7 +221,6 @@ export function TableDemo() {
         fontSize: '13px',
         color: 'var(--demo-text)',
         userSelect: 'none',
-        minHeight: '520px',
       }}
     >
       <FakeCursor ref={cursorRef} />
