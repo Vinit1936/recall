@@ -261,9 +261,28 @@ export default function DailyRevisionPage() {
     <div style={{ maxWidth: 1150, margin: '0 auto', paddingBottom: 48 }}>
       {/* Notion-style Page Header */}
       <div data-daily-header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6, gap: 12, flexWrap: 'wrap' }}>
-        <h1 style={{ fontSize: 24, fontWeight: 600, color: 'var(--foreground)', margin: 0, letterSpacing: '-0.01em' }}>
-          Daily Revision
-        </h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h1 style={{ fontSize: 24, fontWeight: 600, color: 'var(--foreground)', margin: 0, letterSpacing: '-0.01em' }}>
+            Daily Revision
+          </h1>
+          {isGuest && (
+            <span
+              style={{
+                fontFamily: 'var(--font-geist-mono), monospace',
+                fontSize: 10.5,
+                fontWeight: 600,
+                color: '#F7981E',
+                background: 'rgba(247, 152, 30, 0.1)',
+                border: '1px solid rgba(247, 152, 30, 0.25)',
+                borderRadius: 4,
+                padding: '1px 6px',
+                letterSpacing: '0.02em',
+              }}
+            >
+              Sample Data
+            </span>
+          )}
+        </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span suppressHydrationWarning style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 13, color: 'var(--text-muted)' }}>
             {dateLabel}
@@ -316,7 +335,8 @@ export default function DailyRevisionPage() {
       {/* Guest Login Bar */}
       {isGuest && (
         <GuestLoginBar
-          message="Preview mode — login to continue your daily revision queue and build your streak."
+          title="Showing a demo queue"
+          message="Sign in to rate your own solved problems and build a real daily streak."
           callbackUrl="/daily"
         />
       )}

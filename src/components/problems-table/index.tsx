@@ -1166,10 +1166,27 @@ export function ProblemsTable() {
 
       {/* Page header */}
       <div data-page-header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-        <div data-breadcrumb style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 14 }}>
+        <div data-breadcrumb style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: 14, display: 'flex', alignItems: 'center' }}>
           <span style={{ color: 'var(--text-subtle)' }}>recall</span>
           <span style={{ color: 'var(--text-faint)', margin: '0 8px' }}>/</span>
           <span style={{ color: 'var(--foreground)', fontWeight: 500 }}>All Problems</span>
+          {isGuest && (
+            <span
+              style={{
+                marginLeft: 10,
+                fontSize: 10.5,
+                fontWeight: 600,
+                color: '#F7981E',
+                background: 'rgba(247, 152, 30, 0.1)',
+                border: '1px solid rgba(247, 152, 30, 0.25)',
+                borderRadius: 4,
+                padding: '1px 6px',
+                letterSpacing: '0.02em',
+              }}
+            >
+              Sample Data
+            </span>
+          )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -1284,7 +1301,8 @@ export function ProblemsTable() {
       {/* Guest Login Bar */}
       {isGuest && (
         <GuestLoginBar
-          message="Preview mode — login to add your own problems, customize columns, and save progress."
+          title="Showing demo problems"
+          message="These sample rows aren't saved. Sign in to track your own problems."
           callbackUrl="/dashboard"
         />
       )}
