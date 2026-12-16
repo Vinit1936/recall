@@ -1127,7 +1127,7 @@ export function SheetWorkspace({
         {/* Sticky Right Rail with RareUI HookSidebar */}
         {hookSidebarItems.length > 1 && (
           <aside className="sticky top-8 hidden w-56 shrink-0 lg:block">
-            <div className="max-h-[calc(100vh-4rem)] overflow-y-auto pl-0.5 pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="pl-0.5 pr-1">
               <SyncedHookSidebar
                 hoverChannel={hoverChannel}
                 items={hookSidebarItems}

@@ -191,12 +191,6 @@
   color: var(--text-strong);
 }
 
-.settings-seg-btn--mono {
-  font-family: var(--font-geist-mono), monospace;
-  font-variant-numeric: tabular-nums;
-  min-width: 34px;
-}
-
 .settings-dropdown-wrap {
   position: relative;
 }

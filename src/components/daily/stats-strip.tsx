@@ -10,8 +10,6 @@ type StatsStripProps = {
   overdueCount?: number;
   todayCompleted?: boolean;
   isOnHold?: boolean;
-  dailyTarget?: number;
-  completedTodayCount?: number;
 };
 
 export function StatsStrip({
@@ -22,8 +20,6 @@ export function StatsStrip({
   overdueCount = 0,
   todayCompleted = false,
   isOnHold = false,
-  dailyTarget = 5,
-  completedTodayCount = 0,
 }: StatsStripProps) {
   const [mounted, setMounted] = useState(false);
 
@@ -108,23 +104,6 @@ export function StatsStrip({
           </span>{' '}
           mastered
         </span>
-        {mounted && dailyTarget > 0 && (
-          <>
-            <span style={{ color: 'var(--text-faint)' }}>·</span>
-            <span title="Configured in Settings → Daily Revision Goal">
-              goal{' '}
-              <span
-                style={{
-                  fontFamily: 'var(--font-geist-mono), monospace',
-                  fontWeight: 600,
-                  color: completedTodayCount >= dailyTarget ? 'var(--success)' : 'var(--text-strong)',
-                }}
-              >
-                {completedTodayCount}/{dailyTarget}
-              </span>
-            </span>
-          </>
-        )}
       </div>
     </div>
   );

@@ -30,7 +30,6 @@ export async function GET(_request: NextRequest) {
       isAdmin: isAdminEmail(user.email),
       preferences: {
         defaultPlatform: 'LEETCODE',
-        dailyTarget: 5,
       },
     });
   } catch (e) {
