@@ -13,7 +13,8 @@ const INITIAL_PROBLEMS = [
   { id: 2, platform: 'CODECHEF', number: '21', title: 'Triple Xor', difficulty: 'EASY', topic: 'Bitwise', status: 'Shaky', nextReview: 'Tomorrow', notes: 'bit manip', statusColor: '#fb923c', textColor: '#fb923c' },
   { id: 3, platform: 'HACKERRANK', number: '474', title: 'Luck Balance', difficulty: 'EASY', topic: 'Greedy', status: 'Struggled', nextReview: 'Tomorrow', notes: 'sorting', statusColor: '#f87171', textColor: '#f87171' },
   { id: 4, platform: 'GFG', number: '170', title: 'Nth Fibonacci', difficulty: 'MEDIUM', topic: 'DP', status: 'Mastered', nextReview: 'Mastered', notes: 'dp memo', statusColor: '#a855f7', textColor: '#c084fc' },
-  { id: 5, platform: 'LEETCODE', number: '66', title: 'Plus One', difficulty: 'EASY', topic: 'Array', status: 'Clean', nextReview: 'In 14 days', notes: 'math carry', statusColor: '#4ade80', textColor: '#4ade80' },
+  { id: 5, platform: 'TUF', number: '', title: 'Aggressive Cows', difficulty: 'HARD', topic: 'Binary Search', status: 'Shaky', nextReview: 'Tomorrow', notes: 'answer space', statusColor: '#fb923c', textColor: '#fb923c' },
+  { id: 6, platform: 'LEETCODE', number: '66', title: 'Plus One', difficulty: 'EASY', topic: 'Array', status: 'Clean', nextReview: 'In 14 days', notes: 'math carry', statusColor: '#4ade80', textColor: '#4ade80' },
 ];
 
 const PLATFORMS_LIST = [
@@ -22,6 +23,7 @@ const PLATFORMS_LIST = [
   { id: 'GFG', label: 'GeeksForGeeks' },
   { id: 'HACKERRANK', label: 'HackerRank' },
   { id: 'CODECHEF', label: 'CodeChef' },
+  { id: 'TUF', label: 'takeUforward' },
 ];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

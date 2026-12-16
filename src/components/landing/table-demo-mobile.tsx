@@ -24,6 +24,15 @@ const EXISTING_ROWS = [
     status: 'Shaky',
     statusColor: 'var(--medium-text)',
   },
+  {
+    platform: 'TUF',
+    number: '',
+    title: 'Aggressive Cows',
+    diff: 'Hard',
+    diffStyle: { bg: 'var(--hard-bg)', text: 'var(--hard-text)', border: 'var(--hard-border)' },
+    status: 'Shaky',
+    statusColor: 'var(--medium-text)',
+  },
 ];
 
 export function TableDemoMobile() {
@@ -194,7 +203,7 @@ export function TableDemoMobile() {
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               {EXISTING_ROWS.map((row) => (
                 <div
-                  key={row.number}
+                  key={row.title}
                   style={{
                     display: 'grid',
                     gridTemplateColumns: '26px 1fr 54px 50px',
@@ -221,9 +230,11 @@ export function TableDemoMobile() {
                       gap: '4px',
                     }}
                   >
-                    <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '11px', color: 'var(--demo-text-muted)' }}>
-                      {row.number}
-                    </span>
+                    {row.number && (
+                      <span style={{ fontFamily: 'var(--font-geist-mono), monospace', fontSize: '11px', color: 'var(--demo-text-muted)' }}>
+                        {row.number}
+                      </span>
+                    )}
                     <span style={{ fontWeight: 500, color: 'var(--demo-text)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {row.title}
                     </span>

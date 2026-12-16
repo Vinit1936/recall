@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useId, useState } from "react";
+import Image from "next/image";
 import type {
   ComponentProps,
   CSSProperties,
@@ -36,17 +37,13 @@ export type FaqItem = {
 
 function RecallReplyMark() {
   return (
-    <span
-      style={{
-        fontFamily: "var(--font-geist-mono), monospace",
-        fontSize: 13,
-        fontWeight: 700,
-        letterSpacing: "-0.03em",
-        color: "var(--text-primary, #f0f0f0)",
-      }}
-    >
-      r<span style={{ color: "var(--faq-accent)" }}>.</span>
-    </span>
+    <Image
+      src="/icon-192.png"
+      alt=""
+      width={32}
+      height={32}
+      className="size-full object-cover"
+    />
   );
 }
 

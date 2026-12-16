@@ -249,7 +249,7 @@ export function Hero({ TableDemo }: HeroProps) {
                 flexShrink: 0,
               }}
             >
-              <Chrome url="recallx.tech" height={530}>
+              <Chrome url="recallx.tech" height={565}>
                 <TableDemo />
               </Chrome>
             </motion.div>
