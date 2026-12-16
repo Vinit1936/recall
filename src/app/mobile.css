@@ -39,7 +39,7 @@
     min-width: 44px;
   }
 
-  p a, span a, td a, th a, [data-inline-link], [data-sheet-compact], [data-heatmap-container] *, [data-heatmap-inner] *, [data-new-row="true"] *, .import-modal-container button, .import-modal-container a, [data-nav-theme], [data-hero-cta-btn], [data-hero-producthunt], [data-creator-popup] [data-creator-card-dismiss] {
+  p a, span a, td a, th a, [data-inline-link], [data-sheet-compact], [data-heatmap-container] *, [data-heatmap-inner] *, [data-new-row="true"] *, .import-modal-container button, .import-modal-container a, [data-nav-logo], [data-nav-theme], [data-nav-mobile-menu], [data-hero-cta-btn], [data-hero-producthunt], [data-sheets-stage] button, [data-sheets-stage] a, [data-mobile-demo] button, [data-landing-root] footer a, [data-creator-popup] [data-creator-card-dismiss] {
     min-height: auto !important;
     min-width: auto !important;
   }
@@ -53,6 +53,17 @@
     margin: 0 auto !important;
   }
 
+  [data-creator-popup] .creator-card--popup {
+    padding: 16px 16px 14px !important;
+    gap: 10px !important;
+    border-radius: 14px !important;
+  }
+
+  [data-creator-popup] .creator-card-desc {
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+  }
+
   [data-creator-popup] [data-creator-card-dismiss] {
     width: 32px !important;
     height: 32px !important;
@@ -61,26 +72,29 @@
   }
 
   [data-creator-popup] .creator-card-social-btn {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
-    min-height: 44px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
   }
 
   [data-creator-popup] .creator-card-star-btn {
-    min-height: 44px !important;
-    height: 44px !important;
+    min-height: 40px !important;
+    height: 40px !important;
   }
 
   /* ----------------------------------------------------
      Landing Page — Navbar
   ---------------------------------------------------- */
   [data-nav-container] {
-    padding: 0 16px !important;
+    padding: 0 20px !important;
   }
 
   [data-nav-logo] {
-    transform: translateY(11px) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 32px !important;
+    transform: none !important;
   }
 
   [data-nav-center] {
@@ -138,23 +152,36 @@
     font-size: 11px !important;
     min-height: auto !important;
     min-width: auto !important;
+    white-space: nowrap !important;
+  }
+
+  [data-nav-mobile-menu] {
+    display: inline-flex !important;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 
   /* ----------------------------------------------------
      Landing Page — Hero
   ---------------------------------------------------- */
   .hero-v2-grid, [data-hero-grid] {
-    grid-template-columns: 1fr !important;
-    padding-left: 20px !important;
-    padding-right: 20px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 76px 20px 36px !important;
+    gap: 28px !important;
     min-height: auto !important;
   }
 
   [data-hero-left] {
-    padding-right: 0 !important;
-    padding-top: 40px !important;
-    padding-bottom: 40px !important;
+    padding: 0 !important;
+    transform: none !important;
     width: 100% !important;
+    min-width: 0 !important;
   }
 
   [data-hero-right] {
@@ -173,7 +200,7 @@
     justify-content: flex-start !important;
     gap: 10px !important;
     width: 100% !important;
-    margin-bottom: 20px !important;
+    margin-bottom: 14px !important;
   }
 
   [data-hero-cta] a, [data-hero-cta] button {
@@ -214,104 +241,265 @@
     display: block !important;
   }
 
-  [data-hero-title] {
-    font-size: clamp(36px, 10vw, 52px) !important;
+  [data-hero-title] > span {
+    font-size: clamp(28px, 8.2vw, 42px) !important;
+    line-height: 1.12 !important;
+  }
+
+  /* ----------------------------------------------------
+     Landing Page — DSA Sheets Stage
+  ---------------------------------------------------- */
+  [data-sheets-stage] {
+    padding: 44px 20px 52px !important;
+  }
+
+  .sheets-stage-header {
+    gap: 16px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .sheets-stage-browse-btn {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 14px !important;
+    font-size: 12.5px !important;
+  }
+
+  .sheets-stage-topbar {
+    padding: 9px 14px !important;
+  }
+
+  .sheets-stage-tabs {
+    padding: 0 12px !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .sheets-stage-tabs::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .sheets-stage-tab {
+    padding: 10px 10px !important;
+    font-size: 12px !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .sheets-stage-interior {
+    padding: 14px 12px 16px !important;
+  }
+
+  .sheets-stage-sheet-bar {
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .sheets-stage-sheet-title {
+    font-size: 14px !important;
+  }
+
+  .sheets-stage-progress-track {
+    width: 48px !important;
+  }
+
+  .sheets-stage-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+
+  .sheets-stage-sidebar {
+    display: none !important;
+  }
+
+  .sheets-stage-accordion-btn {
+    padding: 9px 12px !important;
+    gap: 8px !important;
+    min-height: 38px !important;
+  }
+
+  .sheets-stage-row {
+    padding: 9px 12px !important;
+    gap: 8px !important;
+  }
+
+  .sheets-stage-row-title {
+    font-size: 13px !important;
+  }
+
+  .sheets-stage-bookmark-btn {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .sheets-stage-track-btn {
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+    min-width: 56px !important;
+    height: 24px !important;
   }
 
   /* ----------------------------------------------------
      Landing Page — Revision Section
   ---------------------------------------------------- */
-  #daily-revision, #how-it-works, [data-revision-section] {
-    padding: 60px 24px !important;
+  #daily-revision, [data-revision-section] {
+    padding: 48px 20px !important;
+  }
+
+  .revision-v2-grid, [data-revision-grid] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 28px !important;
+    padding: 0 !important;
   }
 
   [data-revision-chrome] {
     display: none !important;
   }
 
-  [data-revision-title] {
-    font-size: clamp(32px, 9vw, 48px) !important;
+  [data-revision-title] > span {
+    font-size: clamp(27px, 7.6vw, 38px) !important;
+    line-height: 1.15 !important;
   }
 
   /* ----------------------------------------------------
      Landing Page — How It Works
   ---------------------------------------------------- */
+  #how-it-works {
+    padding: 0 !important;
+  }
+
   #how-it-works > div, #how-it-works-steps > div {
-    padding: 60px 24px !important;
+    padding: 48px 20px !important;
+  }
+
+  [data-how-eyebrow] {
+    margin-bottom: 28px !important;
   }
 
   .how-it-works-v2, [data-how-it-works] {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   .how-it-works-v2 > div {
     padding: 24px 0 !important;
-    border-bottom: 1px solid #111 !important;
+    border-bottom: none !important;
+  }
+
+  .how-it-works-v2 > div:first-child {
+    padding-top: 0 !important;
+  }
+
+  .how-it-works-v2 > div:last-child {
+    padding-bottom: 0 !important;
+  }
+
+  [data-how-num] {
+    font-size: 52px !important;
   }
 
   /* ----------------------------------------------------
      Landing Page — Science Section
   ---------------------------------------------------- */
   #science, [data-science-section] {
-    padding: 60px 24px !important;
+    padding: 48px 20px !important;
   }
 
   .science-grid, [data-science-grid] {
-    grid-template-columns: 1fr !important;
-    gap: 40px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 28px !important;
   }
 
-  .science-chart, [data-science-chart] {
-    display: none !important;
+  [data-science-eyebrow] {
+    margin-bottom: 16px !important;
+  }
+
+  [data-science-heading] > span {
+    font-size: clamp(28px, 7.8vw, 38px) !important;
+    line-height: 1.12 !important;
+  }
+
+  .science-chart [data-chrome-body] {
+    height: auto !important;
   }
 
   /* ----------------------------------------------------
      Landing Page — Capabilities
   ---------------------------------------------------- */
   #capabilities, [data-capabilities-section] {
-    padding: 0 24px 60px !important;
+    padding: 0 20px 48px !important;
+  }
+
+  [data-capabilities-eyebrow] {
+    margin-bottom: 24px !important;
   }
 
   .capabilities-v2-grid, [data-capabilities-grid] {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   .capability-card, [data-capability-card] {
-    padding: 28px 24px !important;
+    padding: 24px 20px !important;
   }
 
   /* ----------------------------------------------------
      Landing Page — FAQ Section
   ---------------------------------------------------- */
-  [data-faq-section] {
-    padding: 60px 24px !important;
+  [data-faq-section], #faq {
+    padding: 48px 20px !important;
   }
 
   [data-faq-title] {
-    font-size: 36px !important;
+    font-size: clamp(28px, 7.8vw, 38px) !important;
+    margin-bottom: 24px !important;
   }
 
   /* ----------------------------------------------------
      Landing Page — Final CTA & Footer
   ---------------------------------------------------- */
   [data-final-cta] {
-    padding: 60px 24px 0 !important;
+    padding: 48px 20px 0 !important;
+  }
+
+  [data-final-content] {
+    padding-bottom: 92px !important;
   }
 
   [data-final-wordmark] {
-    font-size: 72px !important;
-    bottom: 0px !important;
+    font-size: clamp(58px, 18vw, 96px) !important;
+    bottom: -4px !important;
+  }
+
+  [data-landing-root] footer {
+    padding-top: 44px !important;
+    padding-bottom: 28px !important;
   }
 
   [data-footer-container] {
-    flex-direction: column !important;
-    gap: 16px !important;
-    text-align: center !important;
-    padding: 24px 16px !important;
+    padding: 0 20px !important;
+    text-align: left !important;
   }
 
-  [data-footer-links] {
-    justify-content: center !important;
+  .footer-grid {
+    gap: 28px 20px !important;
+    margin-bottom: 36px !important;
+  }
+
+  [data-footer-bottom] {
+    padding-top: 22px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  [data-footer-legal-links] {
+    gap: 10px 18px !important;
+    justify-content: flex-start !important;
+  }
+
+  [data-footer-legal-links] a {
+    font-size: 12.5px !important;
+    padding: 2px 0 !important;
   }
 
   /* ----------------------------------------------------
@@ -1154,8 +1342,16 @@
   }
 }
 
-/* Compact Mobile (320px - 390px) */
-@media (max-width: 390px) {
+/* Compact Mobile (320px - 400px) */
+@media (max-width: 400px) {
+  [data-nav-container] {
+    padding: 0 16px !important;
+  }
+
+  [data-nav-howtouse] {
+    display: none !important;
+  }
+
   [data-hero-cta] {
     gap: 8px !important;
   }
@@ -1175,10 +1371,18 @@
   [data-hero-producthunt] img {
     height: 36px !important;
   }
+
+  .sheets-stage-progress-track {
+    display: none !important;
+  }
+
+  [data-final-content] {
+    padding-bottom: 76px !important;
+  }
 }
 
 /* Safety rule for desktop viewports */
-@media (min-width: 769px) {
+@media (min-width: 1025px) {
   [data-mobile-demo] {
     display: none !important;
   }
@@ -1186,6 +1390,51 @@
 
 /* Tablet Optimizations (769px - 1024px) */
 @media (min-width: 769px) and (max-width: 1024px) {
+  [data-nav-container] {
+    padding: 0 24px !important;
+  }
+
+  [data-nav-center] {
+    gap: 18px !important;
+  }
+
+  [data-nav-center] a {
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+  }
+
+  [data-nav-right] {
+    gap: 8px !important;
+  }
+
+  .nav-howtouse-label,
+  .nav-github-label {
+    display: none !important;
+  }
+
+  [data-nav-howtouse],
+  [data-nav-github] {
+    padding: 0 9px !important;
+  }
+
+  [data-nav-signin] {
+    padding: 0 12px !important;
+    white-space: nowrap !important;
+  }
+
+  [data-mobile-demo] {
+    display: block !important;
+    max-width: 460px !important;
+  }
+
+  [data-mobile-demo] > div {
+    max-width: 460px !important;
+  }
+
+  .science-chart [data-chrome-body] {
+    height: auto !important;
+  }
+
   [data-auth-left] {
     display: none !important;
   }

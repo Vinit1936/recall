@@ -44,44 +44,38 @@ export function TableDemoMobile() {
   const [typedNumber, setTypedNumber] = useState('');
   const [confirmed, setConfirmed] = useState(false);
 
+  const [cycle, setCycle] = useState(0);
+
   useEffect(() => {
     if (!isInView) return;
 
-    let t1: NodeJS.Timeout,
-      t2: NodeJS.Timeout,
-      t3: NodeJS.Timeout,
-      t4: NodeJS.Timeout,
-      t5: NodeJS.Timeout,
-      t6: NodeJS.Timeout,
-      t7: NodeJS.Timeout,
-      t8: NodeJS.Timeout;
-
-    // t=0ms: Reset to initial state
-    setStep(0);
-    setTypedNumber('');
-    setConfirmed(false);
+    const resetTimer = setTimeout(() => {
+      setStep(0);
+      setTypedNumber('');
+      setConfirmed(false);
+    }, 0);
 
     // t=600ms: Open inline new row & select LeetCode
-    t1 = setTimeout(() => setStep(1), 600);
+    const t1 = setTimeout(() => setStep(1), 600);
 
     // t=1200ms: Focus number input
-    t2 = setTimeout(() => setStep(2), 1200);
+    const t2 = setTimeout(() => setStep(2), 1200);
 
     // t=1400ms: Type "2"
-    t3 = setTimeout(() => setTypedNumber('2'), 1400);
+    const t3 = setTimeout(() => setTypedNumber('2'), 1400);
     // t=1520ms: Type "23"
-    t4 = setTimeout(() => setTypedNumber('23'), 1520);
+    const t4 = setTimeout(() => setTypedNumber('23'), 1520);
     // t=1640ms: Type "234"
-    t5 = setTimeout(() => setTypedNumber('234'), 1640);
+    const t5 = setTimeout(() => setTypedNumber('234'), 1640);
 
     // t=1850ms: Loading shimmer
-    t6 = setTimeout(() => setStep(3), 1850);
+    const t6 = setTimeout(() => setStep(3), 1850);
 
     // t=2150ms: Auto-fill Title & Metadata
-    t7 = setTimeout(() => setStep(4), 2150);
+    const t7 = setTimeout(() => setStep(4), 2150);
 
     // t=2500ms: Green confirmation flash & row finalized
-    t8 = setTimeout(() => setConfirmed(true), 2500);
+    const t8 = setTimeout(() => setConfirmed(true), 2500);
 
     // t=4400ms: Reset loop
     const t9 = setTimeout(() => {
@@ -89,12 +83,11 @@ export function TableDemoMobile() {
     }, 4400);
 
     const t10 = setTimeout(() => {
-      setStep(0);
-      setTypedNumber('');
-      setConfirmed(false);
+      setCycle((c) => c + 1);
     }, 4700);
 
     return () => {
+      clearTimeout(resetTimer);
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
@@ -106,11 +99,11 @@ export function TableDemoMobile() {
       clearTimeout(t9);
       clearTimeout(t10);
     };
-  }, [isInView, step === 5]);
+  }, [isInView, cycle]);
 
   return (
     <div ref={containerRef} style={{ width: '100%', maxWidth: '340px', margin: '0 auto' }}>
-      <Chrome url="recallx.tech/dashboard" height={300}>
+      <Chrome url="recallx.tech/dashboard" height={212}>
         <div
           style={{
             height: '100%',
@@ -180,7 +173,7 @@ export function TableDemoMobile() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: '26px 1fr 54px 50px',
+                gridTemplateColumns: '24px minmax(0, 1fr) 52px 50px',
                 alignItems: 'center',
                 gap: '8px',
                 padding: '6px 10px',
@@ -206,7 +199,7 @@ export function TableDemoMobile() {
                   key={row.title}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '26px 1fr 54px 50px',
+                    gridTemplateColumns: '24px minmax(0, 1fr) 52px 50px',
                     alignItems: 'center',
                     gap: '8px',
                     padding: '8px 10px',
@@ -276,7 +269,7 @@ export function TableDemoMobile() {
                   transition={{ duration: 0.2 }}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '26px 1fr 54px 50px',
+                    gridTemplateColumns: '24px minmax(0, 1fr) 52px 50px',
                     alignItems: 'center',
                     gap: '8px',
                     padding: '7px 10px',

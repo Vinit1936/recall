@@ -268,15 +268,17 @@ export function Hero({ TableDemo }: HeroProps) {
         }
         @media (max-width: 1024px) {
           .hero-v2-grid {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: minmax(0, 1fr) !important;
             gap: 32px !important;
-            padding: 72px 24px 40px !important;
+            padding: 80px 24px 40px !important;
             min-height: auto !important;
           }
           .hero-v2-right { display: none !important; }
           div[data-hero-left] {
             transform: none !important;
-            padding-top: 16px !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            min-width: 0 !important;
           }
         }
       `}</style>

@@ -286,6 +286,7 @@ function StageRow({
 
   return (
     <div
+      className="sheets-stage-row"
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -295,6 +296,7 @@ function StageRow({
         borderBottom: '1px solid var(--demo-border-subtle)',
         background: struck ? 'rgba(255, 255, 255, 0.02)' : 'transparent',
         transition: 'background 0.2s ease',
+        minWidth: 0,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '11px', minWidth: 0, flex: 1 }}>
@@ -315,6 +317,7 @@ function StageRow({
           style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flex: 1 }}
         >
           <span
+            className="sheets-stage-row-title"
             style={{
               fontFamily: 'var(--font-geist-sans), sans-serif',
               fontSize: '13.5px',
@@ -324,6 +327,7 @@ function StageRow({
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               transition: 'color 0.25s ease',
+              minWidth: 0,
             }}
           >
             <motion.span
@@ -364,6 +368,7 @@ function StageRow({
 
         <button
           type="button"
+          className="sheets-stage-bookmark-btn"
           onClick={onToggleBookmark}
           aria-label={`Bookmark ${problem.title}`}
           style={{
@@ -385,6 +390,7 @@ function StageRow({
 
         <button
           type="button"
+          className="sheets-stage-track-btn"
           onClick={onToggleTrack}
           style={{
             display: 'inline-flex',
@@ -460,6 +466,8 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
   return (
     <section
       id="dsa-sheets"
+      data-sheets-stage
+      className="sheets-stage-section"
       style={{
         position: 'relative',
         width: '100%',
@@ -479,6 +487,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
           initial={{ opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="sheets-stage-header"
           style={{
             display: 'flex',
             alignItems: 'flex-end',
@@ -521,6 +530,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
 
           <Link
             href="/sheets"
+            className="sheets-stage-browse-btn"
             style={{
               background: 'var(--surface)',
               color: 'var(--text-primary)',
@@ -589,6 +599,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
           >
             {/* Workspace Top Bar */}
             <div
+              className="sheets-stage-topbar"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -616,6 +627,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
                   fontFamily: 'var(--font-geist-mono), monospace',
                   fontSize: '11px',
                   color: 'var(--demo-text-faint)',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {sheetsCount} sheets · canonical sync
@@ -624,6 +636,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
 
             {/* Underline Sheet Tabs */}
             <div
+              className="sheets-stage-tabs"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -639,6 +652,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
                   <button
                     key={s.slug}
                     type="button"
+                    className="sheets-stage-tab"
                     onClick={() => {
                       setActiveSheetIdx(idx);
                       setHoveredSecIdx(null);
@@ -658,6 +672,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
                       fontWeight: active ? 500 : 400,
                       cursor: 'pointer',
                       whiteSpace: 'nowrap',
+                      flexShrink: 0,
                       transition: 'color 0.15s ease',
                     }}
                   >
@@ -683,14 +698,19 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
             </div>
 
             {/* Workspace Interior */}
-            <div style={{ padding: isCompact ? '16px' : '22px 26px 26px' }}>
+            <div
+              className="sheets-stage-interior"
+              style={{ padding: isCompact ? '16px' : '22px 26px 26px' }}
+            >
               <div
+                className="sheets-stage-sheet-bar"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: '16px',
                   marginBottom: '16px',
+                  minWidth: 0,
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
@@ -701,6 +721,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
                     size={18}
                   />
                   <span
+                    className="sheets-stage-sheet-title"
                     style={{
                       fontFamily: 'var(--font-geist-sans), sans-serif',
                       fontSize: '15.5px',
@@ -718,6 +739,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
                   <div
+                    className="sheets-stage-progress-track"
                     style={{
                       width: '84px',
                       height: '4px',
@@ -749,9 +771,10 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
               </div>
 
               <div
+                className="sheets-stage-grid"
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: isCompact ? '1fr' : 'minmax(0, 1fr) 188px',
+                  gridTemplateColumns: isCompact ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) 188px',
                   gap: '24px',
                   alignItems: 'start',
                 }}
@@ -759,7 +782,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
                 {/* Accordion Cards */}
                 <div
                   onMouseLeave={() => setHoverActive(false)}
-                  style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
+                  style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}
                 >
                   {activeSheet.sections.map((sec, idx) => {
                     const isOpen = idx === activeSectionIdx;
@@ -780,10 +803,12 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
                           background: 'var(--demo-surface)',
                           overflow: 'hidden',
                           transition: 'border-color 0.2s ease',
+                          minWidth: 0,
                         }}
                       >
                         <button
                           type="button"
+                          className="sheets-stage-accordion-btn"
                           onClick={() => setActiveSectionIdx(idx)}
                           style={{
                             width: '100%',
@@ -878,7 +903,7 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
 
                 {/* Real RareUI HookSidebar */}
                 {!isCompact && (
-                  <div style={{ paddingTop: '2px' }}>
+                  <div className="sheets-stage-sidebar" style={{ paddingTop: '2px' }}>
                     <HookSidebar
                       label="Sections"
                       items={activeSheet.sections.map((s) => s.title)}
@@ -898,6 +923,21 @@ export function SheetsSection({ sheetsCount = 15 }: { sheetsCount?: number }) {
       </div>
 
       <style>{`
+        @media (max-width: 820px) {
+          .sheets-stage-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 0 !important;
+          }
+          .sheets-stage-sidebar {
+            display: none !important;
+          }
+          .sheets-stage-interior {
+            padding: 16px !important;
+          }
+          .sheets-stage-section {
+            padding: 48px 20px 56px !important;
+          }
+        }
         @media (max-width: 640px) {
           .sheets-stage-resource-icons {
             display: none !important;

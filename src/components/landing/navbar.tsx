@@ -1,16 +1,36 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Menu, X } from 'lucide-react';
 import { GitHubStarButton } from './github-star-button';
 import { ThemeToggle } from '@/components/theme-toggle';
 
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === '/';
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth > 768) setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMobileMenuOpen(false);
     if (isHome && href.startsWith('#')) {
       e.preventDefault();
       const targetId = href.substring(1);
@@ -31,6 +51,13 @@ export function Navbar() {
       }
     }
   };
+
+  const navItems = [
+    { label: 'DSA Sheets', href: '/sheets', isRoute: true },
+    { label: 'How it works', href: isHome ? '#how-it-works' : '/#how-it-works', isRoute: false },
+    { label: 'Science', href: isHome ? '#science' : '/#science', isRoute: false },
+    { label: 'FAQ', href: isHome ? '#faq' : '/#faq', isRoute: false },
+  ];
 
   return (
     <motion.nav
@@ -75,6 +102,8 @@ export function Navbar() {
             color: 'var(--foreground)',
             letterSpacing: '-0.01em',
             cursor: 'pointer',
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
           }}
         >
           recall<span style={{ color: '#ff6b00' }}>.</span>
@@ -82,12 +111,7 @@ export function Navbar() {
 
         {/* Center — nav links */}
         <div data-nav-center style={{ display: 'flex', alignItems: 'center', gap: '36px' }}>
-          {[
-            { label: 'DSA Sheets', href: '/sheets', isRoute: true },
-            { label: 'How it works', href: isHome ? '#how-it-works' : '/#how-it-works', isRoute: false },
-            { label: 'Science', href: isHome ? '#science' : '/#science', isRoute: false },
-            { label: 'FAQ', href: isHome ? '#faq' : '/#faq', isRoute: false },
-          ].map(({ label, href, isRoute }) =>
+          {navItems.map(({ label, href, isRoute }) =>
             isRoute ? (
               <Link
                 key={label}
@@ -103,6 +127,7 @@ export function Navbar() {
                   textDecoration: 'none',
                   transition: 'color 0.12s ease',
                   cursor: 'pointer',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {label}
@@ -120,6 +145,7 @@ export function Navbar() {
                   textDecoration: 'none',
                   transition: 'color 0.12s ease',
                   cursor: 'pointer',
+                  whiteSpace: 'nowrap',
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--landing-nav-link-hover)')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--landing-nav-link)')}
@@ -130,8 +156,8 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Right — How to use + GitHub + ThemeToggle + Sign in */}
-        <div data-nav-right style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {/* Right — How to use + GitHub + ThemeToggle + Sign in + Mobile menu */}
+        <div data-nav-right style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
           <a
             data-nav-howtouse
             href="https://youtu.be/EF25DZDJ6gw"
@@ -207,6 +233,7 @@ export function Navbar() {
               fontFamily: 'var(--font-geist-sans), sans-serif',
               transition: 'border-color 0.12s ease, color 0.12s ease',
               cursor: 'pointer',
+              whiteSpace: 'nowrap',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = 'var(--landing-btn-hover-border)';
@@ -219,8 +246,158 @@ export function Navbar() {
           >
             Sign in
           </Link>
+
+          <button
+            type="button"
+            data-nav-mobile-menu
+            className="nav-mobile-menu-btn"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            style={{
+              border: '1px solid var(--landing-btn-border)',
+              background: 'var(--landing-btn-bg)',
+              color: 'var(--foreground)',
+              borderRadius: '8px',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              flexShrink: 0,
+            }}
+          >
+            {mobileMenuOpen ? <X size={15} /> : <Menu size={15} />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="nav-mobile-drawer"
+            style={{
+              position: 'fixed',
+              top: '52px',
+              left: 0,
+              right: 0,
+              background: 'var(--bg)',
+              borderBottom: '1px solid var(--border)',
+              padding: '12px 20px 18px',
+              flexDirection: 'column',
+              gap: '4px',
+              boxShadow: '0 16px 36px rgba(0, 0, 0, 0.24)',
+              zIndex: 99,
+            }}
+          >
+            {navItems.map(({ label, href, isRoute }) =>
+              isRoute ? (
+                <Link
+                  key={label}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    minHeight: '44px',
+                    padding: '0 4px',
+                    fontFamily: 'var(--font-geist-sans), sans-serif',
+                    fontSize: '15px',
+                    fontWeight: 500,
+                    color: 'var(--text-primary)',
+                    textDecoration: 'none',
+                    borderBottom: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <span>{label}</span>
+                  <span style={{ color: '#ff6b00', fontSize: '13px' }}>→</span>
+                </Link>
+              ) : (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={(e) => handleNavClick(e, href)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    minHeight: '44px',
+                    padding: '0 4px',
+                    fontFamily: 'var(--font-geist-sans), sans-serif',
+                    fontSize: '15px',
+                    fontWeight: 400,
+                    color: 'var(--text-secondary)',
+                    textDecoration: 'none',
+                    borderBottom: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <span>{label}</span>
+                </a>
+              )
+            )}
+
+            <a
+              href="https://youtu.be/EF25DZDJ6gw"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                minHeight: '44px',
+                padding: '0 4px',
+                fontFamily: 'var(--font-geist-sans), sans-serif',
+                fontSize: '14px',
+                color: 'var(--text-secondary)',
+                textDecoration: 'none',
+              }}
+            >
+              <span>How to use (Video demo)</span>
+              <span style={{ fontSize: '12px' }}>↗</span>
+            </a>
+
+            <Link
+              href="/dashboard"
+              onClick={() => setMobileMenuOpen(false)}
+              style={{
+                marginTop: '8px',
+                height: '42px',
+                borderRadius: '8px',
+                background: 'var(--text-primary)',
+                color: 'var(--bg)',
+                fontFamily: 'var(--font-geist-sans), sans-serif',
+                fontSize: '14px',
+                fontWeight: 600,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textDecoration: 'none',
+              }}
+            >
+              Open dashboard →
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <style>{`
+        .nav-mobile-menu-btn {
+          display: none;
+        }
+        .nav-mobile-drawer {
+          display: none;
+        }
+        @media (max-width: 768px) {
+          .nav-mobile-drawer {
+            display: flex;
+          }
+        }
+      `}</style>
     </motion.nav>
   );
 }

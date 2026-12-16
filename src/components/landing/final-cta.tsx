@@ -57,6 +57,7 @@ export function FinalCTA() {
       {/* Foreground content */}
       <motion.div
         ref={ref}
+        data-final-content
         initial={{ opacity: 0, y: 24 }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -179,13 +180,6 @@ export function FinalCTA() {
         </p>
       </motion.div>
 
-      <style>{`
-        @media (max-width: 768px) {
-          section[style*="padding: 120px 40px 0"] {
-            padding: 80px 24px 0 !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

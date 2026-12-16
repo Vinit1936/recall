@@ -44,18 +44,21 @@ export function RevisionDemoMobile() {
   useEffect(() => {
     if (!isInView) return;
 
-    let t1: NodeJS.Timeout,
-      t2: NodeJS.Timeout,
-      t3: NodeJS.Timeout,
-      t4: NodeJS.Timeout,
-      t5: NodeJS.Timeout,
-      t6: NodeJS.Timeout;
+    let t1: NodeJS.Timeout | undefined;
+    let t2: NodeJS.Timeout | undefined;
+    let t3: NodeJS.Timeout | undefined;
+    let t4: NodeJS.Timeout | undefined;
+    let t5: NodeJS.Timeout | undefined;
+    let t6: NodeJS.Timeout | undefined;
+    let initTimer: NodeJS.Timeout | undefined;
 
     if (probIndex === 0) {
       // Problem 1 Cycle
-      setStreak(3);
-      setBtnState('idle');
-      setCardOpacity(1);
+      initTimer = setTimeout(() => {
+        setStreak(3);
+        setBtnState('idle');
+        setCardOpacity(1);
+      }, 0);
 
       // t=800ms: Highlight Clean
       t1 = setTimeout(() => setBtnState('highlight'), 800);
@@ -71,8 +74,10 @@ export function RevisionDemoMobile() {
       t6 = setTimeout(() => setProbIndex(1), 3700);
     } else {
       // Problem 2 Cycle
-      setBtnState('idle');
-      setCardOpacity(1);
+      initTimer = setTimeout(() => {
+        setBtnState('idle');
+        setCardOpacity(1);
+      }, 0);
 
       // t=800ms: Highlight Shaky
       t1 = setTimeout(() => setBtnState('highlight'), 800);
@@ -89,12 +94,13 @@ export function RevisionDemoMobile() {
     }
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(t4);
-      clearTimeout(t5);
-      clearTimeout(t6);
+      if (initTimer) clearTimeout(initTimer);
+      if (t1) clearTimeout(t1);
+      if (t2) clearTimeout(t2);
+      if (t3) clearTimeout(t3);
+      if (t4) clearTimeout(t4);
+      if (t5) clearTimeout(t5);
+      if (t6) clearTimeout(t6);
     };
   }, [isInView, probIndex]);
 
@@ -220,7 +226,9 @@ export function RevisionDemoMobile() {
                       transition={{ duration: 0.15 }}
                       style={{
                         flex: 1,
+                        minWidth: 0,
                         height: '38px',
+                        padding: '0 6px',
                         background: btnBg,
                         border: `1px solid ${btnBorder}`,
                         borderRadius: '6px',
@@ -230,6 +238,7 @@ export function RevisionDemoMobile() {
                         fontFamily: 'var(--font-geist-sans), sans-serif',
                         cursor: 'default',
                         outline: 'none',
+                        whiteSpace: 'nowrap',
                         transition: 'background 0.2s, border-color 0.2s, color 0.2s',
                       }}
                     >

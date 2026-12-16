@@ -45,6 +45,7 @@ export function HowItWorks() {
         ref={ref}
       >
         <div
+          data-how-eyebrow
           style={{
             fontFamily: 'var(--font-geist-mono), monospace',
             fontSize: '10px',
@@ -85,6 +86,7 @@ export function HowItWorks() {
               <div style={{ paddingTop: '4px' }}>
                 {/* Large typographic number */}
                 <div
+                  data-how-num
                   style={{
                     fontFamily: 'var(--font-display), Georgia, serif',
                     fontStyle: 'normal',
@@ -132,11 +134,16 @@ export function HowItWorks() {
       <style>{`
         @media (max-width: 768px) {
           .how-it-works-v2 {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: minmax(0, 1fr) !important;
           }
           .how-it-works-v2 > div {
-            padding: 32px 0 !important;
-            border-bottom: 1px solid var(--border) !important;
+            padding: 24px 0 !important;
+          }
+          .how-it-works-v2 > div:first-child {
+            padding-top: 0 !important;
+          }
+          .how-it-works-v2 > div:last-child {
+            padding-bottom: 0 !important;
           }
         }
       `}</style>

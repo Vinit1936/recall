@@ -67,6 +67,7 @@ export function RevisionSection({ RevisionDemo }: RevisionSectionProps) {
             alignItems: 'center',
             justifyContent: 'center',
             width: '100%',
+            minWidth: 0,
           }}
         >
           {isMobile ? (
@@ -99,6 +100,7 @@ export function RevisionSection({ RevisionDemo }: RevisionSectionProps) {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
+            minWidth: 0,
           }}
         >
           {/* Label / Eyebrow */}
@@ -249,10 +251,13 @@ export function RevisionSection({ RevisionDemo }: RevisionSectionProps) {
 
       <style>{`
         @media (max-width: 1024px) {
+          #daily-revision {
+            padding: 56px 24px !important;
+          }
           .revision-v2-grid {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: minmax(0, 1fr) !important;
             gap: 32px !important;
-            padding: 0 24px !important;
+            padding: 0 !important;
           }
           .revision-v2-left {
             order: 2;

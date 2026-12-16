@@ -32,7 +32,7 @@ export function Footer() {
           className="footer-grid"
         >
           {/* Col 1: Brand & Tagline */}
-          <div>
+          <div className="footer-brand-col">
             <Link
               href="/"
               style={{
@@ -63,7 +63,7 @@ export function Footer() {
           </div>
 
           {/* Col 2: Quick Links */}
-          <div>
+          <div className="footer-links-col">
             <h4
               style={{
                 fontFamily: 'var(--font-geist-sans), sans-serif',
@@ -107,7 +107,7 @@ export function Footer() {
           </div>
 
           {/* Col 3: Resources */}
-          <div>
+          <div className="footer-links-col">
             <h4
               style={{
                 fontFamily: 'var(--font-geist-sans), sans-serif',
@@ -169,7 +169,7 @@ export function Footer() {
           </div>
 
           {/* Col 4: Stay Connect */}
-          <div>
+          <div className="footer-social-col">
             <h4
               style={{
                 fontFamily: 'var(--font-geist-sans), sans-serif',
@@ -260,6 +260,7 @@ export function Footer() {
 
         {/* Bottom Copyright and Legal Bar */}
         <div
+          data-footer-bottom
           style={{
             borderTop: '1px solid var(--footer-border)',
             paddingTop: '28px',
@@ -280,7 +281,7 @@ export function Footer() {
             © 2026 Recall. All rights reserved.
           </span>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
+          <div data-footer-legal-links style={{ display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
             <Link
               href="/privacy"
               style={{
@@ -349,7 +350,11 @@ export function Footer() {
         }
         @media (max-width: 560px) {
           .footer-grid {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: 1fr 1fr !important;
+          }
+          .footer-brand-col,
+          .footer-social-col {
+            grid-column: 1 / -1 !important;
           }
         }
       `}</style>

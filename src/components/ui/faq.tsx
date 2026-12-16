@@ -76,7 +76,7 @@ function Question({
       transition={reduced ? INSTANT : SHIFT}
       whileTap={reduced ? undefined : { scale: 0.97 }}
       className={cn(
-        "max-w-[85%] cursor-pointer self-start rounded-[18px] rounded-bl-[6px] border px-4 py-2.5 text-left text-[15px] leading-[1.4] tracking-[-0.01em] text-black transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00]/50 dark:text-white",
+        "max-w-[85%] cursor-pointer self-start rounded-[18px] rounded-bl-[6px] border px-4 py-2.5 text-left text-[15px] leading-[1.4] tracking-[-0.01em] text-black transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00]/50 dark:text-white max-sm:max-w-[90%] max-sm:px-3.5 max-sm:py-2 max-sm:text-[14px]",
         open
           ? "border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:border-white/15 dark:bg-[#2a2a2e] dark:shadow-none"
           : "border-[var(--border)] bg-[#f4f4f5] hover:bg-[#ececef] dark:border-white/8 dark:bg-[#1b1b1e] dark:hover:bg-[#242428]"
@@ -118,7 +118,7 @@ function Answer({
             id={ids.answer}
             role="region"
             aria-labelledby={ids.question}
-            className="max-w-[85%] rounded-[18px] rounded-br-[6px] bg-[var(--faq-accent)] px-4 py-2.5 text-[14.5px] leading-[1.5] tracking-[-0.01em] text-white"
+            className="max-w-[85%] rounded-[18px] rounded-br-[6px] bg-[var(--faq-accent)] px-4 py-2.5 text-[14.5px] leading-[1.5] tracking-[-0.01em] text-white max-sm:max-w-[calc(100%-40px)] max-sm:px-3.5 max-sm:py-2 max-sm:text-[13.5px]"
           >
             {item.answer}
           </div>

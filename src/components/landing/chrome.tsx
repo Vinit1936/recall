@@ -66,7 +66,7 @@ export function Chrome({ url, children, height }: ChromeProps) {
       </div>
 
       {/* Content */}
-      <div style={{ height: height ?? 'auto', overflow: 'hidden' }}>
+      <div data-chrome-body style={{ height: height ?? 'auto', overflow: 'hidden' }}>
         {children}
       </div>
     </div>

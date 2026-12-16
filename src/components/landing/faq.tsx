@@ -105,7 +105,7 @@ export function FAQ() {
 
       <style>{`
         @media (max-width: 768px) {
-          #faq { padding: 60px 20px !important; }
+          #faq { padding: 48px 20px !important; }
         }
       `}</style>
     </section>

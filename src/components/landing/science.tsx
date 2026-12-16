@@ -35,6 +35,7 @@ export function Science() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <div
+            data-science-eyebrow
             style={{
               fontFamily: 'var(--font-geist-mono), monospace',
               fontSize: '10px',
@@ -47,7 +48,7 @@ export function Science() {
             The Science
           </div>
 
-          <h2 style={{ margin: 0 }}>
+          <h2 data-science-heading style={{ margin: 0 }}>
             <span
               style={{
                 display: 'block',
@@ -85,7 +86,6 @@ export function Science() {
               fontSize: '14px',
               color: 'var(--text-secondary)',
               lineHeight: 1.8,
-              marginTop: '24px',
               maxWidth: '380px',
               margin: '24px 0 0',
             }}
@@ -139,10 +139,14 @@ export function Science() {
       </div>
 
       <style>{`
+        @media (max-width: 1024px) {
+          #science { padding: 56px 24px !important; }
+          .science-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 36px !important; }
+          .science-chart [data-chrome-body] { height: auto !important; }
+        }
         @media (max-width: 768px) {
-          #science { padding: 80px 24px !important; }
-          .science-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
-          .science-chart { display: none !important; }
+          #science { padding: 48px 20px !important; }
+          .science-grid { gap: 28px !important; }
         }
       `}</style>
     </section>

@@ -88,12 +88,13 @@ export const metadata: Metadata = {
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
+      data-landing-root
       className={instrumentSerif.variable}
       style={{
         background: 'var(--bg)',
         color: 'var(--text-primary)',
         minHeight: '100vh',
-        overflowX: 'hidden',
+        overflowX: 'clip',
         WebkitFontSmoothing: 'antialiased',
         transition: 'background 0.2s ease, color 0.2s ease',
       }}
@@ -173,7 +174,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
          }
         * { -webkit-font-smoothing: antialiased; box-sizing: border-box; }
         html { scroll-behavior: auto; }
-        body { background: var(--bg); color: var(--text-primary); margin: 0; overflow-x: hidden; }
+        body { background: var(--bg); color: var(--text-primary); margin: 0; overflow-x: clip; }
         ::selection { background: rgba(247, 152, 30, 0.2); }
         .dark ::selection { background: rgba(255, 255, 255, 0.08); }
         ::-webkit-scrollbar { width: 4px; }

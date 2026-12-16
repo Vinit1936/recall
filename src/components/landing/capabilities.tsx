@@ -39,6 +39,7 @@ export function Capabilities() {
       <div ref={ref}>
         {/* Section Header */}
         <div
+          data-capabilities-eyebrow
           style={{
             fontFamily: 'var(--font-geist-mono), monospace',
             fontSize: '10px',
@@ -172,9 +173,9 @@ export function Capabilities() {
           color: #666666 !important;
         }
         @media (max-width: 768px) {
-          #capabilities { padding: 0 24px 80px !important; }
-          .capabilities-v2-grid { grid-template-columns: 1fr !important; }
-          .capability-card { padding: 32px 24px !important; }
+          #capabilities { padding: 0 20px 48px !important; }
+          .capabilities-v2-grid { grid-template-columns: minmax(0, 1fr) !important; }
+          .capability-card { padding: 24px 20px !important; }
         }
       `}</style>
     </section>
