@@ -6,7 +6,8 @@ import { useSession } from 'next-auth/react';
 import { format } from 'date-fns';
 import { motion, AnimatePresence } from 'motion/react';
 import { Pause } from 'lucide-react';
-import { GuestLoginGate } from '@/components/app/guest-login-gate';
+import { GuestLoginBar } from '@/components/app/guest-login-bar';
+import { getGuestPreviewProblems } from '@/lib/guest-preview';
 import { StatsStrip } from '@/components/daily/stats-strip';
 import { NotionTableHeader } from '@/components/daily/table-header';
 import { ProblemRevisionRow } from '@/components/daily/problem-row';
@@ -61,7 +62,20 @@ export default function DailyRevisionPage() {
   const [revisedIds, setRevisedIds] = useState<Set<string>>(new Set());
   const [showHoldModal, setShowHoldModal] = useState(false);
 
-  const isDailyLoading = !mounted || holdLoading || (dueLoading && !dueProblems);
+  const isDailyLoading = isGuest ? !mounted : !mounted || holdLoading || (dueLoading && !dueProblems);
+
+  const promptDailyLogin = useCallback(() => {
+    toast.info('Login to continue', {
+      id: 'daily-guest-login',
+      description: 'Sign in to log confidence ratings and keep your streak alive.',
+      action: {
+        label: 'Login →',
+        onClick: () => {
+          window.location.href = '/auth/login?callbackUrl=%2Fdaily';
+        },
+      },
+    });
+  }, []);
 
   const showToast = (msg: string, tone: 'error' | 'success' = 'error') => {
     if (tone === 'success') toast.success(msg);
@@ -143,9 +157,15 @@ export default function DailyRevisionPage() {
     }
   };
 
-  const rawDueList = Array.isArray(dueProblems) ? dueProblems : [];
-  const completedList = mounted && Array.isArray(revisedProblems) ? revisedProblems : [];
-  const allList = Array.isArray(allProblems) ? allProblems : [];
+  const guestPreviewProblems =
+    isGuest && mounted ? getGuestPreviewProblems(todayMidnight.getTime()) : [];
+  const rawDueList = isGuest
+    ? guestPreviewProblems.filter((p) => p.status === 'ACTIVE' && p.nextRevisionAt && new Date(p.nextRevisionAt) <= endOfToday)
+    : Array.isArray(dueProblems)
+      ? dueProblems
+      : [];
+  const completedList = !isGuest && mounted && Array.isArray(revisedProblems) ? revisedProblems : [];
+  const allList = isGuest ? guestPreviewProblems : Array.isArray(allProblems) ? allProblems : [];
 
   // Overdue: strictly before today's start
   const overdue = rawDueList.filter((p: any) => new Date(p.nextRevisionAt) < todayMidnight);
@@ -160,7 +180,7 @@ export default function DailyRevisionPage() {
   const totalProblems = allList.length;
   const masteredCount = allList.filter((p: any) => p.status === 'MASTERED').length;
   const dueCount = activeDueList.length;
-  const streak = streakData?.currentStreak ?? 0;
+  const streak = isGuest ? 14 : streakData?.currentStreak ?? 0;
 
   // Schedule counts (using frozen dates when on hold so tomorrow / +2d match resume state)
   const tomorrowStart = new Date(todayMidnight);
@@ -293,6 +313,14 @@ export default function DailyRevisionPage() {
         </div>
       </div>
 
+      {/* Guest Login Bar */}
+      {isGuest && (
+        <GuestLoginBar
+          message="Preview mode — login to continue your daily revision queue and build your streak."
+          callbackUrl="/daily"
+        />
+      )}
+
       {/* Minimal Inline Metadata Strip */}
       <StatsStrip
         streak={streak}
@@ -305,15 +333,7 @@ export default function DailyRevisionPage() {
       />
 
       {/* Hero Questions Table Area */}
-      {isGuest ? (
-        <GuestLoginGate
-          title="Sign in to continue to Daily Revision"
-          description="Your daily due queue, confidence ratings (Clean, Shaky, Struggled), and revision streak sync across your account."
-          callbackUrl="/daily"
-        />
-      ) : (
-        <>
-          <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait">
             {isDailyLoading ? (
               <div style={{ border: '1px solid var(--daily-card-border)', borderRadius: 8, background: 'var(--daily-card-bg)', overflow: 'hidden' }}>
                 <NotionTableHeader />
@@ -384,7 +404,14 @@ export default function DailyRevisionPage() {
                     </div>
 
                     {overdue.map((p: any) => (
-                      <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
+                      <ProblemRevisionRow
+                        key={p.id}
+                        problem={p}
+                        topicWidth={dueTopicWidth}
+                        onRevised={handleRevised}
+                        onToast={showToast}
+                        onRequireAuth={isGuest ? promptDailyLogin : undefined}
+                      />
                     ))}
                   </div>
                 )}
@@ -409,7 +436,14 @@ export default function DailyRevisionPage() {
                       </div>
                     )}
                     {dueToday.map((p: any) => (
-                      <ProblemRevisionRow key={p.id} problem={p} topicWidth={dueTopicWidth} onRevised={handleRevised} onToast={showToast} />
+                      <ProblemRevisionRow
+                        key={p.id}
+                        problem={p}
+                        topicWidth={dueTopicWidth}
+                        onRevised={handleRevised}
+                        onToast={showToast}
+                        onRequireAuth={isGuest ? promptDailyLogin : undefined}
+                      />
                     ))}
                   </div>
                 )}
@@ -418,7 +452,7 @@ export default function DailyRevisionPage() {
           </AnimatePresence>
 
           {/* Completed Today Section */}
-          {mounted && (
+          {mounted && !isGuest && (
             <CompletedSection
               problems={completedList}
               onUndo={handleUndo}
@@ -430,8 +464,6 @@ export default function DailyRevisionPage() {
           <div style={{ marginTop: 40 }}>
             <ContributionHeatmap activity={Array.isArray(activity) ? activity : []} />
           </div>
-        </>
-      )}
 
       {/* Hold Confirmation Modal */}
       <HoldConfirmModal

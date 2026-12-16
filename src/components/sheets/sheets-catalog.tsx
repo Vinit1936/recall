@@ -256,15 +256,15 @@ export function SheetsCatalog({
 
       {/* Guest Login-to-Save Strip */}
       {!authenticated && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--table-border)] bg-[var(--daily-header-bg)] px-4 py-2.5">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--table-border)] bg-[var(--daily-header-bg)] px-4 py-2.5">
           <span className="text-xs text-[var(--text-dim)]">
-            Browse freely without an account. Sign in to save progress, pin sheets, and schedule Daily Revisions.
+            Browse all {sheets.length} sheets freely. Login to save progress across devices and sync Daily Revisions.
           </span>
           <Link
             href="/auth/login?callbackUrl=%2Fsheets"
-            className="inline-flex h-7 shrink-0 items-center rounded-md bg-[var(--new-problem-btn-bg)] px-3 text-xs font-medium text-[var(--new-problem-btn-color)] transition-opacity hover:opacity-90"
+            className="inline-flex h-7 shrink-0 items-center rounded-md bg-[var(--new-problem-btn-bg)] px-3 text-xs font-semibold text-[var(--new-problem-btn-color)] transition-opacity hover:opacity-90"
           >
-            Sign in to save →
+            Login to save →
           </Link>
         </div>
       )}

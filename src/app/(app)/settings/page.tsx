@@ -28,7 +28,6 @@ import { isAdminEmail } from '@/lib/admin';
 import { setSoundMuted, useSoundMuted } from '@/lib/sound';
 import { fetcher } from '@/lib/fetcher';
 import { toast } from '@/components/ui/toast';
-import { GuestLoginGate } from '@/components/app/guest-login-gate';
 import '@/components/settings/settings.css';
 
 const ImportModal = dynamic(
@@ -159,7 +158,24 @@ export default function SettingsPage() {
     setDropdownOpen(false);
   };
 
+  const promptSettingsLogin = () => {
+    toast.info('Login to continue', {
+      id: 'settings-guest-login',
+      description: 'Sign in to manage revision holds and import or export data.',
+      action: {
+        label: 'Login →',
+        onClick: () => {
+          window.location.href = '/auth/login?callbackUrl=%2Fsettings';
+        },
+      },
+    });
+  };
+
   const handleToggleHold = async () => {
+    if (isGuest) {
+      promptSettingsLogin();
+      return;
+    }
     try {
       if (activeHold) {
         const res = await resumeHold();
@@ -199,55 +215,73 @@ export default function SettingsPage() {
         )}
       </div>
 
-      {isGuest ? (
-        <GuestLoginGate
-          title="Sign in to manage account settings"
-          description="Update your display name, pause upcoming revisions, and import or export your problem history."
-          callbackUrl="/settings"
-        />
-      ) : (
-        <div data-settings-cards className="settings-sections">
+      <div data-settings-cards className="settings-sections">
         {/* Account */}
         <section>
           <h2 className="settings-section-label">Account</h2>
           <div data-settings-card className="settings-card">
-            <div className="settings-row">
-              <div className="settings-profile-head">
-                <div data-settings-avatar className="settings-avatar">
-                  {initial}
+            {isGuest ? (
+              <div className="settings-row">
+                <div className="settings-row-info">
+                  <div className="settings-row-title">Not signed in</div>
+                  <div className="settings-row-desc">
+                    Login to save your profile, manage revision holds, and export your problem history.
+                  </div>
                 </div>
-                <div style={{ minWidth: 0 }}>
-                  <div className="settings-row-title" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {resolvedName || 'Your account'}
-                  </div>
-                  <div className="settings-row-desc" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {email || 'Loading email...'}
-                  </div>
+                <div className="settings-row-control">
+                  <Link
+                    href="/auth/login?callbackUrl=%2Fsettings"
+                    className="settings-action-btn tactile-primary-btn"
+                    style={{
+                      background: 'var(--new-problem-btn-bg)',
+                      borderColor: 'var(--new-problem-btn-border)',
+                      color: 'var(--new-problem-btn-color)',
+                      fontWeight: 600,
+                    }}
+                  >
+                    Login to continue →
+                  </Link>
                 </div>
               </div>
+            ) : (
+              <div className="settings-row">
+                <div className="settings-profile-head">
+                  <div data-settings-avatar className="settings-avatar">
+                    {initial}
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <div className="settings-row-title" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {resolvedName || 'Your account'}
+                    </div>
+                    <div className="settings-row-desc" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {email || 'Loading email...'}
+                    </div>
+                  </div>
+                </div>
 
-              <div data-display-name-row className="settings-row-control">
-                <input
-                  type="text"
-                  value={currentName}
-                  onChange={(e) => setNameDraft(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') handleSaveName();
-                  }}
-                  placeholder="Display name"
-                  aria-label="Display name"
-                  className="settings-name-input tactile-input"
-                />
-                <button
-                  type="button"
-                  onClick={handleSaveName}
-                  disabled={savingName || !isNameDirty || !currentName.trim()}
-                  className="settings-action-btn tactile-btn"
-                >
-                  {savingName ? <Loader2 size={13} className="animate-spin" /> : 'Save'}
-                </button>
+                <div data-display-name-row className="settings-row-control">
+                  <input
+                    type="text"
+                    value={currentName}
+                    onChange={(e) => setNameDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleSaveName();
+                    }}
+                    placeholder="Display name"
+                    aria-label="Display name"
+                    className="settings-name-input tactile-input"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSaveName}
+                    disabled={savingName || !isNameDirty || !currentName.trim()}
+                    className="settings-action-btn tactile-btn"
+                  >
+                    {savingName ? <Loader2 size={13} className="animate-spin" /> : 'Save'}
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
@@ -424,23 +458,27 @@ export default function SettingsPage() {
                 <div className="settings-row-desc">Import from CSV/Excel or download a JSON backup.</div>
               </div>
               <div className="settings-row-control">
-                <button
-                  data-import-btn
-                  type="button"
-                  onClick={() => setShowImportModal(true)}
-                  className="settings-action-btn tactile-btn"
-                >
-                  <Upload size={13} strokeWidth={1.7} />
-                  <span>Import</span>
-                </button>
-                <button
-                  data-export-btn
-                  type="button"
-                  onClick={() => {
-                    window.location.href = '/api/export';
-                  }}
-                  className="settings-action-btn tactile-btn"
-                >
+                  <button
+                    data-import-btn
+                    type="button"
+                    onClick={() => (isGuest ? promptSettingsLogin() : setShowImportModal(true))}
+                    className="settings-action-btn tactile-btn"
+                  >
+                    <Upload size={13} strokeWidth={1.7} />
+                    <span>Import</span>
+                  </button>
+                  <button
+                    data-export-btn
+                    type="button"
+                    onClick={() => {
+                      if (isGuest) {
+                        promptSettingsLogin();
+                        return;
+                      }
+                      window.location.href = '/api/export';
+                    }}
+                    className="settings-action-btn tactile-btn"
+                  >
                   <Download size={13} strokeWidth={1.7} />
                   <span>Export</span>
                 </button>
@@ -450,17 +488,18 @@ export default function SettingsPage() {
         </section>
 
         {/* Mobile-only Sign out (desktop already has Sign out in Sidebar) */}
-        <button
-          data-sign-out-btn
-          type="button"
-          onClick={() => signOut({ callbackUrl: '/' })}
-          className="settings-action-btn tactile-btn settings-mobile-signout"
-        >
-          <LogOut size={13} strokeWidth={1.7} />
-          <span>Sign out</span>
-        </button>
-        </div>
-      )}
+        {!isGuest && (
+          <button
+            data-sign-out-btn
+            type="button"
+            onClick={() => signOut({ callbackUrl: '/' })}
+            className="settings-action-btn tactile-btn settings-mobile-signout"
+          >
+            <LogOut size={13} strokeWidth={1.7} />
+            <span>Sign out</span>
+          </button>
+        )}
+      </div>
 
       {showImportModal && (
         <ImportModal

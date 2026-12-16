@@ -354,16 +354,22 @@ export function SidebarView({
                 <Link
                   href={`/auth/login?callbackUrl=${encodeURIComponent(pathname || '/dashboard')}`}
                   tabIndex={collapsed ? -1 : undefined}
-                  className="sidebar-signout-btn"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     textDecoration: 'none',
                     width: '100%',
+                    height: 32,
+                    borderRadius: 7,
+                    background: 'var(--new-problem-btn-bg)',
+                    color: 'var(--new-problem-btn-color)',
+                    fontSize: 12.5,
+                    fontWeight: 600,
+                    transition: 'opacity 0.15s ease',
                   }}
                 >
-                  Sign in to sync
+                  Login to continue →
                 </Link>
               </div>
             )}
